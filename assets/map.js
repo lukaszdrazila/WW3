@@ -74,7 +74,8 @@ export const LAYERS = [ // id, label, default, style layers, group
   ['rail', 'Rail corridors', 0, ['rt-rail'], 'Economy'],
   ['cable', 'Data cables', 0, ['rt-cable'], 'Economy'],
   ['projects', 'Planned and under construction', 0, ['pj-case', 'pj', 'pj-done', 'pj-label'], 'Economy'],
-  ['resources', 'Raw materials, chips and grain', 0, ['resources'], 'Economy'],
+  ['resources', 'Mines, oil fields, chips and grain', 0, ['resources'], 'Raw materials'],
+  ['areas', 'Areas where raw materials occur', 1, ['ar-fill', 'ar-case', 'ar-line', 'ar-dash', 'ar-label'], 'Raw materials'],
   ['cities', 'Capitals and cities', 1, ['capitals', 'cities'], 'Labels'],
   ['names', 'Country names', 1, ['names'], 'Labels'],
   ['detail', 'Roads, rivers and towns when zoomed in', 1, ['d-urban', 'd-water', 'd-ocean', 'd-river', 'd-road', 'd-rail', 'd-place'], 'Labels']
@@ -277,7 +278,7 @@ export async function createMap(el, { data, on, view }) {
     // what a state claims: its zones at sea, disputed areas and land
     zones(l) { set('zones', FC(l || [])); set('znpts', FC((l || []).filter(f => f.properties.t).map(f => pt(f.properties.c, { t: f.properties.t, m: f.properties.k === 'l' ? f.properties.m : 'sea', o: f.properties.small ? 2 : 1 })))); },
     hybrid(l) { set('hybrid', FC(l.map(x => pt(x.c, { i: x.i, kind: x.k, n: x.t })))); },
-    areas(l) { set('areas', FC(l)); set('apts', FC(l.filter(f => !f.properties.w).map(f => pt(f.properties.q, f.properties)))); },
+    areas(l, soft) { set('areas', FC(l)); map.setPaintProperty('ar-fill', 'fill-opacity', ['case', ['has', 'w'], soft ? .08 : .12, soft ? .36 : .46]); map.setPaintProperty('ar-case', 'line-opacity', soft ? .5 : .75); set('apts', FC(l.filter(f => !f.properties.w).map(f => pt(f.properties.q, f.properties)))); },
     deposits(l) { set('deps', FC(l.map((x, i) => pt([x[0], x[1]], { n: x[2], note: x[3] || '', b: x[4], i })))); },
     select(id) { map.setFilter('selected', ['==', ['get', 'id'], id || '']); map.setFilter('dfc-line', ['==', ['get', 'id'], id || '']); },
     members(ids) { map.setFilter('member', ['in', ['get', 'id'], ['literal', ids || []]]); },

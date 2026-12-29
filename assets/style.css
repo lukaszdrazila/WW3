@@ -134,3 +134,4 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
   .left-open.has-right .left{display:none}.legend{padding:6px}.bands button{min-width:0;padding:2px 3px;font-size:10.5px}.mapbar .seg button{padding:4px 8px}.maplibregl-ctrl-top-right{top:46px}.scale,.grad{min-width:240px}
 }
 @media(prefers-reduced-motion:reduce){body:not(.motion) *{transition:none!important;animation:none!important}}
+.arp{margin:4px 0 8px}.arp label{display:block;font-size:13px;color:var(--soft);margin-bottom:4px}.arp select{width:100%}.arg{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}

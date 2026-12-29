@@ -51,7 +51,7 @@ for (const [id, e] of Object.entries(DEFACTO)) {
 const TERR_ID = Object.fromEntries(Object.entries(DEFACTO).filter(x => x[1].poly).map(([id, e]) => [e.poly, id])); Object.assign(TERR_ID, { 'Western Sahara': 'ESH', 'Northern Cyprus': 'CYN', Taiwan: 'TWN', Kosovo: 'KOS' });
 const real = iso(Date.now()), TODAY = real > AS_OF ? real : AS_OF;
 
-const S = { tab: 'live', date: TODAY, span: 7, feedKind: 'key', region: '', elv: 'key', elf: 'all', shade: store.get('shade', 'bands'), pacts: [], win: 0, hz: 24, picks: [], man: {}, likely: true, story: null, pm: 47, pk: 'all', pjmap: false, min: '', mm: 'p', bloc: false, zone: null, grp: store.get('grp', ['war', 'politics', 'terrain']), sel: null, scen: null, phase: 0, what: null, frontLive: false,
+const S = { tab: 'live', date: TODAY, span: 7, feedKind: 'key', region: '', elv: 'key', elf: 'all', shade: store.get('shade', 'bands'), pacts: [], win: 0, hz: 24, picks: [], man: {}, likely: true, story: null, pm: 47, pk: 'all', pjmap: false, min: '', mm: 'p', bloc: false, zone: null, grp: store.get('grp2', [...store.get('grp', ['war', 'politics', 'terrain']), 'raw']), sel: null, scen: null, phase: 0, what: null, frontLive: false,
   own: store.get('own', {}), plan: store.get('plan', { sides: {}, arrows: [], pins: [] }), tool: null, brush: { side: 'blue', kind: 'ground' }, from: null, band: null };
 const C = id => countries[id];
 const flag = id => { const f = C(id)?.f; return f ? String.fromCodePoint(...[...f].map(x => 127397 + x.charCodeAt(0))) : ''; };
@@ -138,6 +138,7 @@ function legend(plain) {
   else if (S.shade === 'trend') h = `<div class="scale">${[-20, -8, -2, 0, 2, 8, 20].map(v => `<span style="background:${TREND(v)}"></span>`).join('')}</div><div class="ends"><span>Moved towards red</span><span>12 months</span><span>Moved towards blue</span></div>`;
   else if (S.shade === 'gradient') h = `<div class="grad" style="background:linear-gradient(90deg,${[-100, -60, -35, -15, 0, 15, 38, 65, 100].map(gradient).join(',')})"></div><div class="ends"><span>−100 red</span><span>0</span><span>+100 blue</span></div>`;
   else h = `<div class="bands">${BANDS.map(b => `<button data-band="${b.id}" class="${S.band === b.id ? 'on' : ''}" title="${esc(b.text)}"><i style="background:${b.fill}"></i>${b.name.replace(' ', '<br>')}</button>`).join('')}</div>`;
+  if (LAYER.areas && !S.story && S.tab !== 'resources') h += `<div class="plg arg">${S.min ? `<span><i style="background:${ACOL}"></i>${esc(MIN[S.min].n)}</span>` : Object.entries(GROUPS).map(([g, t]) => `<span><i style="background:${GCOL[g]}"></i>${t.split(' and ')[0]}</span>`).join('')}</div>`;
   if (S.zone && !S.story) h = zoneLegend() + h; $('legend').innerHTML = h;
 }
 
@@ -529,7 +530,7 @@ function storyCombo() {
 }
 const whoName = w => ({ NATO: 'NATO', UN: 'The UN', HOU: 'The Houthi movement', USA: 'The United States' })[w] || name(w);
 let storyT = null, storyN = 0; const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, calm = () => reduced && !store.get('motion', false); if (reduced && store.get('motion', false)) document.body.classList.add('motion');
-const HUSH = ['hybrid', 'sea-cont', 'chokes', 'fleets', 'disp', 'disp-line', 'disp-pt', 'disp-label', 'claims', 'geo-names', 'ports', 'bases', 'resources', 'strategic', 'units', 'airfields', 'rt-*', 'front-arrows', 'river-names', 'cities', 'capitals', 'sea-eez', 'sea-agreed', 'sea-unset', 'dash', 'regions', 'ctl', 'ctl-line', 'conf-*', 'events', 'events-n', 'elect', 'd-place'];
+const HUSH = ['ar-*', 'hybrid', 'sea-cont', 'chokes', 'fleets', 'disp', 'disp-line', 'disp-pt', 'disp-label', 'claims', 'geo-names', 'ports', 'bases', 'resources', 'strategic', 'units', 'airfields', 'rt-*', 'front-arrows', 'river-names', 'cities', 'capitals', 'sea-eez', 'sea-agreed', 'sea-unset', 'dash', 'regions', 'ctl', 'ctl-line', 'conf-*', 'events', 'events-n', 'elect', 'd-place'];
 // ---- the time strip of a story: the date runs, the crises fill their lanes and the marker moves with them
 const dateOf = m => m < 0 ? 'Today' : monName(mon(Math.floor(m + .001)));
 function since(q) { const l = S.story.lanes, m = q.m, a = l.length ? Math.min(...l.map(x => x.start)) : null; if (q.back) return 'Back to the moment before it starts'; if (a === null || a < 0 && m < 0) return 'Where we stand'; if (m < a) { const d = Math.round(a - Math.max(-1, m)); return `${d} month${d === 1 ? '' : 's'} before ${S.story.chain.length ? 'it starts' : 'the next likely step'}`; } const d = Math.floor(m - a + .001); const w = Math.floor((m - a) * 4.35 + .01), dd = Math.floor((m - a) * 30.4 + .01) + 1; return m - a < .5 ? `Day ${dd}` : d < 2 ? `Week ${w + 1}` : `${d} month${d === 1 ? '' : 's'} in, ${l.filter(x => x.start <= m + .01).length > 1 ? `${l.filter(x => x.start <= m + .01).length} crises at once` : 'and counting'}`; }
@@ -741,9 +742,10 @@ const sideBar = o => `<div class="sbar"><i class="b" style="width:${o.blue}%"></
 // areas in which a raw material occurs: data/areas/<raw material>.json, built by scripts/build_areas.py
 const AC = {}, ACOL = '#6a1fb5', GCOL = { fuel: '#3b2f9a', battery: '#00794f', tech: '#c2185b', metal: '#5d2a0c', soil: '#7d8400' }, loadAreas = async k => AC[k] ??= (await json(`data/areas/${k}.json`).catch(() => null))?.features || [], areaOrder = l => [...l].sort((x, y) => (y.properties.s || 0) - (x.properties.s || 0) || y.properties.a - x.properties.a);
 const areaKind = a => a.k ? a.w ? 'belt in which such deposits can form, mapped by the USGS' : 'mapped by geologists' : a.d ? `our outline around ${a.d} known sites` : 'approximate outline', akm = v => `${v >= 1e4 ? Math.round(v / 1e3).toLocaleString('en-GB') + ',000' : v.toLocaleString('en-GB')} km²`;
-async function areaDraw() {
-  const on = S.tab === 'resources' && !S.story, m = S.min, k = m || 'top'; if (!on) return M.areas([]); const l = await loadAreas(k); if (S.tab !== 'resources' || (S.min || 'top') !== k) return;
-  M.areas(l.map(f => ({ ...f, properties: { ...f.properties, col: m ? ACOL : GCOL[MIN[f.properties.m].g] } }))); if ($('arl')) $('arl').innerHTML = areaList(m);
+let arKey = '';
+async function areaDraw() { // shown in every section while the layer is on, a little softer outside Resources
+  const on = () => (S.tab === 'resources' || LAYER.areas) && !S.story, m = S.min, k = m || 'top', soft = S.tab !== 'resources', key = on() ? k + soft : ''; if (key && S.tab === 'resources' && $('arl') && AC[k]) $('arl').innerHTML = areaList(m); if (key === arKey) return; arKey = key; if (!key) return M.areas([]); const l = await loadAreas(k); if (arKey !== key) return;
+  M.areas(l.map(f => ({ ...f, properties: { ...f.properties, col: m ? ACOL : GCOL[MIN[f.properties.m].g] } })), soft); if ($('arl')) $('arl').innerHTML = areaList(m);
 }
 const areaList = m => { const l = areaOrder((AC[m] || []).filter(f => !f.properties.w)); return l.length ? l.slice(0, 12).map(f => { const a = f.properties; return `<button class="row slim" data-area="${a.q}:${a.a}"><span class="fl">${flag(a.c)}</span><span class="grow"><b>${esc(a.n)}</b><small>${akm(a.a)}, ${areaKind(a)}</small></span></button>`; }).join('') + (l.length > 12 ? `<p class="note">And ${l.length - 12} more on the map.</p>` : '') : '<p class="empty">Loading.</p>'; };
 function minDraw() { areaDraw(); const on = S.tab === 'resources' && MD, m = S.min; M.deposits(!on ? [] : m ? [...MD.d.filter(d => d[2] === (m === 'tantalum' ? 'niobium' : m)).map(d => [d[0], d[1], d[3], '', 0]), ...(SITES[m] || []).map(d => [d[0], d[1], d[2], d[3], 1])] : Object.entries(SITES).flatMap(([k, l]) => l.slice(0, 3).map(d => [d[0], d[1], d[2], MIN[k].n + (d[3] ? `. ${d[3]}` : ''), 1])).filter((d, i, a) => a.findIndex(x => x[2] === d[2]) === i)); }
@@ -789,7 +791,7 @@ const TOOLHINT = { fight: 'Click countries that join the war.', treaty: 'Click c
 
 // ---------------------------------------------------------------- layers and presets
 // Each group can be switched on and off on its own. A layer is visible when at least one active group uses it.
-const GROUP = { war: ['front', 'dirs', 'hybrid', 'events', 'conflicts', 'control', 'fleets', 'chokes'], military: ['units', 'bases', 'fleets', 'ports', 'strategic', 'chokes'], economy: ['chokes', 'ports', 'sea', 'energy', 'oil', 'gas', 'rail', 'cable', 'projects', 'resources', 'maritime'], politics: ['colours', 'events', 'disputes', 'maritime', 'regions'], terrain: ['depth', 'terrain', 'rivers', 'geonames'] };
+const GROUP = { war: ['front', 'dirs', 'hybrid', 'events', 'conflicts', 'control', 'fleets', 'chokes'], military: ['units', 'bases', 'fleets', 'ports', 'strategic', 'chokes'], economy: ['chokes', 'ports', 'sea', 'energy', 'oil', 'gas', 'rail', 'cable', 'projects', 'maritime'], raw: ['areas', 'resources'], politics: ['colours', 'events', 'disputes', 'maritime', 'regions'], terrain: ['depth', 'terrain', 'rivers', 'geonames'] };
 const LAYER = {}; LAYERS.forEach(l => LAYER[l[0]] = !!l[2]);
 // ---- planned projects: which date is meant, how likely each is finished by then, and what the crises chosen by the reader change
 const pjAt = () => S.tab === 'scenarios' && !S.scen ? S.win : S.pm, pjStart = () => S.tab === 'scenarios' && !S.scen && S.picks.length ? sim().start : {};
@@ -801,15 +803,16 @@ function vis() { if (S.story) return; // what the section and the date allow on 
   const pj = S.tab === 'projects', quiet = ['scenarios', 'planner', 'elections', 'projects', 'resources'].includes(S.tab), sce = S.tab === 'scenarios';
   M.layer('projects', (LAYER.projects || pj || sce && S.pjmap) && S.tab !== 'resources');  pjDraw();
   for (const k of ['front', 'disputes', 'control', 'chokes', 'maritime']) M.layer(k, LAYER[k] && S.tab !== 'resources'); if (S.tab === 'resources') { M.layer('resources', false); M.layer('fleets', false); } M.layer('hybrid', LAYER.hybrid && !quiet); M.hybrid(HYBS.filter(h => h.d <= S.date && h.d >= plus(S.date, -370)));
-  if (pj) M.layer('chokes', true);
+  if (pj) M.layer('chokes', true); M.layer('areas', LAYER.areas || S.tab === 'resources'); areaDraw();
   M.show(['events', 'events-n'], LAYER.events && !quiet); M.show(['ax-poly', 'ax-line', 'ax-label', 'link-label'], (LAYER.dirs || sce) && !pj && S.tab !== 'resources'); M.show(['conf-ring', 'conf-dot', 'conf-label'], (LAYER.conflicts || sce) && !pj && S.tab !== 'resources'); M.show(['front-arrows'], LAYER.dirs && !pj && S.tab !== 'resources'); if (S.tab !== 'resources') M.layer('resources', LAYER.resources);
   M.controlVisible(LAYER.control && S.tab !== 'resources' && S.date >= '2026-11-15'); M.layer('fleets', LAYER.fleets && S.date >= '2026-12-21' && !pj && S.tab !== 'resources');
 }
 function groupsOn(l) {
-  S.grp = l; store.set('grp', l); for (const x of LAYERS) if (x[4] !== 'Labels') setLayer(x[0], l.some(g => GROUP[g].includes(x[0])));
+  S.grp = l; store.set('grp2', l); for (const x of LAYERS) if (x[4] !== 'Labels') setLayer(x[0], l.some(g => GROUP[g].includes(x[0])));
   document.querySelectorAll('#presets button').forEach(b => { const on = l.includes(b.dataset.p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 }
-const layerPanel = () => { let g = '', h = ''; for (const [id, t, , , grp] of LAYERS) { if (grp !== g) { g = grp; h += `<h4>${g}</h4>`; } h += `<label><input type="checkbox" data-layer="${id}" ${LAYER[id] ? 'checked' : ''}>${ROUTE_COL[id] ? `<i class="ln" style="background:${ROUTE_COL[id]}"></i>` : ''}<span>${t}</span></label>`; }
+const areaPick = () => `<p class="arp"><label for="arm">Which raw material</label><select id="arm"><option value="">The most important areas of all</option>${Object.entries(GROUPS).map(([g, t]) => `<optgroup label="${t}">${Object.keys(MIN).filter(k => MIN[k].g === g).map(k => `<option value="${k}" ${S.min === k ? 'selected' : ''}>${esc(MIN[k].n)}</option>`).join('')}</optgroup>`).join('')}</select></p>`;
+const layerPanel = () => { let g = '', h = ''; for (const [id, t, , , grp] of LAYERS) { if (grp !== g) { g = grp; h += `<h4>${g}</h4>`; } h += `<label><input type="checkbox" data-layer="${id}" ${LAYER[id] ? 'checked' : ''}>${ROUTE_COL[id] ? `<i class="ln" style="background:${ROUTE_COL[id]}"></i>` : ''}<span>${t}</span></label>`; if (id === 'areas') h += areaPick(); }
   h += `<h4>Sea depth</h4><div class="grad" style="min-width:0;background:linear-gradient(90deg,${DEPTH.map(d => d[1]).reverse().join(',')})"></div><div class="ends"><span>Shore</span><span>2,500 m</span><span>10,000 m</span></div><h4>Symbols</h4><p class="syms">${['strike', 'ground', 'naval', 'attack', 'diplomacy', 'politics'].map(k => `<span><img src="${ic(k, '')}" width="16" height="16" alt="">${KIND[k]}</span>`).join('')}</p><p class="note">Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned.</p><p class="syms">${Object.values(RES_TYPES).map(r => `<span><i class="sw" style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</p>`; $('layers').innerHTML = h; };
 
 // ---------------------------------------------------------------- navigation
@@ -876,7 +879,7 @@ const M = await createMap('map', { data: { world, control, countries, cities, de
   cursor: () => S.tab === 'planner' && S.tool ? 'crosshair' : '',
   hover(top, land, p) {
     const tip = $('tip'); if (S.story || !top || matchMedia('(hover:none)').matches) { tip.hidden = true; return; }
-    const l = top.layer.id, pr = top.properties; let h = '';
+    const area = top.layer.id === 'ar-fill' && S.tab !== 'resources' ? top.properties : null, l = area && land ? 'land' : top.layer.id, pr = top.properties; let h = '';
     if (HOV[l]) h = `<b>${esc(HOV[l](pr.i))}</b>`; else if (l.startsWith('pj')) h = `<b>${esc(pr.n)}</b><small>${pct(pr.p)} finished by ${shortMon(pjAt())}</small>`; else if (l.startsWith('rt-')) h = `<b>${esc(pr.name)}</b><small>${ROUTE_NAME[pr.type]}, ${ST[pr.status].toLowerCase()}</small>`;
     else if (l === 'hybrid') h = `<b>${esc(pr.n)}</b><small>${HK[pr.kind]}</small>`; else if (l === 'dep') h = `<b>${esc(pr.n)}</b>${pr.note ? `<small>${esc(pr.note)}</small>` : ''}`; else if (l === 'zn-ov' || l === 'zn-jr' || l === 'sea-cont') h = `<b>${l === 'zn-jr' ? 'Shared by' : 'Claimed by'} ${JSON.parse(pr.w).map(name).map(esc).join(', ')}</b>`;
     else if (l === 'events') { const g = groups[pr.i]; if (!g) return; h = `<b>${esc(title(g.items[0]))}</b>${g.items.length > 1 ? `<small>and ${g.items.length - 1} more</small>` : `<small>${fmt(g.items[0].d)}</small>`}`; }
@@ -889,6 +892,7 @@ const M = await createMap('map', { data: { world, control, countries, cities, de
     else if (land && S.tab === 'elections' && S.elv === 'all') { const n = calNext(land); h = `<b>${flag(land)} ${esc(name(land))}</b><small>${n ? `${esc(elType(n))}, ${calFmt(n[0])}` : esc(calendar.c[land]?.note || 'No date set')}</small>`; }
     else if (land && fut()) { const q = pulled(S.win)[SOV[land] || land] || []; h = `<b>${flag(land)} ${esc(name(land))}</b><small>${q.length ? q.map(k => `${esc(sc(k.id).name)}, ${{ fight: 'at war', treaty: 'bound by treaty', support: 'support' }[k.k]}`).join('<br>') : 'Not drawn in'}</small>`; }
     else if (land) { const s = ownScore(land); h = `<b>${flag(land)} ${esc(name(land))}</b><small>${DISPUTED[land] ? 'Disputed status' : `${bandOf(s).name}, ${signed(s)}`}</small>`; }
+    if (area && land && h) h += `<small class="ta">${esc(MIN[area.m || S.min].n)}: ${esc(area.n)}</small>`;
     if (!h) { tip.hidden = true; return; } tip.innerHTML = h; tip.hidden = false; const w = $('map').clientWidth; tip.style.left = Math.min(p.x + 14, w - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.max(6, p.y - tip.offsetHeight - 10) + 'px';
   },
   click(l, pr, ll, land) {
@@ -900,7 +904,7 @@ const M = await createMap('map', { data: { world, control, countries, cities, de
     if (l === 'units' || l === 'airfields') return M.popup(ll, `<h4>${esc(pr.n)}</h4><p class="note">Position published by DeepStateMap</p>`);
     if (l === 'dfc') return country(pr.id, false); if (l.startsWith('disp')) return territory(pr.name, false);
     if (l === 'occ' || l === 'pre') return territory(l === 'pre' && ll.lat < 46.3 ? 'Crimea' : 'Occupied regions of Ukraine', false);
-    if (l === 'plan-pts') return; if (land) country(land, false);
+    if (l === 'plan-pts') return; if (land) return country(land, false); if (l === 'ar-fill') return M.popup(ll, `<h4>${esc(pr.n)}</h4><p>${esc(MIN[pr.m || S.min].n)}, ${akm(pr.a)}, ${areaKind(pr)}</p><p><button class="lk" data-min="${pr.m || S.min}">Who has it and who needs it</button></p>`);
   }
 } });
 $('loading').remove();
@@ -953,7 +957,7 @@ $('list').addEventListener('click', e => { const c = e.target.closest('[data-cv]
 $('list').addEventListener('pointerout', e => { const c = e.target.closest('[data-cv]'); if (c && !c.contains(e.relatedTarget) && fut()) { const id = c.dataset.cv, R = sim(), H = S.hz, a = R.base.flare(id, H), b = R.now.flare(id, H); c.parentElement.querySelector('.cp b')?.replaceChildren(pct(b)); c.parentElement.querySelector('.cp small')?.replaceChildren(b - a >= .03 ? `was ${n100(a)} %` : word(b)); } });
 $('detail').addEventListener('pointermove', e => { const c = e.target.closest('.chart'); if (!c) return; const p = JSON.parse(c.dataset.pts), r = c.querySelector('svg').getBoundingClientRect(), i = Math.max(0, Math.min(p.length - 1, Math.round((e.clientX - r.left) / r.width * (p.length - 1)))), l = c.querySelector('.cur'), x = 4 + i / (p.length - 1) * 312; l.setAttribute('x1', x); l.setAttribute('x2', x); l.removeAttribute('hidden'); c.querySelector('output').textContent = `${fmt(p[i][0]).slice(3)}: ${p[i][1]}`; });
 $('detail').addEventListener('change', e => { if (e.target.dataset.ix && S.sel?.t === 'country') { const y = $('detail').scrollTop; country(S.sel.id, false).then(() => $('detail').scrollTop = y); } });
-$('layers').addEventListener('change', e => { if (e.target.dataset.layer) { setLayer(e.target.dataset.layer, e.target.checked); vis(); paint(); } });
+$('layers').addEventListener('change', e => { if (e.target.id === 'arm') { S.min = e.target.value; if (S.min && !LAYER.areas) setLayer('areas', true); if (S.tab === 'resources') { list(); minDraw(); } vis(); paint(); return; } if (e.target.dataset.layer) { setLayer(e.target.dataset.layer, e.target.checked); vis(); paint(); } });
 $('layersBtn').onclick = () => { const o = $('layers').hidden; $('layers').hidden = !o; $('layersBtn').setAttribute('aria-expanded', o); };
 $('closeRight').onclick = close; $('story').onclick = e => { if (S.story && !S.story.ready && !e.target.closest('button')) storyNext(); }; $('play').onclick = () => S.tab === 'projects' ? pjPlay() : fut() ? simPlay() : play(); $('today').onclick = () => { if (timer) play(); setDate(TODAY); }; $('fresh').onclick = about;
 $('day').oninput = e => { if (S.tab === 'projects') { simStop(); return pjStep(+e.target.value); } if (fut()) { simStop(); S.win = +e.target.value; return simDraw(); } setDate(plus(START, +e.target.value)); }; $('span').onchange = e => { S.span = +e.target.value; refresh(); };
