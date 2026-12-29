@@ -4,6 +4,7 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 
 ## Sections
 
+- **Prediction**: the main line of the site, on the front page. One button plays the most likely course of the next two years on the map: which crises break out and when, whether they grow, elections, a ceasefire in Ukraine, what probably does not happen and how the blocs look at the end. At every fork the reader can take the other way
 - **Live**: events, headlines and front line changes, with a timeline back to February 2022
 - **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints, and a list of hybrid attacks (hacking, sabotage, cables, drones, jamming)
 - **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts with their own profiles that can be shown together with their overlaps, profiles of states with limited recognition
@@ -40,6 +41,8 @@ Check the hand-written content: `node scripts/check.mjs`
 Edit `ADJ` in `assets/content/alignment.js`. Each entry is `[date, points, reason, source]`. The score, trend, history chart and map colours follow from it.
 
 ## Outlook and combinations of crises
+
+The main prediction (`path` in `assets/sim.js`) goes through the 2,000 runs and takes the more likely way at every fork: it keeps only the runs in which the steps so far came true and looks for the next crisis that starts in at least half of them, in its median month. Three more events come from prediction markets. Their odds per month are assumed to stay the same after the market ends.
 
 The Scenarios section starts from today's wars. The chance of a flare-up in 2027 (`assets/content/estimates.js`) blends four kinds of evidence with equal weight: prediction markets, a survey of experts, intelligence services and institutes, and history. The number of reports from the region (`data/pulse.json`, automatic) moves it a little up or down. The reader can switch sources off. `assets/sim.js` calibrates monthly odds to these chances and makes 2,000 random runs with seasons, elections (`WINDOWS`) and the influence of crises on each other (`LINKS`). Crises chosen by the reader start in the month that suits the combination, which can be changed. Story mode (`assets/content/story.js`) tells each scenario or combination chapter by chapter. The map flies to a place first and the explanation follows. A time strip shows the running date and the phases of every crisis. From any story the reader can go on to the next crisis it makes more likely, and the earlier ones continue in the background. The concrete steps, with who acts, where and why the place matters, are in `assets/content/moments.js`. They are schematic and use public knowledge only. `forces.js` moves the units, colours captured land and cuts supply lines, `wars.js` tells the war that follows and its possible endings with own estimates of their shares. `assets/units.js` draws all of it. `why.js` says why each step happens at that time, depending on the month, and how fast a story runs. `blocs.js` explains step by step why one crisis raises the danger of another and which countries it moves towards the blue or the red side. `hybrid.js` holds the hybrid war before each crisis.
 

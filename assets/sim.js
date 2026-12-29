@@ -42,7 +42,7 @@ export function calibrate(chance, phases) { // monthly factor for each crisis so
 }
 export function run(force, cal, chance, phases) { // force: crises that surely start in the given month and run their full course
   let s = 20270101; const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const D = drift(force), T = {}, G = {}; for (const id of IDS) { T[id] = new Int16Array(N).fill(NEVER); G[id] = new Int16Array(N).fill(NEVER); }
+  const D = drift(force), T = {}, G = {}, X = {}; for (const id of IDS) for (const o of [T, G, X]) o[id] = new Int16Array(N).fill(NEVER); // months in which a crisis starts, escalates and reaches its third phase
   for (let n = 0; n < N; n++) {
     const st = {}, z = {}; for (const id of IDS) { st[id] = { on: false, p: 0, t: 0 }; z[id] = -Math.log(1 - rnd() * .999); } // z: how prone this version of the world is, so that a quiet first year also says something about the next
     for (let i = 0; i < WIN_MONTHS; i++) for (const id of IDS) {
@@ -51,7 +51,7 @@ export function run(force, cal, chance, phases) { // force: crises that surely s
       else if (c.on && (i - c.t) % PHASE === 0) {
         if (force[id] !== undefined) c.p = phaseAt(c.t, i, phases[id]);
         else { const adv = Math.min(.8, chance[id].grow * (1 + push / 50)); if (r2 < adv && c.p < phases[id] - 1) c.p++; else if (r2 > 1 - END) c.on = false; }
-        if (c.p > 0 && G[id][n] === NEVER) G[id][n] = i;
+        if (c.p > 0 && G[id][n] === NEVER) G[id][n] = i; if (c.p > 1 && X[id][n] === NEVER) X[id][n] = i;
       }
     }
   }
@@ -59,5 +59,13 @@ export function run(force, cal, chance, phases) { // force: crises that surely s
   return { flare: (id, H) => upTo(T[id], H), wide: (id, H) => upTo(G[id], H),
     median(id, H) { let k = 0; for (let i = 0; i < H; i++) { k = upTo(T[id], i + 1); if (k >= .5) return i; } return null; },
     any(H, m = 1, skip = []) { let k = 0; for (let n = 0; n < N; n++) { let q = 0; for (const id of IDS) if (G[id][n] < H && !skip.includes(id)) q++; if (q >= m) k++; } return k / N; },
+    // The most likely course: at every fork the way that more of the remaining runs take. Each step only looks at runs in which all earlier steps came true.
+    path(H) {
+      let set = Array.from({ length: N }, (_, n) => n); const steps = [], left = new Set(IDS), share = (a, l = set) => l.filter(n => a[n] < H).length / l.length, med = a => { const v = set.map(n => a[n]).filter(x => x < H).sort((x, y) => x - y); return v[v.length >> 1]; };
+      for (;;) { const c = [...left].map(id => [id, share(T[id])]).filter(x => x[1] >= .5).map(([id, q]) => [id, q, med(T[id])]).sort((a, b) => a[2] - b[2])[0]; if (!c) break;
+        const [id, q, m] = c; left.delete(id); set = set.filter(n => T[id][n] < H); const w = share(G[id]), up = w >= .5; set = set.filter(n => G[id][n] < H === up); const x = up ? share(X[id]) : 0, top = x >= .5; if (up) set = set.filter(n => X[id][n] < H === top);
+        steps.push({ id, m, p: q, w, up, g: up ? med(G[id]) : null, x, top, xm: top ? med(X[id]) : null }); }
+      return { steps: steps.sort((a, b) => a.m - b.m), all: set.length / N, not: [...left].map(id => ({ id, p: share(T[id]), w: share(G[id]) })).sort((a, b) => b.p - a.p) };
+    },
     outcomes(H) { const by = {}; for (let n = 0; n < N; n++) { const k = IDS.filter(id => G[id][n] < H).join(); by[k] = (by[k] || 0) + 1; } return Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k ? k.split(',') : [], v / N]); } };
 }
