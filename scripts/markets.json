@@ -1,0 +1,16 @@
+[
+ {"id":"ua-truce","slug":"russia-x-ukraine-ceasefire-by","item":"December 31, 2027","q":"Ceasefire in Ukraine by the end of 2027"},
+ {"id":"ir-strike","slug":"us-iran-effective-ceasefire-continues-throughptptpt-20261130","item":"January 31, 2027","inv":true,"q":"US air strikes on Iran resume by the end of January 2027"},
+ {"id":"ir-inv","slug":"will-the-us-invade-iran-byptptpt","item":"December 31, 2027","q":"US troops take a part of Iran by the end of 2027"},
+ {"id":"ir-hormuz","slug":"strait-of-hormuz-traffic-returns-to-normal-byptptpt","item":"December 31, 2027","q":"Traffic through Hormuz back to normal by the end of 2027"},
+ {"id":"ye-taiz","slug":"houthis-capture-taiz-byptptpt-castle","item":"March 31, 2027","q":"Houthis take the castle of Taiz by the end of March 2027"},
+ {"id":"ye-aden","slug":"houthis-enter-aden-byptptpt","item":"March 31, 2027","q":"Houthis enter Aden by the end of March 2027"},
+ {"id":"cu-strike","slug":"us-cuba-effective-ceasefire-continues-through","item":"January 31, 2027","inv":true,"q":"Another US strike on Cuba by the end of January 2027"},
+ {"id":"cu-regime","slug":"cuban-regime-falls-in-2026","item":"December 31, 2027","q":"Communist Party loses power in Cuba by the end of 2027"},
+ {"id":"ru-eu","slug":"russia-military-action-against-eu-country-byptptpt","item":"December 31, 2027","q":"Russian strike hits an EU country by the end of 2027"},
+ {"id":"ru-inv","slug":"will-russia-invade-another-country-in-2026","item":"December 31, 2027","q":"Russia invades another country by the end of 2027"},
+ {"id":"na-art4","slug":"another-nato-article-4-byptptpt-20260726214235871","item":"December 31, 2027","q":"New NATO consultations under Article 4 by the end of 2027"},
+ {"id":"cn-block","slug":"will-china-blockade-taiwan-by-in-2026","item":"December 31, 2027","q":"China blockades Taiwan by the end of 2027"},
+ {"id":"cn-inv","slug":"will-china-invade-taiwan-by-december-31-2027","item":"","q":"China invades Taiwan by the end of 2027"},
+ {"id":"in-pk","slug":"india-military-action-against-pakistan-by","item":"March 31, 2027","q":"Indian strike on Pakistan by the end of March 2027"}
+]

@@ -19,9 +19,14 @@ for (const [k, l] of Object.entries(C.WINDOWS)) { if (!C.SCENARIOS.some(s => s.i
 for (const l of C.LINKS) if (!C.WINDOWS[l[0]] || !C.WINDOWS[l[1]] || !(l[2] > 0 && l[2] <= 60) || !l[3]) fail(`link ${l[0]} to ${l[1]}`);
 for (const p of C.PACTS) { const d = C.PINFO[p.id]; if (!d || !d.duty || !d.limit || !d.now || ![1, 2, 3].includes(d.bind) || !okU(d.src?.[1])) fail(`profile of pact ${p.id}`); else for (const s of d.sc) if (!C.SCENARIOS.some(x => x.id === s)) fail(`pact ${p.id}: unknown scenario ${s}`); }
 I(Object.keys(C.AT_WAR), 'AT_WAR');
+const mk = JSON.parse(readFileSync(new URL('scripts/markets.json', root))), ids = new Set(mk.map(m => m.id)); uniq(mk.map(m => m.id), 'markets');
+for (const id of Object.keys(C.WINDOWS)) { const c = C.CHANCE[id]; if (!c || !(c.p > 0 && c.p < 1) || !(c.grow > 0 && c.grow < 1) || !c.what) fail(`CHANCE ${id}`); for (const m of [...(c?.see || []), ...(c?.m ? [c.m] : [])]) if (!ids.has(m)) fail(`CHANCE ${id}: unknown market ${m}`); }
+for (const t of C.OUTLOOK) for (const [, k] of t.matchAll(/\{([\w-]+)\}/g)) if (!ids.has(k)) fail(`OUTLOOK: unknown market ${k}`);
+for (const s of C.SCENARIOS) { const t = C.STORY[s.id]; if (!t || t.beats.length !== s.phases.length) { fail(`story ${s.id}: one beat per phase needed`); continue; } for (const b of [t.open, ...t.beats, t.end]) if (!b.t || !b.x || b.v.length !== 3 || !okC(b.v)) fail(`story ${s.id}: ${b.t}`); }
+for (const c of C.COMBOS) for (const i of c.ids) if (!C.WINDOWS[i]) fail(`combination ${c.n}: ${i}`);
 for (const k of Object.keys(C.DEFACTO)) iso.add(k);
 for (const s of C.SCENARIOS) for (const p of s.phases) { for (const r of Object.values(p.roles)) for (const l of Object.values(r)) I(l, `scenario ${s.id}`); if (!p.t || !p.x || !p.arrows.every(a => a.c.every(okC))) fail(`scenario ${s.id}: ${p.t}`); }
 for (const f of [...C.FLEETS, ...C.BASES, ...C.PORTS, ...C.STRATEGIC]) if (!okC(f.c)) fail(`place ${f.name}: coordinates`);
-for (const f of ['front', 'feed', 'calendar', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
+for (const f of ['front', 'feed', 'calendar', 'markets', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log(`OK: ${C.CONFLICTS.length} conflicts, ${C.AXES.length} axes, ${C.TOP.length} events, ${C.ELECTIONS.length} elections, ${C.PACTS.length} pacts, ${C.SCENARIOS.length} scenarios, as of ${C.AS_OF}`);

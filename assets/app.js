@@ -8,7 +8,9 @@ import { ELECTIONS } from './content/elections.js';
 import { SCENARIOS } from './content/scenarios.js';
 import { WINDOWS, WIN_START, WIN_MONTHS, WIN_SRC, LINKS } from './content/windows.js';
 import { PINFO, BIND } from './content/pacts-info.js';
-import { simulate, mon, winAt, phaseAt, SPREAD } from './sim.js';
+import { IDS, mon, winAt, phaseAt, pressure, tension, alone, schedule, calibrate, run } from './sim.js';
+import { STORY } from './content/story.js';
+import { NOWCRISES, OUTLOOK, CHANCE, CFR, COMBOS } from './content/outlook.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -22,7 +24,7 @@ const fmt = d => { const [y, m, x] = d.slice(0, 10).split('-'); return `${x}/${m
 const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('ww3-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('ww3-' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
 
-const [world, control, countries, cities, hist, months, disputes, geonames, calendar] = await Promise.all(['data/world.json', 'data/control.json', 'data/countries.json', 'data/cities.json', 'data/front-history.json', 'data/events/index.json', 'data/disputes.json', 'data/geonames.json', 'data/calendar.json'].map(json))
+const [world, control, countries, cities, hist, months, disputes, geonames, calendar, markets] = await Promise.all(['data/world.json', 'data/control.json', 'data/countries.json', 'data/cities.json', 'data/front-history.json', 'data/events/index.json', 'data/disputes.json', 'data/geonames.json', 'data/calendar.json', 'data/markets.json'].map(json))
   .catch(e => { $('loading').textContent = 'The map data could not be loaded. Please reload the page.'; throw e; });
 let front = await json('data/front.json').catch(() => null), feed = await json('data/feed.json').catch(() => ({ items: [], sources: [] }));
 // unrecognised states and rival governments become entries of their own, with their area taken from the disputed or controlled regions
@@ -35,7 +37,7 @@ for (const [id, e] of Object.entries(DEFACTO)) {
 const TERR_ID = Object.fromEntries(Object.entries(DEFACTO).filter(x => x[1].poly).map(([id, e]) => [e.poly, id])); Object.assign(TERR_ID, { 'Western Sahara': 'ESH', 'Northern Cyprus': 'CYN', Taiwan: 'TWN', Kosovo: 'KOS' });
 const real = iso(Date.now()), TODAY = real > AS_OF ? real : AS_OF;
 
-const S = { tab: 'live', date: TODAY, span: 7, feedKind: 'key', region: '', elv: 'key', elf: 'all', shade: store.get('shade', 'bands'), pacts: [], win: null, start: {}, chain: true, grp: store.get('grp', ['war', 'politics', 'terrain']), sel: null, scen: null, phase: 0, what: null, frontLive: false,
+const S = { tab: 'live', date: TODAY, span: 7, feedKind: 'key', region: '', elv: 'key', elf: 'all', shade: store.get('shade', 'bands'), pacts: [], win: 0, hz: 24, picks: [], man: {}, likely: true, story: null, grp: store.get('grp', ['war', 'politics', 'terrain']), sel: null, scen: null, phase: 0, what: null, frontLive: false,
   own: store.get('own', {}), plan: store.get('plan', { sides: {}, arrows: [], pins: [] }), tool: null, brush: { side: 'blue', kind: 'ground' }, from: null, band: null };
 const C = id => countries[id];
 const flag = id => { const f = C(id)?.f; return f ? String.fromCodePoint(...[...f].map(x => 127397 + x.charCodeAt(0))) : ''; };
@@ -49,7 +51,8 @@ const ROLE = { fight: { blue: '#1d4f9f', red: '#9f2330' }, treaty: { blue: '#6fa
 
 function roles() { // country -> colour for a scenario or a plan
   if (S.tab === 'elections' && S.elv === 'all') return Object.fromEntries(Object.keys(countries).map(i => [i, elCol(i)]));
-  if (S.tab === 'scenarios' && !S.scen && S.win !== null) { const n = pulled(S.win), hot = running(S.win).length; return Object.fromEntries(Object.keys(countries).map(i => { const l = n[i] || []; if (!hot) return [i, WCOL[Math.min(5, l.length)]]; const x = [...l].sort((a, b) => RANK[b.k] - RANK[a.k])[0]; return [i, x ? ROLE[x.k][x.q] : '#e6e7e1']; })); }
+  if (S.story) return roleCol(mergeRoles(S.story.steps[S.story.i].ro));
+  if (fut()) return roleCol(mergeRoles([WORLD_TODAY, ...running(S.win).map(r => r.s.phases[r.p].roles)]));
   if (S.tab === 'scenarios' && S.scen) { const out = {}; for (const r of ['support', 'treaty', 'fight']) for (const s of ['blue', 'red']) for (const i of S.scen.phases[S.phase].roles[r]?.[s] || []) out[i] = ROLE[r][s]; return out; }
   if (S.tab === 'planner' && Object.keys(S.plan.sides).length) return Object.fromEntries(Object.entries(S.plan.sides).map(([i, [r, s]]) => [i, s === 'none' ? '#f2f2ec' : ROLE[r][s]]));
   return null;
@@ -62,19 +65,28 @@ const DEF = ['nato', 'us-asia', 'eu', 'csto', 'union', 'ru-nk', 'cn-nk', 'aes', 
 const PSET = { def: ['Defence treaties', () => DEF], blue: ['Western', () => PACTS.filter(p => p.side === 'blue').map(p => p.id)], red: ['Russia and China', () => PACTS.filter(p => p.side === 'red').map(p => p.id)], all: ['All 25', () => PACTS.map(p => p.id)], none: ['None', () => []] };
 // ---- risk windows
 const MN = 'January February March April May June July August September October November December'.split(' '), monName = m => `${MN[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
-const sc = id => SCENARIOS.find(x => x.id === id), WCOL = ['#ecebe4', '#f6d58a', '#eda63f', '#d96a1b', '#a83410', '#6d1a08'];
-const fut = () => S.tab === 'scenarios' && S.win !== null && !S.scen; // the view that runs into the future
-let simKey = '', simVal = null; const NPH = Object.fromEntries(SCENARIOS.map(s => [s.id, s.phases.length]));
-const sim = () => { const k = JSON.stringify([S.start, S.chain]); if (k !== simKey) { simKey = k; simVal = simulate(S.start, S.chain, NPH); } return simVal; };
-const openAt = m => Object.keys(WINDOWS).filter(id => winAt(id, m));
-const running = i => { const R = sim(); return R.ids.filter(id => R.start[id] !== undefined && i >= R.start[id]).map(id => ({ id, s: sc(id), p: phaseAt(R.start[id], i, NPH[id]) })); }; // crises under way and their phase
-const defStart = id => { const top = Math.max(...WINDOWS[id].map(w => w.level)), f = WINDOWS[id].find(w => w.level === top).from; let i = 0; while (mon(i) < f) i++; return i; };
-const RANK = { support: 1, treaty: 2, fight: 3 };
-function pulled(i) { // country -> crises that draw it in, with the strongest role
-  const n = {}, run = running(i), src = run.length ? run.map(r => [r.id, r.s.phases[r.p].roles, ['fight', 'treaty', 'support']]) : openAt(mon(i)).map(id => [id, sc(id).phases[1].roles, ['fight', 'treaty']]);
-  for (const [id, r, ks] of src) for (const k of ks) for (const q of ['blue', 'red']) for (const c of r[k]?.[q] || []) { const l = (n[c] ??= []), old = l.find(x => x.id === id); if (!old) l.push({ id, k, q }); }
-  return n;
+const sc = id => SCENARIOS.find(x => x.id === id), NPH = Object.fromEntries(SCENARIOS.map(s => [s.id, s.phases.length]));
+const HZ = { 6: '6 months', 12: '1 year', 24: '2 years', 48: '4 years' }, shortMon = i => `${MN[+mon(i).slice(5) - 1].slice(0, 3)} ${mon(i).slice(0, 4)}`;
+const pct = v => v > 0 && v < .01 ? '<1 %' : v > .99 ? '>99 %' : `${Math.round(v * 100)} %`;
+const fut = () => S.tab === 'scenarios' && !S.scen && !S.story; // the overview that runs into the future
+for (const c of Object.values(CHANCE)) if (c.m && markets.m[c.m] && !markets.m[c.m].closed) c.p = Math.max(.01, Math.min(.95, markets.m[c.m].p)); // live prices where a market asks the same question
+let CAL = null, BASELINE = null, simKey = '', simVal = null;
+// Everything the overview needs for the current choice: start months, chances with and without the choice, and what is more likely than not
+function sim() {
+  const key = JSON.stringify([S.picks, S.man, S.hz, S.likely]); if (key === simKey) return simVal;
+  CAL ??= calibrate(CHANCE, NPH); BASELINE ??= run({}, CAL, CHANCE, NPH);
+  const H = S.hz, start = schedule(S.picks, S.man, NPH, H), now = S.picks.length ? run(start, CAL, CHANCE, NPH) : BASELINE, auto = {};
+  if (S.likely) for (const id of IDS) if (start[id] === undefined) { const m = now.median(id, H); if (m !== null) auto[id] = m; }
+  simKey = key; return simVal = { H, start, auto, now, base: BASELINE, solo: Object.fromEntries(S.picks.map(id => [id, alone(id, NPH, H)])) };
 }
+// crises on the map in month i. Chosen ones run their full course, likely ones and those of today stay in the first phase
+const running = i => { const R = sim(); return IDS.filter(id => R.start[id] !== undefined && i >= R.start[id] || R.auto[id] !== undefined && i >= R.auto[id] || NOWCRISES.includes(id)).map(id => { const on = R.start[id] !== undefined && i >= R.start[id]; return { id, s: sc(id), p: on ? phaseAt(R.start[id], i, NPH[id]) : 0, how: on ? 'pick' : R.auto[id] !== undefined && i >= R.auto[id] ? 'auto' : 'now' }; }); };
+const RANK = { support: 1, treaty: 2, fight: 3 }, WORLD_TODAY = SCENARIOS.find(s => s.id === 'global').phases[0].roles;
+function mergeRoles(list) { const o = {}; for (const r of list) for (const k of ['support', 'treaty', 'fight']) for (const q of ['blue', 'red']) for (const c of r[k]?.[q] || []) if (!o[c] || RANK[k] > RANK[o[c][0]]) o[c] = [k, q]; return o; }
+const roleCol = o => Object.fromEntries(Object.keys(countries).map(i => [i, o[i] ? ROLE[o[i][0]][o[i][1]] : '#e6e7e1']));
+function pulled(i) { const n = {}; for (const r of running(i)) for (const k of ['fight', 'treaty', 'support']) for (const q of ['blue', 'red']) for (const c of r.s.phases[r.p].roles[k]?.[q] || []) { const l = (n[c] ??= []); if (!l.some(x => x.id === r.id)) l.push({ id: r.id, k }); } return n; }
+const cause = (id, R) => { const o = Object.keys(R.start); return pressure(id, R.start[id], R.start, NPH).find(x => R.start[x.from] < R.start[id] || o.indexOf(x.from) < o.indexOf(id)); }; // what brought a chosen crisis to its month
+const why = (id, i, R) => pressure(id, i, R.start, NPH); // reasons that push a crisis in month i
 function paint() {
   const ro = roles(), by = {}, pact = S.tab === 'alliances' && S.pacts.length, strip = {}, plain = !ro && !pact && !LAYER.colours && !S.what; let used = false;
   for (const id in countries) {
@@ -92,8 +104,8 @@ function paint() {
 function legend(plain) {
   const ro = roles(); let h = ''; $('legend').hidden = !!plain; if (plain) return;
   if (ro && S.tab === 'elections') h = `<div class="plg">${ECOL.map(x => `<span><i style="background:${x[1]}"></i>${x[2]}</span>`).join('')}<span><i style="background:#8f98a0"></i>no date</span></div><small>Time to the next national election</small>`;
-  else if (ro && fut() && running(S.win).length) h = `<div class="lg3">${['fight', 'treaty', 'support'].map(r => `<span><i style="background:${ROLE[r].blue}"></i><i style="background:${ROLE[r].red}"></i>${{ fight: 'At war', treaty: 'Bound by treaty', support: 'Support' }[r]}</span>`).join('')}</div><small><i class="ln" style="background:#b45f06"></i> Raises the risk elsewhere. Rings: risk index, red once broken out</small>`;
-  else if (ro && S.tab === 'scenarios' && !S.scen) h = `<div class="scale">${WCOL.slice(0, 6).map(c => `<span style="background:${c}"></span>`).join('')}</div><div class="ends"><span>0 crises</span><span>5 or more</span></div><small>Crises that would pull the country in, ${monName(mon(S.win))}</small>`;
+  else if (ro && fut()) h = `<div class="lg3">${['fight', 'treaty', 'support'].map(r => `<span><i style="background:${ROLE[r].blue}"></i><i style="background:${ROLE[r].red}"></i>${{ fight: 'At war', treaty: 'Bound by treaty', support: 'Support' }[r]}</span>`).join('')}</div><small>${esc(monName(mon(S.win)))}. Rings: chance of a flare-up by then, red once it has started. <i class="ln" style="background:#b45f06"></i> Raises the chance elsewhere</small>`;
+
   else if (ro) { const n = S.scen?.sides && S.tab === 'scenarios' ? S.scen.sides : ['Blue side', 'Red side']; h = `<div class="lg3">${['fight', 'treaty', 'support'].map(r => `<span><i style="background:${ROLE[r].blue}"></i><i style="background:${ROLE[r].red}"></i>${{ fight: 'At war', treaty: 'Bound by treaty', support: 'Support' }[r]}</span>`).join('')}</div><small>${esc(n[0])} and ${esc(n[1])}</small>`; }
   else if (S.tab === 'alliances' && S.pacts.length) h = `<div class="plg">${S.pacts.slice(0, 8).map(k => `<button data-pi="${k}"><i style="background:${PCOL[k]}"></i>${esc(PACTS.find(p => p.id === k).name)}</button>`).join('')}${S.pacts.length > 8 ? `<span>and ${S.pacts.length - 8} more</span>` : ''}</div><small>Stripes mark countries in several of them. </small><button class="lk" data-act="nopact">Back to alignment</button>`;
   else if (S.shade === 'trend') h = `<div class="scale">${[-20, -8, -2, 0, 2, 8, 20].map(v => `<span style="background:${TREND(v)}"></span>`).join('')}</div><div class="ends"><span>Moved towards red</span><span>12 months</span><span>Moved towards blue</span></div>`;
@@ -129,10 +141,11 @@ async function refresh() {
 }
 function axes() {
   if (S.tab === 'scenarios' && S.scen) { M.conflicts([]); return M.axes(S.scen.phases[S.phase].arrows); }
+  if (S.story) { const s = S.story.steps[S.story.i], on = !S.story.big; M.conflicts([]); return M.axes(on ? s.ar : []); }
   if (fut()) {
-    const R = sim(), i = S.win, run = running(i), at = id => sc(id).view.slice(0, 2);
-    M.conflicts(R.ids.map(id => ({ id, name: `${sc(id).name}, ${R.risk[id][i] === 100 ? 'under way' : R.risk[id][i]}`, c: at(id), level: 1 + R.risk[id][i] / 22, col: R.risk[id][i] === 100 ? '#d01525' : '#c77400' })));
-    return M.axes([...(run.length ? run.flatMap(r => r.s.phases[r.p].arrows.map(a => ({ ...a, t: '' }))) : openAt(mon(i)).flatMap(id => sc(id).phases[1].arrows)), ...R.ids.flatMap(id => R.add[id][i].filter(x => x.v >= 5).map(x => ({ side: 'link', kind: 'air', c: [at(x.from), at(id)], t: `+${x.v}` })))]);
+    const R = sim(), i = S.win, run = running(i), at = id => sc(id).view.slice(0, 2), hot = Object.fromEntries(run.map(r => [r.id, r.how]));
+    M.conflicts(IDS.map(id => { const h = hot[id], v = R.now.flare(id, i + 1); return { id, name: `${sc(id).name}, ${h === 'pick' ? 'under way' : h === 'auto' ? `likely, ${pct(v)}` : pct(v)}`, c: at(id), level: h === 'pick' ? 5 : 1 + v * 4, col: h === 'pick' ? '#d01525' : h === 'auto' ? '#e0602a' : '#c77400' }; }));
+    return M.axes([...run.flatMap(r => r.s.phases[r.p].arrows.map(a => ({ ...a, t: '' }))), ...IDS.filter(id => hot[id] !== 'pick').flatMap(id => why(id, i, R).filter(x => x.v >= 4).map(x => ({ side: 'link', kind: 'air', c: [at(x.from), at(id)], t: '' })))]);
   }
   if (S.tab === 'scenarios') M.conflicts([]);
   if (['planner', 'elections'].includes(S.tab)) return M.axes([]);
@@ -199,32 +212,36 @@ const VIEW = {
     return `<div class="head"><h2>Elections that can move the map</h2>${sw}<p class="note">Dots show how much the result matters for alliances. Open a country for polls and the effect of each outcome.</p></div>${f.map(r).join('')}${past.length ? `<h3>Recently held</h3>${past.map(r).join('')}` : ''}`;
   },
   scenarios() {
-    const s = S.scen;
-    const sw = `<div class="seg wide">${[['list', 'Scenarios'], ['win', 'Risk windows and overlaps']].map(([k, t]) => `<button data-wv="${k}" class="${(S.win !== null) === (k === 'win') ? 'on' : ''}">${t}</button>`).join('')}</div>`;
-    if (!s && S.win !== null) {
-      const i = S.win, m = mon(i), R = sim(), W = 100 / WIN_MONTHS, run = running(i), at = x => { const [y, q] = x.split('-').map(Number), [y0, q0] = WIN_START.split('-').map(Number); return (y - y0) * 12 + q - q0; };
-      const load = Array.from({ length: WIN_MONTHS }, (_, k) => R.ids.reduce((t, id) => t + R.risk[id][k], 0)), top = Math.max(...load), peak = load.indexOf(top), pl = Object.entries(pulled(i)).filter(x => x[1].length > 1).sort((a, b) => b[1].length - a[1].length), picked = Object.keys(S.start).length;
-      const log = R.ids.filter(id => R.start[id] !== undefined).sort((a, b) => R.start[a] - R.start[b]), phaseBar = id => { const st = R.start[id]; if (st === undefined) return ''; return Array.from({ length: NPH[id] }, (_, k) => { const f = st + k * 3, t = k === NPH[id] - 1 ? WIN_MONTHS : Math.min(WIN_MONTHS, f + 3); return f < WIN_MONTHS ? `<i class="run p${k + 1}" style="left:${f * W}%;width:${(t - f) * W}%"></i>` : ''; }).join(''); };
-      return `<div class="head"><h2>When crises could overlap</h2>${sw}<p class="note">Tick the crises that should break out, set their month and press play. Bars show periods when an attack would be easier. An editorial estimate, not a forecast.</p></div>
-        <div class="simbar"><button class="pri" data-act="simplay">${simT ? '❚❚ Pause' : '▶ Play forward'}</button><b>${MN[+m.slice(5) - 1].slice(0, 3)} ${m.slice(0, 4)}</b><button data-act="simreset" ${picked || i ? '' : 'disabled'}>Reset</button></div><input type="range" id="wm" min="0" max="${WIN_MONTHS - 1}" value="${i}" aria-label="Month">
-        <div class="gantt"><div class="gy">${[0, 12, 24, 36].map(k => `<span style="left:${k * W}%">${mon(k).slice(0, 4)}</span>`).join('')}</div>
-        ${R.ids.map(id => { const r = R.risk[id][i], me = S.start[id] !== undefined; return `<div class="gr"><div class="gl"><button data-so="${id}" class="tick" style="${me ? 'background:#e0453f;border-color:#e0453f' : ''}" aria-label="${esc(sc(id).name)} breaks out" aria-pressed="${me}"></button><button class="lk" data-sc="${id}">${esc(sc(id).name)}</button>${me ? `<select data-ss="${id}" aria-label="Month when it breaks out">${Array.from({ length: WIN_MONTHS }, (_, k) => `<option value="${k}" ${k === S.start[id] ? 'selected' : ''}>${MN[+mon(k).slice(5) - 1].slice(0, 3)} ${mon(k).slice(0, 4)}</option>`).join('')}</select>` : ''}<b class="rk ${r === 100 ? 'hot' : r >= SPREAD ? 'hi' : ''}">${r === 100 ? 'war' : r}</b></div><div class="gt">${WINDOWS[id].map(w => `<button class="l${w.level}" data-wm="${Math.max(at(w.from), Math.min(at(w.to), i))}" style="left:${at(w.from) * W}%;width:${(at(w.to) - at(w.from) + 1) * W}%" title="${monName(w.from)} to ${monName(w.to)}: ${esc(w.why)}" aria-label="${esc(sc(id).name)}, ${monName(w.from)} to ${monName(w.to)}"></button>`).join('')}${phaseBar(id)}</div></div>`; }).join('')}
-        <div class="gr"><div class="gl"><b>All risks together</b></div><div class="go">${load.map((v, k) => `<button data-wm="${k}" class="${k === i ? 'on' : ''}" style="height:${v / top * 100}%" title="${monName(mon(k))}" aria-label="${monName(mon(k))}"></button>`).join('')}</div></div><i class="gc" style="left:${(i + .5) * W}%"></i></div>
-        <p class="lgw"><span><i class="l1"></i>raised</span><span><i class="l2"></i>high</span><span><i class="l3"></i>acute</span><span><i class="p3"></i>under way</span></p>
-        <label class="ck"><input type="checkbox" id="chain" ${S.chain ? 'checked' : ''}><span>Let one crisis set off another when its risk reaches ${SPREAD}</span></label>
-        ${log.length ? `<h3>How it unfolds</h3>${log.map(id => `<button class="row slim ${i >= R.start[id] ? '' : 'later'}" data-wm="${R.start[id]}"><span class="when">${MN[+mon(R.start[id]).slice(5) - 1].slice(0, 3)} ${mon(R.start[id]).slice(0, 4)}</span><span class="grow"><b>${esc(sc(id).name)}</b><small>${R.by[id] ? `Set off mainly by ${esc(sc(R.by[id]).name)}` : 'Your choice'}</small></span></button>`).join('')}` : `<p><b>Strongest overlap:</b> <button class="lk" data-wm="${peak}">${monName(mon(peak))}</button></p>`}
-        <h3>Risk in ${monName(m)}</h3>${[...R.ids].sort((a, b) => R.risk[b][i] - R.risk[a][i]).map(id => { const r = R.risk[id][i], x = R.add[id][i], more = Math.min(r, x.reduce((t, q) => t + q.v, 0)), z = run.find(q => q.id === id), w = winAt(id, m); return `<div class="rr"><div class="rl"><button class="lk" data-sc="${id}">${esc(sc(id).name)}</button><b>${z ? 'under way' : r}</b></div><div class="rb">${z ? '<i class="p3" style="width:100%"></i>' : `<i class="b" style="width:${r - more}%"></i><i class="m" style="width:${more}%"></i>`}</div>${z ? `<p>Phase ${z.p + 1}: ${esc(z.s.phases[z.p].t)}</p>` : `${w ? `<p>${esc(w.why)}</p>` : ''}${x.map(q => `<p><b class="rd">+${q.v}</b> ${esc(sc(q.from).name)}: ${esc(q.why)}</p>`).join('')}`}</div>`; }).join('')}
-        <h3>Drawn into several crises at once</h3>${pl.length ? pl.slice(0, 14).map(([c, q]) => `<button class="row slim" data-iso="${c}"><span class="fl">${flag(c)}</span><span class="grow">${esc(name(c))}<small>${q.map(k => esc(sc(k.id).name)).join(', ')}</small></span><b>${q.length}</b></button>`).join('') : '<p class="empty">No country in this month.</p>'}
-        <p class="note">The index is not a probability. It adds the risk window of the month and the pressure from crises already under way, and each crisis moves to its next phase after three months. Sources of the timing: ${WIN_SRC.map(link).join(', ')}, election calendars and seasonal weather.</p>`;
-    }
-    if (!s) return `<div class="head"><h2>How a wider war could start</h2>${sw}<p class="note">Thought experiments based on public analysis and existing treaties. They show who would be drawn in, not what will happen.</p></div>` + SCENARIOS.map(x => `<button class="row" data-sc="${x.id}"><span class="grow"><b>${esc(x.name)}</b><small>${esc(x.trigger)}</small></span><span class="tag">${esc(x.risk)}</span></button>`).join('');
-    const p = s.phases[S.phase], n = s.sides || ['Blue', 'Red'], who = (r, t) => ['blue', 'red'].map(q => { const l = (p.roles[r]?.[q] || []).filter(i => r === 'fight' || !p.roles.fight?.[q]?.includes(i)); return l.length ? `<p class="side"><i style="background:${ROLE[r][q]}"></i><b>${t}, ${esc(n[q === 'blue' ? 0 : 1])}</b> ${l.length > 12 ? `${l.slice(0, 10).map(name).map(esc).join(', ')} and ${l.length - 10} more` : l.map(name).map(esc).join(', ')}</p>` : ''; }).join('');
-    return `<div class="head"><button class="lk" data-act="scback">${S.win !== null ? 'Back to risk windows' : 'All scenarios'}</button><h2>${esc(s.name)}</h2><p><b>Trigger.</b> ${esc(s.trigger)}</p><p><b>Treaties in play.</b> ${esc(s.treaty)}</p></div>
-      <div class="steps">${s.phases.map((q, i) => `<button data-ph="${i}" class="${i === S.phase ? 'on' : i < S.phase ? 'past' : ''}">${i + 1}</button>`).join('')}</div>
-      <div class="box"><b>${esc(p.t)}</b><p>${esc(p.x)}</p>${who('fight', 'At war')}${who('treaty', 'Bound by treaty')}${who('support', 'Support')}</div>
-      <div class="btns"><button data-ph="${S.phase - 1}" ${S.phase ? '' : 'disabled'}>Previous</button><button class="pri" data-ph="${S.phase + 1}" ${S.phase < s.phases.length - 1 ? '' : 'disabled'}>Next phase</button><button data-act="toplan">Edit in planner</button>${WINDOWS[s.id] ? `<button data-act="simthis">Play it in time</button>` : ''}</div>
-      ${[['What it would raise', 0, 1], ['What makes it more likely', 1, 0]].map(([h, a, b]) => { const l = LINKS.filter(x => x[a] === s.id).sort((x, y) => y[2] - x[2]); return l.length ? `<h3>${h}</h3>${l.map(x => `<div class="mini"><b class="rd">+${x[2]}</b><p><button class="lk" data-sc="${x[b]}">${esc(sc(x[b]).name)}</button><br>${esc(x[3])}</p></div>`).join('')}` : ''; }).join('')}
-      ${WINDOWS[s.id] ? `<h3>Windows of heightened risk</h3>${WINDOWS[s.id].map(w => `<div class="mini"><i class="sw l${w.level}"></i><p><b>${monName(w.from)} to ${monName(w.to)}</b><br>${esc(w.why)}</p></div>`).join('')}` : ''}<h3>Warning signs</h3><ul>${s.signs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    const s = S.scen; if (s) return scenarioView(s);
+    const R = sim(), H = R.H, i = Math.min(S.win, H - 1), W = 100 / H, picked = S.picks.length, at = x => { const [y, q] = x.split('-').map(Number), [y0, q0] = WIN_START.split('-').map(Number); return (y - y0) * 12 + q - q0; };
+    const load = Array.from({ length: H }, (_, k) => IDS.reduce((t, id) => t + (R.start[id] !== undefined && k >= R.start[id] ? 100 : tension(id, k, R.start, NPH)), 0)), top = Math.max(...load);
+    const combo = COMBOS.find(c => c.ids.length === picked && c.ids.every(x => S.picks.includes(x))), end = monName(mon(H - 1)), vs = (a, b) => b - a >= .03 ? `<s>${pct(a)}</s> ${pct(b)}` : pct(b);
+    const lvl = (id, k) => ['', ', raised', ', high', ', acute'][winAt(id, mon(k))?.level || 0];
+    const bar = id => { const st = R.start[id], au = R.auto[id]; if (st !== undefined) return Array.from({ length: NPH[id] }, (_, k) => { const f = st + k * 3, t = k === NPH[id] - 1 ? H : Math.min(H, f + 3); return f < H ? `<i class="run p${k + 1}" style="left:${f * W}%;width:${(t - f) * W}%"></i>` : ''; }).join(''); return au !== undefined ? `<i class="run pa" style="left:${au * W}%;width:${(H - au) * W}%"></i>` : ''; };
+    const moved = id => { const a = R.solo[id], b = R.start[id], d = b - a, w = [cause(id, R)]; if (S.man[id] !== undefined) return `<p class="exp">Month set by you.${a !== b ? ` On its own the best moment would be ${shortMon(a)}.` : ''} <button class="lk" data-sm="${id}">Set it automatically</button></p>`; return `<p class="exp">${d ? `<b>${Math.abs(d)} month${Math.abs(d) > 1 ? 's' : ''} ${d < 0 ? 'earlier' : 'later'} than on its own (${shortMon(a)}).</b> ` : ''}${w[0] ? `${esc(sc(w[0].from).name)}: ${esc(w[0].why)}.` : esc(winAt(id, mon(b))?.why || 'First month of the horizon') + '.'}</p>`; };
+    const row = id => { const c = CHANCE[id], me = R.start[id] !== undefined, a = R.base.flare(id, H), b = R.now.flare(id, H), w = me ? [] : why(id, H - 1, R);
+      return `<div class="gr${me ? ' me' : ''}"><div class="gl"><button data-so="${id}" class="tick" style="${me ? 'background:#e0453f;border-color:#e0453f' : ''}" aria-label="${esc(sc(id).name)} breaks out" aria-pressed="${me}"></button><button class="lk" data-sc="${id}">${esc(sc(id).name)}</button><b class="rk ${me ? 'hot' : b - a >= .03 ? 'hi' : ''}">${me ? 'chosen' : vs(a, b)}</b></div>
+        <div class="gt">${WINDOWS[id].filter(q => at(q.from) < H).map(q => `<i class="l${q.level}" style="left:${at(q.from) * W}%;width:${(Math.min(H - 1, at(q.to)) - at(q.from) + 1) * W}%" title="${monName(q.from)} to ${monName(q.to)}: ${esc(q.why)}"></i>`).join('')}${bar(id)}</div>
+        ${me ? `<label class="st">Starts <select data-ss="${id}">${Array.from({ length: H }, (_, k) => `<option value="${k}" ${k === R.start[id] ? 'selected' : ''}>${shortMon(k)}${lvl(id, k)}</option>`).join('')}</select></label>${moved(id)}` : `<p class="hz">${Object.keys(HZ).map(h => `<span class="${+h === H ? 'on' : ''}">${{ 6: '6 m', 12: '1 y', 24: '2 y', 48: '4 y' }[h]} <b>${pct(R.now.flare(id, +h))}</b></span>`).join('')}</p>${b - a >= .03 && w[0] ? `<p class="exp">${esc(sc(w[0].from).name)}: ${esc(w[0].why)}.</p>` : ''}`}</div>`; };
+    const evs = [...Object.entries(R.start).map(([id, m]) => [id, m, 'pick']), ...Object.entries(R.auto).map(([id, m]) => [id, m, 'auto'])].sort((a, b) => a[1] - b[1]), pl = Object.entries(pulled(i)).filter(x => x[1].length > 2).sort((a, b) => b[1].length - a[1].length);
+    const fact = (t, a, b) => `<div><b>${vs(a, b)}</b><span>${t}</span></div>`, mk = Object.entries(markets.m), wk = h => { const o = [...h].reverse().find(x => x[0] <= plus(TODAY, -7)); return o ? Math.round((h[h.length - 1][1] - o[1]) * 100) : 0; };
+    return `<div class="head"><h2>What could come next</h2><p class="note">${picked ? 'Your choice breaks out for certain. The numbers show how it changes everything else.' : 'Nothing is selected, so this is the outlook from today’s wars. Tick a crisis to see what it would change.'}</p>
+        <div class="btns"><button class="pri" data-act="story">▶ Tell me the story</button><button data-act="simplay">${simT ? '❚❚ Pause' : '▶ Play on the map'}</button></div></div>
+      <h3>How far ahead</h3><div class="seg wide">${Object.entries(HZ).map(([h, t]) => `<button data-hz="${h}" class="${+h === H ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="facts">${fact(picked ? 'another crisis escalates a step further too' : 'at least one crisis escalates a step further', R.base.any(H, 1, S.picks), R.now.any(H, 1, S.picks))}${fact('NATO and Russia fight directly', R.base.wide('baltic', H), R.now.wide('baltic', H))}${fact('the US and China fight directly', R.base.wide('taiwan', H), R.now.wide('taiwan', H))}</div>
+      <h3>Combination</h3><div class="btns cb"><button data-combo="" class="${picked ? '' : 'on'}">From today</button>${COMBOS.map(c => `<button data-combo="${c.ids}" class="${combo === c ? 'on' : ''}">${esc(c.n)}</button>`).join('')}</div>${combo ? `<p class="note">${esc(combo.x)}</p>` : ''}
+      <h3>Chance of a flare-up by ${end}</h3><div class="gantt"><div class="gy">${Array.from({ length: Math.ceil(H / 12) }, (_, k) => `<span style="left:${k * 12 * W}%">${2027 + k}</span>`).join('')}</div>${IDS.map(row).join('')}
+        <div class="gr"><div class="gl"><b>Tension by month</b><b class="rk">${shortMon(i)}</b></div><div class="go">${load.map((v, k) => `<button data-wm="${k}" class="${k === i ? 'on' : ''}" style="height:${v / top * 100}%" title="${monName(mon(k))}" aria-label="${monName(mon(k))}"></button>`).join('')}</div></div></div>
+      <input type="range" id="wm" min="0" max="${H - 1}" value="${i}" aria-label="Month"><p class="lgw"><span><i class="l1"></i>raised</span><span><i class="l2"></i>high</span><span><i class="l3"></i>acute</span><span><i class="p3"></i>under way</span><span><i class="pa"></i>likely</span></p>
+      <label class="ck"><input type="checkbox" id="chain" ${S.likely ? 'checked' : ''}><span>Also play flare-ups that are more likely than not</span></label>
+      ${evs.length ? `<h3>In this order</h3>${evs.map(([id, m, k]) => `<button class="row slim ${i >= m ? '' : 'later'}" data-wm="${m}"><span class="when">${shortMon(m)}</span><span class="grow"><b>${esc(sc(id).name)}</b><small>${k === 'pick' ? 'Chosen, runs its full course' : `By then more likely than not. ${pct(R.now.wide(id, H))} that it escalates further`}</small></span></button>`).join('')}` : ''}
+      <h3>${picked ? 'Most common outcomes with your choice' : 'Most common outcomes'}</h3>${R.now.outcomes(H).slice(0, 6).map(([l, v]) => `<div class="row slim oc"><b class="num">${pct(v)}</b><span class="grow">${l.length ? `${l.map(x => esc(sc(x).name)).join(' + ')}<small>escalate${l.length > 1 ? '' : 's'} a step further</small>` : 'No crisis grows beyond today’s level'}</span>${l.length && !(l.length === picked && l.every(x => S.picks.includes(x))) ? `<button class="lk" data-combo="${l}">Show</button>` : ''}</div>`).join('')}
+      <h3>The outlook in short</h3>${OUTLOOK.map(t => `<p>${esc(fill(t))}</p>`).join('')}
+      <h3>What forecasters say now</h3>${mk.map(([, m]) => { const d = wk(m.h); return `<div class="row slim oc"><b class="num">${pct(m.p)}</b><span class="grow"><a href="${url(m.u)}" target="_blank" rel="noopener">${esc(m.q)}</a>${m.vol < 20000 ? '<small>little money traded, weak signal</small>' : ''}</span>${d ? `<b class="${d > 0 ? 'rd' : 'bl'}">${signed(d)}</b>` : ''}</div>`; }).join('')}
+      <p class="note">Prices on Polymarket, ${fmt(markets.updated)} ${when(markets.updated)}, refreshed every two hours. A number on the right is the change in a week. Experts asked by the CFR rate the likelihood for 2027 as high for the Gulf and the Red Sea, moderate for Cuba, Taiwan and Kashmir, low for Russia and NATO and for Korea. ${link(CFR)}</p>
+      ${pl.length ? `<h3>Drawn into three or more crises, ${shortMon(i)}</h3><p class="chips">${pl.slice(0, 14).map(([c, q]) => `<button data-iso="${c}" title="${q.map(k => esc(sc(k.id).name)).join(', ')}">${flag(c)} ${esc(name(c))} ${q.length}</button>`).join('')}</p>` : ''}
+      <button class="row" data-sc="global"><span class="grow"><b>${esc(sc('global').name)}</b><small>${esc(sc('global').trigger)}</small></span><span class="tag">${esc(sc('global').risk)}</span></button>
+      <h3>How the numbers arise</h3><p class="note">For Taiwan and the Baltic the chance in 2027 comes straight from a market price. The others are editorial estimates made next to the prices above. 2,000 random runs then add seasons, elections and the influence of crises on each other. A flare-up is the first step, not a big war. The further ahead, the less reliable. Sources of the timing: ${WIN_SRC.map(link).join(', ')}.</p>`;
   },
   planner() {
     const b = S.brush, t = S.tool, P = S.plan, T = (k, l) => `<button data-tool="${k}" class="${t === k ? 'on' : ''}">${l}</button>`, B = (k, v, l) => `<button data-brush="${k}:${v}" class="${b[k] === v ? 'on' : ''}">${l}</button>`;
@@ -237,6 +254,67 @@ const VIEW = {
       <h3>File</h3><div class="btns"><button data-act="export">Export</button><button data-act="import">Import</button></div><textarea id="io" rows="4" placeholder="Paste an exported plan here and press Import" aria-label="Plan data"></textarea>`;
   }
 };
+function scenarioView(s) {
+  const p = s.phases[S.phase], n = s.sides || ['Blue', 'Red'], R = CHANCE[s.id] ? sim() : null, H = S.hz, who = (r, t) => ['blue', 'red'].map(q => { const l = (p.roles[r]?.[q] || []).filter(i => r === 'fight' || !p.roles.fight?.[q]?.includes(i)); return l.length ? `<p class="side"><i style="background:${ROLE[r][q]}"></i><b>${t}, ${esc(n[q === 'blue' ? 0 : 1])}</b> ${l.length > 12 ? `${l.slice(0, 10).map(name).map(esc).join(', ')} and ${l.length - 10} more` : l.map(name).map(esc).join(', ')}</p>` : ''; }).join('');
+  const eff = R ? effect(s.id) : null;
+  return `<div class="head"><button class="lk" data-act="scback">Back to all crises</button><h2>${esc(s.name)}</h2><p><b>Trigger.</b> ${esc(s.trigger)}</p><p><b>Treaties in play.</b> ${esc(s.treaty)}</p>
+      ${R ? `<p><b>Chance.</b> ${pct(R.base.flare(s.id, 12))} in 2027 and ${pct(R.base.flare(s.id, 24))} by the end of 2028 that ${esc(CHANCE[s.id].what)}. ${pct(R.base.wide(s.id, 24))} that it grows further by the end of 2028.</p>` : ''}
+      <div class="btns"><button class="pri" data-act="story">▶ Tell me the story</button>${R ? '<button data-act="simthis">Play it in time</button>' : ''}</div></div>
+    <div class="steps">${s.phases.map((q, i) => `<button data-ph="${i}" class="${i === S.phase ? 'on' : i < S.phase ? 'past' : ''}">${i + 1}</button>`).join('')}</div>
+    <div class="box"><b>${esc(p.t)}</b><p>${esc(p.x)}</p>${who('fight', 'At war')}${who('treaty', 'Bound by treaty')}${who('support', 'Support')}</div>
+    <div class="btns"><button data-ph="${S.phase - 1}" ${S.phase ? '' : 'disabled'}>Previous</button><button data-ph="${S.phase + 1}" ${S.phase < s.phases.length - 1 ? '' : 'disabled'}>Next phase</button><button data-act="toplan">Edit in planner</button></div>
+    ${eff?.length ? `<h3>What it would change elsewhere</h3><p class="note">Chance of a flare-up within ${HZ[H]}, today and if this crisis runs its full course.</p>${eff.map(x => `<div class="mini"><p><button class="lk" data-sc="${x.id}">${esc(sc(x.id).name)}</button> <b class="rd"><s>${pct(x.a)}</s> ${pct(x.b)}</b><br>${esc(x.why)}</p></div>`).join('')}` : ''}
+    ${R && LINKS.some(l => l[1] === s.id) ? `<h3>What makes it more likely</h3>${LINKS.filter(l => l[1] === s.id).sort((x, y) => y[2] - x[2]).map(x => `<div class="mini"><p><button class="lk" data-sc="${x[0]}">${esc(sc(x[0]).name)}</button><br>${esc(x[3])}</p></div>`).join('')}` : ''}
+    ${WINDOWS[s.id] ? `<h3>Windows of heightened risk</h3>${WINDOWS[s.id].map(w => `<div class="mini"><i class="sw l${w.level}"></i><p><b>${monName(w.from)} to ${monName(w.to)}</b><br>${esc(w.why)}</p></div>`).join('')}` : ''}<h3>Warning signs</h3><ul>${s.signs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+}
+const effKey = {}; // what one crisis does to the others when it runs its full course
+function effect(id) { const H = S.hz, k = id + H; if (effKey[k]) return effKey[k]; const R = sim(), st = { [id]: Math.min(alone(id, NPH, H), Math.max(0, H - 12)) }, r = run(st, CAL, CHANCE, NPH); return effKey[k] = LINKS.filter(l => l[0] === id).map(l => ({ id: l[1], a: R.base.flare(l[1], H), b: r.flare(l[1], H), why: l[3] })).filter(x => x.b - x.a >= .01).sort((x, y) => (y.b - y.a) - (x.b - x.a)); }
+const fill = t => t.replace(/\{([\w-]+)\}/g, (_, k) => markets.m[k] ? pct(markets.m[k].p) : 'unknown');
+
+// ---------------------------------------------------------------- story mode: a large text over the map, a click clears it and the map moves in
+const lead = c => c.now.length > 340 ? c.now.split('. ').slice(0, 3).join('. ').replace(/\.?$/, '.') : c.now, stepOf = (k, b, ro, ar, foot = '') => ({ k, t: b.t, x: b.x, v: b.v, ro, ar, foot });
+function storyToday() {
+  const R = sim(), H = R.H, sg = [], conf = id => CONFLICTS.find(c => c.id === id), k = fmt(AS_OF), eff = IDS.map(id => [id, effect(id)]).sort((a, b) => b[1].reduce((s, x) => s + x.b - x.a, 0) - a[1].reduce((s, x) => s + x.b - x.a, 0))[0], hot = CONFLICTS.filter(c => c.level === 5);
+  sg.push({ k, t: 'The world today', x: `${hot.length} conflicts are at the highest level of intensity: ${hot.map(c => c.name).join(', ')}. This story starts where they stand today and then looks at what forecasters and the model expect.`, v: [40, 32, 1.7], ro: [WORLD_TODAY], ar: [] });
+  for (const id of ['ukraine', 'iran', 'yemen', 'cuba', 'nato', 'taiwan']) { const c = conf(id); if (c) sg.push({ k: c.trend === 'up' ? `${k}, escalating` : k, t: c.name, x: lead(c), v: [...c.c, c.zoom - .3], ro: [WORLD_TODAY], ar: AXES.filter(a => a.conf === id), foot: `What to watch: ${c.watch}` }); }
+  sg.push({ k: 'What forecasters expect', t: 'Numbers people put money on', x: OUTLOOK.map(fill).join('\n'), v: [40, 32, 1.7], ro: [WORLD_TODAY], ar: [], foot: `Prices on Polymarket, ${fmt(markets.updated)}` });
+  for (const [id, m] of Object.entries(R.auto).sort((a, b) => a[1] - b[1])) sg.push({ k: `${monName(mon(m))}, more likely than not by then`, t: sc(id).name, x: `${pct(R.now.flare(id, H))} within ${HZ[H]}: ${CHANCE[id].what}. ${winAt(id, mon(m))?.why || ''}${winAt(id, mon(m)) ? '. ' : ''}The chance that it escalates a step further in that time is ${pct(R.now.wide(id, H))}.`, v: sc(id).view, ro: [WORLD_TODAY, sc(id).phases[0].roles], ar: sc(id).phases[0].arrows });
+  if (eff[1].length) sg.push({ k: 'The domino to watch', t: sc(eff[0]).name, x: `If this crisis ran its full course, it would change the others more than any other. ${eff[1].slice(0, 3).map(x => `${sc(x.id).name}: from ${pct(x.a)} to ${pct(x.b)}. ${x.why}.`).join('\n')}`, v: [70, 32, 1.6], ro: [WORLD_TODAY, sc(eff[0]).phases[1].roles], ar: eff[1].map(x => ({ side: 'link', kind: 'air', c: [sc(eff[0]).view.slice(0, 2), sc(x.id).view.slice(0, 2)], t: '' })) });
+  const o = R.now.outcomes(H), calm = o.find(x => !x[0].length)?.[1] || 0;
+  sg.push({ k: `Until ${monName(mon(H - 1))}`, t: 'How it adds up', x: `In ${pct(calm)} of the runs no crisis grows beyond today’s level. In ${pct(R.now.any(H, 2))} at least two do. NATO and Russia fight each other directly in ${pct(R.now.wide('baltic', H))}, the United States and China in ${pct(R.now.wide('taiwan', H))}.`, v: [40, 32, 1.7], ro: [WORLD_TODAY], ar: [], foot: 'An estimate of a simple model, not a forecast. Pick a combination to see how the picture changes.', end: 1 });
+  return sg;
+}
+function storyScenario(s) {
+  const T = STORY[s.id], sg = [stepOf(T.open.w, T.open, [WORLD_TODAY], [])];
+  T.beats.forEach((b, i) => sg.push(stepOf(b.w, b, [s.phases[i].roles], s.phases[i].arrows, s.phases[i].t)));
+  const e = CHANCE[s.id] ? effect(s.id).slice(0, 4) : []; if (e.length) sg.push({ k: 'Meanwhile elsewhere', t: 'What it sets in motion', x: e.map(x => `${sc(x.id).name}: from ${pct(x.a)} to ${pct(x.b)}. ${x.why}.`).join('\n'), v: [70, 32, 1.6], ro: [WORLD_TODAY, s.phases[s.phases.length - 1].roles], ar: e.map(x => ({ side: 'link', kind: 'air', c: [s.view.slice(0, 2), sc(x.id).view.slice(0, 2)], t: '' })), foot: `Chance of a flare-up within ${HZ[S.hz]}` });
+  sg.push({ ...stepOf(T.end.w, T.end, [WORLD_TODAY], []), end: 1 }); return sg;
+}
+function storyCombo() {
+  const R = sim(), H = R.H, ord = Object.keys(R.start), ids = [...ord].sort((a, b) => R.start[a] - R.start[b] || ord.indexOf(a) - ord.indexOf(b)), sg = [], ev = [];
+  sg.push({ k: 'Your combination', t: ids.map(id => sc(id).name).join(' + '), x: ids.map((id, n) => { const a = R.solo[id], b = R.start[id], w = cause(id, R); return `${monName(mon(b))}: ${sc(id).name}. ${b !== a && S.man[id] === undefined ? `On its own it would come ${b < a ? 'later' : 'sooner'}, around ${monName(mon(a))}. ` : ''}${w ? `${w.why}.` : n ? '' : 'It comes first.'}`; }).join('\n'), v: [60, 32, 1.6], ro: [WORLD_TODAY], ar: [] });
+  for (const id of ids) sc(id).phases.forEach((p, k) => { const m = R.start[id] + k * 3; if (m < H) ev.push([m, id, k]); });
+  ev.sort((a, b) => a[0] - b[0] || a[2] - b[2]);
+  for (const [m, id, k] of ev) { const others = ids.filter(x => x !== id && R.start[x] <= m).map(x => sc(x).phases[phaseAt(R.start[x], m, NPH[x])].roles), b = STORY[id].beats[k], w = k ? null : cause(id, R); sg.push({ k: `${monName(mon(m))}, ${sc(id).name}`, t: b.t, x: `${w ? `${w.why}. ` : ''}${b.x}`, v: b.v, ro: [WORLD_TODAY, ...others, sc(id).phases[k].roles], ar: sc(id).phases[k].arrows, foot: sc(id).phases[k].t }); }
+  const last = [WORLD_TODAY, ...ids.map(x => sc(x).phases[phaseAt(R.start[x], H - 1, NPH[x])].roles)], up = IDS.filter(id => R.start[id] === undefined).map(id => ({ id, a: R.base.flare(id, H), b: R.now.flare(id, H), w: why(id, H - 1, R)[0] })).filter(x => x.b - x.a >= .02).sort((x, y) => (y.b - y.a) - (x.b - x.a)), war = Object.values(mergeRoles(last)).filter(x => x[0] === 'fight').length;
+  if (up.length) sg.push({ k: 'Meanwhile elsewhere', t: 'What your combination changes', x: up.slice(0, 4).map(x => `${sc(x.id).name}: from ${pct(x.a)} to ${pct(x.b)}. ${x.w ? x.w.why + '.' : ''}`).join('\n'), v: [70, 32, 1.6], ro: last, ar: up.filter(x => x.w).map(x => ({ side: 'link', kind: 'air', c: [sc(x.w.from).view.slice(0, 2), sc(x.id).view.slice(0, 2)], t: '' })), foot: `Chance of a flare-up by ${monName(mon(H - 1))}` });
+  sg.push({ k: monName(mon(H - 1)), t: `${war} countries at war`, x: `${STORY[ids[0]].end.t}? ${STORY[ids[0]].end.x}`, v: [60, 32, 1.5], ro: last, ar: [], foot: 'A thought experiment built on public analysis and existing treaties, not a forecast.', end: 1 });
+  return sg;
+}
+let storyT = null;
+function storyGo(steps) { simStop(); close(); M.closePopup(); S.story = { steps, i: 0, big: true, auto: false }; document.body.classList.add('story-on'); $('layers').hidden = true; M.map.resize(); storyDraw(); axes(); paint(); vis(); const v = steps[0].v; M.fly([v[0], v[1]], Math.max(.8, (small() ? v[2] - 1 : v[2]) - .6)); }
+function storyEnd() { clearTimeout(storyT); S.story = null; document.body.classList.remove('story-on'); $('story').hidden = true; M.map.resize(); list(); axes(); paint(); vis(); if (S.scen) { const [x, y, z] = S.scen.view; M.fly([x, y], small() ? z - 1 : z); } else M.fly([60, 32], small() ? .7 : 1.6, small() ? { offset: [0, -innerHeight * .2] } : {}); }
+function storyDraw() {
+  const s = S.story, q = s.steps[s.i], n = s.steps.length, el = $('story'), nav = `<div class="snav"><button data-st="prev" ${s.i ? '' : 'disabled'} aria-label="Previous chapter">◀</button><span>${s.i + 1} / ${n}</span><button data-st="auto" aria-pressed="${s.auto}">${s.auto ? '❚❚ Stop' : '▶ Play by itself'}</button><button data-st="end">End</button></div>`;
+  el.hidden = false; el.className = s.big ? 'big' : 'cap'; el.dataset.st = s.big ? 'next' : '';
+  el.innerHTML = `<div class="sbar">${s.steps.map((_, i) => `<i class="${i < s.i ? 'd' : i === s.i ? 'c' : ''}"></i>`).join('')}</div><div class="scard"><p class="sk">${esc(q.k)}</p><h2>${esc(q.t)}</h2>${s.big ? q.x.split('\n').map(t => `<p>${esc(t)}</p>`).join('') : q.foot ? `<p>${esc(q.foot)}</p>` : ''}
+    <div class="sact">${s.big ? '<button class="pri" data-st="next">Show it on the map</button>' : q.end ? '<button class="pri" data-st="end">Choose what happens next</button><button data-st="again">Read again</button>' : `<button class="pri" data-st="next">Next: ${esc(s.steps[s.i + 1].t)}</button><button data-st="again">Read again</button>`}</div></div>${nav}`;
+  clearTimeout(storyT); if (s.auto) storyT = setTimeout(() => s.big || !q.end ? storyNext() : storyAuto(false), s.big ? 2600 + (q.x.length + q.t.length) * 48 : 5200);
+}
+function storyAuto(on) { S.story.auto = on; storyDraw(); }
+function storyNext() { const s = S.story; if (s.big) { const v = s.steps[s.i].v; s.big = false; storyDraw(); axes(); paint(); M.fly([v[0], v[1]], small() ? Math.max(.7, v[2] - .9) : v[2], { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2400, offset: [0, small() ? -60 : -40] }); } else if (s.i < s.steps.length - 1) { s.i++; s.big = true; storyDraw(); axes(); } }
+function storyAct(k) { const s = S.story; if (k === 'next') return storyNext(); if (k === 'prev') { s.i--; s.big = true; storyDraw(); axes(); return paint(); } if (k === 'again') { s.big = true; return storyDraw(); } if (k === 'auto') return storyAuto(!s.auto); if (k === 'end') storyEnd(); }
+
 const list = () => { const el = $('list'), y = el.dataset.tab === S.tab ? el.scrollTop : 0; el.innerHTML = VIEW[S.tab](); el.dataset.tab = S.tab; el.scrollTop = y; timebar(); };
 
 // ---------------------------------------------------------------- right panel
@@ -374,7 +452,7 @@ const LAYER = {}; LAYERS.forEach(l => LAYER[l[0]] = !!l[2]);
 function setLayer(id, on) { LAYER[id] = on; M.layer(id, on); const b = document.querySelector(`[data-layer="${id}"]`); if (b) b.checked = on; }
 function vis() { // what the section and the date allow on top of the reader's choice
   const quiet = ['scenarios', 'planner', 'elections'].includes(S.tab), sce = S.tab === 'scenarios';
-  M.show(['events', 'events-n'], LAYER.events && !quiet); M.show(['ax-poly', 'ax-line', 'ax-label', 'link-label'], LAYER.dirs || sce); M.show(['conf-ring', 'conf-dot', 'conf-label'], LAYER.conflicts || sce);
+  M.show(['events', 'events-n'], LAYER.events && !quiet); M.show(['ax-poly', 'ax-line', 'ax-label', 'link-label'], LAYER.dirs || sce || !!S.story); M.show(['conf-ring', 'conf-dot', 'conf-label'], LAYER.conflicts || sce);
   M.controlVisible(LAYER.control && S.date >= '2026-11-15'); M.layer('fleets', LAYER.fleets && S.date >= '2026-12-21');
 }
 function groupsOn(l) {
@@ -389,23 +467,24 @@ function tab(t) {
   S.tab = t;  S.band = null; S.what = null; S.tool = null; S.from = null; hint(''); document.body.dataset.tab = t; document.body.classList.add('left-open');
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   M.elections(t === 'elections' ? ELECTIONS.map(e => ({ iso: e.iso, c: C(e.iso).c, d: e.by || fmt(e.d) })) : []);
-  simStop();
+  simStop(); if (S.story) storyEnd(); if (t !== 'scenarios') S.scen = null; else if (!S.scen) { S.win = 0; worldView(); }
   if (t === 'planner') M.plan(S.plan.arrows, S.plan.pins); else M.plan([], []);
   M.closePopup(); list(); refresh();
 }
 function setDate(d) { S.date = d < START ? START : d > TODAY ? TODAY : d; $('day').value = Math.round((Date.parse(S.date) - Date.parse(START)) / DAY); $('dayText').textContent = atNow() ? 'Today' : fmt(S.date); $('today').disabled = atNow(); refresh(); if (['alliances', 'elections'].includes(S.tab)) list(); }
-function scenario(id, ph = 0) { simStop(); if (S.tab !== 'scenarios') tab('scenarios'); S.scen = SCENARIOS.find(x => x.id === id) || null; S.phase = ph; if (!S.scen && S.win !== null) M.fly([60, 32], 1.6); if (S.scen) { const [x, y, z] = S.scen.view; close(); M.fly([x, y], innerWidth < 820 ? z - 1 : z); } list(); axes(); paint(); }
+function scenario(id, ph = 0) { simStop(); if (S.tab !== 'scenarios') tab('scenarios'); S.scen = SCENARIOS.find(x => x.id === id) || null; S.phase = ph; if (!S.scen) worldView(); if (S.scen) { const [x, y, z] = S.scen.view; close(); M.fly([x, y], innerWidth < 820 ? z - 1 : z); } list(); axes(); paint(); }
 
 let simT = null;
-function simDraw() { list(); axes(); paint(); }
+const worldView = () => M.fly([60, 32], small() ? .7 : 1.6, small() ? { offset: [0, -innerHeight * .2] } : {});
+function simDraw() { S.win = Math.min(S.win, S.hz - 1); list(); axes(); paint(); }
 function simStop() { if (simT) { clearInterval(simT); simT = null; } }
-function simPlay() { if (simT) { simStop(); return list(); } if (S.win >= WIN_MONTHS - 1) S.win = 0; M.fly([70, 34], small() ? .7 : 1.5, small() ? { offset: [0, -innerHeight * .2] } : {}); simT = setInterval(() => { S.win++; if (S.win >= WIN_MONTHS - 1) simStop(); simDraw(); }, 850); list(); }
+function simPlay() { if (simT) { simStop(); return list(); } if (S.win >= S.hz - 1) S.win = 0; worldView(); simT = setInterval(() => { S.win++; if (S.win >= S.hz - 1) simStop(); simDraw(); }, S.hz > 24 ? 650 : 1000); list(); }
 let barMode = '';
-function timebar() { // the bar under the map runs through the past, or through 2027 to 2030 in the risk view
-  const f = fut(), k = f ? 'f' : 'p';
-  if (k !== barMode) { barMode = k; if (f && timer) play(); $('day').min = 0; $('day').max = f ? WIN_MONTHS - 1 : DAYS; $('day').value = f ? S.win : Math.round((Date.parse(S.date) - Date.parse(START)) / DAY); $('span').hidden = f; $('today').hidden = f; $('dayText').textContent = atNow() ? 'Today' : fmt(S.date);
-    $('years').innerHTML = f ? [12, 24, 36].map(i => `<span style="left:${i / (WIN_MONTHS - 1) * 100}%">${mon(i).slice(0, 4)}</span>`).join('') : YEARS; }
-  if (f) { $('day').value = S.win; $('dayText').textContent = `${MN[+mon(S.win).slice(5) - 1].slice(0, 3)} ${mon(S.win).slice(0, 4)}`; } if (!timer) $('play').textContent = simT ? '❚❚' : '▶';
+function timebar() { // the bar under the map runs through the past, or through the chosen horizon in the overview of crises
+  const f = fut(), k = f ? 'f' + S.hz : 'p', H = S.hz;
+  if (k !== barMode) { barMode = k; if (f && timer) play(); $('day').min = 0; $('day').max = f ? H - 1 : DAYS; $('day').value = f ? S.win : Math.round((Date.parse(S.date) - Date.parse(START)) / DAY); $('span').hidden = f; $('today').hidden = f; $('dayText').textContent = atNow() ? 'Today' : fmt(S.date);
+    $('years').innerHTML = f ? Array.from({ length: Math.ceil(H / 12) - 1 }, (_, i) => `<span style="left:${(i + 1) * 12 / (H - 1) * 100}%">${2028 + i}</span>`).join('') : YEARS; }
+  if (f) { $('day').value = S.win; $('dayText').textContent = shortMon(S.win); } if (!timer) $('play').textContent = simT ? '❚❚' : '▶';
 }
 let timer = null;
 function play() { if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶'; return; } if (atNow()) setDate(START); $('play').textContent = '❚❚'; timer = setInterval(() => { const step = S.date < '2025-12-25' ? 30 : 3; setDate(plus(S.date, step)); if (atNow()) play(); }, 420); }
@@ -436,7 +515,7 @@ const HOV = { bases: i => BASES[i].name, ports: i => PORTS[i].name, strategic: i
 const M = await createMap('map', { data: { world, control, countries, cities, defacto, geonames }, view: { c: small() ? [35, 38] : [32, 34], z: small() ? 1.6 : 2.15 }, on: {
   cursor: () => S.tab === 'planner' && S.tool ? 'crosshair' : '',
   hover(top, land, p) {
-    const tip = $('tip'); if (!top || matchMedia('(hover:none)').matches) { tip.hidden = true; return; }
+    const tip = $('tip'); if (S.story || !top || matchMedia('(hover:none)').matches) { tip.hidden = true; return; }
     const l = top.layer.id, pr = top.properties; let h = '';
     if (HOV[l]) h = `<b>${esc(HOV[l](pr.i))}</b>`; else if (l.startsWith('rt-')) h = `<b>${esc(pr.name)}</b><small>${ROUTE_NAME[pr.type]}, ${ST[pr.status].toLowerCase()}</small>`;
     else if (l === 'events') { const g = groups[pr.i]; if (!g) return; h = `<b>${esc(title(g.items[0]))}</b>${g.items.length > 1 ? `<small>and ${g.items.length - 1} more</small>` : `<small>${fmt(g.items[0].d)}</small>`}`; }
@@ -445,12 +524,12 @@ const M = await createMap('map', { data: { world, control, countries, cities, de
     else if (l.startsWith('disp')) h = `<b>${esc(pr.name)}</b><small>${esc(pr.note)}</small>`; else if (l === 'dfc') h = `<b>${esc(name(pr.id))}</b><small>${bandOf(ownScore(pr.id)).name}, ${esc(DEFACTO[pr.id].rec)}</small>`; else if (l === 'occ' || l === 'pre') h = '<b>Occupied by Russia</b><small>Internationally part of Ukraine</small>';
     else if (land && S.tab === 'alliances' && S.pacts.length) { const ks = memberOf(SOV[land] || land); h = `<b>${flag(land)} ${esc(name(land))}</b><small>${ks.length ? ks.map(k => esc(PACTS.find(p => p.id === k).name)).join('<br>') : 'In none of the selected treaties'}</small>`; }
     else if (land && S.tab === 'elections' && S.elv === 'all') { const n = calNext(land); h = `<b>${flag(land)} ${esc(name(land))}</b><small>${n ? `${esc(elType(n))}, ${calFmt(n[0])}` : esc(calendar.c[land]?.note || 'No date set')}</small>`; }
-    else if (land && S.tab === 'scenarios' && !S.scen && S.win !== null) { const q = pulled(S.win)[SOV[land] || land] || [], hot = running(S.win).length; h = `<b>${flag(land)} ${esc(name(land))}</b><small>${q.length ? q.map(k => esc(sc(k.id).name) + (hot ? `, ${{ fight: 'at war', treaty: 'bound by treaty', support: 'support' }[k.k]}` : '')).join('<br>') : 'Not pulled in directly'}</small>`; }
+    else if (land && fut()) { const q = pulled(S.win)[SOV[land] || land] || []; h = `<b>${flag(land)} ${esc(name(land))}</b><small>${q.length ? q.map(k => `${esc(sc(k.id).name)}, ${{ fight: 'at war', treaty: 'bound by treaty', support: 'support' }[k.k]}`).join('<br>') : 'Not drawn in'}</small>`; }
     else if (land) { const s = ownScore(land); h = `<b>${flag(land)} ${esc(name(land))}</b><small>${DISPUTED[land] ? 'Disputed status' : `${bandOf(s).name}, ${signed(s)}`}</small>`; }
     if (!h) { tip.hidden = true; return; } tip.innerHTML = h; tip.hidden = false; const w = $('map').clientWidth; tip.style.left = Math.min(p.x + 14, w - tip.offsetWidth - 8) + 'px'; tip.style.top = Math.max(6, p.y - tip.offsetHeight - 10) + 'px';
   },
   click(l, pr, ll, land) {
-    $('tip').hidden = true; if (S.tab === 'planner' && S.tool) return planClick(l, pr, ll, land); if (!l) return;
+    $('tip').hidden = true; if (S.story) return; if (S.tab === 'planner' && S.tool) return planClick(l, pr, ll, land); if (!l) return;
     if (l === 'events') { const g = groups[pr.i]; return M.popup(g.c, `<div class="many">${g.items.slice(0, 12).map(evHTML).join('')}</div>`); }
     if (l.startsWith('conf')) return fut() ? scenario(pr.id) : conflict(pr.id); if (l === 'elect') return election(pr.iso); if (POP[l]) return pop(l, pr.i, SETS[l][pr.i].c); if (l.startsWith('rt-')) return pop('route', pr.i, ll);
     if (l === 'ax-poly') { if (pr.conf) return conflict(pr.conf, false); return M.popup(ll, `<h4>${esc(pr.t)}</h4>`); }
@@ -476,15 +555,17 @@ document.addEventListener('click', e => {
   if (d.pset) { S.pacts = [...PSET[d.pset][1]()]; list(); paint(); $('list').scrollTop = 0; return; }
   if (d.elv) { S.elv = d.elv; list(); paint(); $('list').scrollTop = 0; return; }
   if (d.pi) { $('found').hidden = true; return pactInfo(d.pi); } if (d.padd) { S.pacts.push(d.padd); list(); return pactInfo(d.padd); }
-  if (d.wv) { simStop(); S.win = d.wv === 'win' ? (S.win ?? 0) : null; if (d.wv === 'win') M.fly([60, 32], small() ? .7 : 1.6, small() ? { offset: [0, -innerHeight * .2] } : {}); return simDraw(); } if (d.wm) { simStop(); S.win = +d.wm; return simDraw(); }
-  if (d.so) { if (S.start[d.so] !== undefined) delete S.start[d.so]; else S.start[d.so] = defStart(d.so); return simDraw(); }
+  if (d.st) return storyAct(d.st);
+  if (d.hz) { simStop(); S.hz = +d.hz; return simDraw(); } if (d.combo !== undefined) { simStop(); S.picks = d.combo ? d.combo.split(',') : []; S.man = {}; S.win = 0; simDraw(); $('list').scrollTop = 0; return; } if (d.sm) { delete S.man[d.sm]; return simDraw(); }
+  if (d.wm) { simStop(); S.win = +d.wm; return simDraw(); }
+  if (d.so) { S.picks = S.picks.includes(d.so) ? S.picks.filter(x => x !== d.so) : [...S.picks, d.so]; delete S.man[d.so]; return simDraw(); }
   if (d.band) { S.band = S.band === d.band ? null : d.band; return paint(); }
   if (d.sc) return scenario(d.sc); if (d.ph !== undefined) { S.phase = +d.ph; list(); axes(); return paint(); }
   if (d.what) { const [n, k] = d.what.split(':').map(Number), i = ELECTIONS[n].iso, on = S.what?.e === n && S.what.i === k; S.what = on ? null : { iso: i, e: n, i: k, v: ELECTIONS[n].whatIf[k][1] }; const y = $('detail').scrollTop; S.sel.t === 'country' ? country(i, false).then(() => $('detail').scrollTop = y) : election(i); return paint(); }
   if (d.go) { const [k, i] = d.go.split(':'); $('found').hidden = true; return goPlace(k, +i); } if (d.at) { $('found').hidden = true; return M.fly(d.at.split(',').map(Number), 7); }
   if (d.p) { groupsOn(S.grp.includes(d.p) ? S.grp.filter(x => x !== d.p) : [...S.grp, d.p]); return refresh(); } if (d.ga) { groupsOn(d.ga === 'all' ? Object.keys(GROUP) : []); return refresh(); }
   if (d.tool !== undefined) { S.tool = d.tool || null; S.from = null; hint(TOOLHINT[d.tool] || ''); if (small()) document.body.classList.remove('left-open'); return list(); } if (d.brush) { const [k, v] = d.brush.split(':'); S.brush[k] = v; return list(); }
-  const act = { simplay: simPlay, simreset() { simStop(); S.start = {}; S.win = 0; simDraw(); }, simthis() { const id = S.scen.id; S.start = { [id]: defStart(id) }; S.scen = null; S.win = Math.max(0, S.start[id] - 1); simDraw(); simPlay(); }, nopact() { S.pacts = []; list(); paint(); }, scback() { scenario(null); }, closeabout() { $('about').close(); }, undo() { if (past.length) { S.plan = JSON.parse(past.pop()); planDraw(); } }, clear() { snap(); S.plan = { sides: {}, arrows: [], pins: [] }; planDraw(); },
+  const act = { simplay: simPlay, story() { storyGo(S.scen ? storyScenario(S.scen) : S.picks.length ? storyCombo() : storyToday()); }, simthis() { S.picks = [S.scen.id]; S.man = {}; S.scen = null; S.win = 0; simDraw(); simPlay(); }, nopact() { S.pacts = []; list(); paint(); }, scback() { scenario(null); }, closeabout() { $('about').close(); }, undo() { if (past.length) { S.plan = JSON.parse(past.pop()); planDraw(); } }, clear() { snap(); S.plan = { sides: {}, arrows: [], pins: [] }; planDraw(); },
     fill() { snap(); for (const id in countries) if (!SOV[id] && !DISPUTED[id]) { const q = bandOf(ownScore(id)).id; if (q === 'blue' || q === 'red') S.plan.sides[id] = ['treaty', q]; else if (/light/.test(q)) S.plan.sides[id] = ['support', q.replace('light', '')]; } planDraw(); },
     toplan() { snap(); const p = S.scen.phases[S.phase], q = { sides: {}, arrows: p.arrows.map(a => ({ ...a })), pins: [] }; for (const r of ['support', 'treaty', 'fight']) for (const s of ['blue', 'red']) for (const i of p.roles[r]?.[s] || []) q.sides[i] = [r, s]; S.plan = q; tab('planner'); planDraw(); },
     export() { $('io').value = JSON.stringify(S.plan); $('io').select(); navigator.clipboard?.writeText($('io').value).then(() => hint('Copied to the clipboard.'), () => {}); },
@@ -492,17 +573,17 @@ document.addEventListener('click', e => {
     ownreset() { delete S.own[SOV[S.sel.id] || S.sel.id]; delete MOVED[S.sel.id]; store.set('own', S.own); country(S.sel.id, false); paint(); } }[d.act]; if (act) act();
 });
 $('list').addEventListener('input', e => { if (e.target.id === 'wm') { simStop(); S.win = +e.target.value; simDraw(); $('wm').focus(); } });
-$('list').addEventListener('change', e => { if (e.target.dataset.ss) { S.start[e.target.dataset.ss] = +e.target.value; return simDraw(); } if (e.target.id === 'chain') { S.chain = e.target.checked; return simDraw(); } if (e.target.id === 'elf') { S.elf = e.target.value; list(); return; } if (e.target.id === 'region') { S.region = e.target.value; list(); if (S.region) { const b = REG[S.region][1]; M.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 20 }); } } });
+$('list').addEventListener('change', e => { if (e.target.dataset.ss) { S.man[e.target.dataset.ss] = +e.target.value; return simDraw(); } if (e.target.id === 'chain') { S.likely = e.target.checked; return simDraw(); } if (e.target.id === 'elf') { S.elf = e.target.value; list(); return; } if (e.target.id === 'region') { S.region = e.target.value; list(); if (S.region) { const b = REG[S.region][1]; M.map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 20 }); } } });
 $('detail').addEventListener('input', e => { const q = e.target.dataset.ix; if (q) { const [c, k] = q.split(':'), ix = INDEX[c].find(x => x.id === k), v = +e.target.value; (MOVED[c] ??= {})[k] = v; $('gv-' + k).textContent = v; $('ge-' + k).textContent = `${ixNote(ix, v)} ${name(c)} is now at ${signed(ownScore(c))}, ${bandOf(ownScore(c)).name}.`; return paint(); } if (e.target.id === 'own') { S.own[SOV[S.sel.id] || S.sel.id] = +e.target.value; store.set('own', S.own); e.target.parentElement.querySelector('output').textContent = signed(+e.target.value); paint(); } });
 $('detail').addEventListener('pointermove', e => { const c = e.target.closest('.chart'); if (!c) return; const p = JSON.parse(c.dataset.pts), r = c.querySelector('svg').getBoundingClientRect(), i = Math.max(0, Math.min(p.length - 1, Math.round((e.clientX - r.left) / r.width * (p.length - 1)))), l = c.querySelector('.cur'), x = 4 + i / (p.length - 1) * 312; l.setAttribute('x1', x); l.setAttribute('x2', x); l.removeAttribute('hidden'); c.querySelector('output').textContent = `${fmt(p[i][0]).slice(3)}: ${p[i][1]}`; });
 $('detail').addEventListener('change', e => { if (e.target.dataset.ix && S.sel?.t === 'country') { const y = $('detail').scrollTop; country(S.sel.id, false).then(() => $('detail').scrollTop = y); } });
 $('layers').addEventListener('change', e => { if (e.target.dataset.layer) { setLayer(e.target.dataset.layer, e.target.checked); vis(); paint(); } });
 $('layersBtn').onclick = () => { const o = $('layers').hidden; $('layers').hidden = !o; $('layersBtn').setAttribute('aria-expanded', o); };
-$('closeRight').onclick = close; $('play').onclick = () => fut() ? simPlay() : play(); $('today').onclick = () => { if (timer) play(); setDate(TODAY); }; $('fresh').onclick = about;
+$('closeRight').onclick = close; $('story').onclick = e => { if (S.story?.big && !e.target.closest('button')) storyNext(); }; $('play').onclick = () => fut() ? simPlay() : play(); $('today').onclick = () => { if (timer) play(); setDate(TODAY); }; $('fresh').onclick = about;
 $('day').oninput = e => { if (fut()) { simStop(); S.win = +e.target.value; return simDraw(); } setDate(plus(START, +e.target.value)); }; $('span').onchange = e => { S.span = +e.target.value; refresh(); };
 $('q').oninput = e => search(e.target.value); $('q').onfocus = e => search(e.target.value); $('q').onkeydown = e => { if (e.key === 'Enter') $('found').querySelector('button')?.click(); if (e.key === 'Escape') $('found').hidden = true; };
 $('home').onclick = e => { e.preventDefault(); close(); M.closePopup(); M.fly([32, 34], small() ? 1.6 : 2.15); };
-addEventListener('keydown', e => { if (e.key === 'Escape') { if (S.from) { S.from = null; hint(TOOLHINT.arrow); } else if (!$('right').hidden) close(); } });
+addEventListener('keydown', e => { if (S.story) { if (e.key === 'Escape') return storyEnd(); if (['ArrowRight', ' ', 'Enter'].includes(e.key) && !e.target.closest?.('button')) { e.preventDefault(); return storyNext(); } if (e.key === 'ArrowLeft' && S.story.i) return storyAct('prev'); return; } if (e.key === 'Escape') { if (S.from) { S.from = null; hint(TOOLHINT.arrow); } else if (!$('right').hidden) close(); } });
 
 // ---------------------------------------------------------------- live data while the page is open
 function fromDeepState(d) { // same reading of the map as scripts/update.py, straight from the source

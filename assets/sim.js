@@ -1,18 +1,53 @@
-// Month-by-month model of how crises influence each other. Pure functions, no drawing.
-// risk = level of the risk window in that month + pressure from every crisis already under way, 100 = broken out
+// Model of how crises influence each other. Pure functions, no drawing.
+// tension = level of the risk window in that month + pressure from every crisis already under way
+// chance  = 2,000 random runs whose monthly odds are calibrated to the chance of a flare-up in 2027 (content/outlook.js and prediction markets)
 import { WINDOWS, WIN_START, WIN_MONTHS, LINKS } from './content/windows.js';
-export const BASE = [8, 20, 35, 50], SPREAD = 70, PHASE = 3, GAIN = [.5, .8, 1]; // points by window level, threshold, months per phase, share of the influence by phase
+export const IDS = Object.keys(WINDOWS), PHASE = 3;
+const BASE = [8, 20, 35, 50], GAIN = [.5, .8, 1], END = .3, N = 2000, NEVER = 999; // points by window level, share of the influence by phase, chance per quarter that a crisis calms down
 export const mon = i => { const [y, m] = WIN_START.split('-').map(Number), t = y * 12 + m - 1 + i; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
 export const winAt = (id, m) => (WINDOWS[id] || []).find(w => w.from <= m && w.to >= m);
 export const phaseAt = (start, i, n) => Math.min(n - 1, Math.floor((i - start) / PHASE));
-export function simulate(chosen, chain, phases) {
-  const ids = Object.keys(WINDOWS), start = { ...chosen }, by = {}, risk = {}, add = {}; for (const id of ids) { risk[id] = []; add[id] = []; }
-  for (let i = 0; i < WIN_MONTHS; i++) for (const id of ids) {
-    const on = start[id] !== undefined && i >= start[id];
-    const a = on ? [] : LINKS.filter(l => l[1] === id && start[l[0]] !== undefined && i >= start[l[0]]).map(l => ({ from: l[0], v: Math.round(l[2] * GAIN[Math.min(2, phaseAt(start[l[0]], i, phases[l[0]]))]), why: l[3] })).sort((x, y) => y.v - x.v);
-    const r = on ? 100 : Math.min(99, BASE[winAt(id, mon(i))?.level || 0] + a.reduce((s, x) => s + x.v, 0));
-    risk[id][i] = r; add[id][i] = a;
-    if (chain && !on && a.length && r >= SPREAD && (start[id] === undefined || start[id] > i + 1) && i + 1 < WIN_MONTHS) { start[id] = i + 1; by[id] = a[0].from; }
+const TEN = Object.fromEntries(IDS.map(id => [id, Array.from({ length: WIN_MONTHS }, (_, i) => BASE[winAt(id, mon(i))?.level || 0])]));
+const INTO = Object.fromEntries(IDS.map(id => [id, LINKS.filter(l => l[1] === id)]));
+
+// pressure on one crisis in month i from crises with a fixed start
+export const pressure = (id, i, start, phases) => INTO[id].filter(l => start[l[0]] !== undefined && i >= start[l[0]]).map(l => ({ from: l[0], v: l[2] * GAIN[phaseAt(start[l[0]], i, phases[l[0]])], why: l[3] })).sort((a, b) => b.v - a.v);
+export const tension = (id, i, start, phases) => TEN[id][i] + pressure(id, i, start, phases).reduce((s, x) => s + x.v, 0);
+
+// best month for a crisis within the horizon: the first acute one, otherwise the tensest
+function best(id, start, phases, H) { let top = -1, at = 0; for (let i = 0; i < H; i++) { const t = tension(id, i, start, phases); if (t >= 50) return [i, true]; if (t > top + .5) { top = t; at = i; } } return [at, false]; }
+export const alone = (id, phases, H) => best(id, {}, phases, H)[0];
+export function schedule(ids, manual, phases, H) { // months for a combination: each crisis reacts to those that came before it
+  const start = {}; for (const id of ids) if (manual[id] !== undefined) start[id] = Math.min(manual[id], H - 1);
+  const rest = ids.filter(id => start[id] === undefined).map(id => [id, best(id, {}, phases, H)]).sort((a, b) => b[1][1] - a[1][1] || a[1][0] - b[1][0]);
+  for (const [id] of rest) start[id] = best(id, start, phases, H)[0];
+  return start; // the order of the keys is the order in which they were placed, so a crisis can only be explained by those before it
+}
+
+const odds = (c, t, push, z) => Math.min(.9, c * (t / 50) ** .8 * Math.exp(push / 30) * z); // 30 points of pressure multiply the monthly odds by 2.7
+export function calibrate(chance, phases) { // monthly factor for each crisis so that the undisturbed model gives the stated chance for 2027, mutual influence included
+  const c = Object.fromEntries(IDS.map(id => [id, -Math.log(1 - chance[id].p) / TEN[id].slice(0, 12).reduce((s, t) => s + (t / 50) ** .8, 0)]));
+  for (let k = 0; k < 7; k++) { const r = run({}, c, chance, phases); for (const id of IDS) { const o = q => q / (1 - q); c[id] *= o(chance[id].p) / o(Math.min(.99, Math.max(.004, r.flare(id, 12)))); } }
+  return c;
+}
+export function run(force, cal, chance, phases) { // force: crises that surely start in the given month and run their full course
+  let s = 20270101; const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const T = {}, G = {}; for (const id of IDS) { T[id] = new Int16Array(N).fill(NEVER); G[id] = new Int16Array(N).fill(NEVER); }
+  for (let n = 0; n < N; n++) {
+    const st = {}, z = {}; for (const id of IDS) { st[id] = { on: false, p: 0, t: 0 }; z[id] = -Math.log(1 - rnd() * .999); } // z: how prone this version of the world is, so that a quiet first year also says something about the next
+    for (let i = 0; i < WIN_MONTHS; i++) for (const id of IDS) {
+      const c = st[id], r1 = rnd(), r2 = rnd(); let push = 0; for (const l of INTO[id]) { const o = st[l[0]]; if (o.on) push += l[2] * GAIN[o.p]; } // the same random numbers in every run keep comparisons stable
+      if (T[id][n] === NEVER) { if (force[id] !== undefined ? i >= force[id] : r1 < odds(cal[id], TEN[id][i], push, z[id])) { T[id][n] = i; c.on = true; c.t = i; } }
+      else if (c.on && (i - c.t) % PHASE === 0) {
+        if (force[id] !== undefined) c.p = phaseAt(c.t, i, phases[id]);
+        else { const adv = Math.min(.8, chance[id].grow * (1 + push / 50)); if (r2 < adv && c.p < phases[id] - 1) c.p++; else if (r2 > 1 - END) c.on = false; }
+        if (c.p > 0 && G[id][n] === NEVER) G[id][n] = i;
+      }
+    }
   }
-  return { ids, risk, add, start, by };
+  const upTo = (a, H) => { let k = 0; for (let n = 0; n < N; n++) if (a[n] < H) k++; return k / N; };
+  return { flare: (id, H) => upTo(T[id], H), wide: (id, H) => upTo(G[id], H),
+    median(id, H) { let k = 0; for (let i = 0; i < H; i++) { k = upTo(T[id], i + 1); if (k >= .5) return i; } return null; },
+    any(H, m = 1, skip = []) { let k = 0; for (let n = 0; n < N; n++) { let q = 0; for (const id of IDS) if (G[id][n] < H && !skip.includes(id)) q++; if (q >= m) k++; } return k / N; },
+    outcomes(H) { const by = {}; for (let n = 0; n < N; n++) { const k = IDS.filter(id => G[id][n] < H).join(); by[k] = (by[k] || 0) + 1; } return Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k ? k.split(',') : [], v / N]); } };
 }

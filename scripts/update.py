@@ -4,6 +4,7 @@
   front   data/front.json          DeepStateMap: occupied area, attack directions, units
   events  data/events/YYYY-MM.json structured events from Wikipedia's Current events portal
   feed    data/feed.json           headlines with links from public RSS feeds
+  markets data/markets.json        prices of prediction markets listed in scripts/markets.json (Polymarket, public API)
   calendar data/calendar.json      last and next national election of every country (Wikipedia, once a day)
 
 Each source is independent: when one fails, its last good file stays in place.
@@ -268,6 +269,27 @@ def feed():
     save('feed.json', {'updated': now().isoformat(timespec='minutes'), 'sources': ok,
                        'items': sorted(merged.values(), key=lambda x: x['t'], reverse=True)[:260]})
 
+# ---------------------------------------------------------------- prediction markets
+def markets():
+    import gzip, time
+    path = os.path.join(DATA, 'markets.json'); old = json.load(open(path, encoding='utf-8'))['m'] if os.path.exists(path) else {}
+    out, today, ok = {}, now().date().isoformat(), 0
+    for w in json.load(open(os.path.join(ROOT, 'scripts', 'markets.json'), encoding='utf-8')):
+        keep = old.get(w['id'], {}); hist = keep.get('h', []) if keep.get('q') == w['q'] else []
+        try:
+            r = urllib.request.urlopen(urllib.request.Request('https://gamma-api.polymarket.com/events/keyset?slug=' + w['slug'], headers={**UA, 'Accept': 'application/json', 'Accept-Encoding': 'gzip'}), timeout=40).read()
+            ev = json.loads(gzip.decompress(r) if r[:2] == b'\x1f\x8b' else r)['events'][0]
+            m = next(x for x in ev['markets'] if (x.get('groupItemTitle') or '') == w['item'] or not w['item'])
+            p = float(json.loads(m['outcomePrices'])[0]); p = round(1 - p if w.get('inv') else p, 3)
+            hist = [h for h in hist if h[0] != today] + [[today, p]]
+            out[w['id']] = {'q': w['q'], 'p': p, 'vol': round(float(m.get('volume') or 0)), 'closed': bool(m.get('closed')), 'u': 'https://polymarket.com/event/' + w['slug'], 't': now().isoformat(timespec='minutes'), 'h': hist[-400:]}; ok += 1
+        except Exception as e:
+            print('  ', w['id'], repr(e)[:120])
+            if keep: out[w['id']] = keep
+        time.sleep(.4)
+    if not ok: raise ValueError('no market could be read')
+    save('markets.json', {'updated': now().isoformat(timespec='minutes'), 'm': out})
+
 # ---------------------------------------------------------------- election calendar
 CAL = 'https://en.wikipedia.org/wiki/List_of_next_general_elections'
 ALIAS = {'Cape Verde': 'CPV', 'Democratic Republic of the Congo': 'COD', 'Republic of the Congo': 'COG', 'Ivory Coast': 'CIV', 'Sahrawi Arab Democratic Republic': 'ESH',
@@ -308,7 +330,7 @@ def calendar():
     save('calendar.json', {'updated': now().date().isoformat(), 'src': CAL, 'c': out})
 
 if __name__ == '__main__':
-    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
+    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar, 'markets': markets}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
     for j in want:
         try: print('==', j); jobs[j]()
         except Exception as e: failed += 1; print('FAILED', j, repr(e)[:200])
