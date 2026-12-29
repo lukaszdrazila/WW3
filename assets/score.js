@@ -1,5 +1,8 @@
-import { PACTS, INDICATORS, ADJ, SOV, DISPUTED, NOT_UN, BANDS, bandOf } from './content/alignment.js';
-export { PACTS, BANDS, bandOf, SOV, DISPUTED };
+import { PACTS, INDICATORS, ADJ, SOV, DISPUTED, NOT_UN, BANDS, bandOf, INDEX } from './content/alignment.js';
+import { DEFACTO } from './content/disputed.js';
+export { PACTS, BANDS, bandOf, SOV, DISPUTED, INDEX, DEFACTO };
+export const MOVED = {}; // index values changed by the reader, for example { CHN: { taiwan: 80 } }
+export const indexValue = (id, ix, date) => MOVED[id]?.[ix.id] ?? Math.max(0, Math.min(100, ix.items.reduce((s, i) => s + (!i[0] || i[0] <= date ? i[1] : 0), 0)));
 const clamp = v => Math.max(-100, Math.min(100, v));
 
 export const inPact = (p, id, date) => p.members.includes(id)
@@ -18,7 +21,8 @@ export function factors(id, date) {
     const hit = i.rest ? !NOT_UN.includes(id) && !INDICATORS.slice(0, 3).some(x => x.list.includes(id)) : i.list.includes(id);
     if (hit) out.push({ v: i.w, t: i.text, type: 'indicator', from: i.from || null });
   }
-  for (const [from, v, t, src] of ADJ[id] || []) if (!from || from <= date) out.push({ v, t, type: 'context', from, src });
+  for (const ix of INDEX[id] || []) { const x = indexValue(id, ix, date), v = Math.round(x * ix.w); if (v) out.push({ v, t: ix.name, sub: `index ${x} of 100`, type: 'index', index: ix.id }); }
+  for (const [from, v, t, src] of [...(ADJ[id] || []), ...(DEFACTO[id]?.f || [])]) if (!from || from <= date) out.push({ v, t, type: 'context', from, src });
   return out;
 }
 export const score = (id, date) => clamp(factors(id, date).reduce((s, f) => s + f.v, 0));

@@ -144,3 +144,21 @@ for f in load('eez.json')['features']:
     g = shape(f['geometry']).simplify(0.03)
     if not g.is_empty: ln.append({'type': 'Feature', 'properties': {'t': k, 'n': p['line_name']}, 'geometry': rnd(g, 2)})
 dump('boundaries.json', {'type': 'FeatureCollection', 'features': ln})
+
+# ---- rivers, lakes and the names of seas and landforms
+rv = []
+for f in load('ne_50m_rivers_lake_centerlines.json')['features']:
+    p = f['properties']
+    if f['geometry'] and not shape(f['geometry']).is_empty: rv.append({'type': 'Feature', 'properties': {'n': p.get('name_en') or p.get('name') or '', 'r': p['scalerank']}, 'geometry': rnd(shape(f['geometry']).simplify(0.02), 2)})
+dump('rivers.json', {'type': 'FeatureCollection', 'features': rv})
+dump('lakes.json', {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'n': f['properties'].get('name_en') or f['properties'].get('name') or '', 'r': f['properties']['scalerank']}, 'geometry': rnd(shape(f['geometry']).buffer(0).simplify(0.02), 2)} for f in load('ne_50m_lakes.json')['features'] if f['geometry']]})
+gn = []
+def lab(f, kind):
+    p = f['properties']; q = shape(f['geometry']).buffer(0); n = p.get('name_en') or p.get('NAME_EN') or p.get('name') or p.get('NAME') or ''
+    if n and not q.is_empty: c = q.representative_point(); n = n.title() if n.isupper() else n; gn.append([round(c.x, 2), round(c.y, 2), n[0].upper() + n[1:], kind, p.get('scalerank', p.get('SCALERANK', 5))])
+for f in load('ne_50m_geography_marine_polys.json')['features']: lab(f, 'sea')
+LK = {'Range/mtn': 'mount', 'Desert': 'desert', 'Plateau': 'plateau', 'Plain': 'plain', 'Basin': 'plain', 'Peninsula': 'pen', 'Island group': 'isl', 'Pen/cape': 'pen', 'Lowland': 'plain', 'Tundra': 'plain', 'Wetlands': 'plain'}
+for f in load('ne_50m_geography_regions_polys.json')['features']:
+    k = LK.get(f['properties'].get('FEATURECLA') or f['properties'].get('featurecla'))
+    if k: lab(f, k)
+dump('geonames.json', gn)

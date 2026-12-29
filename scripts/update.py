@@ -4,6 +4,7 @@
   front   data/front.json          DeepStateMap: occupied area, attack directions, units
   events  data/events/YYYY-MM.json structured events from Wikipedia's Current events portal
   feed    data/feed.json           headlines with links from public RSS feeds
+  calendar data/calendar.json      last and next national election of every country (Wikipedia, once a day)
 
 Each source is independent: when one fails, its last good file stays in place.
 Curated files (countries, pacts, elections, scenarios...) are never touched here.
@@ -267,9 +268,48 @@ def feed():
     save('feed.json', {'updated': now().isoformat(timespec='minutes'), 'sources': ok,
                        'items': sorted(merged.values(), key=lambda x: x['t'], reverse=True)[:260]})
 
+# ---------------------------------------------------------------- election calendar
+CAL = 'https://en.wikipedia.org/wiki/List_of_next_general_elections'
+ALIAS = {'Cape Verde': 'CPV', 'Democratic Republic of the Congo': 'COD', 'Republic of the Congo': 'COG', 'Ivory Coast': 'CIV', 'Sahrawi Arab Democratic Republic': 'ESH',
+         'Sao Tome and Principe': 'STP', 'Somaliland': 'SLD', 'Abkhazia': 'ABK', 'South Ossetia': 'SOS', 'Czech Republic': 'CZE', 'Transnistria': 'PMR', 'Vatican City': 'VAT'}
+MON = {m: i + 1 for i, m in enumerate('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split())}
+def cal_date(cell):
+    """[sortable date, link]. A date without a day keeps the form YYYY-MM."""
+    if cell is None: return None
+    t = cell.get_text(' ', strip=True); m = re.search(r'(?:(\d{1,2}) )?([A-Z][a-z]{2})[a-z]* (\d{4})', t); a = cell.find('a', href=re.compile(r'wiki/.*lection'))
+    if m and m[2] in MON: d = f'{m[3]}-{MON[m[2]]:02d}' + (f'-{int(m[1]):02d}' if m[1] else '')
+    elif re.search(r'\b(20\d\d)\b', t): d = re.search(r'\b(20\d\d)\b', t)[1]
+    else: return None
+    page = a['href'].split('/wiki/')[-1] if a and 'redlink' not in a['href'] else ''
+    return [d, page] if page else [d]
+def calendar():
+    from bs4 import BeautifulSoup
+    path = os.path.join(DATA, 'calendar.json')
+    if os.path.exists(path) and json.load(open(path, encoding='utf-8'))['updated'] == now().date().isoformat() and '--force' not in sys.argv: return print('already updated today')
+    names = {v['n']: k for k, v in json.load(open(os.path.join(DATA, 'countries.json'), encoding='utf-8')).items()} | ALIAS
+    soup = BeautifulSoup(get(CAL), 'html.parser'); out = {}
+    for x in soup.select('sup.reference,style'): x.decompose()
+    for t in soup.select('table.wikitable'):
+        if 'Legislative election' not in t.get_text(' ')[:200]: continue
+        for r in t.select('tr')[2:]:
+            cells = []
+            for c in r.find_all(['th', 'td']): cells += [c] + [None] * (int(c.get('colspan') or 1) - 1)
+            iso = names.get(cells[0].get_text(' ', strip=True)) if len(cells) >= 9 else None
+            if not iso: print('  skipped', cells[0].get_text(' ', strip=True)[:40]); continue
+            txt = lambda c: re.sub(r'\s+,', ',', c.get_text(' ', strip=True)) if c else ''
+            e = {}
+            for k, i in (('l', 1), ('p', 4)):
+                term = txt(cells[i]); last, nxt = cal_date(cells[i + 1]), cal_date(cells[i + 2])
+                if last or nxt: e[k] = {'term': term if re.match(r'\d', term) else '', 'last': last, 'next': nxt}
+            if txt(cells[7]): e['note'] = txt(cells[7])[:120]
+            if txt(cells[8]): e['gov'] = txt(cells[8])[:120]
+            out[iso] = e
+    if len(out) < 150: raise ValueError(f'only {len(out)} countries parsed')
+    save('calendar.json', {'updated': now().date().isoformat(), 'src': CAL, 'c': out})
+
 if __name__ == '__main__':
-    jobs = {'front': front, 'events': events, 'feed': feed}; failed = 0
-    for j in (sys.argv[1:] or jobs):
+    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
+    for j in want:
         try: print('==', j); jobs[j]()
         except Exception as e: failed += 1; print('FAILED', j, repr(e)[:200])
-    sys.exit(1 if failed == len(sys.argv[1:] or jobs) else 0)
+    sys.exit(1 if failed == len(want) else 0)

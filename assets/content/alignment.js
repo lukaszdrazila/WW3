@@ -5,7 +5,7 @@
 const L = s => s.trim().split(/\s+/);
 
 export const BANDS = [
-  { id: 'red', name: 'Core Red', min: -Infinity, fill: '#a92e39', text: 'Pillar or treaty ally of the opposing pole' },
+  { id: 'red', name: 'Core Red', min: -Infinity, fill: '#a92e39', text: 'Russia since its attack on Ukraine, and states tied to it by a treaty or a war against the West' },
   { id: 'lightred', name: 'Light Red', min: -54, fill: '#d4746f', text: 'Close partner of Russia, China or Iran' },
   { id: 'leanred', name: 'Lean Red', min: -24, fill: '#efc0b6', text: 'Balances, but more pulls it towards red' },
   { id: 'neutral', name: 'Neutral', min: -9, fill: '#f0f1ec', text: 'Neutral, non-aligned or evenly pulled' },
@@ -33,8 +33,8 @@ export const PACTS = [
   { id: 'rio', name: 'Rio Treaty', kind: 'Collective defence', side: 'blue', since: '1947', w: 6, weights: { USA: 0 }, members: L('USA ARG BHS BRA CHL COL CRI DOM SLV GTM HTI HND PAN PRY PER TTO URY'), text: 'Inter-American assistance treaty. Legally in force, politically weak.' },
   { id: 'auspac', name: 'Australian Pacific treaties', kind: 'Bilateral defence', side: 'blue', since: '2025', w: 14, weights: { AUS: 0 }, members: L('AUS PNG FJI'), joined: { PNG: '2025-10-06', FJI: '2026-07-06' }, text: 'Pukpuk Treaty with Papua New Guinea (2025) and Ocean of Peace Alliance with Fiji (2026).' },
   { id: 'eucand', name: 'EU candidates', kind: 'Political integration', side: 'blue', since: '2004', w: 10, members: L('ALB BIH GEO MDA MNE MKD SRB TUR UKR'), joined: { UKR: '2022-06-23', MDA: '2022-06-23', BIH: '2022-12-15', GEO: '2023-12-14' }, left: { GEO: '2024-11-28' }, text: 'Candidate status brings gradual alignment with EU foreign and sanctions policy. Georgia suspended its own process in November 2024.' },
-  { id: 'csto', name: 'CSTO', kind: 'Collective defence', side: 'red', since: '1992', w: -30, members: L('RUS BLR KAZ KGZ TJK ARM'), left: { ARM: '2024-02-23' }, text: 'Russian-led treaty with an Article 4 commitment. Armenia has frozen its participation.' },
-  { id: 'union', name: 'Union State', kind: 'Integrated defence', side: 'red', since: '1999', w: -45, weights: { RUS: -10 }, members: L('RUS BLR'), text: 'Russia and Belarus share a regional force grouping. Russian nuclear weapons are stationed in Belarus.' },
+  { id: 'csto', name: 'CSTO', kind: 'Collective defence', side: 'red', since: '1992', w: -30, weights: { RUS: -8 }, members: L('RUS BLR KAZ KGZ TJK ARM'), left: { ARM: '2024-02-23' }, text: 'Russian-led treaty with an Article 4 commitment. Armenia has frozen its participation.' },
+  { id: 'union', name: 'Union State', kind: 'Integrated defence', side: 'red', since: '1999', w: -45, weights: { RUS: -5 }, members: L('RUS BLR'), text: 'Russia and Belarus share a regional force grouping. Russian nuclear weapons are stationed in Belarus.' },
   { id: 'ru-nk', name: 'Russia–North Korea treaty', kind: 'Mutual defence', side: 'red', since: '2024', w: -45, from: '2024-06-19', weights: { RUS: -10 }, members: L('RUS PRK'), text: 'Article 4 promises military assistance if either is invaded. North Korean troops have fought on Russia’s side.' },
   { id: 'cn-nk', name: 'China–North Korea treaty', kind: 'Mutual defence', side: 'red', since: '1961', w: -35, weights: { CHN: -10 }, members: L('CHN PRK'), text: 'China’s only mutual defence treaty.' },
   { id: 'ru-ir', name: 'Russia–Iran partnership', kind: 'Strategic partnership', side: 'red', since: '2025', w: -25, from: '2025-01-17', weights: { RUS: -8 }, members: L('RUS IRN'), text: 'Covers military and technical cooperation but has no mutual defence clause.' },
@@ -57,9 +57,9 @@ export const INDICATORS = [
   { from: '2025-01-01', w: 10, text: 'Applies EU sanctions packages as a candidate country', list: L('MDA') },
   { w: 10, text: 'Hosts a significant US military presence', list: L('QAT BHR KWT ARE JOR SAU OMN DJI SGP KEN GRL') },
   { w: -10, text: 'Hosts Russian or Chinese military forces', list: L('BLR TJK KGZ ARM MLI BFA NER CAF GNQ KHM') },
-  { w: 8, text: 'Recognises Taiwan diplomatically', list: L('GTM PRY BLZ SWZ MHL PLW TUV KNA LCA VCT VAT') }
+  { w: 8, text: 'Recognises Taiwan diplomatically', list: L('GTM HTI PRY BLZ SWZ MHL PLW TUV KNA LCA VCT VAT') }
 ];
-export const NOT_UN = L('TWN KOS VAT PSE');
+export const NOT_UN = L('TWN KOS VAT PSE CYN ESH ABK SOS PMR SLD HOU RSF LNA');
 
 // [date or null, change, reason, source]. null = long-standing baseline.
 const R = (l, u) => [l, u];
@@ -95,12 +95,12 @@ export const ADJ = {
   LAO: [[null, -22, 'Heavily indebted to China']], KHM: [[null, -22, 'China rebuilt and uses the Ream naval base']],
   MMR: [['2021-02-01', -40, 'The junta depends on Russian and Chinese arms and diplomatic cover']],
   BGD: [], NPL: [[null, -4, 'Balances between India and China']], LKA: [[null, -2, 'Port debt to China, security ties with India']],
-  CHN: [[null, -62, 'Centre of the opposing pole. “No limits” partnership with Russia, main buyer of Russian and Iranian oil']],
-  RUS: [[null, -40, 'Centre of the opposing pole'], ['2022-02-24', -25, 'Full-scale invasion of Ukraine']],
+  CHN: [[null, -4, 'Rival of the US-led order, main buyer of Iranian oil'], [null, 14, 'Depends on Western markets, technology and open sea lanes'], ['2026-05-14', 6, 'Truce with the United States after Donald Trump’s visit to Beijing', R('Al Jazeera, 29 Dec 2026', 'https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties')]],
+  RUS: [[null, -16, 'Military pressure on its neighbours and occupation of Crimea since 2014'], ['2022-02-24', -40, 'Full-scale invasion of Ukraine, the event that created the red core']],
   PRK: [['2024-10-23', -10, 'Sent troops and ammunition to Russia’s war']],
-  IRN: [[null, -45, 'Hostile to the US and Israel, supplier of drones to Russia'], ['2026-02-28', -8, 'At war with the United States and Israel']],
+  IRN: [[null, -14, 'Hostile to the US and Israel, supplier of drones to Russia'], ['2026-02-28', -8, 'At war with the United States and Israel']],
   BLR: [['2022-02-24', -5, 'Staging ground for the invasion of Ukraine']],
-  CUB: [[null, -48, 'Long security ties with Russia and China'], ['2026-12-28', -10, 'US air strikes on Havana. Cuba broke off diplomatic relations', R('Reuters', 'https://www.reuters.com/world/americas/us-prepared-cuba-retaliation-that-never-came-2026-12-28/')]],
+  CUB: [[null, -38, 'Long security ties with Russia and China, but no defence treaty'], ['2026-12-28', -10, 'US air strikes on Havana. Cuba broke off diplomatic relations', R('Reuters', 'https://www.reuters.com/world/americas/us-prepared-cuba-retaliation-that-never-came-2026-12-28/')]],
   VEN: [[null, -52, 'Russian arms, Chinese loans, Cuban security personnel'], ['2026-01-03', 46, 'US forces removed Nicolás Maduro. The acting government works with Washington']],
   NIC: [[null, -34, 'Ortega and Murillo host Russian training and surveillance facilities']],
   BOL: [[null, -20, 'Two decades of MAS governments close to Russia, Iran and Cuba'], ['2025-11-08', 22, 'President Rodrigo Paz restored ties with Washington']],
@@ -115,7 +115,7 @@ export const ADJ = {
   EGY: [[null, -2, 'US military aid alongside Russian and Chinese arms']], MAR: [[null, 10, 'US recognition of Western Sahara and ties with Israel']], DZA: [[null, -14, 'Russia is its main arms supplier']],
   SYR: [[null, -50, 'The Assad regime depended on Russia and Iran'], ['2024-12-08', 58, 'Assad fell. The new government works with Turkey, the Gulf and Washington']],
   IRQ: [[null, 6, 'US advisers and Iran-backed militias in one state']], LBN: [[null, 0, 'The army is Western-funded, Hezbollah is backed by Iran']], YEM: [[null, 4, 'The recognised government is backed by Saudi Arabia, the north is held by the Iran-backed Houthis']],
-  AFG: [['2021-08-15', -20, 'The Taliban government is recognised by Russia'], ['2026-02-27', -2, 'At war with Pakistan']], PSE: [],
+  AFG: [['2021-08-15', -20, 'The Taliban government is recognised by Russia'], ['2026-02-27', -2, 'At war with Pakistan']], PSE: [[null, 6, 'The Palestinian Authority depends on European and Arab aid'], [null, -8, 'Diplomatic support from Russia and China, Hamas backed by Iran']],
   KAZ: [[null, 32, 'Multi-vector policy, refuses to recognise Russian annexations']], KGZ: [[null, 12, 'Trade with the West, used to bypass sanctions']], TJK: [[null, 8, 'Cooperates with China and the West as well as Russia']], UZB: [[null, 8, 'Outside CSTO, opening to the West']], TKM: [[null, 0, 'Permanent neutrality']],
   ARM: [[null, 0, 'Russian base in Gyumri'], ['2024-02-23', 12, 'Froze participation in the CSTO'], ['2025-08-08', 10, 'Peace declaration with Azerbaijan in Washington and an EU accession law']],
   AZE: [[null, 0, 'Alliance with Turkey, energy exports to Europe'], ['2025-08-08', 6, 'Washington peace declaration and worsening ties with Moscow']], MNG: [[null, 6, '“Third neighbour” policy between Russia and China']],
@@ -124,6 +124,31 @@ export const ADJ = {
   COD: [['2025-12-04', 8, 'Minerals and security arrangement with Washington']], RWA: [[null, -4, 'Sanctioned over its support for M23']], SOM: [[null, 10, 'US and Turkish military support']], NGA: [[null, 4, 'Works with US forces against jihadists']], AGO: [[null, 6, 'Moved from Russian to US partnership through the Lobito corridor']], GHA: [[null, 4, 'Western security partner in the Gulf of Guinea']], LBY: [[null, -6, 'Turkish forces in the west, Russian forces in the east']], TCD: [[null, -4, 'Ended French basing in 2025']], SEN: [[null, 4, 'Ended French basing, keeps Western economic ties']]
 };
 
+// Two open questions decide where China stands. Each is a 0 to 100 index made of dated points, and the
+// index times its weight enters the score. The profile lets the reader move both values.
+export const INDEX = { CHN: [
+  { id: 'russia', name: 'Closeness to Russia', w: -0.3, low: 'Arm’s length', high: 'War ally', items: [
+    [null, 34, 'Largest trading partner of Russia, buys almost half of its oil exports', R('Gazeta Express, May 2026', 'https://www.gazetaexpress.com/en/Energy-and-Iran-in-focus-of-Xi-Putin-meeting-talks/')],
+    [null, 10, 'Joint naval and bomber patrols around Japan and Alaska'],
+    ['2022-02-04', 14, '“No limits” partnership declared three weeks before the invasion'],
+    ['2022-09-01', 16, 'Main source of dual-use goods for Russian arms production: electronics, optics, drone parts'],
+    ['2026-12-01', 8, 'Trade up by a third to 271.8 billion USD in the first 11 months of 2026', R('bne IntelliNews, 26 Dec 2026', 'https://www.intellinews.com/gulf-war-lifts-russia-china-trade-33-4-to-271-8bn-in-11m26-as-moscows-reliance-on-beijing-deepens/')],
+    [null, -5, 'Does not recognise the annexation of Crimea and other Ukrainian regions'],
+    ['2022-02-24', -6, 'Denies supplying lethal weapons and has sent no troops'],
+    ['2026-05-20', -3, 'Still no final deal on the Power of Siberia 2 pipeline', R('PBS, May 2026', 'https://www.pbs.org/newshour/world/putin-and-xi-hail-their-friendship-and-growing-energy-trade-at-their-meeting-in-beijing')] ] },
+  { id: 'taiwan', name: 'Risk of an attack on Taiwan', w: -0.3, low: 'Status quo', high: 'Attack', items: [
+    [null, 16, 'Does not renounce the use of force'],
+    ['2022-08-04', 8, 'Regular large exercises around the island since 2022'],
+    ['2023-02-02', 8, 'The army is to be capable of taking the island by 2027, according to US intelligence'],
+    ['2025-12-29', 6, 'The Justice Mission exercise rehearsed a blockade of the main ports', R('Defense News, Jan 2026', 'https://www.defensenews.com/global/asia-pacific/2026/01/08/chinese-drill-near-taiwan-seen-as-test-run-for-blockade-message-to-us/')],
+    ['2026-06-15', 5, 'Coast guard “law enforcement” patrols east of Taiwan', R('Focus Taiwan, Dec 2026', 'https://focustaiwan.tw/politics/202612010012')],
+    ['2026-12-27', 6, 'Donald Trump described Taiwan as part of China, which weakens deterrence', R('Reuters', 'https://www.reuters.com/world/china/trump-calls-taiwan-part-china-social-media-post-2026-12-28/')],
+    [null, -8, 'A landing would be extremely risky and would stop Chinese trade and chip supplies'],
+    ['2026-03-18', -6, 'US intelligence: no plan to invade in 2027 and no fixed timeline', R('News1 on the ODNI assessment', 'https://www.news1.kr/en/world/1000019960')],
+    ['2026-12-01', -2, 'Taipei sees no preparations for a large exercise', R('Focus Taiwan, 1 Dec 2026', 'https://focustaiwan.tw/politics/202612010012')] ],
+    est: [['Offensive by the end of 2026, prediction market in September', '4 %', 'https://polymarketintel.com/polymarket-traders-bet-against-china-invasion-of-taiwan-by-2026-amid-geopolitical-flux/'], ['Blockade by mid-2027, Swift Centre forecasters', '9 %', 'https://antistatic.exchange/m/cn-tw-action?g=2026'], ['Invasion by the end of 2027, prediction market in July', '10 %', 'https://hugo0.com/oracle/pythia-20260719-will-china-invade-taiwan-by-december-31-2027'], ['Invasion by 2030, Metaculus community', '20 %', 'https://antistatic.exchange/m/cn-tw-action?g=2026']] }
+] };
+
 // Territories take the alignment of the state they belong to.
 export const SOV = { GRL: 'DNK', FRO: 'DNK', HKG: 'CHN', MAC: 'CHN', PRI: 'USA', GUM: 'USA', ASM: 'USA', MNP: 'USA', VIR: 'USA', NCL: 'FRA', PYF: 'FRA', ATF: 'FRA', SPM: 'FRA', WLF: 'FRA', BLM: 'FRA', MAF: 'FRA', GIB: 'GBR', FLK: 'GBR', BMU: 'GBR', CYM: 'GBR', TCA: 'GBR', VGB: 'GBR', AIA: 'GBR', MSR: 'GBR', SHN: 'GBR', IOT: 'GBR', SGS: 'GBR', PCN: 'GBR', IMN: 'GBR', JEY: 'GBR', GGY: 'GBR', ABW: 'NLD', CUW: 'NLD', SXM: 'NLD', ALA: 'FIN', NFK: 'AUS', HMD: 'AUS', COK: 'NZL', NIU: 'NZL' };
-export const DISPUTED = { ESH: 'Western Sahara: controlled mostly by Morocco, claimed by the Polisario Front', CYN: 'Northern Cyprus: recognised only by Turkey', ATA: 'Antarctica: demilitarised by the Antarctic Treaty' };
+export const DISPUTED = { ATA: 'Antarctica: demilitarised by the Antarctic Treaty' };
