@@ -140,11 +140,11 @@ async function refresh() {
   axes(); vis(); paint(); if (S.tab === 'live') list(); if (S.sel?.t === 'country') country(S.sel.id, false);
 }
 function axes() {
-  if (S.tab === 'scenarios' && S.scen) { M.conflicts([]); return M.axes(S.scen.phases[S.phase].arrows); }
   if (S.story) { const s = S.story.steps[S.story.i], on = !S.story.big; M.conflicts([]); return M.axes(on ? s.ar : []); }
+  if (S.tab === 'scenarios' && S.scen) { M.conflicts([]); return M.axes(S.scen.phases[S.phase].arrows); }
   if (fut()) {
     const R = sim(), i = S.win, run = running(i), at = id => sc(id).view.slice(0, 2), hot = Object.fromEntries(run.map(r => [r.id, r.how]));
-    M.conflicts(IDS.map(id => { const h = hot[id], v = R.now.flare(id, i + 1); return { id, name: `${sc(id).name}, ${h === 'pick' ? 'under way' : h === 'auto' ? `likely, ${pct(v)}` : pct(v)}`, c: at(id), level: h === 'pick' ? 5 : 1 + v * 4, col: h === 'pick' ? '#d01525' : h === 'auto' ? '#e0602a' : '#c77400' }; }));
+    M.conflicts(IDS.map(id => { const h = hot[id], v = R.now.flare(id, i + 1); return { id, name: `${sc(id).name}, ${h === 'pick' ? 'under way' : h === 'auto' ? `likely, ${pct(v)}` : R.start[id] !== undefined ? `from ${shortMon(R.start[id])}` : pct(v)}`, c: at(id), level: h === 'pick' ? 5 : 1 + v * 4, col: h === 'pick' ? '#d01525' : h === 'auto' ? '#e0602a' : '#c77400' }; }));
     return M.axes([...run.flatMap(r => r.s.phases[r.p].arrows.map(a => ({ ...a, t: '' }))), ...IDS.filter(id => hot[id] !== 'pick').flatMap(id => why(id, i, R).filter(x => x.v >= 4).map(x => ({ side: 'link', kind: 'air', c: [at(x.from), at(id)], t: '' })))]);
   }
   if (S.tab === 'scenarios') M.conflicts([]);
