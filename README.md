@@ -36,7 +36,9 @@ Edit `ADJ` in `assets/content/alignment.js`. Each entry is `[date, points, reaso
 
 ## Outlook and combinations of crises
 
-The Scenarios section starts from today's wars. `assets/content/outlook.js` holds the chance of a flare-up in 2027 for each crisis, for Taiwan and the Baltic taken straight from a prediction market. `assets/sim.js` calibrates monthly odds to these chances and makes 2,000 random runs with seasons, elections (`WINDOWS`) and the influence of crises on each other (`LINKS`). Crises chosen by the reader start in the month that suits the combination, which can be changed. Story mode (`assets/content/story.js`) tells each scenario or combination chapter by chapter over the map.
+The Scenarios section starts from today's wars. `assets/content/outlook.js` holds the chance of a flare-up in 2027 for each crisis, for Taiwan and the Baltic taken straight from a prediction market. `assets/sim.js` calibrates monthly odds to these chances and makes 2,000 random runs with seasons, elections (`WINDOWS`) and the influence of crises on each other (`LINKS`). Crises chosen by the reader start in the month that suits the combination, which can be changed. Story mode (`assets/content/story.js`) tells each scenario or combination chapter by chapter. The map flies to a place first and the explanation follows. The concrete steps, with who acts, where and why the place matters, are in `assets/content/moments.js`. They are schematic and use public knowledge only.
+
+`data/world.json` holds the light country shapes. `data/world-detail.json` (4.7 MB, about 1.5 MB compressed) replaces them once the reader zooms in.
 
 ## Estimates
 

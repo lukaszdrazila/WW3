@@ -23,6 +23,12 @@ export function arrow(a, kind, where = .45) {
   const ring = [...L, mid[N], ...R.reverse()]; ring.push(ring[0]);
   return { poly: [ring.map(inv)], mid: mid.slice(0, hi + 1).map(inv), label: inv(mid[Math.round(N * where)]) };
 }
+// the first part of an arrow (k from 0 to 1) and a point on its way, for animation
+const curve = c => { const p = c.map(merc), s = p[0], e = p[p.length - 1]; return [s, p.length > 2 ? p[1] : [(s[0] + e[0]) / 2 - (e[1] - s[1]) * .16, (s[1] + e[1]) / 2 + (e[0] - s[0]) * .16], e]; };
+const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+const along = (c, k) => { const [s, m, e] = curve(c); return inv(mix(mix(s, m, k), mix(m, e, k), k)); };
+const part = (c, k) => { const [s, m, e] = curve(c); return [inv(s), inv(mix(s, m, k)), inv(mix(mix(s, m, k), mix(m, e, k), k))]; };
+const oval = ([x, y, w, h]) => [Array.from({ length: 73 }, (_, i) => { const a = i / 36 * Math.PI; return [x + w / 111.3 / Math.cos(y * Math.PI / 180) * Math.cos(a), y + h / 111.3 * Math.sin(a)]; })];
 export function arrowFeatures(list) {
   const f = [];
   for (const a of list) { const g = arrow(a.c, a.kind, a.side === 'link' ? .62 : .45), p = { side: a.side === 'link' ? 'link' : side(a.side), kind: a.kind, t: a.t || '', d: a.d || '', conf: a.conf || '', id: a.id ?? '' };
@@ -90,7 +96,7 @@ export async function createMap(el, { data, on, view }) {
       conflicts: src(empty), routes: src(routes), names: src(cn), cities: src(FC(cities)),
       bases: src(FC(BASES.map((b, i) => pt(b.c, { i, icon: `base-${b.type}-${side(b.side)}`, n: b.name })))), fleets: src(FC(FLEETS.map((b, i) => pt(b.c, { i, icon: 'fleet-' + side(b.side), n: b.name })))),
       ports: src(FC(PORTS.map((b, i) => pt(b.c, { i, s: b.s, n: b.name })))), strategic: src(FC(STRATEGIC.map((b, i) => pt(b.c, { i, s: b.s, n: b.name })))),
-      chokes: src(FC(CHOKES.map((b, i) => pt(b.c, { i, icon: 'choke-' + b.status, n: b.name })))), resources: src(FC(RESOURCES.map((b, i) => pt(b.c, { i, icon: 'res-' + b.t, s: b.s, n: b.name })))), elect: src(empty),
+      chokes: src(FC(CHOKES.map((b, i) => pt(b.c, { i, icon: 'choke-' + b.status, n: b.name })))), resources: src(FC(RESOURCES.map((b, i) => pt(b.c, { i, icon: 'res-' + b.t, s: b.s, n: b.name })))), elect: src(empty), zone: src(empty), fx: src(empty),
       base: { type: 'raster', tiles: [HERE + 'tiles/base/{z}/{x}/{y}.webp'], tileSize: 1024, maxzoom: 3 }, relief: { type: 'raster', tiles: [HERE + 'tiles/relief/{z}/{x}/{y}.webp'], tileSize: 1024, maxzoom: 2 },
       dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 12, attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>' },
       rivers: src('data/rivers.json'), lakes: src('data/lakes.json'), defacto: src(data.defacto), geo: src(FC(data.geonames.filter(g => !Object.values(data.countries).some(c => c.n === g[2])).map(([x, y, n, k, r]) => pt([x, y], { n, k, r })))),
@@ -136,6 +142,9 @@ export async function createMap(el, { data, on, view }) {
       { id: 'dfc-line', type: 'line', source: 'defacto', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#101b25', 'line-width': 2.8 } },
       { id: 'member', type: 'line', source: 'world', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#f2b632', 'line-width': 1.9 } },
       rt('sea', 1.6), rt('cable', 1.4), rt('energy', 2), rt('rail', 1.8), rt('gas', 1.8), rt('oil', 1.8),
+      { id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': SCOL, 'fill-opacity': .16 } },
+      { id: 'zone-line', type: 'line', source: 'zone', layout: { 'line-cap': 'butt' }, paint: { 'line-color': '#fff', 'line-width': 5, 'line-opacity': .85 } },
+      { id: 'zone-dash', type: 'line', source: 'zone', paint: { 'line-color': SCOL, 'line-width': 3, 'line-dasharray': [3, 2] } },
       { id: 'ax-line', type: 'line', source: 'axes', filter: ['==', ['get', 'g'], 'line'], paint: { 'line-color': SCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.3, 7, 3.4], 'line-dasharray': [2.2, 1.4] } },
       { id: 'ax-poly', type: 'fill', source: 'axes', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': ['match', ['get', 'kind'], 'naval', .78, .92] } },
       { id: 'plan-line', type: 'line', source: 'plan', filter: ['==', ['get', 'g'], 'line'], paint: { 'line-color': SCOL, 'line-width': 2.4, 'line-dasharray': [2.2, 1.4] } },
@@ -165,6 +174,7 @@ export async function createMap(el, { data, on, view }) {
       { id: 'ax-label', type: 'symbol', source: 'axes', minzoom: 3.9, filter: ['all', ['==', ['get', 'g'], 'label'], ['!=', ['get', 'side'], 'link']], layout: T(['case', ['==', ['get', 'd'], ''], ['get', 't'], ['concat', ['get', 't'], ' · ', ['get', 'd']]], 11.5, { 'text-max-width': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top' }), paint: { 'text-color': SCOL, 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.7 } },
       { id: 'conf-label', type: 'symbol', source: 'conflicts', minzoom: 1.5, maxzoom: 5.4, layout: T(['get', 'name'], ['interpolate', ['linear'], ['zoom'], 1.5, 10.5, 5, 14], { 'text-anchor': 'bottom', 'text-offset': [0, -.8], 'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 'level']] }), paint: { 'text-color': '#a30d1a', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.8 } },
       { id: 'link-label', type: 'symbol', source: 'axes', filter: ['all', ['==', ['get', 'g'], 'label'], ['==', ['get', 'side'], 'link']], layout: { ...T(['get', 't'], 13), 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff', 'text-halo-color': '#8a3f00', 'text-halo-width': 2.4 } },
+      { id: 'fx', type: 'circle', source: 'fx', paint: { 'circle-radius': ['match', ['get', 'kind'], 'air', 4, 5.5], 'circle-color': '#fff', 'circle-stroke-color': SCOL, 'circle-stroke-width': 2.5, 'circle-opacity': ['get', 'o'], 'circle-stroke-opacity': ['get', 'o'] } },
       { id: 'elect', type: 'symbol', source: 'elect', layout: { 'icon-image': 'ev-politics-none', 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .75, 5, 1.1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 2.4, ['get', 'd']], 11, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: HALO },
       { id: 'plan-pts', type: 'symbol', source: 'planpts', layout: { 'icon-image': ['get', 'icon'], 'icon-anchor': 'bottom-left', 'icon-offset': [-6, 2], 'icon-allow-overlap': true, ...T(['get', 't'], 12, { 'text-anchor': 'left', 'text-offset': [1.3, -.6], 'text-allow-overlap': true }) }, paint: { ...HALO, 'text-halo-width': 2 } }
     ]
@@ -203,7 +213,8 @@ export async function createMap(el, { data, on, view }) {
   map.getCanvas().addEventListener('mouseleave', () => { on.hover(null); map.setFilter('hover', ['==', ['get', 'id'], '']); last = ''; });
 
   const set = (s, d) => map.getSource(s).setData(d);
-  return {
+  let api; map.on('zoomend', () => map.getZoom() > 5.2 && api?.detail());
+  return api = {
     map, ml,
     colors(by) { const ex = ['match', ['get', 'id']]; for (const id in by) ex.push(id, by[id]); ex.push('#c9ccc8'); map.setPaintProperty('land', 'fill-color', ex); map.setPaintProperty('dfc', 'fill-color', ex); },
     stripes(by) { // one repeating pattern per combination of colours
@@ -236,6 +247,39 @@ export async function createMap(el, { data, on, view }) {
     select(id) { map.setFilter('selected', ['==', ['get', 'id'], id || '']); map.setFilter('dfc-line', ['==', ['get', 'id'], id || '']); },
     members(ids) { map.setFilter('member', ['in', ['get', 'id'], ['literal', ids || []]]); },
     fly(c, z, o = {}) { map.resize(); map.flyTo({ center: c, zoom: z, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100, essential: true, ...o }); },
+    // detailed coastlines and borders replace the light ones once somebody zooms in
+    detail() { if (!this._det) this._det = fetch('data/world-detail.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => set('world', d)).catch(() => { this._det = null; }); return this._det; },
+    // the camera that shows a place together with everything the step talks about, inside the part of the map the card leaves free
+    view(v, pts, pad) {
+      const b = new ml.LngLatBounds(); b.extend(v.slice(0, 2)); pts.forEach(q => b.extend(q)); const k = map.cameraForBounds(b, { padding: pad, maxZoom: v[2] });
+      return k && Number.isFinite(k.zoom) ? { center: k.center, zoom: Math.max(.7, k.zoom) } : { center: v.slice(0, 2), zoom: v[2] };
+    },
+    // one step of a story: numbered places, arrows that draw themselves, units moving along them and an optional zone
+    stage(st) {
+      cancelAnimationFrame(this._raf); (this._pins || []).forEach(m => m.remove()); this._pins = [];
+      if (!st) { set('zone', empty); set('fx', empty); set('axes', empty); return; }
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches, taken = [], W = map.getContainer().clientWidth, free = st.free || 0;
+      const dotsAt = st.pins.map(([x, y, n]) => { const c = map.project([x, y]); return { n, b: [c.x - 15, c.y - 15, c.x + 15, c.y + 15] }; });
+      // each label goes to the right of its point, or to the left, above or below when another one is there
+      const put = ([x, y, n, note]) => { const c = map.project([x, y]), w = Math.min(190, Math.max(n.length * 7.6, (note || '').length * 6.3) + 20) + 37, h = note ? note.length > 29 ? 60 : 44 : 28, hit = b => [...taken, ...dotsAt.filter(t => t.n !== n).map(t => t.b)].reduce((s, t) => s + Math.max(0, Math.min(b[2], t[2]) - Math.max(b[0], t[0])) * Math.max(0, Math.min(b[3], t[3]) - Math.max(b[1], t[1])), 0) + (b[2] > W ? 9e3 : 0) + (b[0] < free ? 9e3 : 0);
+        const opt = [[0, 0], [1, 0], [0, -.75], [0, .75], [1, -.75], [1, .75]].map(([l, d]) => { const x0 = l ? c.x - w + 14 : c.x - 14, y0 = c.y - h / 2 + d * h; return { l, d: Math.round(d * h), b: [x0, y0, x0 + w, y0 + h] }; }), q = opt.reduce((m, o) => (o.s = hit(o.b)) < m.s - 40 ? o : m, { s: 1e9 }); taken.push(q.b); return q; };
+      set('zone', st.zone ? FC([{ type: 'Feature', properties: { side: st.side }, geometry: { type: 'Polygon', coordinates: oval(st.zone) } }]) : empty); set('fx', empty);
+      this._pins = st.pins.map(([x, y, n, note], i) => {
+        const el = document.createElement('div'), pos = put([x, y, n, note]), left = pos.l; el.className = `pin ${st.side} ${i ? '' : 'on'} ${left ? 'lf' : ''}`; el.style.setProperty('--d', `${still ? 0 : .15 + i * .22}s`);
+        const box = document.createElement('div'), c = document.createElement('i'), s = document.createElement('span'), b = document.createElement('b'); c.textContent = i + 1; b.textContent = n; s.append(b); if (note) { const q = document.createElement('small'); q.textContent = note; s.append(q); } if (pos.d) s.style.transform = `translateY(${pos.d}px)`; box.append(c, s); el.append(box);
+        return new ml.Marker({ element: el, anchor: left ? 'right' : 'left', offset: [left ? 14 : -14, 0] }).setLngLat([x, y]).addTo(map); });
+      const t0 = performance.now(), A = st.arrows; let done = false, last = 0, d = 0;
+      const frame = now => {
+        const k = still ? 1 : Math.min(1, (now - t0 - 250) / 1100), e = k <= 0 ? 0 : 1 - (1 - k) ** 3;
+        if (!done && e > .04) { set('axes', arrowFeatures(A.map(a => ({ ...a, c: e < 1 ? part(a.c, e) : a.c, t: e < 1 ? '' : a.t })))); done = e === 1; }
+        if (still) return;
+        if (done && now - last > 40 && A.length) { last = now; const f = []; for (const a of A) for (let i = 0; i < 3; i++) { const q = (now / (a.kind === 'air' ? 1700 : 4200) + i / 3) % 1; f.push(pt(along(a.c, q * .94), { side: a.side === 'link' ? 'link' : side(a.side), kind: a.kind, o: Math.min(1, q * 6, (1 - q) * 6) })); } set('fx', FC(f)); }
+        if (st.zone && Math.floor(now / 90) !== d) { d = Math.floor(now / 90); const s = d % 10 / 2; map.setPaintProperty('zone-dash', 'line-dasharray', s < 2 ? [0, s, 3, 2 - s] : [s - 2, 2, 5 - s, 0]); }
+        this._raf = requestAnimationFrame(frame);
+      };
+      if (!A.length) set('axes', empty); this._raf = requestAnimationFrame(frame);
+    },
+    hush(ids, on) { for (const l of map.getStyle().layers) if (ids.some(x => x.endsWith('*') ? l.id.startsWith(x.slice(0, -1)) : l.id === x)) map.setLayoutProperty(l.id, 'visibility', on ? 'none' : 'visible'); },
     popup(c, html, cls = '') { this._p?.remove(); this._p = new ml.Popup({ maxWidth: '330px', className: cls, offset: 12 }).setLngLat(c).setHTML(html).addTo(map); return this._p; },
     closePopup() { this._p?.remove(); }
   };

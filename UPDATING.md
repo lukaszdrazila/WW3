@@ -16,6 +16,7 @@ The front line, headlines, events and the election calendar refresh themselves (
 | `outlook.js` | `OUTLOOK` (two short paragraphs, `{id}` inserts a live market price) and `CHANCE`: `p` is the chance of a flare-up in 2027. Compare it with the prices in `data/markets.json` and change it only for a reason. Crises with `m` take the price automatically |
 | `scripts/markets.json` | list of the followed prediction markets. When one is closed (`closed: true` in `data/markets.json`) replace it with its successor, keep the `id` and correct the question `q` |
 | `story.js` | only when a story no longer fits the facts, for example when its opening describes something that has already changed |
+| `moments.js` | the concrete steps of the story mode, same rule as `story.js`: only when a step describes something that has already changed. At most 340 characters each |
 | `windows.js` | risk windows and `LINKS` (how one crisis raises the risk of another), only when a new assessment or event justifies it |
 | `scenarios.js` | only when reality overtakes a scenario, for example when its first phase no longer describes the present state |
 | `places.js` | `FLEETS` from the weekly USNI Fleet Tracker |

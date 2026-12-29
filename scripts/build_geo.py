@@ -30,6 +30,23 @@ for i, gs in w.items():
     g = poly(unary_union(gs).simplify(0.02, preserve_topology=True))
     if not g.is_empty: feats.append({'type': 'Feature', 'properties': {'id': i}, 'geometry': rnd(g)})
 dump('world.json', {'type': 'FeatureCollection', 'features': feats})
+# detailed shapes, loaded only when the reader zooms in (needs GEOS 3.12 for shapes that share their borders exactly)
+import shapely
+D = {**FIX, 'USG': 'CUB', 'KAB': 'KAZ', 'CNM': 'CYP', 'WSB': 'CYP', 'ESB': 'CYP', 'CLP': 'FRA', 'CSI': 'AUS', 'UMI': 'USA'}; have = {f['properties']['id'] for f in feats}; d = {}
+for f in load('ne_10m_admin_0_countries.json')['features']:
+    i = D.get(f['properties']['ADM0_A3'], f['properties']['ADM0_A3'])
+    if i in have: d.setdefault(i, []).append(shape(f['geometry']).buffer(0))
+    else: print('left out of the detailed shapes:', i)
+d = {i: unary_union(g) for i, g in d.items()}
+d['UKR'] = d['UKR'].union(crimea.difference(d['RUS'].difference(crimea.buffer(0.02)))); d['RUS'] = d['RUS'].difference(d['UKR'])
+# Natural Earth draws the border about 400 m west of Narva; move it to the river
+from shapely.geometry import Polygon
+narva = Polygon([(28.0375, 59.4667), (28.0563, 59.4523), (28.0975, 59.4362), (28.1446, 59.4222), (28.1677, 59.41), (28.1943, 59.3904), (28.2029, 59.3751), (28.196, 59.3599), (28.1831, 59.349), (28.15, 59.33), (28.06, 59.325), (28.0, 59.35), (27.99, 59.45)])
+d['EST'] = d['EST'].union(narva.intersection(d['RUS'].union(d['EST']))); d['RUS'] = d['RUS'].difference(d['EST'])
+ks = list(d); sm = shapely.coverage_simplify([d[k] for k in ks], 0.012)
+keep = lambda g: MultiPolygon([q for q in getattr(g, 'geoms', [g]) if q.geom_type == 'Polygon' and q.area > 2e-5] or [max(getattr(g, 'geoms', [g]), key=lambda q: q.area)])
+print('missing in detail:', have - set(ks))
+dump('world-detail.json', {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'properties': {'id': k}, 'geometry': rnd(keep(g))} for k, g in zip(ks, sm)] + [f for f in feats if f['properties']['id'] not in ks]})
 json.dump({i: {'name': p['NAME_LONG'], 'cont': p['CONTINENT'], 'sub': p['SUBREGION'], 'type': p['TYPE'], 'sov': p['SOVEREIGNT'], 'pop': p['POP_EST'], 'iso2': p['ISO_A2_EH'], 'c': [p['LABEL_X'], p['LABEL_Y']], 'lr': p['LABELRANK']} for i, p in meta.items()}, open(raw + '/meta.json', 'w'), ensure_ascii=False)
 
 # approximate control, drawn on whole first-level regions
