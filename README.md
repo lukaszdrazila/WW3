@@ -8,6 +8,7 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 - **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints
 - **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts with their own profiles that can be shown together with their overlaps, profiles of states with limited recognition
 - **Elections**: polls and the effect of possible results in key countries, and the next vote in every country
+- **Projects**: 25 planned or unfinished pipelines, railways, canals and corridors with the official date, a realistic range and the chance that they are finished by a chosen month
 - **Scenarios** and **Planner**: nine scenarios from the Baltic to the Red Sea and Georgia, outlook from today with probabilities for 6 months to 4 years, combinations of crises and a story mode, and your own plans
 - **Layers**: War, Military, Economy, Politics and Terrain switch on and off independently, All and None at once. They contain bases, fleets, ports, resources, trade and energy routes, disputed borders, maritime zones, relief, sea floor, rivers and lakes
 
@@ -37,6 +38,8 @@ Edit `ADJ` in `assets/content/alignment.js`. Each entry is `[date, points, reaso
 ## Outlook and combinations of crises
 
 The Scenarios section starts from today's wars. `assets/content/outlook.js` holds the chance of a flare-up in 2027 for each crisis, for Taiwan and the Baltic taken straight from a prediction market. `assets/sim.js` calibrates monthly odds to these chances and makes 2,000 random runs with seasons, elections (`WINDOWS`) and the influence of crises on each other (`LINKS`). Crises chosen by the reader start in the month that suits the combination, which can be changed. Story mode (`assets/content/story.js`) tells each scenario or combination chapter by chapter. The map flies to a place first and the explanation follows. The concrete steps, with who acts, where and why the place matters, are in `assets/content/moments.js`. They are schematic and use public knowledge only.
+
+The chance of a project (`assets/content/projects.js`) comes from an early, a middle and a late date and from the chance that it is never built. Crises stop the clock for some months. Finished projects add or remove a little pressure on the crises, so they are part of the outlook.
 
 `data/world.json` holds the light country shapes. `data/world-detail.json` (4.7 MB, about 1.5 MB compressed) replaces them once the reader zooms in.
 

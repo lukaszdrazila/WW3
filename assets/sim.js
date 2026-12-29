@@ -2,6 +2,7 @@
 // tension = level of the risk window in that month + pressure from every crisis already under way
 // chance  = 2,000 random runs whose monthly odds are calibrated to the chance of a flare-up in 2027 (content/outlook.js and prediction markets)
 import { WINDOWS, WIN_START, WIN_MONTHS, LINKS } from './content/windows.js';
+import { PROJECTS } from './content/projects.js';
 export const IDS = Object.keys(WINDOWS), PHASE = 3;
 const BASE = [8, 20, 35, 50], GAIN = [.5, .8, 1], END = .3, N = 2000, NEVER = 999; // points by window level, share of the influence by phase, chance per quarter that a crisis calms down
 export const mon = i => { const [y, m] = WIN_START.split('-').map(Number), t = y * 12 + m - 1 + i; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
@@ -24,6 +25,15 @@ export function schedule(ids, manual, phases, H) { // months for a combination: 
   return start; // the order of the keys is the order in which they were placed, so a crisis can only be explained by those before it
 }
 
+// chance that a project is in service by the end of month i. start: crises that break out, each of them stops the clock for some months
+const lgs = z => 1 / (1 + Math.exp(-1.7 * z)), built = (p, y) => lgs((y - p.est[1]) / ((y < p.est[1] ? p.est[1] - p.est[0] : p.est[2] - p.est[1]) / 1.28));
+export function finished(p, i, start = {}) {
+  let y = 2027 + (i + 1) / 12; const hits = Object.entries(p.hit).filter(([k]) => start[k] !== undefined).map(([k, d]) => [2027 + start[k] / 12, d / 12]).sort((a, b) => a[0] - b[0]);
+  for (const [s, d] of hits) if (y > s) y = d > 0 ? Math.max(s, y - d) : y + Math.min(-d, y - s);
+  const z = built(p, 2027); return Math.max(0, (1 - p.never) * (built(p, y) - z) / (1 - z));
+}
+// what finished projects add to or take from the pressure on each crisis, month by month
+const drift = start => Object.fromEntries(IDS.map(id => { const l = PROJECTS.flatMap(p => p.eff.filter(e => e[0] === id).map(e => [p, e[1]])); return [id, Array.from({ length: WIN_MONTHS }, (_, i) => l.reduce((s, [p, v]) => s + v * finished(p, i, start), 0))]; }));
 const odds = (c, t, push, z) => Math.min(.9, c * (t / 50) ** .8 * Math.exp(push / 30) * z); // 30 points of pressure multiply the monthly odds by 2.7
 export function calibrate(chance, phases) { // monthly factor for each crisis so that the undisturbed model gives the stated chance for 2027, mutual influence included
   const c = Object.fromEntries(IDS.map(id => [id, -Math.log(1 - chance[id].p) / TEN[id].slice(0, 12).reduce((s, t) => s + (t / 50) ** .8, 0)]));
@@ -32,12 +42,12 @@ export function calibrate(chance, phases) { // monthly factor for each crisis so
 }
 export function run(force, cal, chance, phases) { // force: crises that surely start in the given month and run their full course
   let s = 20270101; const rnd = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  const T = {}, G = {}; for (const id of IDS) { T[id] = new Int16Array(N).fill(NEVER); G[id] = new Int16Array(N).fill(NEVER); }
+  const D = drift(force), T = {}, G = {}; for (const id of IDS) { T[id] = new Int16Array(N).fill(NEVER); G[id] = new Int16Array(N).fill(NEVER); }
   for (let n = 0; n < N; n++) {
     const st = {}, z = {}; for (const id of IDS) { st[id] = { on: false, p: 0, t: 0 }; z[id] = -Math.log(1 - rnd() * .999); } // z: how prone this version of the world is, so that a quiet first year also says something about the next
     for (let i = 0; i < WIN_MONTHS; i++) for (const id of IDS) {
       const c = st[id], r1 = rnd(), r2 = rnd(); let push = 0; for (const l of INTO[id]) { const o = st[l[0]]; if (o.on) push += l[2] * GAIN[o.p]; } // the same random numbers in every run keep comparisons stable
-      if (T[id][n] === NEVER) { if (force[id] !== undefined ? i >= force[id] : r1 < odds(cal[id], TEN[id][i], push, z[id])) { T[id][n] = i; c.on = true; c.t = i; } }
+      if (T[id][n] === NEVER) { if (force[id] !== undefined ? i >= force[id] : r1 < odds(cal[id], TEN[id][i], push + D[id][i], z[id])) { T[id][n] = i; c.on = true; c.t = i; } }
       else if (c.on && (i - c.t) % PHASE === 0) {
         if (force[id] !== undefined) c.p = phaseAt(c.t, i, phases[id]);
         else { const adv = Math.min(.8, chance[id].grow * (1 + push / 50)); if (r2 < adv && c.p < phases[id] - 1) c.p++; else if (r2 > 1 - END) c.on = false; }

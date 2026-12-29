@@ -17,6 +17,7 @@ The front line, headlines, events and the election calendar refresh themselves (
 | `scripts/markets.json` | list of the followed prediction markets. When one is closed (`closed: true` in `data/markets.json`) replace it with its successor, keep the `id` and correct the question `q` |
 | `story.js` | only when a story no longer fits the facts, for example when its opening describes something that has already changed |
 | `moments.js` | the concrete steps of the story mode, same rule as `story.js`: only when a step describes something that has already changed. At most 340 characters each |
+| `projects.js` | when a source reports a change in one of the projects: works started, a contract signed, an opening, a new official date or a cancellation. Change `now`, `st`, `done`, `off`, `src` and, if the news justifies it, `est` and `never`. A project that has opened moves to `ROUTES` in `places.js`. `off` holds only dates that a builder or a government has stated |
 | `windows.js` | risk windows and `LINKS` (how one crisis raises the risk of another), only when a new assessment or event justifies it |
 | `scenarios.js` | only when reality overtakes a scenario, for example when its first phase no longer describes the present state |
 | `places.js` | `FLEETS` from the weekly USNI Fleet Tracker |

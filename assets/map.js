@@ -40,6 +40,8 @@ export function arrowFeatures(list) {
 
 const SCOL = ['match', ['get', 'side'], 'blue', SIDE.blue, 'red', SIDE.red, 'link', '#b45f06', '#46525e'];
 const RCOL = ['match', ['get', 'type'], 'sea', '#d7e6ef', 'energy', '#f0a63a', 'oil', '#1d1d1d', 'gas', '#d9700e', 'rail', '#7a4a2b', 'cable', '#a968d6', '#888'];
+export const PJ = ['#5f6e79', '#c26a00', '#0b8a4a']; // probably not finished, could be, probably finished
+const PJCOL = ['match', ['get', 'lv'], 2, PJ[2], 1, PJ[1], PJ[0]];
 export const ROUTE_COL = { sea: '#d7e6ef', energy: '#f0a63a', oil: '#1d1d1d', gas: '#d9700e', rail: '#7a4a2b', cable: '#a968d6' };
 export const ROUTE_NAME = { sea: 'Sea lane', energy: 'Tanker route', oil: 'Oil pipeline', gas: 'Gas pipeline', rail: 'Rail corridor', cable: 'Data cable' };
 
@@ -69,6 +71,7 @@ export const LAYERS = [ // id, label, default, style layers, group
   ['gas', 'Gas pipelines', 0, ['rt-gas'], 'Economy'],
   ['rail', 'Rail corridors', 0, ['rt-rail'], 'Economy'],
   ['cable', 'Data cables', 0, ['rt-cable'], 'Economy'],
+  ['projects', 'Planned and under construction', 0, ['pj-case', 'pj', 'pj-done', 'pj-label'], 'Economy'],
   ['resources', 'Natural resources', 0, ['resources'], 'Economy'],
   ['cities', 'Capitals and cities', 1, ['capitals', 'cities'], 'Labels'],
   ['names', 'Country names', 1, ['names'], 'Labels'],
@@ -96,7 +99,7 @@ export async function createMap(el, { data, on, view }) {
       conflicts: src(empty), routes: src(routes), names: src(cn), cities: src(FC(cities)),
       bases: src(FC(BASES.map((b, i) => pt(b.c, { i, icon: `base-${b.type}-${side(b.side)}`, n: b.name })))), fleets: src(FC(FLEETS.map((b, i) => pt(b.c, { i, icon: 'fleet-' + side(b.side), n: b.name })))),
       ports: src(FC(PORTS.map((b, i) => pt(b.c, { i, s: b.s, n: b.name })))), strategic: src(FC(STRATEGIC.map((b, i) => pt(b.c, { i, s: b.s, n: b.name })))),
-      chokes: src(FC(CHOKES.map((b, i) => pt(b.c, { i, icon: 'choke-' + b.status, n: b.name })))), resources: src(FC(RESOURCES.map((b, i) => pt(b.c, { i, icon: 'res-' + b.t, s: b.s, n: b.name })))), elect: src(empty), zone: src(empty), fx: src(empty),
+      chokes: src(FC(CHOKES.map((b, i) => pt(b.c, { i, icon: 'choke-' + b.status, n: b.name })))), resources: src(FC(RESOURCES.map((b, i) => pt(b.c, { i, icon: 'res-' + b.t, s: b.s, n: b.name })))), elect: src(empty), zone: src(empty), fx: src(empty), proj: src(empty),
       base: { type: 'raster', tiles: [HERE + 'tiles/base/{z}/{x}/{y}.webp'], tileSize: 1024, maxzoom: 3 }, relief: { type: 'raster', tiles: [HERE + 'tiles/relief/{z}/{x}/{y}.webp'], tileSize: 1024, maxzoom: 2 },
       dem: { type: 'raster-dem', tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'], encoding: 'terrarium', tileSize: 256, maxzoom: 12, attribution: '<a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>' },
       rivers: src('data/rivers.json'), lakes: src('data/lakes.json'), defacto: src(data.defacto), geo: src(FC(data.geonames.filter(g => !Object.values(data.countries).some(c => c.n === g[2])).map(([x, y, n, k, r]) => pt([x, y], { n, k, r })))),
@@ -142,6 +145,10 @@ export async function createMap(el, { data, on, view }) {
       { id: 'dfc-line', type: 'line', source: 'defacto', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#101b25', 'line-width': 2.8 } },
       { id: 'member', type: 'line', source: 'world', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#f2b632', 'line-width': 1.9 } },
       rt('sea', 1.6), rt('cable', 1.4), rt('energy', 2), rt('rail', 1.8), rt('gas', 1.8), rt('oil', 1.8),
+      { id: 'pj-case', type: 'line', source: 'proj', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 4.4, 6, 9], 'line-opacity': .92 } },
+      { id: 'pj', type: 'line', source: 'proj', filter: ['!=', ['get', 'lv'], 2], layout: { 'line-join': 'round' }, paint: { 'line-color': PJCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2.4, 6, 5.5], 'line-dasharray': [2, 1.1] } },
+      { id: 'pj-done', type: 'line', source: 'proj', filter: ['==', ['get', 'lv'], 2], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': PJCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2.8, 6, 6] } },
+      { id: 'pj-label', type: 'symbol', source: 'proj', minzoom: 2.3, layout: T(['get', 's'], ['interpolate', ['linear'], ['zoom'], 2.3, 10.5, 6, 14], { 'symbol-placement': 'line-center', 'text-offset': [0, 1.1], 'text-max-angle': 60, 'text-padding': 6 }), paint: { 'text-color': PJCOL, 'text-halo-color': '#fff', 'text-halo-width': 2 } },
       { id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': SCOL, 'fill-opacity': .16 } },
       { id: 'zone-line', type: 'line', source: 'zone', layout: { 'line-cap': 'butt' }, paint: { 'line-color': '#fff', 'line-width': 5, 'line-opacity': .85 } },
       { id: 'zone-dash', type: 'line', source: 'zone', paint: { 'line-color': SCOL, 'line-width': 3, 'line-dasharray': [3, 2] } },
@@ -195,8 +202,8 @@ export async function createMap(el, { data, on, view }) {
   map.on('error', e => { if (!/openfreemap|osm|fetch|dem|terrarium/i.test(String(e?.error?.message || e?.sourceId || ''))) console.warn('map', e?.error?.message || e); });
 
   // ---- one click handler that takes the topmost meaningful thing
-  const ORDER = ['plan-pts', 'events', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'ax-poly', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'disp-pt', 'dfc', 'disp', 'occ', 'pre', 'land'];
-  const LINES = new Set(['rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea']);
+  const ORDER = ['plan-pts', 'events', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'ax-poly', 'pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'disp-pt', 'dfc', 'disp', 'occ', 'pre', 'land'];
+  const LINES = new Set(['pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea']);
   const pick = p => {
     const near = [[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]], hits = map.queryRenderedFeatures(near, { layers: ORDER.filter(l => map.getLayer(l) && (LINES.has(l) || map.getLayer(l).type !== 'fill')) });
     const under = map.queryRenderedFeatures([p.x, p.y], { layers: ORDER.filter(l => map.getLayer(l)?.type === 'fill') });
@@ -246,6 +253,7 @@ export async function createMap(el, { data, on, view }) {
     controlVisible(v) { for (const l of ['ctl', 'ctl-line']) map.setLayoutProperty(l, 'visibility', v ? 'visible' : 'none'); },
     select(id) { map.setFilter('selected', ['==', ['get', 'id'], id || '']); map.setFilter('dfc-line', ['==', ['get', 'id'], id || '']); },
     members(ids) { map.setFilter('member', ['in', ['get', 'id'], ['literal', ids || []]]); },
+    projects(list) { set('proj', FC(list.map(q => line(q.c, { id: q.id, s: q.s, n: q.n, p: q.p, lv: q.lv })))); },
     fly(c, z, o = {}) { map.resize(); map.flyTo({ center: c, zoom: z, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100, essential: true, ...o }); },
     // detailed coastlines and borders replace the light ones once somebody zooms in
     detail() { if (!this._det) this._det = fetch('data/world-detail.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => set('world', d)).catch(() => { this._det = null; }); return this._det; },
