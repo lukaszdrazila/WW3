@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+"""Refreshes the automatic data of the atlas. Run by .github/workflows/update.yml.
+
+  front   data/front.json          DeepStateMap: occupied area, attack directions, units
+  events  data/events/YYYY-MM.json structured events from Wikipedia's Current events portal
+  feed    data/feed.json           headlines with links from public RSS feeds
+
+Each source is independent: when one fails, its last good file stays in place.
+Curated files (countries, pacts, elections, scenarios...) are never touched here.
+"""
+import datetime as dt, html, json, math, os, re, sys, urllib.request, xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+UA = {'User-Agent': 'ww3-atlas/2.0 (personal research map; github.com/lukaszdrazila/WW3)'}
+now = lambda: dt.datetime.now(dt.timezone.utc)
+
+def get(url, timeout=60):
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+
+def save(name, obj):
+    path = os.path.join(DATA, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(obj, f, ensure_ascii=False, separators=(',', ':'))
+    os.replace(path + '.tmp', path)
+    print('saved', name, os.path.getsize(path) // 1024, 'kB')
+
+# ---------------------------------------------------------------- front line
+def simplify(pts, tol):
+    """Douglas-Peucker without recursion."""
+    if len(pts) < 5: return pts
+    keep = [False] * len(pts); keep[0] = keep[-1] = True
+    # a ring starts and ends in the same point, so split it at the farthest one
+    far = max(range(len(pts)), key=lambda i: (pts[i][0]-pts[0][0])**2 + (pts[i][1]-pts[0][1])**2)
+    keep[far] = True
+    stack = [(0, far), (far, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        if b - a < 2: continue
+        (x1, y1), (x2, y2) = pts[a], pts[b]
+        dx, dy = x2 - x1, y2 - y1; L = math.hypot(dx, dy)
+        best, bi = 0, a
+        for i in range(a + 1, b):
+            x, y = pts[i]
+            d = abs(dy*x - dx*y + x2*y1 - y2*x1) / L if L else math.hypot(x-x1, y-y1)
+            if d > best: best, bi = d, i
+        if best > tol:
+            keep[bi] = True; stack += [(a, bi), (bi, b)]
+    return [p for p, k in zip(pts, keep) if k]
+
+def ring(r, tol, nd):
+    p = simplify([[q[0], q[1]] for q in r], tol)
+    p = [[round(x, nd), round(y, nd)] for x, y in p]
+    return p if len(p) >= 4 else None
+
+EXTRA = {'transnistria': 'Transnistria', 'tskhinvali': 'South Ossetia', 'abkhazia': 'Abkhazia'}
+
+def front_from(fc, tol=0.0012, nd=4, full=True):
+    out = {'occupied': [], 'pre2022': [], 'contested': [], 'other': [], 'arrows': [], 'units': [], 'airfields': []}
+    flat = [(g, f['properties']) for f in fc['features'] for g in (f['geometry'].get('geometries') or [f['geometry']])]
+    for g, p in flat:
+        name = p.get('name') or ''
+        if g['type'] == 'Polygon':
+            fill = (p.get('fill') or '').lower(); key = None
+            if fill == '#a52714': key = 'occupied'
+            elif fill == '#880e4f' or 'crimea' in name.lower() or 'ordlo' in name.lower(): key = 'pre2022'
+            elif fill in ('#bcaaa4', '#bdbdbd'): key = 'contested'
+            rings = [x for x in (ring(r, tol, nd) for r in g['coordinates']) if x]
+            if not rings: continue
+            if key: out[key].append(rings)
+            elif full:
+                for k, label in EXTRA.items():
+                    if k in name.lower(): out['other'].append({'name': label, 'c': rings})
+        elif g['type'] == 'Point' and full:
+            lon, lat = round(g['coordinates'][0], 4), round(g['coordinates'][1], 4)
+            ic = re.search(r'icon=([\w-]+)', p.get('description') or ''); ic = ic.group(1) if ic else ''
+            parts = [re.sub(r'\s+', ' ', x).strip() for x in name.split('///')]
+            en = next((x for x in parts[1:] if x and not x.startswith('geoJSON')), parts[0])
+            if ic.startswith('arrow_'): out['arrows'].append([lon, lat, int(ic[6:]) * 22.5 % 360])
+            elif ic in ('enemy', 'headquarter'): out['units'].append([lon, lat, 'hq' if ic == 'headquarter' else 'unit', en[:90]])
+            elif ic == 'airport': out['airfields'].append([lon, lat, re.split(r'\.|\(', en)[0].strip()[:60]])
+    return out
+
+def front():
+    d = json.loads(get('https://deepstatemap.live/api/history/last'))
+    out = front_from(d['map'])
+    if len(out['occupied']) < 3: raise ValueError('front looks empty, keeping the old file')
+    out['id'] = d['id']
+    out['updated'] = dt.datetime.fromtimestamp(d['id'], dt.timezone.utc).isoformat()
+    out['changes'] = changes(json.loads(get('https://deepstatemap.live/api/history/public')))
+    save('front.json', out)
+
+def changes(hist, n=40):
+    res = []
+    for h in reversed(hist):
+        t = h.get('descriptionEn') or ''
+        m = re.search(r'#\d+(?:\.\d+)?/(-?\d+\.\d+)/(-?\d+\.\d+)', t)
+        t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()
+        if not t: continue
+        res.append({'t': dt.datetime.fromtimestamp(h['id'], dt.timezone.utc).isoformat(), 'x': t[:220],
+                    'c': [round(float(m.group(2)), 4), round(float(m.group(1)), 4)] if m else None})
+        if len(res) >= n: break
+    return res
+
+# ---------------------------------------------------------------- places
+GAZ = None
+def gaz():
+    global GAZ
+    if GAZ is None: GAZ = json.load(open(os.path.join(ROOT, 'scripts', 'gazetteer.json'), encoding='utf-8'))
+    return GAZ
+fold = lambda s: re.sub(r'\s+', ' ', s.replace('’', "'")).strip().lower()
+
+def place_from_names(names):
+    """Most specific place among the given names: special spots, cities, regions, then countries."""
+    g = gaz()
+    for layer in ('special', 'city', 'region', 'country'):
+        for n in names:
+            v = g[layer].get(fold(n))
+            if v: return v
+    return None
+
+def place_from_text(text):
+    g = gaz(); words = re.findall(r"[A-ZÀ-Ž][\w'’.-]*(?:\s+(?:of|al|el|de|the)?\s*[A-ZÀ-Ž][\w'’.-]*){0,3}", text)
+    cand = []
+    for w in words:
+        w = re.sub(r"['’]s\b", '', w).rstrip('.'); toks = w.split()
+        for L in range(len(toks), 0, -1):
+            for i in range(len(toks) - L + 1): cand.append(' '.join(toks[i:i+L]))
+    cand += [adj for a, adj in ADJ.items() if re.search(r'\b' + a + r'\b', text)]
+    cand = [c for c in cand if c not in ('Federal', 'General', 'Central')]
+    big = [c for c in cand if fold(c) in g['city'] and g['city'][fold(c)][3] <= 6]
+    return next((g['special'][fold(c)] for c in cand if fold(c) in g['special']), None) \
+        or (g['city'][fold(big[0])] if big else None) \
+        or next((g['region'][fold(c)] for c in cand if fold(c) in g['region'] and len(c) > 4), None) \
+        or next(iter(sorted((g['country'][fold(c)] for c in cand if fold(c) in g['country']), key=lambda v: v[4] == 'USA')), None)
+
+ADJ = {'Russian': 'Russia', 'Ukrainian': 'Ukraine', 'Iranian': 'Iran', 'Israeli': 'Israel', 'Chinese': 'China', 'Houthis?': 'Yemen',
+       'Taiwanese': 'Taiwan', 'Cuban': 'Cuba', 'Saudi': 'Saudi Arabia', 'Syrian': 'Syria', 'Sudanese': 'Sudan', 'Pakistani': 'Pakistan',
+       'Indian': 'India', 'Polish': 'Poland', 'Finnish': 'Finland', 'German': 'Germany', 'French': 'France', 'Turkish': 'Turkey',
+       'Japanese': 'Japan', 'North Korean': 'North Korea', 'South Korean': 'South Korea', 'Venezuelan': 'Venezuela', 'Hezbollah': 'Lebanon', 'Nigerian': 'Nigeria', 'Ethiopian': 'Ethiopia', 'Egyptian': 'Egypt', 'Iraqi': 'Iraq', 'Afghan': 'Afghanistan',
+       'Kremlin': 'Russia', 'Putin': 'Russia', 'Zelensky\\w?': 'Ukraine', 'Hamas': 'Gaza', 'British': 'United Kingdom', 'Philippine': 'Philippines', 'Serbian': 'Serbia',
+       'Hungarian': 'Hungary', 'Romanian': 'Romania', 'Lithuanian': 'Lithuania', 'Latvian': 'Latvia', 'Estonian': 'Estonia', 'Brazilian': 'Brazil', 'Colombian': 'Colombia'}
+
+# ---------------------------------------------------------------- events
+NUM = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split())}
+NRE = r'(\d[\d,]*|' + '|'.join(NUM) + r')'
+def num(s): s = s.lower(); return NUM[s] if s in NUM else int(s.replace(',', ''))
+def casualties(t):
+    q = r'(?:at least |over |more than |around |nearly |about |up to )?'
+    k = re.search(r'\bkill(?:s|ed|ing)?\s+' + q + NRE + r'\b(?! others? (?:injur|wound))', t, re.I) or \
+        re.search(r'\b' + NRE + r'\s+(?:[\w\-,\']+\s+){0,6}?(?:is|are|were|was)?\s*killed', t, re.I)
+    w = re.search(r'\b(?:wound|injur)(?:s|ed|ing)\s+' + q + NRE + r'\b', t, re.I) or \
+        re.search(r'\b' + NRE + r'\s+(?:others?|more|people|additional)?\s*(?:[\w\-]+\s+){0,2}?(?:is|are|were|was)?\s*(?:injured|wounded)', t, re.I)
+    return (num(k.group(1)) if k else 0), (num(w.group(1)) if w else 0)
+
+def kind(t, sec):
+    if sec == 'diplomacy' or sec == 'politics': return sec
+    if re.search(r'tanker|vessel|\bships?\b|naval|seafarer|warship|blockade', t, re.I): return 'naval'
+    if re.search(r'missile|drone|air ?strike|airstrikes|shelling|warplane|bombard', t, re.I): return 'strike'
+    if re.search(r'captur|clash|offensive|advance|seiz|recaptur|fighting|incursion|ambush', t, re.I): return 'ground'
+    if re.search(r'kill|attack|explo|bomb|shoot|shot|gunm|injur|wound|assassin|strike', t, re.I): return 'attack'
+    return 'other'
+
+RED = r'(?:Russian?s?|Russia|Houthis?|Iran(?:ian)?s?|Hezbollah|IRGC|Revolutionary Guard|North Korean?|Chinese|Belarusian)'
+BLUE = r"(?:Ukrain(?:e|ian)s?|Israel(?:i)?s?|United States|U\.S\.|US|Saudi(?: Arabian?)?|NATO|Finnish|Polish)"
+def actor(t):
+    if re.search(r'accus|blame|alleg|unidentified|unknown', t, re.I): return ''
+    act = r"(?:'s|’s)?(?:\s+[\w\-]+){0,3}\s+(?:missiles?|drones?|air ?strikes?|strikes?|attacks?|shelling|forces|troops|warplanes?|launch|artillery|navy|military)"
+    r, b = re.search(RED + act, t), re.search(BLUE + act, t)
+    if r and (not b or r.start() < b.start()): return 'red'
+    return 'blue' if b else ''
+
+SKIP = re.compile(r'drug war|cartel|gang|mass shooting|school shooting|Bangladesh political violence|execution|prison riot', re.I)
+MONTHS = 'January February March April May June July August September October November December'.split()
+
+def parse_events(page, year, month):
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(page, 'html.parser'); out = []
+    for box in soup.select('.current-events-main'):
+        day = re.search(r'\b(\d{1,2})\b', (box.get('aria-label') or box.get_text(' ', strip=True)[:60]).replace(str(year), ''))
+        c = box.select_one('.current-events-content')
+        if not day or not c: continue
+        date = f'{year}-{month:02d}-{int(day.group(1)):02d}'; sec = None
+        for el in c.find_all(['p', 'li']):
+            if el.name == 'p':
+                h = el.get_text(' ', strip=True).lower()
+                sec = 'conflict' if h.startswith('armed') else 'diplomacy' if h.startswith('international') else 'politics' if h.startswith('politics') else None if h else sec
+                continue
+            if not sec or el.find('ul'): continue
+            par, topics, tnames = el.find_parent('li'), [], []
+            while par is not None:
+                for a in par.find_all('a', recursive=False):
+                    topics.insert(0, a.get_text(' ', strip=True)); tnames.append(a.get('title') or '')
+                par = par.find_parent('li')
+            text = re.sub(r'\s+([,.;])', r'\1', el.get_text(' ', strip=True)); topic = topics[-1] if topics else ''
+            if SKIP.search(topic) or SKIP.search(text[:90]): continue
+            ext = el.select('a.external')
+            if not ext: continue
+            if sec == 'politics' and not re.search(r'elect|president|prime minister|coup|parliament|impeach|resign', text, re.I): continue
+            names = [a.get_text(' ', strip=True) for a in el.find_all('a') if 'external' not in (a.get('class') or [])]
+            pl = place_from_names(names) or place_from_names([re.sub(r'(strikes?|war|conflict|campaign|crisis|insurgency)\b.*', '', x).strip() for x in topics]) or place_from_text(re.sub(r'\([^)]*\)', '', text) + ' ' + topic)
+            if not pl: continue
+            k, w = casualties(text) if sec == 'conflict' else (0, 0)
+            out.append([date, kind(text, sec), pl[0], pl[1], pl[2], pl[4] if len(pl) > 4 else '', topic, k, w,
+                        actor(text) if sec == 'conflict' else '', ext[0].get_text(' ', strip=True).strip('() '), ext[0]['href']])
+    seen, res = set(), []
+    for e in out:
+        key = (e[0], e[11], e[4])
+        if key not in seen: seen.add(key); res.append(e)
+    return res
+
+def events(when=None):
+    t = when or now()
+    months = {(t.year, t.month)}; prev = t.replace(day=1) - dt.timedelta(days=1)
+    if t.day <= 4: months.add((prev.year, prev.month))
+    for y, m in sorted(months):
+        page = get(f'https://en.wikipedia.org/wiki/Portal:Current_events/{MONTHS[m-1]}_{y}').decode()
+        ev = parse_events(page, y, m)
+        if ev or t.day > 2: save(f'events/{y}-{m:02d}.json', ev)
+    index()
+
+def index():
+    d = os.path.join(DATA, 'events')
+    save('events/index.json', sorted(f[:-5] for f in os.listdir(d) if re.match(r'\d{4}-\d\d\.json', f)))
+
+# ---------------------------------------------------------------- headlines
+FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml'), ('Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml'),
+         ('Guardian', 'https://www.theguardian.com/world/rss'), ('France 24', 'https://www.france24.com/en/rss'),
+         ('DW', 'https://rss.dw.com/rdf/rss-en-world'), ('Kyiv Independent', 'https://kyivindependent.com/news-archive/rss/'),
+         ('USNI News', 'https://news.usni.org/feed'), ('Defense News', 'https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml'),
+         ('Breaking Defense', 'https://breakingdefense.com/feed/'), ('Yonhap', 'https://en.yna.co.kr/RSS/nk.xml')]
+HOT = re.compile(r"\b(war|missiles?|drones?|strikes?|airstrikes?|attack\w*|troops|military|nuclear|nato|army|navy|naval|blockade|invasion|ceasefire|truce|"
+                 r"sanctions?|defen[cs]e|houthis?|hezbollah|hamas|kremlin|putin|zelensk\w+|hormuz|taiwan|pyongyang|election|coup|security council|"
+                 r"weapons?|warships?|tankers?|carrier|fighter|pla|offensive|front ?line|troop|bomb\w*)\b", re.I)
+
+NOISE = re.compile(r'jetski|storm|plane crash|shark|football|cricket|movie|celebrit|school shooting|temple shooting|stabbing', re.I)
+
+def feed():
+    items, ok = [], []
+    for name, url in FEEDS:
+        try: root = ET.fromstring(get(url, 25))
+        except Exception as e: print('  feed failed', name, str(e)[:80]); continue
+        n = 0
+        for it in root.iter():
+            if not it.tag.endswith('item'): continue
+            v = {c.tag.split('}')[-1]: (c.text or '').strip() for c in it}
+            title, link, when = html.unescape(v.get('title', '')), v.get('link', ''), v.get('pubDate') or v.get('date')
+            if not title or not link.startswith('http') or not HOT.search(title) or NOISE.search(title): continue
+            try: t = parsedate_to_datetime(when)
+            except Exception:
+                try: t = dt.datetime.fromisoformat(when.replace('Z', '+00:00'))
+                except Exception: continue
+            if t.tzinfo is None: t = t.replace(tzinfo=dt.timezone.utc)
+            pl = place_from_text(title)
+            items.append({'t': t.astimezone(dt.timezone.utc).isoformat(timespec='minutes'), 'x': title[:180], 's': name, 'u': link,
+                          'c': pl[:2] if pl else None, 'p': pl[2] if pl else '', 'i': pl[4] if pl and len(pl) > 4 else ''})
+            n += 1
+        ok.append(name); print('  ', name, n)
+    if not ok: raise ValueError('no feed answered')
+    path = os.path.join(DATA, 'feed.json')
+    old = json.load(open(path, encoding='utf-8'))['items'] if os.path.exists(path) else []
+    limit = (now() - dt.timedelta(days=5)).isoformat(); merged = {}
+    for x in items + old:
+        if limit < x['t'] <= (now() + dt.timedelta(hours=1)).isoformat(): merged.setdefault(x['u'], x)
+    save('feed.json', {'updated': now().isoformat(timespec='minutes'), 'sources': ok,
+                       'items': sorted(merged.values(), key=lambda x: x['t'], reverse=True)[:260]})
+
+if __name__ == '__main__':
+    jobs = {'front': front, 'events': events, 'feed': feed}; failed = 0
+    for j in (sys.argv[1:] or jobs):
+        try: print('==', j); jobs[j]()
+        except Exception as e: failed += 1; print('FAILED', j, repr(e)[:200])
+    sys.exit(1 if failed == len(sys.argv[1:] or jobs) else 0)

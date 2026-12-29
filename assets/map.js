@@ -1,0 +1,203 @@
+import * as ml from '../vendor/maplibre-gl.js';
+import { addIcons, SIDE } from './icons.js';
+import { BASES, FLEETS, CHOKES, ROUTES, RES_TYPES, RESOURCES, PORTS, STRATEGIC } from './content/places.js';
+ml.setWorkerUrl(new URL('../vendor/maplibre-gl-worker.js', import.meta.url).href);
+
+const FC = f => ({ type: 'FeatureCollection', features: f });
+const pt = (c, p) => ({ type: 'Feature', properties: p, geometry: { type: 'Point', coordinates: c } });
+const line = (c, p) => ({ type: 'Feature', properties: p, geometry: { type: 'LineString', coordinates: c } });
+const side = s => s === 'blue' || s === 'red' ? s : 'none';
+
+// ---- arrows in the style of a staff map: tapered body, curved, with a head
+const merc = ([x, y]) => [x, Math.log(Math.tan(Math.PI / 4 + y * Math.PI / 360)) * 180 / Math.PI];
+const inv = ([x, y]) => [x, Math.atan(Math.exp(y * Math.PI / 180)) * 360 / Math.PI - 90];
+export function arrow(a, kind) {
+  const p = a.map(merc), s = p[0], e = p[p.length - 1], dx = e[0] - s[0], dy = e[1] - s[1], len = Math.hypot(dx, dy) || 1e-6;
+  const m = p.length > 2 ? p[1] : [(s[0] + e[0]) / 2 - dy * .16, (s[1] + e[1]) / 2 + dx * .16], N = 26, mid = [];
+  for (let i = 0; i <= N; i++) { const t = i / N, u = 1 - t; mid.push([u * u * s[0] + 2 * u * t * m[0] + t * t * e[0], u * u * s[1] + 2 * u * t * m[1] + t * t * e[1]]); }
+  const n = i => { const A = mid[Math.max(0, i - 1)], B = mid[Math.min(N, i + 1)], l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; return [-(B[1] - A[1]) / l, (B[0] - A[0]) / l]; };
+  const k = kind === 'ground' ? 1 : kind === 'naval' ? .62 : .3, hi = Math.round(N * (kind === 'air' ? .95 : .72)), L = [], R = [];
+  const off = (i, w) => { const q = n(i); L.push([mid[i][0] + q[0] * w, mid[i][1] + q[1] * w]); R.push([mid[i][0] - q[0] * w, mid[i][1] - q[1] * w]); };
+  if (kind !== 'air') for (let i = 0; i <= hi; i++) off(i, len * k * (.075 - .035 * i / hi));
+  off(hi, len * (kind === 'ground' ? .115 : kind === 'naval' ? .09 : .02));
+  const ring = [...L, mid[N], ...R.reverse()]; ring.push(ring[0]);
+  return { poly: [ring.map(inv)], mid: mid.slice(0, hi + 1).map(inv), label: inv(mid[Math.round(N * .45)]) };
+}
+export function arrowFeatures(list) {
+  const f = [];
+  for (const a of list) { const g = arrow(a.c, a.kind), p = { side: side(a.side), kind: a.kind, t: a.t || '', d: a.d || '', conf: a.conf || '', id: a.id ?? '' };
+    f.push({ type: 'Feature', properties: { ...p, g: 'poly' }, geometry: { type: 'Polygon', coordinates: g.poly } });
+    if (a.kind === 'air') f.push({ ...line(g.mid, { ...p, g: 'line' }) });
+    f.push(pt(g.label, { ...p, g: 'label' })); }
+  return FC(f);
+}
+
+const SCOL = ['match', ['get', 'side'], 'blue', SIDE.blue, 'red', SIDE.red, '#46525e'];
+const RCOL = ['match', ['get', 'type'], 'sea', '#d7e6ef', 'energy', '#f0a63a', 'oil', '#1d1d1d', 'gas', '#d9700e', 'rail', '#7a4a2b', 'cable', '#a968d6', '#888'];
+export const ROUTE_COL = { sea: '#d7e6ef', energy: '#f0a63a', oil: '#1d1d1d', gas: '#d9700e', rail: '#7a4a2b', cable: '#a968d6' };
+export const ROUTE_NAME = { sea: 'Sea lane', energy: 'Tanker route', oil: 'Oil pipeline', gas: 'Gas pipeline', rail: 'Rail corridor', cable: 'Data cable' };
+
+export const LAYERS = [ // id, label, default, style layers, group
+  ['front', 'Ukrainian front and occupied areas', 1, ['occ', 'pre', 'cont', 'front-other', 'occ-line', 'pre-line'], 'War'],
+  ['dirs', 'Directions of attack', 1, ['ax-poly', 'ax-line', 'ax-label', 'front-arrows'], 'War'],
+  ['events', 'Events', 1, ['events', 'events-n'], 'War'],
+  ['conflicts', 'Conflict zones', 1, ['conf-ring', 'conf-dot', 'conf-label'], 'War'],
+  ['control', 'Approximate control in other wars', 1, ['ctl', 'ctl-line'], 'War'],
+  ['units', 'Russian units and airfields', 0, ['units', 'airfields'], 'War'],
+  ['disputes', 'Disputed territories and claim lines', 1, ['disp', 'disp-line', 'claims', 'disp-pt', 'disp-label'], 'Borders'],
+  ['maritime', 'Maritime boundaries (EEZ)', 1, ['sea-eez', 'sea-agreed', 'sea-unset', 'dash'], 'Borders'],
+  ['regions', 'Regions inside countries', 1, ['regions'], 'Borders'],
+  ['bases', 'Military bases', 0, ['bases'], 'Strategic places'],
+  ['fleets', 'Carriers at sea', 1, ['fleets'], 'Strategic places'],
+  ['ports', 'Ports', 0, ['ports'], 'Strategic places'],
+  ['strategic', 'Strategic cities and sites', 0, ['strategic'], 'Strategic places'],
+  ['chokes', 'Straits and chokepoints', 1, ['chokes'], 'Strategic places'],
+  ['sea', 'Trade routes at sea', 0, ['rt-sea'], 'Economy'],
+  ['energy', 'Tanker routes', 0, ['rt-energy'], 'Economy'],
+  ['oil', 'Oil pipelines', 0, ['rt-oil'], 'Economy'],
+  ['gas', 'Gas pipelines', 0, ['rt-gas'], 'Economy'],
+  ['rail', 'Rail corridors', 0, ['rt-rail'], 'Economy'],
+  ['cable', 'Data cables', 0, ['rt-cable'], 'Economy'],
+  ['resources', 'Natural resources', 0, ['resources'], 'Economy'],
+  ['cities', 'Capitals and cities', 1, ['capitals', 'cities'], 'Labels'],
+  ['names', 'Country names', 1, ['names'], 'Labels'],
+  ['detail', 'Roads, rivers and towns when zoomed in', 1, ['d-urban', 'd-water', 'd-river', 'd-road', 'd-rail', 'd-place'], 'Labels']
+];
+
+export async function createMap(el, { data, on, view }) {
+  const empty = FC([]), routes = FC(ROUTES.map((r, i) => line(r.c, { i, type: r.type, status: r.status, name: r.name })));
+  const T = (field, size, extra = {}) => ({ 'text-field': field, 'text-size': size, 'text-optional': true, ...extra });
+  const HALO = { 'text-color': '#13202b', 'text-halo-color': 'rgba(255,255,255,.88)', 'text-halo-width': 1.4 };
+  const src = d => ({ type: 'geojson', data: d });
+  const cn = FC(Object.entries(data.countries).filter(([i, c]) => c.k <= 7 && i !== 'ATA').map(([id, c]) => pt(c.c, { id, n: c.n, k: c.k })));
+  const cities = data.cities.map(([x, y, n, r, cap]) => pt([x, y], { n, r, cap }));
+  const rt = (type, w, dash) => ({ id: 'rt-' + type, type: 'line', source: 'routes', filter: ['==', ['get', 'type'], type], layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': RCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, w * .8, 6, w * 1.8], 'line-opacity': ['match', ['get', 'status'], 'closed', .55, 'planned', .6, .95], ...(dash ? { 'line-dasharray': dash } : { 'line-dasharray': ['match', ['get', 'status'], 'open', ['literal', [1, 0]], 'disrupted', ['literal', [3, 1.6]], 'closed', ['literal', [.6, 2.2]], ['literal', [1.4, 2]]] }) } });
+  const style = {
+    version: 8, sources: {
+      world: { ...src(data.world), promoteId: 'id', attribution: 'Natural Earth' }, control: src(data.control), regions: src('data/regions.json'),
+      bounds: { ...src('data/boundaries.json'), attribution: '<a href="https://www.marineregions.org/">Marine Regions</a> (CC BY 4.0)' }, disputes: src('data/disputes.json'),
+      front: { ...src(empty), attribution: '<a href="https://deepstatemap.live/en">DeepStateMap</a>' }, fpts: src(empty), axes: src(empty), events: src(empty), plan: src(empty), planpts: src(empty),
+      conflicts: src(empty), routes: src(routes), names: src(cn), cities: src(FC(cities)),
+      bases: src(FC(BASES.map((b, i) => pt(b.c, { i, icon: `base-${b.type}-${side(b.side)}`, n: b.name })))), fleets: src(FC(FLEETS.map((b, i) => pt(b.c, { i, icon: 'fleet-' + side(b.side), n: b.name })))),
+      ports: src(FC(PORTS.map((b, i) => pt(b.c, { i, s: b.s, n: b.name })))), strategic: src(FC(STRATEGIC.map((b, i) => pt(b.c, { i, s: b.s, n: b.name })))),
+      chokes: src(FC(CHOKES.map((b, i) => pt(b.c, { i, icon: 'choke-' + b.status, n: b.name })))), resources: src(FC(RESOURCES.map((b, i) => pt(b.c, { i, icon: 'res-' + b.t, s: b.s, n: b.name })))), elect: src(empty),
+      osm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet', attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © OpenMapTiles, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }
+    },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#17384d' } },
+      { id: 'sea-eez', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'eez'], paint: { 'line-color': '#7fa9c0', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .4, 6, 1.1], 'line-opacity': .55 } },
+      { id: 'sea-agreed', type: 'line', source: 'bounds', filter: ['in', ['get', 't'], ['literal', ['agreed', 'median']]], paint: { 'line-color': '#a9cadb', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .5, 6, 1.5], 'line-dasharray': [4, 2], 'line-opacity': .8 } },
+      { id: 'sea-unset', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'unsettled'], paint: { 'line-color': '#ffb454', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .8, 6, 2], 'line-dasharray': [2, 1.6] } },
+      { id: 'land', type: 'fill', source: 'world', paint: { 'fill-color': '#ddd', 'fill-antialias': true } },
+      { id: 'd-urban', type: 'fill', source: 'osm', 'source-layer': 'landuse', minzoom: 7, filter: ['in', ['get', 'class'], ['literal', ['residential', 'commercial', 'industrial', 'military']]], paint: { 'fill-color': '#4b5963', 'fill-opacity': .22 } },
+      { id: 'd-water', type: 'fill', source: 'osm', 'source-layer': 'water', minzoom: 5.5, paint: { 'fill-color': '#24506b', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5.5, 0, 6.5, .9] } },
+      { id: 'd-river', type: 'line', source: 'osm', 'source-layer': 'waterway', minzoom: 6.5, filter: ['==', ['get', 'class'], 'river'], paint: { 'line-color': '#24506b', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, .6, 11, 2.2] } },
+      { id: 'ctl', type: 'fill', source: 'control', paint: { 'fill-pattern': ['match', ['get', 'side'], 'red', 'h-occ', 'grey', 'h-gray', 'h-mix'], 'fill-opacity': .75 } },
+      { id: 'disp', type: 'fill', source: 'disputes', filter: ['!', ['in', ['get', 'name'], ['literal', ['Taiwan', 'Crimea', 'Kosovo']]]], paint: { 'fill-pattern': 'h-dispute', 'fill-opacity': .85 } },
+      { id: 'cont', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'contested'], paint: { 'fill-pattern': 'h-gray', 'fill-opacity': .95 } },
+      { id: 'occ', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'occupied'], paint: { 'fill-color': '#bf1626', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .92, 9, .5] } },
+      { id: 'pre', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'pre2022'], paint: { 'fill-color': '#7c1030', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .9, 9, .5] } },
+      { id: 'front-other', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'other'], paint: { 'fill-color': '#a63350', 'fill-opacity': .7 } },
+      { id: 'd-road', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 5.5, filter: ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]], paint: { 'line-color': ['match', ['get', 'class'], ['motorway', 'trunk'], '#7d5b1c', '#5d6a73'], 'line-opacity': .7, 'line-width': ['interpolate', ['linear'], ['zoom'], 5.5, ['match', ['get', 'class'], ['motorway', 'trunk'], .7, .25], 11, ['match', ['get', 'class'], ['motorway', 'trunk'], 3, 1.6]] } },
+      { id: 'd-rail', type: 'line', source: 'osm', 'source-layer': 'transportation', minzoom: 7.5, filter: ['==', ['get', 'class'], 'rail'], paint: { 'line-color': '#27323a', 'line-width': 1, 'line-dasharray': [4, 2] } },
+      { id: 'regions', type: 'line', source: 'regions', minzoom: 3.6, paint: { 'line-color': '#26333e', 'line-opacity': .38, 'line-width': .7 } },
+      { id: 'borders', type: 'line', source: 'world', paint: { 'line-color': '#22313d', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .45, 5, 1.3] } },
+      { id: 'occ-line', type: 'line', source: 'front', filter: ['==', ['get', 'k'], 'occupied'], paint: { 'line-color': '#6d0611', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .6, 8, 2.2] } },
+      { id: 'pre-line', type: 'line', source: 'front', filter: ['==', ['get', 'k'], 'pre2022'], paint: { 'line-color': '#4b0a1e', 'line-width': .8, 'line-dasharray': [3, 2] } },
+      { id: 'ctl-line', type: 'line', source: 'control', paint: { 'line-color': '#3a2c46', 'line-width': 1, 'line-dasharray': [3, 2], 'line-opacity': .8 } },
+      { id: 'disp-line', type: 'line', source: 'disputes', paint: { 'line-color': '#7a4e0a', 'line-width': 1.1, 'line-dasharray': [2, 1.6] } },
+      { id: 'claims', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'claim'], paint: { 'line-color': '#7a4e0a', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, .7, 7, 2], 'line-dasharray': [1.4, 1.4] } },
+      { id: 'dash', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'dash'], layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ff6b5e', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.6, 6, 4.5] } },
+      { id: 'hover', type: 'line', source: 'world', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#fff', 'line-width': 1.6 } },
+      { id: 'selected', type: 'line', source: 'world', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#101b25', 'line-width': 2.8 } },
+      { id: 'member', type: 'line', source: 'world', filter: ['==', ['get', 'id'], ''], paint: { 'line-color': '#f2b632', 'line-width': 1.9 } },
+      rt('sea', 1.6), rt('cable', 1.4), rt('energy', 2), rt('rail', 1.8), rt('gas', 1.8), rt('oil', 1.8),
+      { id: 'ax-line', type: 'line', source: 'axes', filter: ['==', ['get', 'g'], 'line'], paint: { 'line-color': SCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.3, 7, 3.4], 'line-dasharray': [2.2, 1.4] } },
+      { id: 'ax-poly', type: 'fill', source: 'axes', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': ['match', ['get', 'kind'], 'naval', .78, .92] } },
+      { id: 'plan-line', type: 'line', source: 'plan', filter: ['==', ['get', 'g'], 'line'], paint: { 'line-color': SCOL, 'line-width': 2.4, 'line-dasharray': [2.2, 1.4] } },
+      { id: 'plan-poly', type: 'fill', source: 'plan', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': .92 } },
+      { id: 'names', type: 'symbol', source: 'names', layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 1, 9.5, 4, 14, 7, 18], { 'symbol-sort-key': ['get', 'k'], 'text-max-width': 7, 'text-padding': 3, 'text-letter-spacing': .03 }), filter: ['<=', ['get', 'k'], ['step', ['zoom'], 2, 1.7, 3, 2.6, 4, 3.4, 5, 4.4, 7]], paint: { ...HALO, 'text-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, .35] } },
+      { id: 'cities', type: 'symbol', source: 'cities', minzoom: 3.6, filter: ['all', ['==', ['get', 'cap'], 0], ['<=', ['get', 'r'], ['step', ['zoom'], 1, 4.2, 2, 5, 4, 5.8, 7, 6.6, 9]]], layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 4, 10, 9, 13], { 'icon-image': 'city', 'text-anchor': 'left', 'text-offset': [.55, 0], 'symbol-sort-key': ['get', 'r'], 'text-padding': 2 }), paint: HALO },
+      { id: 'd-place', type: 'symbol', source: 'osm', 'source-layer': 'place', minzoom: 7.4, filter: ['in', ['get', 'class'], ['literal', ['town', 'village', 'suburb']]], layout: T(['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']], ['match', ['get', 'class'], 'town', 12, 10.5], { 'symbol-sort-key': ['get', 'rank'], 'text-padding': 4 }), paint: HALO },
+      { id: 'capitals', type: 'symbol', source: 'cities', minzoom: 2.6, filter: ['==', ['get', 'cap'], 1], layout: T(['step', ['zoom'], '', 3.2, ['get', 'n']], ['interpolate', ['linear'], ['zoom'], 3, 10, 8, 14], { 'icon-image': 'capital', 'icon-size': ['interpolate', ['linear'], ['zoom'], 2.6, .7, 6, 1.1], 'text-anchor': 'left', 'text-offset': [.75, 0], 'symbol-sort-key': ['get', 'r'], 'text-padding': 2 }), paint: HALO },
+      { id: 'disp-pt', type: 'symbol', source: 'dpts', filter: ['get', 'small'], layout: { 'icon-image': 'choke-disrupted', 'icon-size': .5, 'icon-allow-overlap': true }, minzoom: 2.4 },
+      { id: 'disp-label', type: 'symbol', source: 'dpts', minzoom: 3.4, layout: T(['get', 'name'], 10.5, { 'text-anchor': 'top', 'text-offset': [0, .6], 'text-max-width': 8 }), paint: { 'text-color': '#5d3a04', 'text-halo-color': 'rgba(255,255,255,.9)', 'text-halo-width': 1.4 } },
+      { id: 'resources', type: 'symbol', source: 'resources', filter: ['>=', ['get', 's'], ['step', ['zoom'], 3, 2, 2, 3.4, 1]], layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['get', 's'], 1, .85, 3, 1.15], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 5, ['get', 'n']], 11, { 'text-anchor': 'top', 'text-offset': [0, .9] }) }, paint: HALO },
+      { id: 'ports', type: 'symbol', source: 'ports', filter: ['>=', ['get', 's'], ['step', ['zoom'], 3, 3, 2]], layout: { 'icon-image': 'port', 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 4.8, ['get', 'n']], 11, { 'text-anchor': 'top', 'text-offset': [0, 1] }) }, paint: HALO },
+      { id: 'bases', type: 'symbol', source: 'bases', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 4, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 4.8, ['get', 'n']], 11, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: HALO },
+      { id: 'strategic', type: 'symbol', source: 'strategic', filter: ['>=', ['get', 's'], ['step', ['zoom'], 3, 3, 2]], layout: { 'icon-image': 'strategic', 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 4.4, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, .8] }) }, paint: HALO },
+      { id: 'units', type: 'symbol', source: 'fpts', minzoom: 5, filter: ['in', ['get', 'k'], ['literal', ['unit', 'hq']]], layout: { 'icon-image': ['get', 'k'], 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 5, .6, 9, 1.2], ...T(['step', ['zoom'], '', 9, ['get', 'n']], 10, { 'text-anchor': 'top', 'text-offset': [0, .8], 'text-max-width': 14 }) }, paint: HALO },
+      { id: 'airfields', type: 'symbol', source: 'fpts', minzoom: 4, filter: ['==', ['get', 'k'], 'airfield'], layout: { 'icon-image': 'base-air-red', 'icon-size': .8, 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 6.5, ['get', 'n']], 10.5, { 'text-anchor': 'top', 'text-offset': [0, 1] }) }, paint: HALO },
+      { id: 'front-arrows', type: 'symbol', source: 'fpts', minzoom: 4.6, filter: ['==', ['get', 'k'], 'arrow'], layout: { 'icon-image': 'front-arrow', 'icon-rotate': ['get', 'b'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 4.6, .5, 6.3, .85, 9, 1.35] } },
+      { id: 'chokes', type: 'symbol', source: 'chokes', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 5, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 3.6, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: { ...HALO, 'text-color': '#0f3a52' } },
+      { id: 'fleets', type: 'symbol', source: 'fleets', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 5, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 4, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, 1.4], 'text-max-width': 12 }) }, paint: HALO },
+      { id: 'conf-ring', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['*', 2.6, ['get', 'level']], 5, ['*', 5.6, ['get', 'level']]], 'circle-color': '#e4232f', 'circle-opacity': .17, 'circle-stroke-color': '#e4232f', 'circle-stroke-width': 1.4, 'circle-stroke-opacity': .85 } },
+      { id: 'conf-dot', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': 4, 'circle-color': '#e4232f', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } },
+      { id: 'events', type: 'symbol', source: 'events', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .55, 4, .82, 8, 1.1], 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'n'] } },
+      { id: 'events-n', type: 'symbol', source: 'events', minzoom: 2.8, filter: ['>', ['get', 'n'], 1], layout: { 'text-field': ['get', 'n'], 'text-size': 11, 'text-offset': [1.15, -1.05], 'text-allow-overlap': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#101b25', 'text-halo-width': 2.4 } },
+      { id: 'ax-label', type: 'symbol', source: 'axes', minzoom: 3.9, filter: ['==', ['get', 'g'], 'label'], layout: T(['case', ['==', ['get', 'd'], ''], ['get', 't'], ['concat', ['get', 't'], ' · ', ['get', 'd']]], 11.5, { 'text-max-width': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top' }), paint: { 'text-color': SCOL, 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.7 } },
+      { id: 'conf-label', type: 'symbol', source: 'conflicts', minzoom: 1.5, maxzoom: 5.4, layout: T(['get', 'name'], ['interpolate', ['linear'], ['zoom'], 1.5, 10.5, 5, 14], { 'text-anchor': 'bottom', 'text-offset': [0, -.8], 'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 'level']] }), paint: { 'text-color': '#a30d1a', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.8 } },
+      { id: 'elect', type: 'symbol', source: 'elect', layout: { 'icon-image': 'ev-politics-none', 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .75, 5, 1.1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 2.4, ['get', 'd']], 11, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: HALO },
+      { id: 'plan-pts', type: 'symbol', source: 'planpts', layout: { 'icon-image': ['get', 'icon'], 'icon-anchor': 'bottom-left', 'icon-offset': [-6, 2], 'icon-allow-overlap': true, ...T(['get', 't'], 12, { 'text-anchor': 'left', 'text-offset': [1.3, -.6], 'text-allow-overlap': true }) }, paint: { ...HALO, 'text-halo-width': 2 } }
+    ]
+  };
+  const dj = await fetch('data/disputes.json').then(r => r.json()); style.sources.disputes.data = dj;
+  style.sources.dpts = src(FC(dj.features.map(f => pt(f.properties.c, { ...f.properties }))));
+
+  const map = new ml.Map({ container: el, style: { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#17384d' } }] }, center: view?.c || [30, 32], zoom: view?.z ?? 1.7, minZoom: .7, maxZoom: 13, attributionControl: false, dragRotate: false, pitchWithRotate: false, renderWorldCopies: true });
+  map.touchZoomRotate.disableRotation();
+  await new Promise(r => map.once('load', r));
+  addIcons(map, RES_TYPES);
+  for (const [k, v] of Object.entries(style.sources)) map.addSource(k, v);
+  for (const l of style.layers.slice(1)) map.addLayer(l);
+  map.addControl(new ml.AttributionControl({ compact: true }), 'bottom-right');
+  map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+  map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
+  setTimeout(() => map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'), 1500);
+  map.on('error', e => { if (!/openfreemap|osm|fetch/i.test(String(e?.error?.message || e?.sourceId || ''))) console.warn('map', e?.error?.message || e); });
+
+  // ---- one click handler that takes the topmost meaningful thing
+  const ORDER = ['plan-pts', 'events', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'ax-poly', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'disp-pt', 'disp', 'ctl', 'land'];
+  const LINES = new Set(['rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea']);
+  const pick = p => {
+    const near = [[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]], hits = map.queryRenderedFeatures(near, { layers: ORDER.filter(l => map.getLayer(l) && (LINES.has(l) || map.getLayer(l).type !== 'fill')) });
+    const under = map.queryRenderedFeatures([p.x, p.y], { layers: ORDER.filter(l => map.getLayer(l)?.type === 'fill') });
+    return [...hits, ...under].sort((a, b) => ORDER.indexOf(a.layer.id) - ORDER.indexOf(b.layer.id));
+  };
+  map.on('click', e => { const h = pick(e.point); on.click(h[0]?.layer.id, h[0]?.properties, e.lngLat, h.find(x => x.layer.id === 'land')?.properties.id, h); });
+  let last = '';
+  map.on('mousemove', e => {
+    const h = pick(e.point), top = h[0], land = h.find(x => x.layer.id === 'land')?.properties.id || '';
+    map.getCanvas().style.cursor = on.cursor?.() || (top ? 'pointer' : '');
+    if (land !== last) { last = land; map.setFilter('hover', ['==', ['get', 'id'], land]); }
+    on.hover(top, land, e.point);
+  });
+  map.getCanvas().addEventListener('mouseleave', () => { on.hover(null); map.setFilter('hover', ['==', ['get', 'id'], '']); last = ''; });
+
+  const set = (s, d) => map.getSource(s).setData(d);
+  return {
+    map, ml,
+    colors(by) { const ex = ['match', ['get', 'id']]; for (const id in by) ex.push(id, by[id]); ex.push('#c9ccc8'); map.setPaintProperty('land', 'fill-color', ex); },
+    layer(id, on) { for (const l of LAYERS.find(x => x[0] === id)[3]) if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); },
+    front(f) {
+      const out = [], pts = []; if (f) {
+        for (const k of ['pre2022', 'occupied', 'contested']) for (const c of f[k] || []) out.push({ type: 'Feature', properties: { k }, geometry: { type: 'Polygon', coordinates: c } });
+        for (const o of f.other || []) out.push({ type: 'Feature', properties: { k: 'other', name: o.name }, geometry: { type: 'Polygon', coordinates: o.c } });
+        for (const [x, y, b] of f.arrows || []) pts.push(pt([x, y], { k: 'arrow', b }));
+        for (const [x, y, k, n] of f.units || []) pts.push(pt([x, y], { k, n })); for (const [x, y, n] of f.airfields || []) pts.push(pt([x, y], { k: 'airfield', n }));
+      } set('front', FC(out)); set('fpts', FC(pts));
+    },
+    axes(list) { set('axes', arrowFeatures(list)); },
+    plan(arrows, pins) { set('plan', arrowFeatures(arrows)); set('planpts', FC(pins.map((p, i) => pt(p.c, { i, t: p.t, icon: 'flag-' + side(p.side) })))); },
+    events(groups) { set('events', FC(groups.map((g, i) => pt(g.c, { i, n: g.items.length, icon: `ev-${g.k}-${side(g.side)}` })))); },
+    conflicts(list) { set('conflicts', FC(list.map(c => pt(c.c, { id: c.id, name: c.name, level: c.level })))); },
+    elections(list) { set('elect', FC(list.map(e => pt(e.c, { iso: e.iso, d: e.d })))); },
+    controlVisible(v) { for (const l of ['ctl', 'ctl-line']) map.setLayoutProperty(l, 'visibility', v ? 'visible' : 'none'); },
+    select(id) { map.setFilter('selected', ['==', ['get', 'id'], id || '']); },
+    members(ids) { map.setFilter('member', ['in', ['get', 'id'], ['literal', ids || []]]); },
+    fly(c, z, o = {}) { map.resize(); map.flyTo({ center: c, zoom: z, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100, essential: true, ...o }); },
+    popup(c, html, cls = '') { this._p?.remove(); this._p = new ml.Popup({ maxWidth: '330px', className: cls, offset: 12 }).setLngLat(c).setHTML(html).addTo(map); return this._p; },
+    closePopup() { this._p?.remove(); }
+  };
+}

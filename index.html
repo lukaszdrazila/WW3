@@ -1,55 +1,50 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09131e"><meta name="description" content="Interactive global strategic atlas and geopolitical conflict radar.">
-<title>WORLD WAR 3 | Global Strategic Atlas</title><link rel="stylesheet" href="assets/style.css"></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1a24">
+<meta name="description" content="Interactive map of wars, alliances, elections and escalation scenarios.">
+<title>WORLD WAR 3 | Live map and planner</title>
+<meta name="claude:search" content="Interactive world map of current wars, attack directions, alliances and elections, in the spirit of a live conflict map. Browse events and headlines, open a country to see its alignment score with reasons, replay the timeline, step through escalation scenarios and draw your own war plan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23285cac'/%3E%3Crect x='16' width='16' height='32' fill='%23a92e39'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
 <body>
-<header class="masthead">
-  <a class="brand" href="#atlas" aria-label="World War 3 atlas"><span class="brandmark" aria-hidden="true"><span></span></span><div><h1>WORLD WAR <b>3</b></h1><p>GLOBAL STRATEGIC ATLAS</p></div></a>
-  <nav aria-label="Main navigation"><a href="#atlas" class="nav-link active" data-tab="atlas">Atlas</a><a href="#radar" class="nav-link" data-tab="radar">Conflict radar</a><button type="button" class="nav-link" id="methodBtn">Methodology</button></nav>
-  <div class="snapshot"><span class="snapshot-date">28 DEC 2026</span><small>Research snapshot</small></div>
+<header class="top">
+  <a class="brand" href="#" id="home" aria-label="World War 3, back to the world view"><i aria-hidden="true"></i><h1>WORLD WAR 3</h1></a>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <button data-tab="live" class="on">Live</button><button data-tab="conflicts">Conflicts</button><button data-tab="alliances">Alliances</button><button data-tab="elections">Elections</button><button data-tab="scenarios">Scenarios</button><button data-tab="planner">Planner</button>
+  </nav>
+  <div class="find"><input id="q" type="search" placeholder="Country, base, city, pipeline" autocomplete="off" aria-label="Search the map"><div id="found" class="found" hidden></div></div>
+  <button class="fresh" id="fresh" title="Data sources and freshness"><span id="freshText">Loading</span></button>
 </header>
-<main id="atlas">
-<section class="workspace" aria-label="World atlas">
-  <div class="atlas-intro"><div><div class="intro-kicker">GLOBAL ALIGNMENT</div><h2>The world in transition</h2></div><div class="atlas-meta"><span class="pill" id="countryCount">Loading atlas</span><span class="pill watch"><span class="dot"></span> Elevated tensions</span></div></div>
-  <div class="atlas-layout">
-    <section class="map-card" aria-label="Interactive world map">
-      <div class="map-toolbar">
-        <div class="mode-switch" role="group" aria-label="Map style"><button class="mode active" data-mode="alignment">Coalitions</button><button class="mode" data-mode="treaties">Treaties</button></div>
-        <div class="map-actions"><button class="toggle active" id="tensionsBtn" aria-pressed="true"><span class="pulse-icon"></span> <span>Risk zones</span></button><button class="toggle" id="labelsBtn" aria-pressed="false"><span class="label-icon">Aa</span> <span>Labels</span></button></div>
-      </div>
-      <div class="map-area" id="mapArea">
-        <svg id="worldMap" role="img" aria-label="World map showing provisional geopolitical alignment" viewBox="0 0 1200 605" tabindex="0">
-          <defs><pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" stroke="#284156" stroke-width=".4" fill="none" opacity=".58"/></pattern><filter id="selectedGlow"><feGaussianBlur stdDeviation="1.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-          <rect x="-2000" y="-2000" width="6000" height="6000" fill="#0b1c2b"/>
-          <rect x="-2000" y="-2000" width="6000" height="6000" fill="url(#grid)" opacity=".55"/>
-          <g id="land"></g><g id="micro"></g><g id="mapLabels"></g><g id="riskMarkers"></g>
-        </svg>
-        <div class="map-loading" id="mapLoading">Loading geographic data…</div>
-        <div id="mapTip" class="map-tip" hidden></div>
-        <div class="map-tools" aria-label="Map zoom"><button id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button><button id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button><button id="resetMap" title="Reset map" aria-label="Reset map">⌖</button></div>
-        <div class="map-scale"><span id="zoomLabel">1.0×</span><span>Natural Earth</span></div>
-        <div class="map-corner"><span class="key-dot"></span> Strategic watchpoints</div>
-      </div>
-      <div class="map-legend" id="legend" aria-label="Map legend"></div>
-      <div class="map-foot"><span>Analytical alignment, not an actual war coalition. Small states use geographic markers.</span><button id="clearFilter" class="text-btn" hidden>Clear filter</button></div>
-    </section>
-    <aside class="side-card" aria-label="Country information">
-      <div class="search-wrap"><label class="sr-only" for="countrySearch">Find country or territory</label><span aria-hidden="true" class="search-icon">⌕</span><input id="countrySearch" placeholder="Find a country…" autocomplete="off" type="search"><button id="clearSearch" class="small-icon" title="Clear search" aria-label="Clear search">×</button></div>
-      <div id="searchResults" class="search-results" hidden></div>
-      <div class="panel-tabs" role="group" aria-label="Profile views"><button id="profileTab" class="active">Country profile</button><button id="directoryTab">Directory</button></div>
-      <div id="countryPanel" class="country-panel" aria-live="polite"></div>
-      <div id="directoryPanel" class="directory" hidden></div>
-    </aside>
+<main>
+  <aside class="left" id="left" aria-label="List"><div class="scroll" id="list"></div></aside>
+  <section class="stage" aria-label="Map">
+    <div id="map"></div>
+    <div class="loading" id="loading">Loading the map</div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="mapbar">
+      <button id="layersBtn" aria-expanded="false">Layers</button>
+      <div class="seg" id="presets" role="group" aria-label="Map presets"><button data-p="war" class="on">War</button><button data-p="military">Military</button><button data-p="economy">Economy</button><button data-p="politics">Politics</button></div>
+    </div>
+    <div class="layers" id="layers" hidden></div>
+    <div class="legend" id="legend"></div>
+    <div class="hint" id="hint" hidden></div>
+  </section>
+  <aside class="right" id="right" aria-label="Details" hidden><button class="x" id="closeRight" aria-label="Close details">×</button><div class="scroll" id="detail"></div></aside>
+  <div class="time" id="time">
+    <button id="play" aria-label="Play the timeline">▶</button>
+    <div class="track"><input id="day" type="range" min="0" step="1" aria-label="Date"><div class="years" id="years"></div></div>
+    <output id="dayText"></output>
+    <select id="span" aria-label="Period of events shown"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>7 days</option><option value="30">30 days</option></select>
+    <button id="today">Today</button>
   </div>
-  <div class="summary-grid" id="summaryGrid" aria-label="Alignment counts"></div>
-</section>
-<section class="radar-section" id="radar">
-  <div class="section-head"><div><div class="intro-kicker">CONFLICT MONITOR</div><h2>Global conflict radar</h2><p>Strategic developments and the next observation windows.</p></div><button id="toggleZones" class="outline-btn">Show zones on map</button></div>
-  <div class="radar-table-wrap"><table class="radar-table"><thead><tr><th>Region</th><th>Risk / trend</th><th>Latest development</th><th>Nearest watch window</th><th>Next strategic horizon</th></tr></thead><tbody id="radarRows"></tbody></table></div>
-  <div class="radar-note">Watch windows describe periods of heightened observation, not predictions of specific attacks. This is a fixed 28 December 2026 snapshot; no live feed is connected yet.</div>
-</section>
 </main>
-<footer><span>WORLD WAR 3 · Private research atlas</span><button id="methodFooter" class="text-btn">Data, definitions & limitations</button></footer>
-<dialog id="methodDialog"><form method="dialog" class="dialog-close"><button aria-label="Close methodology">×</button></form><div class="intro-kicker">METHODOLOGY</div><h2>Alliance alignment</h2><p>Five qualitative categories describe possible strategic alignment in a hypothetical global crisis. NATO and other formal security agreements are shown separately in treaty mode. A country’s shade is not a prediction of military participation.</p><div id="methodCategories"></div><h3>Evidence and uncertainty</h3><p>Core and leaning classifications are working editorial hypotheses. White entries are assigned as neutral or non-aligned for this first draft; grey entries are territories, disputed entities or cases where no assignment has been made. Many profiles require additional country-specific research. No numerical probabilities are implied. Edits are saved only in this browser.</p><h3>Geographic data</h3><p>Natural Earth public-domain country polygons (1:110m) and admin-0 label points (1:10m). ISO names and alpha codes support the directory. Geography is simplified; borders, disputed regions and labels do not imply recognition of sovereignty. Territories have their own searchable records where available. <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> · <a href="https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes" target="_blank" rel="noopener">ISO country reference</a>.</p><h3>Sources</h3><ul><li><a href="https://www.nato.int/en/about-us/organization/nato-member-countries" target="_blank" rel="noopener">NATO membership</a></li><li><a href="https://2009-2017.state.gov/s/l/treaty/collectivedefense/index.html" target="_blank" rel="noopener">US collective defence arrangements (historical treaty reference)</a></li><li><a href="https://en.odkb-csto.org/news/news_odkb/k-godovshchine-podpisaniya-ustava-odkb/" target="_blank" rel="noopener">CSTO membership reference</a></li><li>Individual recent-event sources appear on radar cards and country profiles.</li></ul><h3>Phase 1 scope</h3><p>Interactive alignment atlas, profiles, treaty preview, search, geographic risk markers and a dated radar. Automated ingestion, historical playback, economic layers and scenario comparison will come in later phases.</p><div class="dialog-actions"><button id="exportChanges" class="outline-btn">Export alignment edits</button><button id="resetEdits" class="outline-btn danger">Reset local edits</button></div></dialog>
+<dialog id="about"></dialog>
+<noscript>This map needs JavaScript.</noscript>
 <script type="module" src="assets/app.js"></script>
-</body></html>
+</body>
+</html>
