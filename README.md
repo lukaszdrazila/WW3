@@ -8,7 +8,7 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 - **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints
 - **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts with their own profiles that can be shown together with their overlaps, profiles of states with limited recognition
 - **Elections**: polls and the effect of possible results in key countries, and the next vote in every country
-- **Scenarios** and **Planner**: escalation step by step, risk windows that can be played forward from 2027 to 2030 with crises setting off one another, and your own plans
+- **Scenarios** and **Planner**: nine scenarios from the Baltic to the Red Sea and Georgia step by step, risk windows that can be played forward from 2027 to 2030 with crises setting off one another, and your own plans
 - **Layers**: War, Military, Economy, Politics and Terrain switch on and off independently, All and None at once. They contain bases, fleets, ports, resources, trade and energy routes, disputed borders, maritime zones, relief, sea floor, rivers and lakes
 
 ## Data

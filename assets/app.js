@@ -328,12 +328,13 @@ function pactInfo(id) {
     <section><h3>Effect on the alignment score</h3><p>${p.w ? `${signed(p.w)} points for a member${sp.length ? `, except ${sp.map(x => `${esc(name(x[0]))} ${signed(x[1])}`).join(', ')}` : ''}.` : 'None. It stands outside the two poles.'}</p>${d ? link(d.src) : ''}</section>`, { t: 'pact', id, from });
   M.select(''); paint();
 }
+const CSC = { nato: 'baltic', taiwan: 'taiwan', iran: 'hormuz', yemen: 'yemen', caucasus: 'georgia', cuba: 'cuba', korea: 'korea', kashmir: 'kashmir' }; // conflict -> scenario
 function conflict(id, fly = true) {
   const c = CONFLICTS.find(x => x.id === id); if (!c) return;
   const ch = id === 'ukraine' ? `<section><h3>Territory occupied by Russia</h3>${chart(hist.filter(h => h.d >= '2022-05').map(h => [h.d, Math.round((h.a + h.b) / 100) / 10]), { min: 100, max: 130, label: 'Occupied territory in thousand square kilometres', fmtY: v => v.toFixed(1) + ' thousand km²' })}<p class="note">Including Crimea and the areas held before February 2022. Calculated from DeepStateMap data.</p></section>` : '';
   const ax = AXES.filter(a => a.conf === id), terr = Object.keys(TERR).filter(n => TERR[n].conf === id);
   open(`<h2>${esc(c.name)}</h2><p class="note">Since ${c.since}. Intensity ${c.level} of 5, ${c.trend === 'up' ? 'escalating' : 'steady'}.</p><p>${esc(c.now)}</p>${c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
-    <section><h3>What to watch</h3><p>${esc(c.watch)}</p></section>${ax.length ? `<section><h3>Directions of attack</h3>${ax.map(a => `<div class="mini"><i class="sw" style="background:${SIDE[a.side]}"></i><p>${esc(a.t)} <small>${esc(a.d)}</small></p></div>`).join('')}</section>` : ''}${ch}
+    <section><h3>What to watch</h3><p>${esc(c.watch)}</p>${CSC[id] ? `<div class="btns"><button class="pri" data-sc="${CSC[id]}">How it could escalate</button></div>` : ''}</section>${ax.length ? `<section><h3>Directions of attack</h3>${ax.map(a => `<div class="mini"><i class="sw" style="background:${SIDE[a.side]}"></i><p>${esc(a.t)} <small>${esc(a.d)}</small></p></div>`).join('')}</section>` : ''}${ch}
     ${id === 'taiwan' ? INDEX.CHN.slice().reverse().map(ix => indexBlock('CHN', ix)).join('') : ''}${terr.length ? `<section><h3>Disputed territories</h3><p class="chips">${terr.map(n => `<button data-terr="${esc(n)}">${esc(n)}</button>`).join('')}</p></section>` : ''}
     <section><h3>Countries</h3><p class="chips">${c.iso.map(i => `<button data-iso="${i}">${flag(i)} ${esc(name(i))}</button>`).join('')}</p></section>${link(c.src)}`, { t: 'conflict', id });
   M.select(''); if (fly) M.fly(c.c, c.zoom);
@@ -475,7 +476,7 @@ document.addEventListener('click', e => {
   if (d.pset) { S.pacts = [...PSET[d.pset][1]()]; list(); paint(); $('list').scrollTop = 0; return; }
   if (d.elv) { S.elv = d.elv; list(); paint(); $('list').scrollTop = 0; return; }
   if (d.pi) { $('found').hidden = true; return pactInfo(d.pi); } if (d.padd) { S.pacts.push(d.padd); list(); return pactInfo(d.padd); }
-  if (d.wv) { simStop(); S.win = d.wv === 'win' ? (S.win ?? 0) : null; return simDraw(); } if (d.wm) { simStop(); S.win = +d.wm; return simDraw(); }
+  if (d.wv) { simStop(); S.win = d.wv === 'win' ? (S.win ?? 0) : null; if (d.wv === 'win') M.fly([60, 32], small() ? .7 : 1.6, small() ? { offset: [0, -innerHeight * .2] } : {}); return simDraw(); } if (d.wm) { simStop(); S.win = +d.wm; return simDraw(); }
   if (d.so) { if (S.start[d.so] !== undefined) delete S.start[d.so]; else S.start[d.so] = defStart(d.so); return simDraw(); }
   if (d.band) { S.band = S.band === d.band ? null : d.band; return paint(); }
   if (d.sc) return scenario(d.sc); if (d.ph !== undefined) { S.phase = +d.ph; list(); axes(); return paint(); }

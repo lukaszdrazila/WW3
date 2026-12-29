@@ -14,6 +14,7 @@ The front line, headlines, events and the election calendar refresh themselves (
 | `pacts-info.js` | profile of each treaty: `now`, seat and head. A new pact in `PACTS` needs a profile here and a colour in `PCOL` in `assets/app.js` |
 | `elections.js` | new polls, dates, results, candidates. A finished election gets `(held)` in the title and its result |
 | `windows.js` | risk windows and `LINKS` (how one crisis raises the risk of another), only when a new assessment or event justifies it |
+| `scenarios.js` | only when reality overtakes a scenario, for example when its first phase no longer describes the present state |
 | `places.js` | `FLEETS` from the weekly USNI Fleet Tracker |
 
 4. `node scripts/check.mjs` must pass.

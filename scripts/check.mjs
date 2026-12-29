@@ -19,7 +19,9 @@ for (const [k, l] of Object.entries(C.WINDOWS)) { if (!C.SCENARIOS.some(s => s.i
 for (const l of C.LINKS) if (!C.WINDOWS[l[0]] || !C.WINDOWS[l[1]] || !(l[2] > 0 && l[2] <= 60) || !l[3]) fail(`link ${l[0]} to ${l[1]}`);
 for (const p of C.PACTS) { const d = C.PINFO[p.id]; if (!d || !d.duty || !d.limit || !d.now || ![1, 2, 3].includes(d.bind) || !okU(d.src?.[1])) fail(`profile of pact ${p.id}`); else for (const s of d.sc) if (!C.SCENARIOS.some(x => x.id === s)) fail(`pact ${p.id}: unknown scenario ${s}`); }
 I(Object.keys(C.AT_WAR), 'AT_WAR');
+for (const k of Object.keys(C.DEFACTO)) iso.add(k);
+for (const s of C.SCENARIOS) for (const p of s.phases) { for (const r of Object.values(p.roles)) for (const l of Object.values(r)) I(l, `scenario ${s.id}`); if (!p.t || !p.x || !p.arrows.every(a => a.c.every(okC))) fail(`scenario ${s.id}: ${p.t}`); }
 for (const f of [...C.FLEETS, ...C.BASES, ...C.PORTS, ...C.STRATEGIC]) if (!okC(f.c)) fail(`place ${f.name}: coordinates`);
 for (const f of ['front', 'feed', 'calendar', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
-console.log(`OK: ${C.CONFLICTS.length} conflicts, ${C.AXES.length} axes, ${C.TOP.length} events, ${C.ELECTIONS.length} elections, ${C.PACTS.length} pacts, as of ${C.AS_OF}`);
+console.log(`OK: ${C.CONFLICTS.length} conflicts, ${C.AXES.length} axes, ${C.TOP.length} events, ${C.ELECTIONS.length} elections, ${C.PACTS.length} pacts, ${C.SCENARIOS.length} scenarios, as of ${C.AS_OF}`);
