@@ -25,6 +25,7 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 | `data/markets.json` | prices of the prediction markets in `scripts/markets.json` (Polymarket) | every 2 hours |
 | `data/calendar.json` | last and next election of every country, from Wikipedia | once a day |
 | `data/front-history.json` | monthly front line since April 2022 | by hand |
+| `data/areas/*.json` | areas in which each raw material occurs, built by `scripts/build_areas.py` from USGS, PRIO and an open mine database | names of regions in `scripts/area_names.json` |
 | `assets/content/*.js` | alignment, pacts, conflicts, elections, scenarios, risk windows, bases, routes | see [UPDATING.md](UPDATING.md) |
 | `data/zones/*.json`, `data/contested.json` | sea zones, seabed claims and land claims of each state, made by `scripts/build_zones.py` from Marine Regions and Natural Earth | rarely |
 | `data/minerals.json` | production, reserves and deposits, made by `scripts/build_minerals.py` | once a year |
