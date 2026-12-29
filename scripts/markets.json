@@ -12,5 +12,14 @@
  {"id":"na-art4","slug":"another-nato-article-4-byptptpt-20260726214235871","item":"December 31, 2027","q":"New NATO consultations under Article 4 by the end of 2027"},
  {"id":"cn-block","slug":"will-china-blockade-taiwan-by-in-2026","item":"December 31, 2027","q":"China blockades Taiwan by the end of 2027"},
  {"id":"cn-inv","slug":"will-china-invade-taiwan-by-december-31-2027","item":"","q":"China invades Taiwan by the end of 2027"},
- {"id":"in-pk","slug":"india-military-action-against-pakistan-by","item":"March 31, 2027","q":"Indian strike on Pakistan by the end of March 2027"}
+ {"id":"in-pk","slug":"india-military-action-against-pakistan-by","item":"March 31, 2027","q":"Indian strike on Pakistan by the end of March 2027"},
+ {"id":"fr-lepen","slug":"next-french-presidential-election","item":"Marine Le Pen","q":"Marine Le Pen wins the French presidential election"},
+ {"id":"fr-melenchon","slug":"next-french-presidential-election","item":"Jean-Luc Mélenchon","q":"Jean-Luc Mélenchon wins the French presidential election"},
+ {"id":"tw-dpp","slug":"taiwan-presidential-election-party-winner","item":"Democratic Progressive Party (DPP)","q":"DPP wins the Taiwanese presidential election"},
+ {"id":"tw-kmt","slug":"taiwan-presidential-election-party-winner","item":"Kuomintang (KMT)","q":"KMT wins the Taiwanese presidential election"},
+ {"id":"us-dem","slug":"which-party-wins-2028-us-presidential-election","item":"Democratic","q":"Democrats win the US presidential election"},
+ {"id":"us-rep","slug":"which-party-wins-2028-us-presidential-election","item":"Republican","q":"Republicans win the US presidential election"},
+ {"id":"it-meloni","slug":"next-prime-minister-of-italy","item":"Giorgia Meloni","q":"Giorgia Meloni is the next prime minister of Italy"},
+ {"id":"cz-pavel","slug":"czech-republic-presidential-election-winner","item":"Petr Pavel","q":"Petr Pavel wins the Czech presidential election"},
+ {"id":"ar-milei","slug":"argentina-presidential-election-winner","item":"Javier Milei","q":"Javier Milei wins the Argentine presidential election"}
 ]
