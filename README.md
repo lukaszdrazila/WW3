@@ -5,11 +5,13 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 ## Sections
 
 - **Live**: events, headlines and front line changes, with a timeline back to February 2022
-- **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints
+- **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints, and a list of hybrid attacks (hacking, sabotage, cables, drones, jamming)
 - **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts with their own profiles that can be shown together with their overlaps, profiles of states with limited recognition
 - **Elections**: polls and the effect of possible results in key countries, and the next vote in every country
+- **Resources**: 30 raw materials with the share of each country in production and reserves, main sites, about 1,850 further deposits and the share of the blue, neutral and red side
 - **Projects**: 25 planned or unfinished pipelines, railways, canals and corridors with the official date, a realistic range and the chance that they are finished by a chosen month
 - **Scenarios** and **Planner**: nine scenarios from the Baltic to the Red Sea and Georgia, outlook from today with probabilities for 6 months to 4 years, combinations of crises and a story mode, and your own plans
+- **Click a country**: alignment with reasons, its economic zone, territorial sea, seabed claims and disputed areas light up on the map, with its land claims, sea borders, mineral wealth, elections and events in the profile
 - **Layers**: War, Military, Economy, Politics and Terrain switch on and off independently, All and None at once. They contain bases, fleets, ports, resources, trade and energy routes, disputed borders, maritime zones, relief, sea floor, rivers and lakes
 
 ## Data
@@ -23,6 +25,8 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 | `data/calendar.json` | last and next election of every country, from Wikipedia | once a day |
 | `data/front-history.json` | monthly front line since April 2022 | by hand |
 | `assets/content/*.js` | alignment, pacts, conflicts, elections, scenarios, risk windows, bases, routes | see [UPDATING.md](UPDATING.md) |
+| `data/zones/*.json`, `data/contested.json` | sea zones, seabed claims and land claims of each state, made by `scripts/build_zones.py` from Marine Regions and Natural Earth | rarely |
+| `data/minerals.json` | production, reserves and deposits, made by `scripts/build_minerals.py` | once a year |
 | `tiles/` | relief and sea floor, made by `scripts/build_relief.py` | rarely |
 
 Update by hand: `pip install beautifulsoup4 && python scripts/update.py`
@@ -37,7 +41,7 @@ Edit `ADJ` in `assets/content/alignment.js`. Each entry is `[date, points, reaso
 
 ## Outlook and combinations of crises
 
-The Scenarios section starts from today's wars. The chance of a flare-up in 2027 (`assets/content/estimates.js`) blends four kinds of evidence with equal weight: prediction markets, a survey of experts, intelligence services and institutes, and history. The number of reports from the region (`data/pulse.json`, automatic) moves it a little up or down. The reader can switch sources off. `assets/sim.js` calibrates monthly odds to these chances and makes 2,000 random runs with seasons, elections (`WINDOWS`) and the influence of crises on each other (`LINKS`). Crises chosen by the reader start in the month that suits the combination, which can be changed. Story mode (`assets/content/story.js`) tells each scenario or combination chapter by chapter. The map flies to a place first and the explanation follows. A time strip shows the running date and the phases of every crisis. From any story the reader can go on to the next crisis it makes more likely, and the earlier ones continue in the background. The concrete steps, with who acts, where and why the place matters, are in `assets/content/moments.js`. They are schematic and use public knowledge only. `forces.js` moves the units, colours captured land and cuts supply lines, `wars.js` tells the war that follows and its possible endings with own estimates of their shares. `assets/units.js` draws all of it.
+The Scenarios section starts from today's wars. The chance of a flare-up in 2027 (`assets/content/estimates.js`) blends four kinds of evidence with equal weight: prediction markets, a survey of experts, intelligence services and institutes, and history. The number of reports from the region (`data/pulse.json`, automatic) moves it a little up or down. The reader can switch sources off. `assets/sim.js` calibrates monthly odds to these chances and makes 2,000 random runs with seasons, elections (`WINDOWS`) and the influence of crises on each other (`LINKS`). Crises chosen by the reader start in the month that suits the combination, which can be changed. Story mode (`assets/content/story.js`) tells each scenario or combination chapter by chapter. The map flies to a place first and the explanation follows. A time strip shows the running date and the phases of every crisis. From any story the reader can go on to the next crisis it makes more likely, and the earlier ones continue in the background. The concrete steps, with who acts, where and why the place matters, are in `assets/content/moments.js`. They are schematic and use public knowledge only. `forces.js` moves the units, colours captured land and cuts supply lines, `wars.js` tells the war that follows and its possible endings with own estimates of their shares. `assets/units.js` draws all of it. `why.js` says why each step happens at that time, depending on the month, and how fast a story runs. `blocs.js` explains step by step why one crisis raises the danger of another and which countries it moves towards the blue or the red side. `hybrid.js` holds the hybrid war before each crisis.
 
 The chance of a project (`assets/content/projects.js`) comes from an early, a middle and a late date and from the chance that it is never built. Crises stop the clock for some months. Finished projects add or remove a little pressure on the crises, so they are part of the outlook.
 
@@ -49,4 +53,4 @@ Alignment scores, the China indices and risk windows are editorial estimates, no
 
 ## Sources and licences
 
-DeepStateMap (front line, credit required), Wikipedia (CC BY-SA 4.0), Natural Earth (public domain), Terrain Tiles on AWS (elevation and bathymetry from SRTM, GMTED2010, ETOPO1 and others), Marine Regions (CC BY 4.0), OpenFreeMap and OpenStreetMap, MapLibre GL JS (BSD 3-Clause).
+DeepStateMap (front line, credit required), Wikipedia (CC BY-SA 4.0), Natural Earth (public domain), Terrain Tiles on AWS (elevation and bathymetry from SRTM, GMTED2010, ETOPO1 and others), Marine Regions (CC BY 4.0), US Geological Survey (public domain), Our World in Data (CC BY 4.0, based on the Energy Institute and the EIA), World Nuclear Association, OpenFreeMap and OpenStreetMap, MapLibre GL JS (BSD 3-Clause).

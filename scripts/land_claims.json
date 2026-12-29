@@ -1,0 +1,807 @@
+[
+[
+"Jammu, Kashmir and Ladakh",
+[
+"IND"
+],
+[
+"PAK"
+],
+"Administered by India. Pakistan claims it and bases its claim on the Muslim majority at partition in 1947",
+[
+"Jammu and Kashmir"
+]
+],
+[
+"Azad Kashmir",
+[
+"PAK"
+],
+[
+"IND"
+],
+"Administered by Pakistan. India considers it occupied since 1947",
+[
+"Azad Kashmir"
+]
+],
+[
+"Gilgit-Baltistan",
+[
+"PAK"
+],
+[
+"IND"
+],
+"Administered by Pakistan and crossed by the road to China. India claims it",
+[
+"Gilgit-Baltistan"
+]
+],
+[
+"Aksai Chin",
+[
+"CHN"
+],
+[
+"IND"
+],
+"Held by China since the war of 1962. India claims it as part of Ladakh",
+[
+"Aksai Chin"
+]
+],
+[
+"Shaksgam Valley",
+[
+"CHN"
+],
+[
+"IND"
+],
+"Ceded to China by Pakistan in 1963, which India does not accept",
+[
+"Shaksam Valley"
+]
+],
+[
+"Siachen Glacier",
+[
+"IND"
+],
+[
+"PAK"
+],
+"Held by India since 1984. The line of control was never drawn here",
+[
+"Siachen Glacier"
+]
+],
+[
+"Arunachal Pradesh",
+[
+"IND"
+],
+[
+"CHN"
+],
+"Administered by India. China claims most of it as South Tibet",
+[
+"Arunachal Pradesh"
+]
+],
+[
+"Demchok and nearby valleys",
+[
+"IND"
+],
+[
+"CHN"
+],
+"Small sectors on the undefined Indian–Chinese border",
+[
+"Demchok",
+"Samdu Valleys",
+"Tirpani Valleys",
+"Bara Hotii Valleys"
+]
+],
+[
+"Kalapani and Lipulekh",
+[
+"IND"
+],
+[
+"NPL"
+],
+"Pass at the border of three states. Nepal put it on its official map in 2020",
+[
+"Near Om Parvat"
+]
+],
+[
+"Junagadh",
+[
+"IND"
+],
+[
+"PAK"
+],
+"Part of India since 1948. Pakistan has shown it on its own map since 2020",
+[
+"Junagadh and Manavadar"
+]
+],
+[
+"Doklam and the north of Bhutan",
+[
+"BTN"
+],
+[
+"CHN"
+],
+"Claimed by China. India stopped Chinese road works at Doklam in 2017",
+[
+"Bhutan (Chumbi salient)",
+"Bhutan (northwest valleys)"
+]
+],
+[
+"Golan Heights",
+[
+"ISR"
+],
+[
+"SYR"
+],
+"Held by Israel since 1967 and annexed in 1981. Only the United States recognises that",
+[
+"Golan Heights"
+]
+],
+[
+"Shebaa Farms",
+[
+"ISR"
+],
+[
+"LBN"
+],
+"Held by Israel. Lebanon claims it, the UN treats it as Syrian",
+[
+"Shebaa Farms"
+]
+],
+[
+"West Bank",
+[
+"ISR"
+],
+[
+"PSE"
+],
+"Occupied by Israel since 1967. Most states see it as part of a future Palestine",
+[
+"West Bank"
+]
+],
+[
+"Gaza Strip",
+[
+"ISR"
+],
+[
+"PSE"
+],
+"Israel controls a large part of it since the war that began in 2023",
+[
+"Gaza"
+]
+],
+[
+"East Jerusalem",
+[
+"ISR"
+],
+[
+"PSE"
+],
+"Annexed by Israel. Palestine claims it as its capital",
+[
+"East Jerusalem"
+]
+],
+[
+"Western Sahara",
+[
+"MAR"
+],
+[
+"ESH"
+],
+"Mostly controlled by Morocco. The Polisario Front claims the whole territory",
+[
+"W. Sahara"
+]
+],
+[
+"Ceuta, Melilla and small islands",
+[
+"ESP"
+],
+[
+"MAR"
+],
+"Spanish towns and rocks on the African coast, claimed by Morocco",
+[
+"Ceuta",
+"Melilla",
+"Peñón de Vélez de la Gomera",
+"Penon de Alhucemas",
+"Islas Chafarinas",
+"Isla del Perejil"
+]
+],
+[
+"Abkhazia",
+[
+"RUS",
+"ABK"
+],
+[
+"GEO"
+],
+"Russian troops since 1992. Internationally part of Georgia",
+[
+"Abkhazia"
+]
+],
+[
+"South Ossetia",
+[
+"RUS",
+"SOS"
+],
+[
+"GEO"
+],
+"Russian troops since 2008. Internationally part of Georgia",
+[
+"South Ossetia"
+]
+],
+[
+"Transnistria",
+[
+"RUS",
+"PMR"
+],
+[
+"MDA"
+],
+"Separatist region with Russian troops, internationally part of Moldova",
+[
+"Transnistria"
+]
+],
+[
+"Crimea",
+[
+"RUS"
+],
+[
+"UKR"
+],
+"Occupied and annexed by Russia in 2014. The UN General Assembly rejected the annexation",
+[
+"Crimea"
+]
+],
+[
+"Donetsk, Luhansk, Zaporizhzhia and Kherson regions",
+[
+"UKR"
+],
+[
+"RUS"
+],
+"Russia declared them annexed in September 2022 without holding them completely. Internationally they are part of Ukraine",
+[
+"adm:UA-14|UA-09|UA-23|UA-65"
+]
+],
+[
+"Kosovo",
+[
+"KOS"
+],
+[
+"SRB"
+],
+"Independent since 2008. Serbia considers it a province",
+[
+"Kosovo"
+]
+],
+[
+"Northern Cyprus",
+[
+"CYN",
+"TUR"
+],
+[
+"CYP"
+],
+"Turkish troops since 1974. Recognised only by Turkey",
+[
+"N. Cyprus"
+]
+],
+[
+"Taiwan",
+[
+"TWN"
+],
+[
+"CHN"
+],
+"Governs itself since 1949. China claims it and does not exclude force",
+[
+"cty:TWN"
+]
+],
+[
+"Essequibo",
+[
+"GUY"
+],
+[
+"VEN"
+],
+"Two thirds of Guyana. The International Court of Justice heard the case in May 2026, the judgment is expected in early 2027",
+[
+"West of Essequibo River"
+]
+],
+[
+"Falkland Islands",
+[
+"GBR"
+],
+[
+"ARG"
+],
+"British territory, claimed by Argentina as the Malvinas. War in 1982",
+[
+"Falkland Is."
+]
+],
+[
+"South Georgia and the South Sandwich Islands",
+[
+"GBR"
+],
+[
+"ARG"
+],
+"British territory, claimed by Argentina",
+[
+"S. Georgia",
+"S. Sandwich Is."
+]
+],
+[
+"Southern Kuril Islands",
+[
+"RUS"
+],
+[
+"JPN"
+],
+"Taken by the Soviet Union in 1945. Japan claims them as the Northern Territories",
+[
+"Kuril Is."
+]
+],
+[
+"Halaib Triangle",
+[
+"EGY"
+],
+[
+"SDN"
+],
+"Administered by Egypt since the 1990s, claimed by Sudan",
+[
+"Halayib Triangle"
+]
+],
+[
+"Abyei",
+[
+"SDN"
+],
+[
+"SSD"
+],
+"Oil district whose referendum never took place",
+[
+"Abyei"
+]
+],
+[
+"Ilemi Triangle",
+[
+"KEN"
+],
+[
+"SSD"
+],
+"Administered by Kenya, claimed by South Sudan",
+[
+"Ilemi Triangle"
+]
+],
+[
+"Somaliland",
+[
+"SLD"
+],
+[
+"SOM"
+],
+"Governs itself since 1991. Somalia claims it",
+[
+"Somaliland"
+]
+],
+[
+"Doumeira Islands",
+[
+"ERI"
+],
+[
+"DJI"
+],
+"Border clash in 2008",
+[
+"Doumera Island"
+]
+],
+[
+"Paracel Islands",
+[
+"CHN"
+],
+[
+"VNM",
+"TWN"
+],
+"Held by China since the battle of 1974",
+[
+"Paracel Is."
+]
+],
+[
+"Spratly Islands",
+[
+"CHN",
+"VNM",
+"PHL",
+"MYS",
+"TWN"
+],
+[
+"CHN",
+"TWN",
+"VNM",
+"PHL",
+"MYS",
+"BRN"
+],
+"Each claimant but Brunei holds some of the reefs. China has built airfields on three of them",
+[
+"Spratly Is."
+]
+],
+[
+"Scarborough Shoal",
+[
+"CHN"
+],
+[
+"PHL",
+"TWN"
+],
+"Controlled by China since 2012, inside the Philippine economic zone. China drew baselines around it in 2024 and declared a nature reserve in 2025",
+[
+"Scarborough Reef"
+]
+],
+[
+"Senkaku / Diaoyu Islands",
+[
+"JPN"
+],
+[
+"CHN",
+"TWN"
+],
+"Administered by Japan. Covered by the US–Japanese treaty",
+[
+"Pinnacle Is."
+]
+],
+[
+"Dokdo / Takeshima",
+[
+"KOR"
+],
+[
+"JPN"
+],
+"Held by South Korea since the 1950s",
+[
+"Dokdo"
+]
+],
+[
+"Abu Musa and the Tunbs",
+[
+"IRN"
+],
+[
+"ARE"
+],
+"Taken by Iran in 1971. They lie at the entrance to the Strait of Hormuz",
+[
+"Abu Musa I."
+]
+],
+[
+"Chagos Archipelago",
+[
+"GBR"
+],
+[
+"MUS"
+],
+"Seat of the Diego Garcia base. Mauritius claims it and the ICJ called British rule unlawful in 2019",
+[
+"Br. Indian Ocean Ter."
+]
+],
+[
+"Mayotte",
+[
+"FRA"
+],
+[
+"COM"
+],
+"French department, claimed by the Comoros",
+[
+"Mayotte"
+]
+],
+[
+"Scattered Islands",
+[
+"FRA"
+],
+[
+"MDG"
+],
+"French islets around Madagascar with a large sea zone",
+[
+"Juan De Nova I.",
+"Europa Island",
+"Bassas da India",
+"Glorioso Is."
+]
+],
+[
+"Tromelin",
+[
+"FRA"
+],
+[
+"MUS"
+],
+"French islet, claimed by Mauritius",
+[
+"Tromelin I."
+]
+],
+[
+"Matthew and Hunter Islands",
+[
+"FRA"
+],
+[
+"VUT"
+],
+"Uninhabited volcanoes, claimed by Vanuatu",
+[
+"Matthew and Hunter Is."
+]
+],
+[
+"Gibraltar",
+[
+"GBR"
+],
+[
+"ESP"
+],
+"British since 1713. Spain claims it",
+[
+"Gibraltar"
+]
+],
+[
+"Olivenza",
+[
+"ESP"
+],
+[
+"PRT"
+],
+"Spanish since 1801. Portugal never recognised it, though it does not press the claim",
+[
+"Olivenza"
+]
+],
+[
+"Rockall",
+[
+"GBR"
+],
+[
+"IRL",
+"DNK",
+"ISL"
+],
+"Rock in the Atlantic. The dispute is about the seabed around it",
+[
+"Rockall I."
+]
+],
+[
+"Guantánamo Bay",
+[
+"USA"
+],
+[
+"CUB"
+],
+"Leased to the United States since 1903. Cuba demands its return",
+[
+"Guantanamo Bay USNB"
+]
+],
+[
+"Navassa Island",
+[
+"USA"
+],
+[
+"HTI"
+],
+"Uninhabited US island, claimed by Haiti",
+[
+"Navassa I."
+]
+],
+[
+"Wake Island",
+[
+"USA"
+],
+[
+"MHL"
+],
+"US airfield in the Pacific, claimed by the Marshall Islands",
+[
+"Wake Atoll"
+]
+],
+[
+"Belize",
+[
+"BLZ"
+],
+[
+"GTM"
+],
+"Guatemala claims the southern half. Both states put the case before the International Court of Justice",
+[
+"Belize"
+]
+],
+[
+"Sapodilla Cayes",
+[
+"BLZ"
+],
+[
+"HND",
+"GTM"
+],
+"Small reefs off Belize",
+[
+"Sapodilla Cayes"
+]
+],
+[
+"Tigri Area",
+[
+"GUY"
+],
+[
+"SUR"
+],
+"Held by Guyana since 1969",
+[
+"Courantyne Headwaters"
+]
+],
+[
+"Lawa Headwaters",
+[
+"FRA"
+],
+[
+"SUR"
+],
+"Border section of French Guiana",
+[
+"Lawa Headwaters"
+]
+],
+[
+"Serranilla and Bajo Nuevo",
+[
+"COL"
+],
+[
+"HND",
+"NIC",
+"USA",
+"JAM"
+],
+"Reefs in the Caribbean administered by Colombia",
+[
+"Serranilla Bank",
+"Bajo Nuevo Bank (Petrel Is.)"
+]
+],
+[
+"Southern Patagonian Ice Field",
+[
+"ARG",
+"CHL"
+],
+[
+"ARG",
+"CHL"
+],
+"The border over the ice was never fully drawn",
+[
+"Southern Patagonian Ice Field"
+]
+],
+[
+"Sabah",
+[
+"MYS"
+],
+[
+"PHL"
+],
+"Dormant Philippine claim to the north of Borneo",
+[
+"North Borneo"
+]
+]
+]

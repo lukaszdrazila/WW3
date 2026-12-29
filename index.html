@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-v="1a44aba54d">
+<html lang="en" data-v="8633f1ea71">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,13 +9,13 @@
 <meta name="claude:search" content="Interactive world map of current wars, attack directions, alliances and elections, in the spirit of a live conflict map. Browse events and headlines, open a country to see its alignment score with reasons, replay the timeline, step through escalation scenarios and draw your own war plan.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23285cac'/%3E%3Crect x='16' width='16' height='32' fill='%23a92e39'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="assets/style.css?v=1a44aba54d">
+<link rel="stylesheet" href="assets/style.css?v=8633f1ea71">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#" id="home" aria-label="World War 3, back to the world view"><i aria-hidden="true"></i><h1>WORLD WAR 3</h1></a>
   <nav class="tabs" id="tabs" aria-label="Sections">
-    <button data-tab="live" class="on">Live</button><button data-tab="conflicts">Conflicts</button><button data-tab="alliances">Alliances</button><button data-tab="elections">Elections</button><button data-tab="projects">Projects</button><button data-tab="scenarios">Scenarios</button><button data-tab="planner">Planner</button>
+    <button data-tab="live" class="on">Live</button><button data-tab="conflicts">Conflicts</button><button data-tab="alliances">Alliances</button><button data-tab="elections">Elections</button><button data-tab="resources">Resources</button><button data-tab="projects">Projects</button><button data-tab="scenarios">Scenarios</button><button data-tab="planner">Planner</button>
   </nav>
   <div class="find"><input id="q" type="search" placeholder="Country, base, city, pipeline" autocomplete="off" aria-label="Search the map"><div id="found" class="found" hidden></div></div>
   <button class="fresh" id="fresh" title="Data sources and freshness"><span id="freshText">Loading</span></button>
@@ -48,7 +48,7 @@
 </main>
 <dialog id="about"></dialog>
 <noscript>This map needs JavaScript.</noscript>
-<script type="importmap">{"imports":{"./assets/app.js":"./assets/app.js?v=1a44aba54d","./assets/content/alignment.js":"./assets/content/alignment.js?v=1a44aba54d","./assets/content/conflicts.js":"./assets/content/conflicts.js?v=1a44aba54d","./assets/content/disputed.js":"./assets/content/disputed.js?v=1a44aba54d","./assets/content/elections.js":"./assets/content/elections.js?v=1a44aba54d","./assets/content/estimates.js":"./assets/content/estimates.js?v=1a44aba54d","./assets/content/forces.js":"./assets/content/forces.js?v=1a44aba54d","./assets/content/moments.js":"./assets/content/moments.js?v=1a44aba54d","./assets/content/outlook.js":"./assets/content/outlook.js?v=1a44aba54d","./assets/content/pacts-info.js":"./assets/content/pacts-info.js?v=1a44aba54d","./assets/content/places.js":"./assets/content/places.js?v=1a44aba54d","./assets/content/projects.js":"./assets/content/projects.js?v=1a44aba54d","./assets/content/scenarios.js":"./assets/content/scenarios.js?v=1a44aba54d","./assets/content/story.js":"./assets/content/story.js?v=1a44aba54d","./assets/content/wars.js":"./assets/content/wars.js?v=1a44aba54d","./assets/content/windows.js":"./assets/content/windows.js?v=1a44aba54d","./assets/icons.js":"./assets/icons.js?v=1a44aba54d","./assets/map.js":"./assets/map.js?v=1a44aba54d","./assets/score.js":"./assets/score.js?v=1a44aba54d","./assets/sim.js":"./assets/sim.js?v=1a44aba54d","./assets/units.js":"./assets/units.js?v=1a44aba54d"}}</script>
-<script type="module" src="assets/app.js?v=1a44aba54d"></script>
+<script type="importmap">{"imports":{"./assets/app.js":"./assets/app.js?v=8633f1ea71","./assets/content/alignment.js":"./assets/content/alignment.js?v=8633f1ea71","./assets/content/blocs.js":"./assets/content/blocs.js?v=8633f1ea71","./assets/content/claims.js":"./assets/content/claims.js?v=8633f1ea71","./assets/content/conflicts.js":"./assets/content/conflicts.js?v=8633f1ea71","./assets/content/disputed.js":"./assets/content/disputed.js?v=8633f1ea71","./assets/content/elections.js":"./assets/content/elections.js?v=8633f1ea71","./assets/content/estimates.js":"./assets/content/estimates.js?v=8633f1ea71","./assets/content/forces.js":"./assets/content/forces.js?v=8633f1ea71","./assets/content/hybrid.js":"./assets/content/hybrid.js?v=8633f1ea71","./assets/content/moments.js":"./assets/content/moments.js?v=8633f1ea71","./assets/content/outlook.js":"./assets/content/outlook.js?v=8633f1ea71","./assets/content/pacts-info.js":"./assets/content/pacts-info.js?v=8633f1ea71","./assets/content/places.js":"./assets/content/places.js?v=8633f1ea71","./assets/content/projects.js":"./assets/content/projects.js?v=8633f1ea71","./assets/content/resources.js":"./assets/content/resources.js?v=8633f1ea71","./assets/content/scenarios.js":"./assets/content/scenarios.js?v=8633f1ea71","./assets/content/story.js":"./assets/content/story.js?v=8633f1ea71","./assets/content/wars.js":"./assets/content/wars.js?v=8633f1ea71","./assets/content/why.js":"./assets/content/why.js?v=8633f1ea71","./assets/content/windows.js":"./assets/content/windows.js?v=8633f1ea71","./assets/icons.js":"./assets/icons.js?v=8633f1ea71","./assets/map.js":"./assets/map.js?v=8633f1ea71","./assets/score.js":"./assets/score.js?v=8633f1ea71","./assets/sim.js":"./assets/sim.js?v=8633f1ea71","./assets/units.js":"./assets/units.js?v=8633f1ea71"}}</script>
+<script type="module" src="assets/app.js?v=8633f1ea71"></script>
 </body>
 </html>

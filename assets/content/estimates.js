@@ -41,12 +41,12 @@ export const EST = {
 };
 const logit = p => Math.log(p / (1 - p)), inv = x => 1 / (1 + Math.exp(-x)), clip = p => Math.max(.02, Math.min(.96, p));
 // on = kinds of evidence that the reader wants to count. Returns the parts and the blend
-export function estimate(id, markets, pulse, on = {}) {
+export function estimate(id, markets, pulse, on = {}, hyb = null) {
   const e = EST[id], parts = [], add = (k, p, note, src, live) => parts.push({ k, name: SRC_KIND[k][0], p: clip(p), note, src, live, on: on[k] !== false });
   const m = e.market && markets[e.market.id]; if (m && !m.closed) add('market', (1 - (1 - m.p) ** (e.market.y || 1)) * (e.market.f || 1), e.market.note, ['Polymarket', m.u], true);
   if (e.experts) add('experts', e.experts.p, e.experts.note, e.experts.src); if (e.analysts) add('analysts', e.analysts.p, e.analysts.note, e.analysts.src);
   if (e.history) { const [a, b] = e.history.n; add('history', ((a + .5) / 11 + (b + .5) / 4) / 2, e.history.note); }
-  const use = parts.some(x => x.on) ? parts.filter(x => x.on) : parts, w = use.reduce((s, x) => s + SRC_KIND[x.k][1], 0), c = pulse?.c?.[id], shift = c && on.events !== false ? Math.max(-.35, Math.min(.35, Math.log((c[0] + 2) / (c.slice(1).reduce((s, x) => s + x, 0) / (c.length - 1) + 2)) * .25)) : 0;
+  const use = parts.some(x => x.on) ? parts.filter(x => x.on) : parts, w = use.reduce((s, x) => s + SRC_KIND[x.k][1], 0), c = pulse?.c?.[id], shift = c && on.events !== false ? Math.max(-.35, Math.min(.35, Math.log((c[0] + 2) / (c.slice(1).reduce((s, x) => s + x, 0) / (c.length - 1) + 2)) * .25)) : 0, hs = hyb && on.hybrid !== false ? .07 * (hyb.lv || 0) : 0;
   const base = use.reduce((s, x) => s + logit(x.p) * SRC_KIND[x.k][1], 0) / w;
-  return { parts, base: clip(inv(base)), p: clip(inv(base + shift)), shift, now: c?.[0], before: c ? c.slice(1).reduce((s, x) => s + x, 0) / (c.length - 1) : null };
+  return { parts, base: clip(inv(base)), p: clip(inv(base + shift + hs)), shift, hs, now: c?.[0], before: c ? c.slice(1).reduce((s, x) => s + x, 0) / (c.length - 1) : null };
 }

@@ -19,6 +19,13 @@ const G = {
   star: c => { c.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 4 : 9.5, a = i * Math.PI / 5 - Math.PI / 2; c.lineTo(12 + r * Math.cos(a), 12 + r * Math.sin(a)); } c.closePath(); c.fill(); },
   choke: c => { c.lineWidth = 2.600; c.stroke(P2('M5 5l5.500 7L5 19M19 5l-5.500 7L19 19')); },
   arrow: c => c.fill(P2('M12 2l7 8.500h-4.300V22H9.300V10.500H5z')),
+  cyber: c => { c.lineWidth = 2; c.stroke(P2('M4 5h16v11H4zM9 20h6M12 16v4M8.500 9l2 1.800-2 1.800M13 12.600h3')); },
+  sabotage: c => { c.fill(P2('M12 2.500c1 3.500 5.500 5.500 5.500 11a5.500 5.500 0 0 1-11 0c0-2.600 1.500-3.800 2.300-5.700 1.200.8 1.700 1.600 1.900 2.700C12.300 8.500 12.700 5.500 12 2.500z')); },
+  cable: c => { c.lineWidth = 2.200; c.stroke(P2('M3 8c3-3 5 3 8 0M13 16c3-3 5 3 8 0M10 13l4-5M14 13l-4 5')); },
+  drone: c => { c.lineWidth = 2; c.stroke(P2('M7 7l10 10M17 7L7 17')); for (const [x, y] of [[6, 6], [18, 6], [6, 18], [18, 18]]) { c.beginPath(); c.arc(x, y, 3, 0, 7); c.stroke(); } },
+  jam: c => { c.lineWidth = 2; c.stroke(P2('M12 12v8M8.500 8.500a5 5 0 0 1 7 0M5.500 5.500a9.200 9.200 0 0 1 13 0M4 20L20 4')); },
+  info: c => { c.fill(P2('M4 10v4h3l7 4V6L7 10z')); c.lineWidth = 2; c.stroke(P2('M17 9.500c1.300 1.500 1.300 3.500 0 5M19.500 7c2.500 3 2.500 7 0 10')); },
+  theft: c => { c.lineWidth = 2; c.stroke(P2('M5 8h14v11H5zM8.500 8V6a3.500 3.500 0 0 1 7 0v2M12 12v3')); },
   flag: c => { c.fill(P2('M6 3h12l-3 4.500 3 4.500H8v9H6z')); }
 };
 const LETTER = { oil: 'O', gas: 'G', ree: 'R', battery: 'L', uranium: 'U', chips: 'C', metals: 'M', food: 'F' };
@@ -42,6 +49,7 @@ export function addIcons(map, RES_TYPES) {
     add(`fleet-${s}`, 32, (c, z) => { box(c, z, col, '#fff', 8, 2); glyph(c, 'naval', z, .86, '#fff'); });
     add(`flag-${s}`, 26, (c, z) => { c.shadowColor = '#fff'; c.shadowBlur = 3; glyph(c, 'flag', z, 1, col); });
   }
+  for (const k of ['cyber', 'sabotage', 'cable', 'drone', 'jam', 'info', 'theft']) add('hy-' + k, 24, (c, z) => { box(c, z, '#5b2a86', '#fff', 6, 1.6); glyph(c, k, z, .62, '#fff'); });
   add('front-arrow', 28, (c, z) => { c.save(); c.translate(2, 2); c.lineWidth = 3.6; c.strokeStyle = '#fff'; c.stroke(P2('M12 2l7 8.5h-4.3V22H9.3V10.5H5z')); c.fillStyle = '#e0101f'; c.fill(P2('M12 2l7 8.5h-4.3V22H9.3V10.5H5z')); c.restore(); });
   add('unit', 12, (c, z) => { c.beginPath(); c.moveTo(6, 1); c.lineTo(11, 6); c.lineTo(6, 11); c.lineTo(1, 6); c.closePath(); c.fillStyle = '#8c0d18'; c.fill(); c.lineWidth = 1; c.strokeStyle = '#fff'; c.stroke(); });
   add('hq', 17, (c, z) => { box(c, z, '#8c0d18', '#fff', 2, 1.2); glyph(c, 'star', z, .5, '#fff'); });
@@ -53,6 +61,7 @@ export function addIcons(map, RES_TYPES) {
   for (const k in RES_TYPES) add('res-' + k, 18, (c, z) => { c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; c.lineTo(9 + 8 * Math.cos(a), 9 + 8 * Math.sin(a)); } c.closePath(); c.fillStyle = RES_TYPES[k][1]; c.fill(); c.lineWidth = 1.3; c.strokeStyle = '#fff'; c.stroke(); c.fillStyle = '#fff'; c.font = '700 9.5px system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(LETTER[k], 9, 9.6); });
   // repeating hatches for disputed, contested and occupied areas
   const hatch = (id, col, w, bg) => map.addImage(id, ...(() => { const [im] = make(8, (c, z) => { if (bg) { c.fillStyle = bg; c.fillRect(0, 0, z, z); } c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'square'; for (const o of [-8, 0, 8]) { c.beginPath(); c.moveTo(o, 8); c.lineTo(o + 8, 0); c.stroke(); } }); return [im, { pixelRatio: 2 }]; })());
+  hatch('h-claim', 'rgba(255,170,60,.95)', 1.5, 'rgba(255,150,40,.16)'); hatch('h-joint', 'rgba(140,240,190,.95)', 1.3, 'rgba(70,211,192,.18)'); hatch('h-want', 'rgba(224,60,30,.95)', 1.6, 'rgba(255,120,60,.22)'); hatch('h-hold', 'rgba(20,120,110,.9)', 1.4, 'rgba(70,211,192,.22)');
   hatch('h-dispute', 'rgba(122,78,10,.75)', 1.3); hatch('h-mix', 'rgba(60,40,70,.6)', 1.6); hatch('h-occ', 'rgba(255,255,255,.28)', 1, 'rgba(176,22,34,.86)'); hatch('h-gray', 'rgba(50,58,66,.75)', 1.6, 'rgba(225,225,220,.55)');
 }
 // Small inline versions for lists and legends.
