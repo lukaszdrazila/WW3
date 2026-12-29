@@ -7,7 +7,7 @@ export const IDS = Object.keys(WINDOWS), PHASE = 3;
 // elections: k = key, m = month from which the result counts, p = chances of the results, e = [crisis, points, why] for each result
 let VOTE = []; export const setVotes = l => { VOTE = l; };
 const BASE = [8, 20, 35, 50], GAIN = [.5, .8, 1], END = .3, N = 2000, NEVER = 999; // points by window level, share of the influence by phase, chance per quarter that a crisis calms down
-export const mon = i => { const [y, m] = WIN_START.split('-').map(Number), t = y * 12 + m - 1 + i; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
+export const mon = i => { const [y, m] = WIN_START.split('-').map(Number), t = y * 12 + m - 1 + Math.floor(i + .001); return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
 export const winAt = (id, m) => (WINDOWS[id] || []).find(w => w.from <= m && w.to >= m);
 export const phaseAt = (start, i, n) => Math.min(n - 1, Math.floor((i - start) / PHASE));
 const TEN = Object.fromEntries(IDS.map(id => [id, Array.from({ length: WIN_MONTHS }, (_, i) => BASE[winAt(id, mon(i))?.level || 0])]));
