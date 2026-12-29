@@ -1,5 +1,6 @@
 // Windows of heightened risk for the scenarios, by month. level: 1 raised, 2 high, 3 acute.
 // They mark periods when an attack or escalation would be easier or more tempting. They are not forecasts.
+import { into, TIES } from './crises.js';
 const w = (from, to, level, why) => ({ from, to, level, why });
 export const WIN_START = '2027-01', WIN_MONTHS = 48;
 export const WINDOWS = {
@@ -49,3 +50,4 @@ export const LINKS = [
   ['kashmir', 'hormuz', 12, 'Pakistan withdraws its troops from Saudi Arabia'],
   ['kashmir', 'taiwan', 8, 'India drops out as a counterweight to China']
 ];
+into(WINDOWS, 'windows'); LINKS.push(...TIES.map(t => t.slice(0, 4)));

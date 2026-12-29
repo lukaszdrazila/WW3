@@ -1,6 +1,7 @@
 // Concrete steps of each phase for the story mode: who does what, where, and why the place matters.
 // s(side, actor, action, view, title, text, places, arrows, zone). Places: [lon, lat, name, note], the first one is the focus.
 // Arrows: [kind, [from, to], side?]. Zone: [lon, lat, half width km, half height km]. Everything is schematic and based on public knowledge.
+import { into } from './crises.js';
 const s = (side, who, act, v, t, x, p = [], a = [], z = null) => ({ side, who, act, v, t, x, p, a, z });
 export const MOMENTS = {
   taiwan: [
@@ -154,3 +155,4 @@ export const MOMENTS = {
     ]
   ]
 };
+into(MOMENTS, 'moments');

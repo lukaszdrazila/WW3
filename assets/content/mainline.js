@@ -1,5 +1,6 @@
 // The main prediction. The model chooses the crises and their months (path in assets/sim.js), markets add the events below, elections and projects come from their own files.
 // EVENTS: m = prediction market, by = months from January 2027 to its deadline. The month is the first in which the event is more likely than not if the odds per month stay the same.
+import { into } from './crises.js';
 export const EVENTS = [
   { id: 'truce', m: 'ua-truce', by: 12, t: 'Ceasefire in Ukraine', no: 'The war in Ukraine goes on', v: [35.6, 48.6, 5.4], side: 'other', who: 'UKR', act: 'stops shooting',
     x: 'Neither army can break through any more, and both states are short of men and money. The front freezes roughly where it stands. That is a pause and not yet a peace.', y: 'Exhaustion grows month by month. The election in the United States in November 2028 gives both sides a reason to settle before it.', p: [[36.2, 48.6, 'Donbas', 'front line', 'frozen'], [33.4, 46.6, 'Dnipro', 'natural border in the south', 'holds'], [34.4, 45.3, 'Crimea', 'stays under Russian control', 'occupied']],
@@ -44,3 +45,4 @@ export const FLARE = {
         F: { f: 'Saudi fighters, southern militias and Emirati money', u: ['jet'], x: [['blast', '', [[44.7, 13.35]], 'blue', 6], ['hold', 'gun', [[44.95, 13]], 'blue', 330]], e: 'Aden is the only large port of the government. Aid for the south arrives here.', s: ['Holds', 'Reinforced'] } }
     ] }
 };
+into(LIMITED, 'limited');

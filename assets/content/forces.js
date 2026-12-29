@@ -5,6 +5,7 @@
 // o = land that changes hands [country, side, [[lon, lat, km], ...]] in the order in which it is taken
 // w = flows [type, points, share of the way at which it is cut (0 = not cut), label]. Types: oil, gas, goods, supply, power, cable, water
 // Everything is schematic and based on public knowledge.
+import { into } from './crises.js';
 export const FORCES = {
   taiwan: [
     [
@@ -157,3 +158,4 @@ export const FORCES = {
     ],
   ],
 };
+into(FORCES, 'forces');

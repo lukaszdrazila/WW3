@@ -294,7 +294,9 @@ def markets():
 # ---------------------------------------------------------------- how much is going on in each crisis: reports in the last 28 days and in the five periods before
 PULSE = {
     'hormuz': (('IRN', 'OMN', 'QAT', 'ARE', 'KWT', 'BHR'), r'Iran|Hormuz'), 'yemen': (('YEM', 'SAU'), r'Houthi|Yemen|Red Sea'), 'cuba': (('CUB',), r'Cuba'), 'taiwan': (('TWN',), r'Taiwan'),
-    'georgia': (('GEO',), r'Ossetia|Abkhaz'), 'korea': (('PRK',), r'Korea'), 'kashmir': ((), r'Kashmir|India.*Pakistan|Pakistan.*India'), 'baltic': (None, r'Russia|NATO|sabotage|drone|hybrid')}
+    'georgia': (('GEO',), r'Ossetia|Abkhaz'), 'korea': (('PRK',), r'Korea'), 'kashmir': ((), r'Kashmir|India.*Pakistan|Pakistan.*India'), 'baltic': (None, r'Russia|NATO|sabotage|drone|hybrid'),
+    'levant': (('LBN', 'SYR', 'ISR'), r'Hezbollah|Lebanon'), 'horn': (('SDN', 'ETH', 'ERI'), r'Sudan|Ethiopia|Eritrea'), 'scs': (('PHL',), r'South China Sea|Scarborough|Spratly'), 'afpak': (('AFG',), r'Afghan|Taliban'),
+    'congo': (('COD', 'RWA', 'BDI'), r'M23|Kivu'), 'sahel': (('MLI', 'BFA', 'NER'), r'Sahel|JNIM'), 'balkans': (('BIH', 'KOS', 'SRB'), r'Srpska|Kosovo'), 'moldova': (('MDA',), r'Transnistria|Moldova')}
 EU_EAST = ('EST', 'LVA', 'LTU', 'FIN', 'POL', 'SWE', 'DNK', 'DEU', 'ROU')
 def pulse():
     today = now().date(); ev = []

@@ -3,6 +3,7 @@
 // ends: t = title, p = own estimate of the share in per cent, d = points it gains or loses for every other big war at the same time,
 //       win = blue, red or none, o = land that has changed hands in the end, s = pins with the result, c = consequences
 // Everything is schematic. The shares are editorial estimates, not forecasts.
+import { into } from './crises.js';
 const w = (side, who, act, v, t, x, p, a, z, F) => ({ side, who, act, v, t, x, p, a, z, F });
 export const WARS = {
   taiwan: { war: [
@@ -115,3 +116,4 @@ export const WARS = {
       { t: 'The blue side wins slowly', p: 27, d: 0, win: 'blue', x: 'Oil and money run out in the red camp first. Russia changes its leader, China its course. There is no parade in Beijing or Moscow, only a new government that wants to trade again.', v: [70, 38, 1.9], s: [[116.4, 39.9, 'Beijing', 'New course'], [37.6, 55.75, 'Moscow', 'New leader'], [30.52, 50.45, 'Kyiv', 'Free']], o: [], c: ['The winners are poorer than the losers were before.', 'Who secures the nuclear weapons of Russia is the first question of peace.', 'The United Nations are founded again, with other vetoes.'] },
       { t: 'The bomb', p: 17, d: 0, win: 'none', x: 'One side believes that it is about to lose everything. It begins with a base or a fleet and does not stay there. After that maps like this one are no longer needed.', v: [40, 40, 1.7], s: [[144.9, 13.55, 'Guam', 'Destroyed'], [20.5, 54.71, 'Kaliningrad', 'Destroyed'], [111, 18.2, 'Hainan', 'Destroyed']], o: [], c: ['Several hundred million people are in danger, most of them through hunger.', 'Harvests fail for years, even far from the targets.', 'It is the only ending that nobody can undo.'] }] }
 };
+into(WARS, 'wars');

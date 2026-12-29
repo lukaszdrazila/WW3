@@ -1,4 +1,5 @@
 // q(months, text in those months, text in any other month) keeps the reason true whatever month the reader or the model chooses.
+import { into } from './crises.js';
 const q = (at, y, n) => ({ at, y, n });
 // Why each step of a story happens at that moment and not earlier or later. p = opening of each phase, s = its steps, w = steps of the war. Same order as in moments.js and wars.js.
 export const WHEN = {
@@ -60,3 +61,4 @@ export const PACE = {
   taiwan: { ph: [0, 3, 6], d: [2.2, 1.2, .25], w: [6.3, 7, 8, 10], e: 12 }, baltic: { ph: [0, 2.5, 3], d: [1.8, .3, .2], w: [3.1, 3.5, 3.75, 4.2], e: 5.5 }, hormuz: { ph: [0, 3, 5], d: [2, 1, .8], w: [6, 6.6, 7.5, 8.5], e: 11 }, yemen: { ph: [0, 3, 6], d: [2.2, 1.5, 1.5], w: [8, 10, 12], e: 15 },
   georgia: { ph: [0, 4, 4.14], d: [3, .1, .1], w: [4.18, 4.3, 4.45], e: 5.5 }, cuba: { ph: [0, 2, 5], d: [1.5, 1, .5], w: [5.1, 6, 7.5], e: 11 }, korea: { ph: [0, 1], d: [.3, .4], w: [1.25, 1.8, 2.6, 3.4], e: 5 }, kashmir: { ph: [0, .15], d: [.12, .25], w: [.35, .45, .55], e: 1 }, global: { ph: [0, 6, 12], d: [5, 3, 2], w: [15, 18, 21, 24], e: 28 }
 };
+into(WHEN, 'when'); into(PACE, 'pace');

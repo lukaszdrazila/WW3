@@ -1,4 +1,5 @@
 // Hybrid war: attacks below the threshold of open war. k: kind, d: date, side: who is blamed, sure: 1 confirmed or attributed by a government, 0 suspected. Newest first.
+import { into } from './crises.js';
 export const HK = { cyber: 'Cyberattack', sabotage: 'Sabotage and arson', cable: 'Cables and pipelines', drone: 'Drones', jam: 'Jamming of navigation', info: 'Disinformation', theft: 'Theft of money' };
 const h = (d, k, c, iso, t, x, sure, side, s, near) => ({ d, k, c, iso, t, x, sure, side, s, near });
 export const HYB = [
@@ -56,3 +57,4 @@ export const HWAR = {
     p: [[25.6,59.75,'Baltic Sea','','cables cut'],[43.35,12.65,'Red Sea','','cables cut'],[121.4,25.2,'Taiwan','','cables cut'],[-77,39,'United States','','networks fail']],
     m: [['cable','Data between continents'],['cyber','Power, hospitals and payments'],['jam','Air traffic and shipping'],['info','Nobody knows any more what is true']], sign: 'Failures in several regions within the same hours.' }
 };
+into(HWAR, 'hyb');

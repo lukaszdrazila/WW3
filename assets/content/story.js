@@ -1,5 +1,6 @@
 // Narrative of each scenario. open = hook, beats = one per phase, end = how it could still be stopped. v = [longitude, latitude, zoom].
 // Invented situations. No real politician acts or speaks here.
+import { into } from './crises.js';
 const b = (w, t, x, v) => ({ w, t, x, v });
 export const STORY = {
   baltic: { open: b('Before it starts', 'A country of 1.4 million next to an army', 'Narva is an Estonian city where most people speak Russian. On the other side of a narrow river stands a Russian fortress. For years this has been the place where planners in Brussels imagine the first shot. Not because it is valuable, but because it is small enough to make allies hesitate.', [28.1, 59.35, 7.4]),
@@ -30,3 +31,4 @@ export const STORY = {
     beats: [b('Today', 'Four wars, one supply chain', 'Ukraine, the Gulf, the Red Sea and the Caribbean have different causes. But the same factories make the interceptors, the same tankers carry the oil and the same two groups of states face each other in the Security Council.', [36, 36, 2.6]), b('The second theatre', 'The moment of the third side', 'While US carriers are in the Gulf, China closes the sea around Taiwan. Russia moves troops towards the Baltic states, not to attack yet, only to keep Europe at home. Washington has to choose for the first time which promise to keep first.', [100, 38, 2]), b('War of coalitions', 'One war', 'Bases in Japan are hit and a NATO member asks for help. Treaties written for separate dangers apply in the same week. From then on it is decided by production, shipping and the choice of those who have waited: India, Turkey, Brazil, Indonesia and the Gulf.', [60, 35, 1.7])],
     end: b('Way out', 'What could still stop it', 'Every war that ends takes one link out of the chain. A settlement in the Gulf or in Ukraine frees more strength than any new weapon.', [45, 40, 1.8]) }
 };
+into(STORY, 'story');

@@ -1,5 +1,6 @@
 // Why one crisis raises the risk of another (step by step) and what that does to the two blocs. Editorial reasoning, not a forecast.
 // 'from>to': [[cause, consequence, result], effect on the blocs]
+import { into, TIES } from './crises.js';
 export const HOW = {
   'taiwan>korea': [['US ships, aircraft and ammunition from Korea and Japan go to Taiwan', 'Seoul loses reinforcements it counts on in its plans', 'Pyongyang sees a chance that may not come again'], 'China and North Korea, allies on paper since 1961, start to fight side by side. South Korea can no longer stay out.'],
   'taiwan>baltic': [['US air defence, tankers and submarines leave Europe for the Pacific', 'NATO’s plans for the Baltic states have gaps that Europe cannot fill for years', 'Moscow can test Article 5 at a lower price than ever'], 'The two theatres merge. Europe and the Pacific allies need each other, and so do Moscow and Beijing.'],
@@ -54,3 +55,4 @@ export const BLOCS = {
   global: { x: 'The last neutral states come under pressure. Two worlds with their own trade, chips and payments appear.', weld: 'What used to be separate treaties works as two coalitions.', split: 'Inside both of them partners fight for scarce ammunition, oil and food.', hedge: 'India, Turkey, Brazil, Indonesia and the Gulf decide the war by whom they supply.',
     s: [['CHN',-22,'Leads one side'],['BLR',-8,'Part of the front'],['PRK',-4,'Part of the front'],['IRN',-3,'Part of the front'],['PAK',-10,'Depends on China'],['IND',12,'Supplies the blue side'],['TUR',6,'Holds the straits'],['SAU',6,'Oil for the allies'],['VNM',8,'Fears China more'],['SRB',-10,'Surrounded and still loyal to Moscow'],['MMR',-10,'Corridor for China'],['KAZ',-8,'Corridor between Russia and China'],['BRA',-3,'Feeds China'],['ZAF',-4,'Votes with BRICS'],['AUT',8,'Gives up neutrality'],['CHE',8,'Joins sanctions']] }
 };
+into(BLOCS, 'bloc'); for (const [a, b, , , steps, blocs] of TIES) HOW[`${a}>${b}`] = [steps, blocs];

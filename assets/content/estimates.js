@@ -5,6 +5,7 @@
 // history  = years with such an event [in the last ten years, in the last three]
 // events   = how much is reported from the region now, compared with the five months before (data/pulse.json, automatic)
 // All translations into numbers are editorial. note says what the source really says.
+import { into } from './crises.js';
 export const SRC_KIND = { market: ['Prediction markets', .25], experts: ['Survey of experts', .25], analysts: ['Intelligence and institutes', .25], history: ['History', .25] };
 const CFRS = ['CFR, Conflicts to Watch in 2027', 'https://www.cfr.org/report/conflicts-to-watch-in-2027/'];
 export const EST = {
@@ -50,3 +51,4 @@ export function estimate(id, markets, pulse, on = {}, hyb = null) {
   const base = use.reduce((s, x) => s + logit(x.p) * SRC_KIND[x.k][1], 0) / w;
   return { parts, base: clip(inv(base)), p: clip(inv(base + shift + hs)), shift, hs, now: c?.[0], before: c ? c.slice(1).reduce((s, x) => s + x, 0) / (c.length - 1) : null };
 }
+into(EST, 'est');

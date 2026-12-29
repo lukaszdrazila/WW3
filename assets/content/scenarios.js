@@ -1,5 +1,6 @@
 // Scenarios for the planner. They combine publicly discussed contingencies with the treaties on this map.
 // They are thought experiments about escalation, not forecasts. Arrows are schematic directions.
+import { CRISES } from './crises.js';
 const L = s => s.trim().split(/\s+/);
 const NATO_EAST = L('POL LTU LVA EST FIN ROU DEU GBR USA CAN');
 const NATO = L('ALB BEL BGR CAN HRV CZE DNK EST FIN FRA DEU GRC HUN ISL ITA LVA LTU LUX MNE NLD MKD NOR POL PRT ROU SVK SVN ESP SWE TUR GBR USA');
@@ -64,3 +65,4 @@ export const SCENARIOS = [
       { t: 'War of coalitions', x: 'Attacks on US bases in Japan and on a NATO member activate the main treaties. The outcome depends on production, shipping and on the neutral states: India, Turkey, the Gulf, Brazil and Indonesia.', roles: { fight: { blue: NATO.concat(L('UKR JPN KOR AUS TWN PHL ISR')), red: L('RUS CHN PRK IRN HOU BLR') }, support: { blue: L('NZL SGP SAU ARE KWT BHR QAT JOR ARG'), red: L('CUB NIC MMR ERI MLI BFA NER PAK') } }, arrows: [a('red','ground',[[31,56],[25,56.6]],'Baltic states'), a('red','ground',[[40,49.5],[34,48.6]],'Ukraine'), a('red','ground',[[118,25],[121,24.4]],'Taiwan'), a('red','ground',[[126.8,40],[127,37.4]],'Korea'), a('blue','naval',[[-50,42],[-12,49]],'Atlantic convoys'), a('blue','naval',[[165,22],[130,22]],'Pacific counter-offensive'), a('blue','air',[[54,23],[54,29]],'Iran')] }
     ], signs: ['Joint declarations or deployments of Russia, China, North Korea and Iran', 'Full switch of industry to war production', 'Expulsion of diplomats on a mass scale', 'Simultaneous cyber attacks on several continents'] }
 ];
+SCENARIOS.splice(SCENARIOS.findIndex(s => s.id === 'global'), 0, ...CRISES.map(c => c.scenario)); // crises written in one piece, see crises.js
