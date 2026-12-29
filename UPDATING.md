@@ -10,8 +10,10 @@ The front line, headlines, events and the election calendar refresh themselves (
 | --- | --- |
 | `conflicts.js` | `AS_OF`, `CONFLICTS` (now, points, watch, level, trend, src), `AXES` (current attack directions and their dates), `TOP` (about 25 most important events of the last four weeks, newest first) |
 | `alignment.js` | `ADJ` and `INDEX.CHN` for events that move a country, with date, points, reason and source. `PACTS` when membership changes |
+| `alignment.js`, `AT_WAR` | states openly at war with Ukraine or a NATO member. Only they can reach −100, everyone else stops at −95. Add or remove a state when such a war starts or ends |
+| `pacts-info.js` | profile of each treaty: `now`, seat and head. A new pact in `PACTS` needs a profile here and a colour in `PCOL` in `assets/app.js` |
 | `elections.js` | new polls, dates, results, candidates. A finished election gets `(held)` in the title and its result |
-| `windows.js` | risk windows, only when a new assessment or event justifies it |
+| `windows.js` | risk windows and `LINKS` (how one crisis raises the risk of another), only when a new assessment or event justifies it |
 | `places.js` | `FLEETS` from the weekly USNI Fleet Tracker |
 
 4. `node scripts/check.mjs` must pass.

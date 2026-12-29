@@ -1,9 +1,9 @@
-import { PACTS, INDICATORS, ADJ, SOV, DISPUTED, NOT_UN, BANDS, bandOf, INDEX } from './content/alignment.js';
+import { PACTS, INDICATORS, ADJ, SOV, DISPUTED, NOT_UN, BANDS, bandOf, INDEX, AT_WAR, RED_LIMIT } from './content/alignment.js';
 import { DEFACTO } from './content/disputed.js';
 export { PACTS, BANDS, bandOf, SOV, DISPUTED, INDEX, DEFACTO };
 export const MOVED = {}; // index values changed by the reader, for example { CHN: { taiwan: 80 } }
 export const indexValue = (id, ix, date) => MOVED[id]?.[ix.id] ?? Math.max(0, Math.min(100, ix.items.reduce((s, i) => s + (!i[0] || i[0] <= date ? i[1] : 0), 0)));
-const clamp = v => Math.max(-100, Math.min(100, v));
+const atWar = (id, date) => AT_WAR[SOV[id] || id] && AT_WAR[SOV[id] || id] <= date;
 
 export const inPact = (p, id, date) => p.members.includes(id)
   && (!p.from || p.from <= date) && (!p.joined?.[id] || p.joined[id] <= date) && (!p.left?.[id] || p.left[id] > date);
@@ -25,7 +25,7 @@ export function factors(id, date) {
   for (const [from, v, t, src] of [...(ADJ[id] || []), ...(DEFACTO[id]?.f || [])]) if (!from || from <= date) out.push({ v, t, type: 'context', from, src });
   return out;
 }
-export const score = (id, date) => clamp(factors(id, date).reduce((s, f) => s + f.v, 0));
+export const score = (id, date) => Math.max(atWar(id, date) ? -100 : RED_LIMIT, Math.min(100, factors(id, date).reduce((s, f) => s + f.v, 0)));
 export const yearBefore = d => (+d.slice(0, 4) - 1) + d.slice(4).replace('02-29', '02-28');
 export const trend = (id, date) => score(id, date) - score(id, yearBefore(date));
 

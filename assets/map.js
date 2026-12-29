@@ -11,7 +11,7 @@ const side = s => s === 'blue' || s === 'red' ? s : 'none';
 // ---- arrows in the style of a staff map: tapered body, curved, with a head
 const merc = ([x, y]) => [x, Math.log(Math.tan(Math.PI / 4 + y * Math.PI / 360)) * 180 / Math.PI];
 const inv = ([x, y]) => [x, Math.atan(Math.exp(y * Math.PI / 180)) * 360 / Math.PI - 90];
-export function arrow(a, kind) {
+export function arrow(a, kind, where = .45) {
   const p = a.map(merc), s = p[0], e = p[p.length - 1], dx = e[0] - s[0], dy = e[1] - s[1], len = Math.hypot(dx, dy) || 1e-6;
   const m = p.length > 2 ? p[1] : [(s[0] + e[0]) / 2 - dy * .16, (s[1] + e[1]) / 2 + dx * .16], N = 26, mid = [];
   for (let i = 0; i <= N; i++) { const t = i / N, u = 1 - t; mid.push([u * u * s[0] + 2 * u * t * m[0] + t * t * e[0], u * u * s[1] + 2 * u * t * m[1] + t * t * e[1]]); }
@@ -21,32 +21,33 @@ export function arrow(a, kind) {
   if (kind !== 'air') for (let i = 0; i <= hi; i++) off(i, len * k * (.075 - .035 * i / hi));
   off(hi, len * (kind === 'ground' ? .115 : kind === 'naval' ? .09 : .02));
   const ring = [...L, mid[N], ...R.reverse()]; ring.push(ring[0]);
-  return { poly: [ring.map(inv)], mid: mid.slice(0, hi + 1).map(inv), label: inv(mid[Math.round(N * .45)]) };
+  return { poly: [ring.map(inv)], mid: mid.slice(0, hi + 1).map(inv), label: inv(mid[Math.round(N * where)]) };
 }
 export function arrowFeatures(list) {
   const f = [];
-  for (const a of list) { const g = arrow(a.c, a.kind), p = { side: side(a.side), kind: a.kind, t: a.t || '', d: a.d || '', conf: a.conf || '', id: a.id ?? '' };
-    f.push({ type: 'Feature', properties: { ...p, g: 'poly' }, geometry: { type: 'Polygon', coordinates: g.poly } });
+  for (const a of list) { const g = arrow(a.c, a.kind, a.side === 'link' ? .62 : .45), p = { side: a.side === 'link' ? 'link' : side(a.side), kind: a.kind, t: a.t || '', d: a.d || '', conf: a.conf || '', id: a.id ?? '' };
+    if (a.side !== 'link') f.push({ type: 'Feature', properties: { ...p, g: 'poly' }, geometry: { type: 'Polygon', coordinates: g.poly } });
     if (a.kind === 'air') f.push({ ...line(g.mid, { ...p, g: 'line' }) });
     f.push(pt(g.label, { ...p, g: 'label' })); }
   return FC(f);
 }
 
-const SCOL = ['match', ['get', 'side'], 'blue', SIDE.blue, 'red', SIDE.red, '#46525e'];
+const SCOL = ['match', ['get', 'side'], 'blue', SIDE.blue, 'red', SIDE.red, 'link', '#b45f06', '#46525e'];
 const RCOL = ['match', ['get', 'type'], 'sea', '#d7e6ef', 'energy', '#f0a63a', 'oil', '#1d1d1d', 'gas', '#d9700e', 'rail', '#7a4a2b', 'cable', '#a968d6', '#888'];
 export const ROUTE_COL = { sea: '#d7e6ef', energy: '#f0a63a', oil: '#1d1d1d', gas: '#d9700e', rail: '#7a4a2b', cable: '#a968d6' };
 export const ROUTE_NAME = { sea: 'Sea lane', energy: 'Tanker route', oil: 'Oil pipeline', gas: 'Gas pipeline', rail: 'Rail corridor', cable: 'Data cable' };
 
 export const LAYERS = [ // id, label, default, style layers, group
   ['front', 'Ukrainian front and occupied areas', 1, ['occ', 'pre', 'cont', 'front-other', 'occ-line', 'pre-line'], 'War'],
-  ['dirs', 'Directions of attack', 1, ['ax-poly', 'ax-line', 'ax-label', 'front-arrows'], 'War'],
+  ['dirs', 'Directions of attack', 1, ['ax-poly', 'ax-line', 'ax-label', 'link-label', 'front-arrows'], 'War'],
   ['events', 'Events', 1, ['events', 'events-n'], 'War'],
   ['conflicts', 'Conflict zones', 1, ['conf-ring', 'conf-dot', 'conf-label'], 'War'],
   ['control', 'Approximate control in other wars', 1, ['ctl', 'ctl-line'], 'War'],
   ['units', 'Russian units and airfields', 0, ['units', 'airfields'], 'War'],
-  ['disputes', 'Disputed territories and claim lines', 1, ['disp', 'disp-line', 'claims', 'disp-pt', 'disp-label'], 'Borders'],
-  ['maritime', 'Maritime boundaries (EEZ)', 1, ['sea-eez', 'sea-agreed', 'sea-unset', 'dash'], 'Borders'],
-  ['regions', 'Regions inside countries', 1, ['regions'], 'Borders'],
+  ['colours', 'Colours of alignment', 1, [], 'Politics and borders'],
+  ['disputes', 'Disputed territories and claim lines', 1, ['disp', 'disp-line', 'claims', 'disp-pt', 'disp-label'], 'Politics and borders'],
+  ['maritime', 'Maritime boundaries (EEZ)', 1, ['sea-eez', 'sea-agreed', 'sea-unset', 'dash'], 'Politics and borders'],
+  ['regions', 'Regions inside countries', 1, ['regions'], 'Politics and borders'],
   ['depth', 'Sea depth', 1, ['base', 'sea-live'], 'Geography'],
   ['terrain', 'Mountains and hill shading', 1, ['relief', 'hill'], 'Geography'],
   ['rivers', 'Rivers and lakes', 1, ['rivers', 'lakes', 'lakes-line', 'river-names'], 'Geography'],
@@ -157,12 +158,13 @@ export async function createMap(el, { data, on, view }) {
       { id: 'front-arrows', type: 'symbol', source: 'fpts', minzoom: 4.6, filter: ['==', ['get', 'k'], 'arrow'], layout: { 'icon-image': 'front-arrow', 'icon-rotate': ['get', 'b'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 4.6, .5, 6.3, .85, 9, 1.35] } },
       { id: 'chokes', type: 'symbol', source: 'chokes', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 5, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 3.6, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: { ...HALO, 'text-color': '#0f3a52' } },
       { id: 'fleets', type: 'symbol', source: 'fleets', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 5, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 4, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, 1.4], 'text-max-width': 12 }) }, paint: HALO },
-      { id: 'conf-ring', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['*', 2.6, ['get', 'level']], 5, ['*', 5.6, ['get', 'level']]], 'circle-color': '#e4232f', 'circle-opacity': .17, 'circle-stroke-color': '#e4232f', 'circle-stroke-width': 1.4, 'circle-stroke-opacity': .85 } },
-      { id: 'conf-dot', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': 4, 'circle-color': '#e4232f', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } },
+      { id: 'conf-ring', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['*', 2.6, ['get', 'level']], 5, ['*', 5.6, ['get', 'level']]], 'circle-color': ['get', 'col'], 'circle-opacity': .17, 'circle-stroke-color': ['get', 'col'], 'circle-stroke-width': 1.4, 'circle-stroke-opacity': .85 } },
+      { id: 'conf-dot', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': 4, 'circle-color': ['get', 'col'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } },
       { id: 'events', type: 'symbol', source: 'events', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .55, 4, .82, 8, 1.1], 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'n'] } },
       { id: 'events-n', type: 'symbol', source: 'events', minzoom: 2.8, filter: ['>', ['get', 'n'], 1], layout: { 'text-field': ['get', 'n'], 'text-size': 11, 'text-offset': [1.15, -1.05], 'text-allow-overlap': true }, paint: { 'text-color': '#fff', 'text-halo-color': '#101b25', 'text-halo-width': 2.4 } },
-      { id: 'ax-label', type: 'symbol', source: 'axes', minzoom: 3.9, filter: ['==', ['get', 'g'], 'label'], layout: T(['case', ['==', ['get', 'd'], ''], ['get', 't'], ['concat', ['get', 't'], ' · ', ['get', 'd']]], 11.5, { 'text-max-width': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top' }), paint: { 'text-color': SCOL, 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.7 } },
+      { id: 'ax-label', type: 'symbol', source: 'axes', minzoom: 3.9, filter: ['all', ['==', ['get', 'g'], 'label'], ['!=', ['get', 'side'], 'link']], layout: T(['case', ['==', ['get', 'd'], ''], ['get', 't'], ['concat', ['get', 't'], ' · ', ['get', 'd']]], 11.5, { 'text-max-width': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top' }), paint: { 'text-color': SCOL, 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.7 } },
       { id: 'conf-label', type: 'symbol', source: 'conflicts', minzoom: 1.5, maxzoom: 5.4, layout: T(['get', 'name'], ['interpolate', ['linear'], ['zoom'], 1.5, 10.5, 5, 14], { 'text-anchor': 'bottom', 'text-offset': [0, -.8], 'text-max-width': 9, 'symbol-sort-key': ['-', 0, ['get', 'level']] }), paint: { 'text-color': '#a30d1a', 'text-halo-color': 'rgba(255,255,255,.95)', 'text-halo-width': 1.8 } },
+      { id: 'link-label', type: 'symbol', source: 'axes', filter: ['all', ['==', ['get', 'g'], 'label'], ['==', ['get', 'side'], 'link']], layout: { ...T(['get', 't'], 13), 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff', 'text-halo-color': '#8a3f00', 'text-halo-width': 2.4 } },
       { id: 'elect', type: 'symbol', source: 'elect', layout: { 'icon-image': 'ev-politics-none', 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .75, 5, 1.1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 2.4, ['get', 'd']], 11, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: HALO },
       { id: 'plan-pts', type: 'symbol', source: 'planpts', layout: { 'icon-image': ['get', 'icon'], 'icon-anchor': 'bottom-left', 'icon-offset': [-6, 2], 'icon-allow-overlap': true, ...T(['get', 't'], 12, { 'text-anchor': 'left', 'text-offset': [1.3, -.6], 'text-allow-overlap': true }) }, paint: { ...HALO, 'text-halo-width': 2 } }
     ]
@@ -214,7 +216,8 @@ export async function createMap(el, { data, on, view }) {
         ex.push(id, key); }
       ex.push(ex[3]); map.setPaintProperty('pact', 'fill-pattern', ex); map.setFilter('pact', ['in', ['get', 'id'], ['literal', Object.keys(by)]]);
     },
-    physical(on) { map.setPaintProperty('land', 'fill-opacity', on ? .3 : 1); map.setPaintProperty('dfc', 'fill-opacity', on ? .3 : 1); },
+    land(op) { map.setPaintProperty('land', 'fill-opacity', op); map.setPaintProperty('dfc', 'fill-opacity', op); },
+    show(ids, on) { for (const l of ids) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); },
     layer(id, on) { for (const l of LAYERS.find(x => x[0] === id)[3]) if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); },
     front(f) {
       const out = [], pts = []; if (f) {
@@ -227,7 +230,7 @@ export async function createMap(el, { data, on, view }) {
     axes(list) { set('axes', arrowFeatures(list)); },
     plan(arrows, pins) { set('plan', arrowFeatures(arrows)); set('planpts', FC(pins.map((p, i) => pt(p.c, { i, t: p.t, icon: 'flag-' + side(p.side) })))); },
     events(groups) { set('events', FC(groups.map((g, i) => pt(g.c, { i, n: g.items.length, icon: `ev-${g.k}-${side(g.side)}` })))); },
-    conflicts(list) { set('conflicts', FC(list.map(c => pt(c.c, { id: c.id, name: c.name, level: c.level })))); },
+    conflicts(list) { set('conflicts', FC(list.map(c => pt(c.c, { id: c.id, name: c.name, level: c.level, col: c.col || '#e4232f' })))); },
     elections(list) { set('elect', FC(list.map(e => pt(e.c, { iso: e.iso, d: e.d })))); },
     controlVisible(v) { for (const l of ['ctl', 'ctl-line']) map.setLayoutProperty(l, 'visibility', v ? 'visible' : 'none'); },
     select(id) { map.setFilter('selected', ['==', ['get', 'id'], id || '']); map.setFilter('dfc-line', ['==', ['get', 'id'], id || '']); },

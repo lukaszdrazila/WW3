@@ -6,10 +6,10 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 
 - **Live**: events, headlines and front line changes, with a timeline back to February 2022
 - **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints
-- **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts that can be shown together with their overlaps, profiles of states with limited recognition
+- **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts with their own profiles that can be shown together with their overlaps, profiles of states with limited recognition
 - **Elections**: polls and the effect of possible results in key countries, and the next vote in every country
-- **Scenarios** and **Planner**: escalation step by step, risk windows and how crises could overlap, and your own plans
-- **Layers**: bases, fleets, ports, resources, trade and energy routes, disputed borders, maritime zones, relief, sea floor, rivers and lakes
+- **Scenarios** and **Planner**: escalation step by step, risk windows that can be played forward from 2027 to 2030 with crises setting off one another, and your own plans
+- **Layers**: War, Military, Economy, Politics and Terrain switch on and off independently, All and None at once. They contain bases, fleets, ports, resources, trade and energy routes, disputed borders, maritime zones, relief, sea floor, rivers and lakes
 
 ## Data
 
@@ -33,9 +33,13 @@ Check the hand-written content: `node scripts/check.mjs`
 
 Edit `ADJ` in `assets/content/alignment.js`. Each entry is `[date, points, reason, source]`. The score, trend, history chart and map colours follow from it.
 
+## How crises influence each other
+
+`assets/sim.js` adds the risk window of the month and the pressure from crises already under way (`LINKS` in `assets/content/windows.js`). At 70 points a crisis can break out by itself. Phases last three months.
+
 ## Estimates
 
-Alignment scores, the China indices and risk windows are editorial estimates, not forecasts. China's score includes two indices of its own: closeness to Russia and the risk of an attack on Taiwan.
+Alignment scores, the China indices and risk windows are editorial estimates, not forecasts. −100 is reserved for states openly at war with Ukraine or a NATO member (`AT_WAR`). China's score includes two indices of its own: closeness to Russia and the risk of an attack on Taiwan.
 
 ## Sources and licences
 

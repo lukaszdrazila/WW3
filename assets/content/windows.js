@@ -11,3 +11,26 @@ export const WINDOWS = {
   kashmir: [w('2027-04', '2027-06', 2, 'Snow melts in the passes and infiltration rises, anniversary of the 2025 clash'), w('2027-09', '2027-11', 1, 'Dry season after the monsoon suits ground operations'), w('2028-04', '2028-06', 2, 'Snowmelt season'), w('2028-10', '2029-05', 2, 'Campaign before the Indian general election in spring 2029')]
 };
 export const WIN_SRC = [['UK Defence Journal on the Danish assessment, Sep 2026', 'https://ukdefencejournal.org.uk/danish-intelligence-warns-russia-could-attack-nato/'], ['Kyiv Independent on the Danish time frames, Feb 2025', 'https://kyivindependent.com/russia-may-find-opportunity-to-launch-large-scale-war-on-europe-within-5-years-danish-intelligence-warns'], ['Ukrainska Pravda on the German estimate, May 2026', 'https://www.pravda.com.ua/eng/news/2026/05/15/8034766/'], ['News1 on the 2027 debate about Taiwan', 'https://www.news1.kr/en/world/1000019960']];
+
+// How one crisis raises the risk of another once it has broken out: [from, to, points in its last phase, why].
+// Used by assets/sim.js. The points are an editorial estimate.
+export const LINKS = [
+  ['taiwan', 'korea', 35, 'US forces and ammunition are tied down and Pyongyang may use the moment'],
+  ['taiwan', 'baltic', 30, 'US ships, aircraft and air defence leave for the Pacific and Moscow faces a weaker NATO'],
+  ['taiwan', 'hormuz', 12, 'The US Navy has to leave the Gulf and Iran gains room'],
+  ['taiwan', 'kashmir', 12, 'China may tie India down on the Himalayan border and Pakistan can use it'],
+  ['baltic', 'taiwan', 28, 'The United States fights in Europe, which opens a window for Beijing'],
+  ['baltic', 'korea', 20, 'North Korea is bound to Russia by treaty and US reserves are in Europe'],
+  ['baltic', 'hormuz', 10, 'Allies withdraw ships and air defence from the Middle East'],
+  ['baltic', 'cuba', 8, 'Moscow looks for pressure close to the United States'],
+  ['hormuz', 'taiwan', 20, 'Carriers and interceptor missiles are tied down in the Gulf'],
+  ['hormuz', 'baltic', 16, 'Shortage of air defence missiles, while expensive oil pays for Russia’s army'],
+  ['hormuz', 'kashmir', 18, 'Pakistan is drawn in by the Mecca Defence Alliance and India loses oil supplies'],
+  ['hormuz', 'korea', 8, 'US attention and air defence are elsewhere'],
+  ['cuba', 'taiwan', 12, 'A US blockade gives Beijing a precedent for its own'],
+  ['cuba', 'baltic', 10, 'Moscow points to a US sphere of influence and claims its own'],
+  ['korea', 'taiwan', 30, 'US forces in Korea and Japan are engaged'],
+  ['korea', 'baltic', 14, 'US reserves go to Asia'],
+  ['kashmir', 'hormuz', 12, 'Pakistan withdraws its troops from Saudi Arabia'],
+  ['kashmir', 'taiwan', 8, 'India drops out as a counterweight to China']
+];

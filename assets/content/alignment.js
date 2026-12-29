@@ -34,9 +34,9 @@ export const PACTS = [
   { id: 'auspac', name: 'Australian Pacific treaties', kind: 'Bilateral defence', side: 'blue', since: '2025', w: 14, weights: { AUS: 0 }, members: L('AUS PNG FJI'), joined: { PNG: '2025-10-06', FJI: '2026-07-06' }, text: 'Pukpuk Treaty with Papua New Guinea (2025) and Ocean of Peace Alliance with Fiji (2026).' },
   { id: 'eucand', name: 'EU candidates', kind: 'Political integration', side: 'blue', since: '2004', w: 10, members: L('ALB BIH GEO MDA MNE MKD SRB TUR UKR'), joined: { UKR: '2022-06-23', MDA: '2022-06-23', BIH: '2022-12-15', GEO: '2023-12-14' }, left: { GEO: '2024-11-28' }, text: 'Candidate status brings gradual alignment with EU foreign and sanctions policy. Georgia suspended its own process in November 2024.' },
   { id: 'csto', name: 'CSTO', kind: 'Collective defence', side: 'red', since: '1992', w: -30, weights: { RUS: -8 }, members: L('RUS BLR KAZ KGZ TJK ARM'), left: { ARM: '2024-02-23' }, text: 'Russian-led treaty with an Article 4 commitment. Armenia has frozen its participation.' },
-  { id: 'union', name: 'Union State', kind: 'Integrated defence', side: 'red', since: '1999', w: -45, weights: { RUS: -5 }, members: L('RUS BLR'), text: 'Russia and Belarus share a regional force grouping. Russian nuclear weapons are stationed in Belarus.' },
+  { id: 'union', name: 'Union State', kind: 'Integrated defence', side: 'red', since: '1999', w: -15, weights: { RUS: -5 }, members: L('RUS BLR'), text: 'Russia and Belarus share a regional force grouping. Russian nuclear weapons are stationed in Belarus.' },
   { id: 'ru-nk', name: 'Russia–North Korea treaty', kind: 'Mutual defence', side: 'red', since: '2024', w: -45, from: '2024-06-19', weights: { RUS: -10 }, members: L('RUS PRK'), text: 'Article 4 promises military assistance if either is invaded. North Korean troops have fought on Russia’s side.' },
-  { id: 'cn-nk', name: 'China–North Korea treaty', kind: 'Mutual defence', side: 'red', since: '1961', w: -35, weights: { CHN: -10 }, members: L('CHN PRK'), text: 'China’s only mutual defence treaty.' },
+  { id: 'cn-nk', name: 'China–North Korea treaty', kind: 'Mutual defence', side: 'red', since: '1961', w: -35, weights: { CHN: -10, PRK: -20 }, members: L('CHN PRK'), text: 'China’s only mutual defence treaty.' },
   { id: 'ru-ir', name: 'Russia–Iran partnership', kind: 'Strategic partnership', side: 'red', since: '2025', w: -25, from: '2025-01-17', weights: { RUS: -8 }, members: L('RUS IRN'), text: 'Covers military and technical cooperation but has no mutual defence clause.' },
   { id: 'sco', name: 'Shanghai Cooperation Organisation', kind: 'Security cooperation', side: 'red', since: '2001', w: -12, members: L('CHN RUS IND PAK KAZ KGZ TJK UZB IRN BLR'), joined: { IRN: '2023-07-04', BLR: '2024-07-04' }, text: 'Political and security forum centred on China and Russia. No defence obligation, and India and Pakistan are both members.' },
   { id: 'brics', name: 'BRICS', kind: 'Political and economic', side: 'red', since: '2009', w: -10, members: L('BRA RUS IND CHN ZAF EGY ETH IRN ARE IDN'), joined: { EGY: '2024-01-01', ETH: '2024-01-01', IRN: '2024-01-01', ARE: '2024-01-01', IDN: '2025-01-06' }, text: 'Forum of large emerging economies. No military dimension.' },
@@ -73,7 +73,7 @@ export const ADJ = {
   CZE: [['2025-12-15', -6, 'The Babiš government relies on SPD and Motorists, which are sceptical of military support for Ukraine']],
   BGR: [['2026-05-08', -14, 'Rumen Radev, a critic of arming Ukraine, became prime minister']],
   SRB: [[null, -16, 'Military neutrality, Chinese and Russian arms and no sanctions on Russia'], ['2026-12-27', 4, 'Student List candidate Radomir Saičić won the presidency by a landslide. His foreign policy still has to show']],
-  UKR: [[null, 30, 'Western orientation and partnership with NATO'], ['2022-02-24', 24, 'At war with Russia, armed and financed by Western states, but without a NATO guarantee']],
+  UKR: [[null, 30, 'Western orientation and partnership with NATO'], ['2022-02-24', 42, 'At war with Russia, armed and financed by Western states, but without a NATO guarantee']],
   MDA: [[null, 8, 'EU membership is a constitutional goal. Neutrality remains in the constitution'], ['2025-09-28', 8, 'The pro-European PAS kept its parliamentary majority']],
   GEO: [[null, 22, 'Western orientation since 2003 and Russian occupation of two regions'], ['2024-10-26', -30, 'Georgian Dream halted EU accession talks and moved closer to Moscow after the disputed election']],
   KOS: [[null, 52, 'Security depends on NATO’s KFOR mission and the United States']],
@@ -97,9 +97,9 @@ export const ADJ = {
   BGD: [], NPL: [[null, -4, 'Balances between India and China']], LKA: [[null, -2, 'Port debt to China, security ties with India']],
   CHN: [[null, -4, 'Rival of the US-led order, main buyer of Iranian oil'], [null, 14, 'Depends on Western markets, technology and open sea lanes'], ['2026-05-14', 6, 'Truce with the United States after Donald Trump’s visit to Beijing', R('Al Jazeera, 29 Dec 2026', 'https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties')]],
   RUS: [[null, -16, 'Military pressure on its neighbours and occupation of Crimea since 2014'], ['2022-02-24', -40, 'Full-scale invasion of Ukraine, the event that created the red core']],
-  PRK: [['2024-10-23', -10, 'Sent troops and ammunition to Russia’s war']],
-  IRN: [[null, -14, 'Hostile to the US and Israel, supplier of drones to Russia'], ['2026-02-28', -8, 'At war with the United States and Israel']],
-  BLR: [['2022-02-24', -5, 'Staging ground for the invasion of Ukraine']],
+  PRK: [['2024-10-23', -10, 'Sent troops and ammunition to Russia’s war and fought in the Kursk region, but is not itself openly at war with Ukraine']],
+  IRN: [[null, -14, 'Hostile to the US and Israel, supplier of drones to Russia'], ['2026-02-28', -35, 'Openly at war with the United States, a NATO member, and with Israel']],
+  BLR: [['2022-02-24', -5, 'Staging ground for the invasion of Ukraine, without sending its own army'], ['2025-12-13', 6, 'Released 123 prisoners in return for relief from US sanctions', R('PBS, 13 Dec 2025', 'https://www.pbs.org/newshour/world/belarus-frees-prominent-political-prisoners-as-u-s-lifts-sanctions-on-countrys-potash-exports')]],
   CUB: [[null, -38, 'Long security ties with Russia and China, but no defence treaty'], ['2026-12-28', -10, 'US air strikes on Havana. Cuba broke off diplomatic relations', R('Reuters', 'https://www.reuters.com/world/americas/us-prepared-cuba-retaliation-that-never-came-2026-12-28/')]],
   VEN: [[null, -52, 'Russian arms, Chinese loans, Cuban security personnel'], ['2026-01-03', 46, 'US forces removed Nicolás Maduro. The acting government works with Washington']],
   NIC: [[null, -34, 'Ortega and Murillo host Russian training and surveillance facilities']],
@@ -152,3 +152,7 @@ export const INDEX = { CHN: [
 // Territories take the alignment of the state they belong to.
 export const SOV = { GRL: 'DNK', FRO: 'DNK', HKG: 'CHN', MAC: 'CHN', PRI: 'USA', GUM: 'USA', ASM: 'USA', MNP: 'USA', VIR: 'USA', NCL: 'FRA', PYF: 'FRA', ATF: 'FRA', SPM: 'FRA', WLF: 'FRA', BLM: 'FRA', MAF: 'FRA', GIB: 'GBR', FLK: 'GBR', BMU: 'GBR', CYM: 'GBR', TCA: 'GBR', VGB: 'GBR', AIA: 'GBR', MSR: 'GBR', SHN: 'GBR', IOT: 'GBR', SGS: 'GBR', PCN: 'GBR', IMN: 'GBR', JEY: 'GBR', GGY: 'GBR', ABW: 'NLD', CUW: 'NLD', SXM: 'NLD', ALA: 'FIN', NFK: 'AUS', HMD: 'AUS', COK: 'NZL', NIU: 'NZL' };
 export const DISPUTED = { ATA: 'Antarctica: demilitarised by the Antarctic Treaty' };
+
+// −100 is reserved for states that are openly at war with Ukraine or a NATO member. Everyone else stops at RED_LIMIT.
+export const AT_WAR = { RUS: '2022-02-24', IRN: '2026-02-28' };
+export const RED_LIMIT = -95;
