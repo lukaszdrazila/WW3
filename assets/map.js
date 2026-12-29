@@ -1,3 +1,4 @@
+import { theatre, siteOf } from './units.js';
 import * as ml from '../vendor/maplibre-gl.js';
 import { addIcons, SIDE } from './icons.js';
 import { BASES, FLEETS, CHOKES, ROUTES, RES_TYPES, RESOURCES, PORTS, STRATEGIC } from './content/places.js';
@@ -256,7 +257,7 @@ export async function createMap(el, { data, on, view }) {
     projects(list) { set('proj', FC(list.map(q => line(q.c, { id: q.id, s: q.s, n: q.n, p: q.p, lv: q.lv })))); },
     fly(c, z, o = {}) { map.resize(); map.flyTo({ center: c, zoom: z, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100, essential: true, ...o }); },
     // detailed coastlines and borders replace the light ones once somebody zooms in
-    detail() { if (!this._det) this._det = fetch('data/world-detail.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => set('world', d)).catch(() => { this._det = null; }); return this._det; },
+    detail() { if (!this._det) this._det = fetch('data/world-detail.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { api._world = d; set('world', d); }).catch(() => { this._det = null; }); return this._det; },
     // the camera that shows a place together with everything the step talks about, inside the part of the map the card leaves free
     view(v, pts, pad) {
       const b = new ml.LngLatBounds(); b.extend(v.slice(0, 2)); pts.forEach(q => b.extend(q)); const k = map.cameraForBounds(b, { padding: pad, maxZoom: v[2] });
@@ -264,9 +265,9 @@ export async function createMap(el, { data, on, view }) {
     },
     // one step of a story: numbered places, arrows that draw themselves, units moving along them and an optional zone
     stage(st) {
-      cancelAnimationFrame(this._raf); (this._pins || []).forEach(m => m.remove()); this._pins = [];
-      if (!st) { set('zone', empty); set('fx', empty); set('axes', empty); return; }
-      const still = matchMedia('(prefers-reduced-motion: reduce)').matches, taken = [], W = map.getContainer().clientWidth, free = st.free || 0;
+      cancelAnimationFrame(this._raf); (this._pins || []).forEach(m => m.remove()); this._pins = []; this._th ??= theatre(map, () => this._world || data.world);
+      this._still = null; if (!st) { if (this._op !== undefined) map.setPaintProperty('ax-poly', 'fill-opacity', this._op); this._th.clear(); set('zone', empty); set('fx', empty); set('axes', empty); return; }
+      const still = !!st.still, taken = [], W = map.getContainer().clientWidth, free = st.free || 0;
       const dotsAt = st.pins.map(([x, y, n]) => { const c = map.project([x, y]); return { n, b: [c.x - 15, c.y - 15, c.x + 15, c.y + 15] }; });
       // each label goes to the right of its point, or to the left, above or below when another one is there
       const put = ([x, y, n, note]) => { const c = map.project([x, y]), w = Math.min(190, Math.max(n.length * 7.6, (note || '').length * 6.3) + 20) + 37, h = note ? note.length > 29 ? 60 : 44 : 28, hit = b => [...taken, ...dotsAt.filter(t => t.n !== n).map(t => t.b)].reduce((s, t) => s + Math.max(0, Math.min(b[2], t[2]) - Math.max(b[0], t[0])) * Math.max(0, Math.min(b[3], t[3]) - Math.max(b[1], t[1])), 0) + (b[2] > W ? 9e3 : 0) + (b[0] < free ? 9e3 : 0);
@@ -274,17 +275,20 @@ export async function createMap(el, { data, on, view }) {
       set('zone', st.zone ? FC([{ type: 'Feature', properties: { side: st.side }, geometry: { type: 'Polygon', coordinates: oval(st.zone) } }]) : empty); set('fx', empty);
       this._pins = st.pins.map(([x, y, n, note], i) => {
         const el = document.createElement('div'), pos = put([x, y, n, note]), left = pos.l; el.className = `pin ${st.side} ${i ? '' : 'on'} ${left ? 'lf' : ''}`; el.style.setProperty('--d', `${still ? 0 : .15 + i * .22}s`);
-        const box = document.createElement('div'), c = document.createElement('i'), s = document.createElement('span'), b = document.createElement('b'); c.textContent = i + 1; b.textContent = n; s.append(b); if (note) { const q = document.createElement('small'); q.textContent = note; s.append(q); } if (pos.d) s.style.transform = `translateY(${pos.d}px)`; box.append(c, s); el.append(box);
+        const box = document.createElement('div'), c = document.createElement('i'), s = document.createElement('span'), b = document.createElement('b'); c.textContent = i + 1; b.textContent = n; s.append(b); if (note) { const q = document.createElement('small'); q.textContent = note; s.append(q); } if (st.st?.[i]) { const m = document.createElement('em'); m.textContent = st.st[i]; m.className = st.cls[i]; s.append(m); el.style.setProperty('--e', `${still ? 0 : st.when[i]}s`); } if (pos.d) s.style.transform = `translateY(${pos.d}px)`; box.append(c, s); el.append(box);
         return new ml.Marker({ element: el, anchor: left ? 'right' : 'left', offset: [left ? 14 : -14, 0] }).setLngLat([x, y]).addTo(map); });
-      const t0 = performance.now(), A = st.arrows; let done = false, last = 0, d = 0;
+      const t0 = performance.now(), A = st.arrows, ring = st.zone ? oval(st.zone)[0] : null; let done = false, d = 0;
+      const play = { arrows: A, ring: st.ring ? ring : null, ringU: st.ring?.[0], ringN: st.ring?.[1], extra: st.extra, side: st.side, land0: st.land0, land: (st.land || []).map((l, i) => ({ ...l, t0: 1.4 + i * 1.2 })), flows: (st.flows || []).map(f => [...f]), free, z0: st.z0,
+        sites: st.st ? st.pins.map((q, i) => ({ at: [q[0], q[1]], kind: siteOf(q[2], q[3] || ''), st: st.st[i], side: st.side, t: still ? 0 : st.when[i] })) : [] };
       const frame = now => {
         const k = still ? 1 : Math.min(1, (now - t0 - 250) / 1100), e = k <= 0 ? 0 : 1 - (1 - k) ** 3;
         if (!done && e > .04) { set('axes', arrowFeatures(A.map(a => ({ ...a, c: e < 1 ? part(a.c, e) : a.c, t: e < 1 ? '' : a.t })))); done = e === 1; }
-        if (still) return;
-        if (done && now - last > 40 && A.length) { last = now; const f = []; for (const a of A) for (let i = 0; i < 3; i++) { const q = (now / (a.kind === 'air' ? 1700 : 4200) + i / 3) % 1; f.push(pt(along(a.c, q * .94), { side: a.side === 'link' ? 'link' : side(a.side), kind: a.kind, o: Math.min(1, q * 6, (1 - q) * 6) })); } set('fx', FC(f)); }
+        this._th.draw(play, still ? 60 : (now - t0) / 1000, along);
+        if (still) { if (!this._stillOn) { this._stillOn = true; map.on('move', () => this._still && this._still()); } this._still = () => this._th.draw(play, 60, along); return; } this._still = null;
         if (st.zone && Math.floor(now / 90) !== d) { d = Math.floor(now / 90); const s = d % 10 / 2; map.setPaintProperty('zone-dash', 'line-dasharray', s < 2 ? [0, s, 3, 2 - s] : [s - 2, 2, 5 - s, 0]); }
         this._raf = requestAnimationFrame(frame);
       };
+      this._op ??= map.getPaintProperty('ax-poly', 'fill-opacity') ?? 1; map.setPaintProperty('ax-poly', 'fill-opacity', .5);
       if (!A.length) set('axes', empty); this._raf = requestAnimationFrame(frame);
     },
     hush(ids, on) { for (const l of map.getStyle().layers) if (ids.some(x => x.endsWith('*') ? l.id.startsWith(x.slice(0, -1)) : l.id === x)) map.setLayoutProperty(l.id, 'visibility', on ? 'none' : 'visible'); },
