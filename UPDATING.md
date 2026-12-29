@@ -13,7 +13,8 @@ The front line, headlines, events and the election calendar refresh themselves (
 | `alignment.js`, `AT_WAR` | states openly at war with Ukraine or a NATO member. Only they can reach −100, everyone else stops at −95. Add or remove a state when such a war starts or ends |
 | `pacts-info.js` | profile of each treaty: `now`, seat and head. A new pact in `PACTS` needs a profile here and a colour in `PCOL` in `assets/app.js` |
 | `elections.js` | new polls, dates, results, candidates. A finished election gets `(held)` in the title and its result |
-| `outlook.js` | `OUTLOOK` (two short paragraphs, `{id}` inserts a live market price) and `CHANCE`: `p` is the chance of a flare-up in 2027. Compare it with the prices in `data/markets.json` and change it only for a reason. Crises with `m` take the price automatically |
+| `outlook.js` | `OUTLOOK` (two short paragraphs, `{id}` inserts a live market price) |
+| `estimates.js` | the evidence behind each chance. Update `experts` when a new survey appears, `analysts` when an intelligence service or institute publishes a new assessment, `history` when such an event happens. `note` says what the source really says, `p` is our careful translation. Markets and reports from the region refresh themselves. Never let one source decide alone |
 | `scripts/markets.json` | list of the followed prediction markets. When one is closed (`closed: true` in `data/markets.json`) replace it with its successor, keep the `id` and correct the question `q` |
 | `story.js` | only when a story no longer fits the facts, for example when its opening describes something that has already changed |
 | `moments.js` | the concrete steps of the story mode, same rule as `story.js`: only when a step describes something that has already changed. At most 340 characters each |

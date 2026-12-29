@@ -4,6 +4,7 @@
   front   data/front.json          DeepStateMap: occupied area, attack directions, units
   events  data/events/YYYY-MM.json structured events from Wikipedia's Current events portal
   feed    data/feed.json           headlines with links from public RSS feeds
+  pulse   data/pulse.json          reports per crisis in the last 28 days and in the five periods before
   markets data/markets.json        prices of prediction markets listed in scripts/markets.json (Polymarket, public API)
   calendar data/calendar.json      last and next national election of every country (Wikipedia, once a day)
 
@@ -290,6 +291,22 @@ def markets():
     if not ok: raise ValueError('no market could be read')
     save('markets.json', {'updated': now().isoformat(timespec='minutes'), 'm': out})
 
+# ---------------------------------------------------------------- how much is going on in each crisis: reports in the last 28 days and in the five periods before
+PULSE = {
+    'hormuz': (('IRN', 'OMN', 'QAT', 'ARE', 'KWT', 'BHR'), r'Iran|Hormuz'), 'yemen': (('YEM', 'SAU'), r'Houthi|Yemen|Red Sea'), 'cuba': (('CUB',), r'Cuba'), 'taiwan': (('TWN',), r'Taiwan'),
+    'georgia': (('GEO',), r'Ossetia|Abkhaz'), 'korea': (('PRK',), r'Korea'), 'kashmir': ((), r'Kashmir|India.*Pakistan|Pakistan.*India'), 'baltic': (None, r'Russia|NATO|sabotage|drone|hybrid')}
+EU_EAST = ('EST', 'LVA', 'LTU', 'FIN', 'POL', 'SWE', 'DNK', 'DEU', 'ROU')
+def pulse():
+    today = now().date(); ev = []
+    for i in range(7):
+        y, m = divmod(today.year * 12 + today.month - 1 - i, 12); path = os.path.join(DATA, 'events', f'{y}-{m + 1:02d}.json')
+        if os.path.exists(path): ev += json.load(open(path, encoding='utf-8'))
+    c = {}
+    for k, (isos, rx) in PULSE.items():
+        hit = lambda e: (e[5] in EU_EAST and re.search(rx, e[6] or '', re.I)) if isos is None else (e[5] in isos or re.search(rx, e[6] or ''))
+        days = [(today - dt.date.fromisoformat(e[0])).days for e in ev if hit(e)]; c[k] = [sum(28 * i <= d < 28 * (i + 1) for d in days) for i in range(6)]
+    save('pulse.json', {'updated': today.isoformat(), 'c': c})
+
 # ---------------------------------------------------------------- election calendar
 CAL = 'https://en.wikipedia.org/wiki/List_of_next_general_elections'
 ALIAS = {'Cape Verde': 'CPV', 'Democratic Republic of the Congo': 'COD', 'Republic of the Congo': 'COG', 'Ivory Coast': 'CIV', 'Sahrawi Arab Democratic Republic': 'ESH',
@@ -330,7 +347,7 @@ def calendar():
     save('calendar.json', {'updated': now().date().isoformat(), 'src': CAL, 'c': out})
 
 if __name__ == '__main__':
-    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar, 'markets': markets}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
+    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar, 'markets': markets, 'pulse': pulse}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
     for j in want:
         try: print('==', j); jobs[j]()
         except Exception as e: failed += 1; print('FAILED', j, repr(e)[:200])
