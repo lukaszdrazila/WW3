@@ -124,18 +124,18 @@ election, clear favourite ⇒ volby, jasný favorit
 from the prediction markets ⇒ podle sázkových trhů
 All chances and other scenarios ⇒ Všechny šance a další scénáře
 All chances ⇒ Všechny šance
-Core ⇒ Jádro
-Light ⇒ Mírně
-Lean ⇒ Příklon
-Red ⇒ červené
-Blue ⇒ modré
-Core Red ⇒ Jádro červených
+Core ⇒ Plně
+Light ⇒ Spíše
+Lean ⇒ Mírně
+Red ⇒ Červení
+Blue ⇒ Modří
+Core Red ⇒ Plně červení
 Light Red ⇒ Spíše červení
-Lean Red ⇒ Příklon k červeným
+Lean Red ⇒ Mírně červení
 Neutral ⇒ Neutrální
-Lean Blue ⇒ Příklon k modrým
+Lean Blue ⇒ Mírně modří
 Light Blue ⇒ Spíše modří
-Core Blue ⇒ Jádro modrých
+Core Blue ⇒ Plně modří
 Fuels ⇒ Paliva
 Batteries ⇒ Baterie
 Technology ⇒ Technologie
@@ -241,7 +241,7 @@ Who stands where ⇒ Kdo kde stojí
 Smooth scale ⇒ Plynulá stupnice
 #-month shift ⇒ Posun za # měsíců
 Number of countries by alignment ⇒ Počet států podle příklonu
-core red #, light red #, lean red #, neutral #, lean blue #, light blue #, core blue # ⇒ červené jádro #, spíše červení #, příklon k červeným #, neutrální #, příklon k modrým #, spíše modří #, modré jádro #
+core red #, light red #, lean red #, neutral #, lean blue #, light blue #, core blue # ⇒ plně červení #, spíše červení #, mírně červení #, neutrální #, mírně modří #, spíše modří #, plně modří #
 Alliances and treaties on the map ⇒ Aliance a smlouvy na mapě
 Show several at once and see where they overlap. Click a name below to read what the treaty means. ⇒ Zapni jich víc najednou a uvidíš, kde se překrývají. Kliknutím na název se dozvíš, co smlouva znamená.
 Defence treaties ⇒ Obranné smlouvy

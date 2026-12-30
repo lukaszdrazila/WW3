@@ -45,7 +45,7 @@ function known(s) { const d = D.get(s) ?? names.get(s); if (d !== undefined) ret
 function core(s, deep = 0, gen = false) {
   if (!/\p{L}{2}/u.test(s) || /^[A-Z][A-Z0-9&.+-]{1,8}$/.test(s) && !D.has(s)) return [num(s), true];
   let m = s.match(/^([A-Z][a-z]+) (\d{4})$/); if (m && months.has(m[1])) return [date(m[1], +m[2], gen), true];
-  m = s.match(/^(\d{1,2}) ([A-Z][a-z]+)(?: (\d{4}))?$/); if (m && months.has(m[2])) return [fmt({ day: 'numeric', month: 'long', ...(m[3] && { year: 'numeric' }) }).format(utc(m[2], +(m[3] || 2027), +m[1])), true];
+  m = s.match(/^(\d{1,2}) ([A-Z][a-z]+)(?: (\d{4}))?$/); if (m && months.has(m[2])) return [fmt({ day: 'numeric', month: months.get(m[2])[1], ...(m[3] && { year: 'numeric' }) }).format(utc(m[2], +(m[3] || 2027), +m[1])), true];
   const d = known(s); if (d) return d;
   const n = s.match(NUM); if (n) { const h = D.get(s.replace(NUM, '#')); if (h !== undefined) { let i = 0; return [h.replace(/#(\d)?/g, (x, j) => num(n[j ? j - 1 : i++] ?? '')), true]; } }
   m = s.match(/^([^:]+): ([^.]+)$/); if (m && names.has(m[1])) return [names.get(m[1]) + ': ' + any(m[2], deep + 1)[0], true]; // France: Marine Le Pen
