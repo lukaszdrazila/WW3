@@ -901,3 +901,9 @@ officially End of # or early # ⇒ oficiálně konec roku # nebo začátek roku 
 officially #, now within the EU budget to # ⇒ oficiálně #, nyní v rámci rozpočtu EU do roku #
 Less likely than not: {}. ⇒ Spíše nenastane: {1}.
 A direct war between NATO and Russia {}, between the US and China {}. ⇒ Přímá válka NATO s Ruskem {1}, USA s Čínou {2}.
+# month before the next likely step ⇒ # měsíc do dalšího pravděpodobného kroku
+# month before it starts ⇒ # měsíc předtím, než to začne
+, about # month later. ⇒ , zhruba o # měsíc později.
+, about # month sooner. ⇒ , zhruba o # měsíc dříve.
+, about # years later. ⇒ , zhruba o # let později.
+# month ⇒ # měsíc

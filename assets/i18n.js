@@ -48,6 +48,7 @@ function core(s, deep = 0, gen = false) {
   m = s.match(/^(\d{1,2}) ([A-Z][a-z]+)(?: (\d{4}))?$/); if (m && months.has(m[2])) return [fmt({ day: 'numeric', month: 'long', ...(m[3] && { year: 'numeric' }) }).format(utc(m[2], +(m[3] || 2027), +m[1])), true];
   const d = known(s); if (d) return d;
   const n = s.match(NUM); if (n) { const h = D.get(s.replace(NUM, '#')); if (h !== undefined) { let i = 0; return [h.replace(/#(\d)?/g, (x, j) => num(n[j ? j - 1 : i++] ?? '')), true]; } }
+  m = s.match(/^([^:]+): ([^.]+)$/); if (m && names.has(m[1])) return [names.get(m[1]) + ': ' + any(m[2], deep + 1)[0], true]; // France: Marine Le Pen
   let half = null;
   if (deep < 5) for (const [{ r, t: kinds }, v, len] of P) {
     m = s.match(r); if (!m) continue; let ok = true, j = 0; const all = m.slice(1), numbers = all.filter((x, i) => kinds[i] === '#'), forms = [...v.matchAll(/\{(\d)(g?)\}/g)]; const a = all.filter((x, i) => kinds[i] !== '#').map((x, i) => { const f = forms.find(f => +f[1] === i + 1); if (!f) return ''; const y = any(x, deep + 1, f[2]); ok &&= y[1]; return y[0]; });
@@ -69,10 +70,13 @@ function any(s, deep, gen) {
   for (const [a, b] of [[up, low], [low, x => lang === 'de' ? x : up(x)]]) { const x = a(s); if (x !== s && D.has(x)) return [b(D.get(x)), true]; }
   return r;
 }
+// Czech counts in three forms: 1 měsíc, 3 měsíce, 5 měsíců. After do, od, během and posledních the last one stays.
+const FORMS = lang === 'cs' ? { měsíců: ['měsíc', 'měsíce'], let: ['rok', 'roky'], států: ['stát', 'státy'], konfliktů: ['konflikt', 'konflikty'], krizí: ['krize', 'krize'], budoucností: ['budoucnost', 'budoucnosti'], bodů: ['bod', 'body'] } : null;
+const count = t => !FORMS ? t : t.replace(/(^|\S+ )([−+]?[1-4]) (měsíců|let|států|konfliktů|krizí|budoucností|bodů)(?!\p{L})/gu, (x, a, n, w) => /^(do|od|během|posledních|z|ze|Z) $/i.test(a) ? x : `${a}${n} ${FORMS[w][/1$/.test(n) ? 0 : 1]}`);
 export function tr(s, quiet) {
   if (lang === 'en' || !s) return s; if (cache.has(s)) return cache.get(s);
   const t = s.replace(/\s+/g, ' ').trim(); if (!t) return s; const [x, ok] = any(t, 0); if (!ok && !quiet) miss.set(t, (miss.get(t) || 0) + 1);
-  const o = (/^\s/.test(s) ? ' ' : '') + x + (/\s$/.test(s) ? ' ' : ''); if (cache.size > 20000) cache.clear(); cache.set(s, o); return o;
+  const o = (/^\s/.test(s) ? ' ' : '') + count(x) + (/\s$/.test(s) ? ' ' : ''); if (cache.size > 20000) cache.clear(); cache.set(s, o); return o;
 }
 // ---- texts in the page
 const done = new WeakMap(), ATT = ['aria-label', 'title', 'placeholder'], SKIP = 'script,style,textarea,.maplibregl-ctrl-attrib,[data-en]';
