@@ -169,3 +169,5 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 #simcap{position:absolute;z-index:4;top:112px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;max-width:min(560px,calc(100% - 28px));padding:10px 16px;border-radius:10px;background:rgba(13,24,33,.93);box-shadow:0 6px 22px rgba(0,0,0,.35);pointer-events:none}#simcap[hidden],.sim-on .legend{display:none}#simcap span{font-weight:700;font-size:15px;white-space:nowrap;color:#f3b72f;font-variant-numeric:tabular-nums}#simcap p{margin:0;padding-left:12px;border-left:3px solid #7d8d99}#simcap p.red{border-color:#d3222f}#simcap p.blue{border-color:#3f83ea}#simcap b{display:block;font-size:15.5px}#simcap small{display:block;font-size:13px;color:var(--soft);line-height:1.35}
 @media(max-width:819px){#simcap{top:66px;width:calc(100% - 24px)}}
 .zlg small{flex-basis:100%;color:var(--soft)}
+.cfl small{display:block;color:var(--soft)}.cfl{margin:8px 0 12px}.chips>span{padding:6px 10px;border-radius:7px;background:var(--raise);font-size:13px}
+.gdl{grid-template-columns:78px 1fr}

@@ -39,6 +39,13 @@ for (const c of C.COMBOS) for (const i of c.ids) if (!C.WINDOWS[i]) fail(`combin
 for (const k of Object.keys(C.DEFACTO)) iso.add(k);
 for (const s of C.SCENARIOS) for (const p of s.phases) { for (const r of Object.values(p.roles)) for (const l of Object.values(r)) I(l, `scenario ${s.id}`); if (!p.t || !p.x || !p.arrows.every(a => a.c.every(okC))) fail(`scenario ${s.id}: ${p.t}`); }
 for (const f of [...C.FLEETS, ...C.BASES, ...C.PORTS, ...C.STRATEGIC]) if (!okC(f.c)) fail(`place ${f.name}: coordinates`);
+// armed groups: complete, the lean within the scale, every side and area leads somewhere
+{ const G = C.GROUPS_ARMED, conf = new Set(C.CONFLICTS.map(c => c.id)), dis = (await import(new URL('assets/content/groups.js', root)));
+  for (const [k, g] of Object.entries(G)) { const w = `group ${k}`; if (!C.GKIND[g.k] || !g.n || !g.y || !g.h || !g.x || !g.w || !g.e || !okU(g.src?.[1])) fail(`${w}: incomplete`); if (!g.out && !Array.isArray(g.f)) fail(`${w}: f, as or out needed`); if (g.as && !iso.has(g.as)) fail(`${w}: as ${g.as}`); const s = (g.f || []).reduce((q, x) => q + x[0], 0); if (Math.abs(s) > 99) fail(`${w}: lean ${s}`); }
+  const ref = (x, w) => { if (x[0] === '>' ? !iso.has(x.slice(1)) : !G[x]) fail(`${w}: unknown ${x}`); };
+  for (const [c, m] of Object.entries(dis.SIDE_GROUP)) { const t = J(`data/towns/${c}.json`).sides.map(x => x[0]); for (const [k, x] of Object.entries(m)) { if (!t.includes(k)) fail(`SIDE_GROUP ${c}: no side ${k}`); ref(x, `SIDE_GROUP ${c}`); } }
+  const kinds = new Set(J('data/affected.json').features.map(f => `${f.properties.c}:${f.properties.k}`)); for (const [k, l] of Object.entries(dis.AREA_GROUP)) { if (!kinds.has(k)) fail(`AREA_GROUP ${k}: no such area`); l.forEach(x => ref(x, `AREA_GROUP ${k}`)); }
+  for (const [c, l] of Object.entries(dis.MORE_GROUPS)) { if (!conf.has(c)) fail(`MORE_GROUPS ${c}`); l.forEach(x => ref(x, `MORE_GROUPS ${c}`)); } }
 // hybrid attacks, raw materials, claims, reasons and blocs
 for (const h of C.HYB) { const w = `hybrid ${h.d} ${h.t}`; I(h.iso, w); if (!okD(h.d) || h.d > C.AS_OF || !okC(h.c) || !C.HK[h.k] || !h.x || !okU(h.s?.[1]) || !h.s?.[1]) fail(`${w}: date, place, kind, text or source`); if (h.near && !C.WINDOWS[h.near]) fail(`${w}: crisis`); }
 { const m = J('data/minerals.json').m; for (const [k, q] of Object.entries(C.MIN)) { if (!m[k]) fail(`raw material ${k}: no data`); else I([...Object.keys(m[k].p), ...Object.keys(m[k].r || {})], `raw material ${k}`); if (!C.GROUPS[q.g] || !q.n || !q.use || !q.arms || !q.who || !okU(q.src?.[1])) fail(`raw material ${k}: incomplete`); if (!(C.SITES[k] || []).every(okC) && !['oil', 'gas'].includes(k)) fail(`raw material ${k}: sites`); } }
