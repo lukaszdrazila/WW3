@@ -59,7 +59,7 @@ for f in load(SRC + '/ecs.json'):
     if g is not None and p['area_km2'] > 50: feats.append(dict(k='xo' if len(who) > 1 and 'Overlapping' in t else 'xj' if len(who) > 1 else 'x', who=who, n='', a=p['area_km2'], g=g, st=st))
 # claims that are not in the database, drawn approximately
 dash = Polygon([(108.1, 21.5), (108.1, 19.5), (109.3, 16.2), (109.85, 15.15), (110.35, 12.3), (110.3, 11.3), (108.2, 7.9), (108.25, 6.2), (111.95, 3.45), (112.85, 3.85), (115.55, 7.15), (116.3, 8), (118.55, 10.95), (119.05, 12), (119.05, 15), (119.05, 16.1), (119.9, 17.95), (120.45, 18.95), (121.2, 20.85), (121.9, 21.7), (122.5, 23.45), (122.8, 24.6), (121.6, 25.6), (119.9, 25.6), (117, 23.6), (114, 22.4), (110.5, 21.4)])
-feats.append(dict(k='h', who=['CHN', 'TWN'], n='Area inside the dashed line', a=0, g=dash))
+feats.append(dict(k='h', who=['CHN'], n='Area inside the dashed line', a=0, g=dash))
 feats.append(dict(k='h', who=['TUR'], n='Turkish shelf claim, approximate', a=0, g=Polygon([(32.27, 36.2), (32.27, 33.72), (30, 33.82), (28, 33.9), (26.65, 34.15), (26.32, 34.27), (26.75, 35), (27.5, 35.15), (28.2, 35.75), (28.9, 36.7), (30.5, 36.9)])))
 guy = unary_union([x['g'] for x in feats if x['k'] == 'eez' and x['who'] == ['GUY']])
 feats.append(dict(k='h', who=['VEN'], n='Sea off Essequibo, approximate', a=0, g=poly(guy.intersection(Polygon([(-62, 5), (-58.45, 6.6), (-54.6, 12.5), (-62, 12.5)])))))
