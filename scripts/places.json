@@ -1,5 +1,5 @@
 {
-"kivu":{"iso": ["COD"], "box": [26.9, -4.9, 31.3, 1.9], "reach": 0.6, "start": "2022-03-01", "sides": [["gov", "Congolese army, local militias, Burundian and Ugandan troops", "own"], ["m23", "M23 and its allies, since October 2026 the FRN", "RWA/1"]], "src": ["https://en.wikipedia.org/wiki/M23_campaign_(2022–present)", "https://en.wikipedia.org/wiki/2025_Uvira_offensive", "https://www.criticalthreats.org/briefs/congo-war-security-review", "https://www.crisisgroup.org/africa/great-lakes/democratic-republic-congo"], "note": "Built from dated reports about 61 towns, not from a full map. Villages between them may have another holder. The Islamist ADF kills in the north but holds no towns.", "edited": "2026-12-22",
+"kivu":{"iso": ["COD"], "box": [26.9, -4.9, 31.3, 1.9], "reach": 0.6, "start": "2022-03-01", "sides": [["gov", "Congolese army, local militias, Burundian and Ugandan troops", "own"], ["m23", "M23 and its allies, since October 2026 the FRN", "RWA/1"]], "src": ["https://en.wikipedia.org/wiki/M23_campaign_(2022–present)", "https://en.wikipedia.org/wiki/2025_Uvira_offensive", "https://www.criticalthreats.org/briefs/congo-war-security-review", "https://www.crisisgroup.org/africa/great-lakes/democratic-republic-congo"], "note": "Built from dated reports about 61 towns, not from a full map. Villages between them may have another holder. The Islamist ADF kills in the north but holds no towns.", "edited": "2026-12-30",
  "pts":[
   ["Bunagana", 29.595, -1.3, 10, [["2022-06-13", "m23"]]],
   ["Ntamugenga", 29.451, -1.255, 6, [["2022-10-23", "m23"]]],
@@ -39,7 +39,7 @@
   ["Lubarika", 28.956, -2.823, 6, [["2025-12-04", "m23"], ["2026-05-11", "gov"], ["2026-11-30", "m23"]]],
   ["Luberizi", 29.088, -2.973, 8, [["2025-12-07", "m23"], ["2026-05-11", "gov"], ["2026-11-30", "m23"], ["2026-12-16", "gov+m23"]]],
   ["Lemera", 28.985, -3.036, 6, [["2025-12-08", "m23"], ["2026-05-11", "gov"], ["2026-11-30", "m23"]]],
-  ["Sange", 29.079, -3.088, 12, [["2025-02-28", "m23"], ["2025-03-14", "gov"], ["2025-12-08", "m23"], ["2026-05-11", "gov"], ["2026-12-20", "m23"]]],
+  ["Sange", 29.079, -3.088, 12, [["2025-02-28", "m23"], ["2025-03-14", "gov"], ["2025-12-08", "m23"], ["2026-05-11", "gov"], ["2026-12-20", "gov+m23"]]],
   ["Kiliba", 29.201, -3.262, 8, [["2025-12-09", "m23"], ["2026-01-18", "gov"]]],
   ["Uvira", 29.138, -3.395, 26, [["2025-12-10", "m23"], ["2026-01-18", "gov"]]],
   ["Bitale", 28.63, -2.206, 6, [["2026-11-07", "m23"]]],

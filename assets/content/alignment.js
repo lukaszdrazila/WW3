@@ -67,7 +67,7 @@ export const ADJ = {
   USA: [[null, 20, 'Leading military power and guarantor of most Western treaties']],
   CAN: [['2026-12-10', -1, 'Created its own foreign intelligence service to reduce dependence on the US. It stays firmly inside NATO', null]],
   DNK: [['2026-12-03', 0, 'Signed up to cooperation with France’s nuclear deterrent, a sign that Europeans hedge against reduced US guarantees', R('Reuters, 3 Dec 2026', '')]],
-  TUR: [[null, -24, 'Buys and trades across blocs, stays outside sanctions on Russia'], ['2026-08-07', -4, 'Co-founded the Mecca Defence Alliance with Saudi Arabia and Pakistan, which adds an axis of its own']],
+  TUR: [[null, -24, 'Buys and trades across blocs, stays outside sanctions on Russia'], ['2026-08-07', -4, 'Co-founded the Mecca Defence Alliance with Saudi Arabia and Pakistan, which adds an axis of its own'], ['2026-12-30', 4, 'Gave up its Russian S-400 air defence, the main obstacle to buying US F-35 aircraft', R('Modern Diplomacy', 'https://moderndiplomacy.eu/2026/12/30/turkey-confirms-russian-s-400-missile-systems-have-left-the-country/')]],
   HUN: [[null, -38, 'The Orbán government kept close ties with Moscow and Beijing and blocked EU aid to Ukraine'], ['2026-04-12', 30, 'Péter Magyar’s Tisza party won a two-thirds majority and ended 16 years of Orbán rule']],
   SVK: [['2023-10-25', -24, 'The Fico government ended state military aid to Ukraine and keeps contacts with Moscow']],
   CZE: [['2025-12-15', -6, 'The Babiš government relies on SPD and Motorists, which are sceptical of military support for Ukraine']],
