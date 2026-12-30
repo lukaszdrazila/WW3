@@ -664,7 +664,7 @@ function storyAct(k) { const s = S.story; if (k === 'next' || k === 'text') retu
 const list = () => { const el = $('list'), y = el.dataset.tab === S.tab ? el.scrollTop : 0; el.innerHTML = VIEW[S.tab](); el.dataset.tab = S.tab; el.scrollTop = y; timebar(); };
 
 // ---------------------------------------------------------------- right panel
-function open(html, sel) { S.sel = sel; if (S.zone && !(sel.t === 'country' && (SOV[sel.id] || sel.id) === S.zone.base)) { S.zone = null; M.zones(null); } $('detail').innerHTML = html; $('detail').scrollTop = 0; $('right').hidden = false; document.body.classList.add('has-right'); sheet(); }
+function open(html, sel) { S.sel = sel; if (S.zone && !(sel.t === 'country' && (SOV[sel.id] || sel.id) === S.zone.base)) { S.zone = null; M.zones(null); legend(S.tab !== 'resources' && !roles() && !LAYER.colours); } $('detail').innerHTML = html; $('detail').scrollTop = 0; $('right').hidden = false; document.body.classList.add('has-right'); sheet(); }
 function close() { S.sel = null; S.zone = null; M.zones(null); S.what = null; $('right').hidden = true; document.body.classList.remove('has-right'); M.select(''); paint(); }
 function scale(s) { return `<div class="big"><div class="scale big7">${BANDS.map(b => `<span style="background:${b.fill}"></span>`).join('')}<i style="left:${pos(s)}%"></i></div><div class="ends"><span>Core Red</span><span>Neutral</span><span>Core Blue</span></div></div>`; }
 const EDGE = [-100, -54, -24, -9, 10, 25, 55, 100];

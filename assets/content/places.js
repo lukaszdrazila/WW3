@@ -118,7 +118,7 @@ export const CHOKES = [
   { name: 'Taiwan Strait', c: [119.6, 24.4], status: 'open', note: 'Chinese coast guard and naval patrols are routine. Taipei saw no sign of a large exercise in early December.' , src: ['Focus Taiwan, 1 Dec 2026', 'https://focustaiwan.tw/politics/202612010012'] },
   { name: 'Luzon Strait', c: [121.2, 20.4], status: 'open', note: 'Exit from the South China Sea to the Pacific, crucial for submarines.' },
   { name: 'Miyako Strait', c: [125.4, 25.2], status: 'open', note: 'Main passage of the Chinese navy through the First Island Chain.' },
-  { name: 'Panama Canal', c: [-79.7, 9.1], status: 'open', note: 'Dispute over Chinese-linked port operators and US access.' },
+  { name: 'Panama Canal', c: [-79.7, 9.1], status: 'open', note: 'Panama’s Supreme Court took both ports at its ends from a Hong Kong company in January 2026, Maersk and MSC run them for now. In dry years fewer ships can pass.' },
   { name: 'Florida Straits', c: [-81.2, 23.9], status: 'disrupted', note: 'US fuel blockade of Cuba and restrictions after the strikes of 28 December 2026.' },
   { name: 'Bering Strait', c: [-169, 65.8], status: 'open', note: 'Eastern gate of the Northern Sea Route.' },
   { name: 'Cape of Good Hope', c: [18.5, -35.2], status: 'open', note: 'Main detour when the Red Sea is unsafe, about 10 to 14 days longer.' }

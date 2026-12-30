@@ -4,7 +4,7 @@ const W = 'https://en.wikipedia.org/wiki/';
 export const DEFACTO = {
   TWN: { rec: 'Recognised by 11 UN members and the Holy See', claim: ['CHN'], ctrl: ['TWN'], since: '1949', note: 'The Republic of China governs itself with an elected president and its own armed forces. Beijing claims it and enforces the One China principle, so most states keep only unofficial ties.', watch: 'Loss of the remaining allies, US wording on Taiwan’s status, Chinese “law enforcement” in its waters' },
   KOS: { rec: 'Recognised by 110 UN members', claim: ['SRB'], ctrl: ['KOS'], since: '2008', note: 'Independent since 2008 and protected by NATO’s KFOR. Serbia, Russia, China and five EU states do not recognise it.', watch: 'Policy of the new Serbian president, the Serb-majority north' },
-  PSE: { rec: 'Recognised by 157 UN members and the Holy See', claim: ['ISR'], ctrl: ['ISR', 'PSE'], since: '1988', note: 'The Palestinian Authority governs parts of the West Bank. In Gaza, Israel controls about 60 per cent of the territory and Hamas has not disarmed.', watch: 'Deadline for Hamas on 15 April 2027, elections planned for 11 September 2027' },
+  PSE: { rec: 'Recognised by 157 UN members and the Holy See', claim: ['ISR'], ctrl: ['ISR', 'PSE'], since: '1988', note: 'The Palestinian Authority governs parts of the West Bank. In Gaza, Israel controls about 60 % of the territory and Hamas has not disarmed.', watch: 'Deadline for Hamas on 15 April 2027, elections planned for 11 September 2027' },
   CYN: { n: 'Northern Cyprus', r: 'Eastern Mediterranean', c: [33.6, 35.3], cap: 'North Nicosia', l: ['President: Tufan Erhürman'], pop: '383 thousand (2021)', rec: 'Recognised only by Turkey', claim: ['CYP'], ctrl: ['TUR'], since: '1983', world: true,
     note: 'Created after the Turkish invasion of 1974. Tens of thousands of Turkish troops are stationed here. The Republican Turkish Party, which favours a federal settlement, won 25 of 50 seats on 6 December 2026.', watch: 'Resumed UN talks on a federation',
     f: [[null, 30, 'Protected and financed by Turkey, a NATO member'], [null, -6, 'Outside sanctions, destination of Russian capital'], ['2025-10-19', 5, 'President Erhürman and the new majority support talks on reunification in the EU']], src: ['Northern Cyprus', W + 'Northern_Cyprus'] },
@@ -53,7 +53,7 @@ export const TERR = {
   'Shebaa Farms': T(['ISR'], ['LBN', 'SYR'], 'Small area used by Hezbollah as the reason to keep its weapons.', 'levant'),
   'East Jerusalem': T(['ISR'], ['PSE'], 'Annexed by Israel in 1980, claimed by Palestine as its capital.', 'westbank'),
   'West Bank': T(['ISR', 'PSE'], ['PSE'], 'Occupied since 1967, with more than half a million Israeli settlers.', 'westbank'),
-  'Gaza Strip': T(['ISR'], ['PSE'], 'Israel holds 55 per cent behind the Yellow Line. The rest is ruled by Hamas.', 'gaza'),
+  'Gaza Strip': T(['ISR'], ['PSE'], 'Israel holds 55 % behind the Yellow Line. The rest is ruled by Hamas.', 'gaza'),
   'Essequibo': T(['GUY'], ['VEN'], 'Two thirds of Guyana with large oil fields offshore. The case is before the International Court of Justice.'),
   'Falkland Islands': T(['GBR'], ['ARG'], 'British since 1833, invaded by Argentina in 1982. Oil exploration has revived the dispute.'),
   'Southern Kuril Islands': T(['RUS'], ['JPN'], 'Taken by the Soviet Union in 1945. Because of them, Russia and Japan have no peace treaty. They protect access to the Sea of Okhotsk for Russian nuclear submarines.'),
@@ -67,7 +67,9 @@ export const TERR = {
   'Halaib Triangle': T(['EGY'], ['SDN'], 'Administered by Egypt since the 1990s. Khartoum keeps its claim but now depends on Egyptian support.', 'sudan'),
   'Abyei': T(['SDN', 'SSD'], ['SDN', 'SSD'], 'Oil region guarded by UN peacekeepers. The planned referendum was never held.', 'southsudan'),
   'Ilemi Triangle': T(['KEN'], ['SSD'], 'Pastoral region with armed raids over cattle and possible oil.'),
-  'Chagos Archipelago': T(['GBR'], ['MUS'], 'Includes the Diego Garcia base. The 2025 treaty on the transfer to Mauritius with a long lease of the base has met resistance in London and Washington.'),
+  'Chagos Archipelago': T(['GBR'], ['MUS'], 'Includes the Diego Garcia base. The treaty of May 2025 hands the islands to Mauritius and leases the base back for 99 years. It is not ratified, because London waits for the consent of Washington. In December 2026 both sides agreed on a road map.'),
   'Gibraltar': T(['GBR'], ['ESP'], 'Controls the entrance to the Mediterranean. A treaty with the EU removes the land border checks.'),
+  'Al-Fashaga': T(['SDN'], ['ETH'], 'Fertile land inside the recognised borders of Sudan that Ethiopian farmers worked for decades. Sudan took most of it back from 2020 on. It lies next to the area where the fighting of December 2026 broke out.', 'sudan'),
+  'Temples on the Thai–Cambodian border': T(['THA', 'KHM'], ['THA', 'KHM'], 'Ta Muen Thom, Ta Krabey and other Khmer temples on a border that was never fully marked. Two rounds of fighting in 2025 were about them. The ceasefire of 27 December 2025 holds, and both states want to continue measuring the border.', 'thaicam'),
   'Guantánamo Bay': T(['USA'], ['CUB'], 'US base leased since 1903. Cuba calls the lease invalid. It is a possible flashpoint after the strikes of December 2026.', 'cuba')
 };

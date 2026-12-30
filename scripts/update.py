@@ -365,7 +365,7 @@ def calendar():
             for c in r.find_all(['th', 'td']): cells += [c] + [None] * (int(c.get('colspan') or 1) - 1)
             iso = names.get(cells[0].get_text(' ', strip=True)) if len(cells) >= 9 else None
             if not iso: print('  skipped', cells[0].get_text(' ', strip=True)[:40]); continue
-            txt = lambda c: re.sub(r'\s+,', ',', c.get_text(' ', strip=True)) if c else ''
+            txt = lambda c: re.sub(r'\s+([,.;)])', r'\1', re.sub(r'\(\s+', '(', c.get_text(' ', strip=True))) if c else ''
             e = {}
             for k, i in (('l', 1), ('p', 4)):
                 term = txt(cells[i]); last, nxt = cal_date(cells[i + 1]), cal_date(cells[i + 2])

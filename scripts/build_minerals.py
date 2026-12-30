@@ -54,7 +54,7 @@ for i, k in (('oil', 'oil_production'), ('gas', 'gas_production'), ('coal', 'coa
 for i, f, col in (('oil', 'oil-proved-reserves.csv', 'oil_reserves_m3'), ('gas', 'natural-gas-proved-reserves.csv', 'gas_reserves_m3'), ('coal', 'coal-proved-reserves.csv', 'coal_reserves_tonnes')):
     l = owid(f, col); y = max(q for q in l if len(l[q]) > 40); d = l[y]; w = d.get('OWID_WRL') or d.get('World') or sum(v for a, v in d.items() if a in C); out[i].update(r=pack({a: v for a, v in d.items() if a in C and v > 0}, w), rw=w, ru=col.split('_')[-1], ry=y)
 u = {'KAZ': 25839, 'CAN': 13155, 'NAM': 8858, 'UZB': 7000, 'AUS': 5337, 'RUS': 2623, 'CHN': 2160, 'USA': 816, 'IND': 485, 'UKR': 300, 'ZAF': 200, 'BRA': 64, 'PAK': 50, 'IRN': 21}
-out['uranium'] = {'p': pack(u, 66908), 'w': 66908, 'u': 'metric tons', 'y': 2025}
+out['uranium'] = {'p': pack(u, 66908), 'w': 66908, 'u': 'tonnes', 'y': 2025}
 # deposits
 K = {'Gallium': 'gallium', 'Cobalt': 'cobalt', 'Platinum-Group Elements': 'platinum', 'Graphite': 'graphite', 'Tin': 'tin', 'Titanium': 'titanium', 'Lithium': 'lithium', 'Vanadium': 'vanadium', 'Rare-Earth Elements': 'ree', 'Niobium and Tantalum': 'niobium', 'Manganese': 'manganese', 'Antimony': 'antimony', 'Beryllium': 'beryllium'}
 pts = []
@@ -64,3 +64,6 @@ for r in shapefile.Reader(S + '/pp/PP1802_CritMin_pts.shp', encoding='utf-8').re
 json.dump({'m': out, 'd': pts}, open(ROOT + '/data/minerals.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('unmatched', dict(miss)); print(os.path.getsize(ROOT + '/data/minerals.json') // 1024, 'KB', len(pts))
 for k, e in out.items(): print(k.ljust(10), e['y'], round(e['w']), e['u'], '|', list(e['p'].items())[:5], round(sum(e['p'].values())), '| R', e.get('ry', ''), list(e.get('r', {}).items())[:4], round(sum(e.get('r', {}).values())))
+# British spelling of the units
+BR = lambda t: t.replace('metric dry tons', 'dry tonnes').replace('metric tons', 'tonnes').replace('cubic meters', 'cubic metres')
+_p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'minerals.json'); _s = open(_p, encoding='utf-8').read(); open(_p, 'w', encoding='utf-8').write(BR(_s))
