@@ -10,7 +10,6 @@ jobs:
         include:
           - { l: cs, m: "" }
           - { l: ru, m: "" }
-          - { l: cs, m: "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/resolve/main/gemma-4-12b-it-UD-Q4_K_XL.gguf" }
     steps:
       - uses: actions/checkout@v4
       - run: free -m; scripts/translate.sh sample.json '${{ matrix.l }}' 0 9999

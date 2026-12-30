@@ -77,7 +77,7 @@ def batches(texts, about):
         out.append([t])
     return out
 def work(texts, langs, i, n):
-    sent = [time.time()]
+    sent = [time.time()]; seen = set()
     def share(every): # publishes what this job has so far, so that nothing is lost when it stops
         if time.time() - sent[0] > every: sent[0] = time.time(); publish('.', last=not every)
     for l in langs.split(','):
@@ -85,6 +85,7 @@ def work(texts, langs, i, n):
         with cf.ThreadPoolExecutor(SLOTS) as ex:
             for k in range(0, len(B), 9):
                 for r in ex.map(lambda b: group(b, l, ABOUT.get(b[0], ('ui', ''))), B[k:k + 9]): out.update(r)
+                [print('PAIR', q, '=>', v, flush=True) for q, v in out.items() if q not in seen]; seen.update(out)
                 put(); print(l, len(out), 'of', len(todo), f'{(time.time() - T0) / 60:.0f} min', flush=True); share(1500)
         put()
     share(0)
