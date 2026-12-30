@@ -60,26 +60,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node scripts/i18n.mjs --write list.json
-      - id: p
-        run: |
-          echo "first=$(python3 scripts/translate.py plan list.json first)" | tee -a "$GITHUB_OUTPUT"
-          echo "rest=$(python3 scripts/translate.py plan list.json rest)" | tee -a "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with: { name: list, path: list.json }
-  first:
-    needs: plan
-    if: needs.plan.outputs.first != '[]'
-    runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      max-parallel: 10
-      matrix: { job: "${{ fromJSON(needs.plan.outputs.first) }}" }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { name: list }
       - run: scripts/translate.sh list.json '${{ matrix.job.langs }}' ${{ matrix.job.i }} ${{ matrix.job.n }}
