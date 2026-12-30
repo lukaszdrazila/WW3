@@ -6,21 +6,26 @@
   feed    data/feed.json           headlines with links from public RSS feeds
   pulse   data/pulse.json          reports per crisis in the last 28 days and in the five periods before
   markets data/markets.json        prices of prediction markets listed in scripts/markets.json (Polymarket, public API)
+  towns   data/towns/<war>.json    who holds which town in other wars (Wikipedia, scripts/towns.py, needs shapely)
   calendar data/calendar.json      last and next national election of every country (Wikipedia, once a day)
 
 Each source is independent: when one fails, its last good file stays in place.
 Curated files (countries, pacts, elections, scenarios...) are never touched here.
 """
-import datetime as dt, html, json, math, os, re, sys, urllib.request, xml.etree.ElementTree as ET
+import datetime as dt, html, json, math, os, re, sys, time, urllib.error, urllib.request, xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
-UA = {'User-Agent': 'ww3-atlas/2.0 (personal research map; github.com/lukaszdrazila/WW3)'}
+UA = {'User-Agent': 'WW3-map/2.0 (https://github.com/lukaszdrazila/WW3)'}
 now = lambda: dt.datetime.now(dt.timezone.utc)
 
 def get(url, timeout=60):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+    for t in range(4):
+        try: return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:  # Wikipedia asks to wait when several pages are read in a row
+            if e.code != 429 or t == 3: raise
+            time.sleep(min(70, int(e.headers.get('Retry-After') or 0) or 20 * (t + 1)))
 
 def save(name, obj):
     path = os.path.join(DATA, name)
@@ -94,6 +99,17 @@ def front():
     out['updated'] = dt.datetime.fromtimestamp(d['id'], dt.timezone.utc).isoformat()
     out['changes'] = changes(json.loads(get('https://deepstatemap.live/api/history/public')))
     save('front.json', out)
+    try: front_step(d['map'], out['updated'][:10])
+    except Exception as e: print('history not extended', repr(e)[:160])
+
+def front_step(fc, day):
+    """Every two weeks the state of the day joins data/front-history.json."""
+    path = os.path.join(DATA, 'front-history.json'); h = json.load(open(path, encoding='utf-8'))
+    if (dt.date.fromisoformat(day) - dt.date.fromisoformat(h['f'][-1]['d'])).days < 13: return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import fronts as F, towns as T
+    w = T.world(DATA); pre = F.before(fc); e = F.from_deepstate(fc, day, pre, w['UKR'], w['RUS'].difference(pre.buffer(.05)))
+    if abs(e['a'] / h['f'][-1]['a'] - 1) > .1: raise ValueError('the area jumped by more than a tenth')
+    h['f'].append(e); save('front-history.json', h)
 
 def changes(hist, n=40):
     res = []
@@ -150,13 +166,22 @@ ADJ = {'Russian': 'Russia', 'Ukrainian': 'Ukraine', 'Iranian': 'Iran', 'Israeli'
 NUM = {w: i for i, w in enumerate('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split())}
 NRE = r'(\d[\d,]*|' + '|'.join(NUM) + r')'
 def num(s): s = s.lower(); return NUM[s] if s in NUM else int(s.replace(',', ''))
+# Running totals and years are not the toll of one event
+TOTAL = re.compile(r"death toll|total (?:number|of|death)|since (?:the|\w+ \d|\d|october|february|march|april)|(?:rise|rises|risen|rose|reach\w*|surpass\w*|exceed\w*|climb\w*) to|have been killed (?:since|in|during)|over the (?:past|last)|so far|overall|in the first \w+ days|between (?:january|february|march|april|may|june|july|august|september|october|november|december)|in (?:two|three|four|\d+) (?:days|weeks|months)|(?:last|this) (?:month|year)|since \w+ began|we.ve killed", re.I)
 def casualties(t):
     q = r'(?:at least |over |more than |around |nearly |about |up to )?'
     k = re.search(r'\bkill(?:s|ed|ing)?\s+' + q + NRE + r'\b(?! others? (?:injur|wound))', t, re.I) or \
         re.search(r'\b' + NRE + r'\s+(?:[\w\-,\']+\s+){0,6}?(?:is|are|were|was)?\s*killed', t, re.I)
     w = re.search(r'\b(?:wound|injur)(?:s|ed|ing)\s+' + q + NRE + r'\b', t, re.I) or \
         re.search(r'\b' + NRE + r'\s+(?:others?|more|people|additional)?\s*(?:[\w\-]+\s+){0,2}?(?:is|are|were|was)?\s*(?:injured|wounded)', t, re.I)
-    return (num(k.group(1)) if k else 0), (num(w.group(1)) if w else 0)
+    val = lambda m: 0 if not m or re.fullmatch(r'(?:19|20)\d\d,?', m.group(1)) else num(m.group(1))
+    k, w = val(k), val(w)
+    if k > 999 or k > 40 and TOTAL.search(t): k = 0  # nothing above a thousand is the toll of one day in these reports
+    if w > 2999 or w > 40 and TOTAL.search(t): w = 0
+    return k, w
+# A figure or claim that rests on one side of a war or on media run or paid by a state: shown as unverified
+PARTY = re.compile(r"health ministry|ministry of health|civil defen[cs]e|hamas|houthi|hezbollah|al[- ]masirah|media office|(?:military|army|forces|idf|irgc|junta|rsf|ministry of defen[cs]e|defen[cs]e ministry|general staff|taliban|rebels|insurgents|militants) (?:say|says|said|claim|claims|claimed|report|reports|reported|announce|announces|announced)|state media|state television", re.I)
+STATE = re.compile(r"al jazeera|aje\.|aljazeera|al arabiya|al[- ]mayadeen|al[- ]manar|al[- ]masirah|trt|anadolu|\baa\b|aa\.com\.tr|xinhua|news\.cn|cgtn|global times|china daily|people.s daily|tass|\brt\b|rt\.com|ria novosti|sputnik|izvestia|press ?tv|irna|tasnim|fars|mehr news|isna|telesur|prensa latina|granma|kcna|\bsana\b|wafa|palestine chronicle|saba|quds|the new arab|middle east eye|middle east monitor|antara|spa\.gov|wam\b|ukrinform", re.I)
 
 def kind(t, sec):
     if sec == 'diplomacy' or sec == 'politics': return sec
@@ -175,7 +200,7 @@ def actor(t):
     if r and (not b or r.start() < b.start()): return 'red'
     return 'blue' if b else ''
 
-SKIP = re.compile(r'drug war|cartel|gang|mass shooting|school shooting|Bangladesh political violence|execution|prison riot', re.I)
+SKIP = re.compile(r'gang rape|mass shooting|school shooting|Bangladesh political violence|execution|prison riot', re.I)
 MONTHS = 'January February March April May June July August September October November December'.split()
 
 def parse_events(page, year, month):
@@ -207,7 +232,8 @@ def parse_events(page, year, month):
             if not pl: continue
             k, w = casualties(text) if sec == 'conflict' else (0, 0)
             out.append([date, kind(text, sec), pl[0], pl[1], pl[2], pl[4] if len(pl) > 4 else '', topic, k, w,
-                        actor(text) if sec == 'conflict' else '', ext[0].get_text(' ', strip=True).strip('() '), ext[0]['href']])
+                        actor(text) if sec == 'conflict' else '', (src := ext[0].get_text(' ', strip=True).strip('() ')), ext[0]['href']])
+            if (k or w) and (PARTY.search(text) or STATE.search(src) or STATE.search(ext[0]['href'][:60])): out[-1].append(1)
     seen, res = set(), []
     for e in out:
         key = (e[0], e[11], e[4])
@@ -229,12 +255,13 @@ def index():
     save('events/index.json', sorted(f[:-5] for f in os.listdir(d) if re.match(r'\d{4}-\d\d\.json', f)))
 
 # ---------------------------------------------------------------- headlines
-FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml'), ('Al Jazeera', 'https://www.aljazeera.com/xml/rss/all.xml'),
+FEEDS = [('BBC', 'https://feeds.bbci.co.uk/news/world/rss.xml'), ('Sky News', 'https://feeds.skynews.com/feeds/rss/world.xml'), ('CBS News', 'https://www.cbsnews.com/latest/rss/world'), ('Long War Journal', 'https://www.longwarjournal.org/feed'),
+         ('Focus Taiwan', 'https://feeds.feedburner.com/rsscna/engnews'), ('The Irrawaddy', 'https://www.irrawaddy.com/feed'), ('InSight Crime', 'https://insightcrime.org/feed/'), ('Crisis Group', 'https://www.crisisgroup.org/rss'),
          ('Guardian', 'https://www.theguardian.com/world/rss'), ('France 24', 'https://www.france24.com/en/rss'),
          ('DW', 'https://rss.dw.com/rdf/rss-en-world'), ('Kyiv Independent', 'https://kyivindependent.com/news-archive/rss/'),
          ('USNI News', 'https://news.usni.org/feed'), ('Defense News', 'https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml'),
          ('Breaking Defense', 'https://breakingdefense.com/feed/'), ('Yonhap', 'https://en.yna.co.kr/RSS/nk.xml')]
-HOT = re.compile(r"\b(war|missiles?|drones?|strikes?|airstrikes?|attack\w*|troops|military|nuclear|nato|army|navy|naval|blockade|invasion|ceasefire|truce|"
+HOT = re.compile(r"\b(war|insurgen\w+|jihadists?|rebels?|cartels?|gangs?|militants?|missiles?|drones?|strikes?|airstrikes?|attack\w*|troops|military|nuclear|nato|army|navy|naval|blockade|invasion|ceasefire|truce|"
                  r"sanctions?|defen[cs]e|houthis?|hezbollah|hamas|kremlin|putin|zelensk\w+|hormuz|taiwan|pyongyang|election|coup|security council|"
                  r"weapons?|warships?|tankers?|carrier|fighter|pla|offensive|front ?line|troop|bomb\w*)\b", re.I)
 
@@ -348,8 +375,11 @@ def calendar():
     if len(out) < 150: raise ValueError(f'only {len(out)} countries parsed')
     save('calendar.json', {'updated': now().date().isoformat(), 'src': CAL, 'c': out})
 
+def towns():
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import towns as t; t.towns(get, save, DATA, now().date().isoformat())
+
 if __name__ == '__main__':
-    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar, 'markets': markets, 'pulse': pulse}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
+    jobs = {'front': front, 'events': events, 'feed': feed, 'calendar': calendar, 'markets': markets, 'pulse': pulse, 'towns': towns}; failed = 0; want = [a for a in sys.argv[1:] if a in jobs] or list(jobs)
     for j in want:
         try: print('==', j); jobs[j]()
         except Exception as e: failed += 1; print('FAILED', j, repr(e)[:200])

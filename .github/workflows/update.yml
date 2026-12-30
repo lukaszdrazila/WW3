@@ -9,13 +9,13 @@ concurrency: update-data
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install beautifulsoup4==4.*
+      - run: pip install beautifulsoup4==4.* shapely==2.*
       - run: python scripts/update.py
       - name: Commit changes
         run: |

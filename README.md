@@ -6,12 +6,12 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 
 - **Prediction**: the main line of the site, on the front page. One button plays the most likely course of the next two years on the map: which crises break out and when, whether they grow, who probably wins the key elections and what that changes, a ceasefire in Ukraine, what probably does not happen and how the blocs look at the end. At every fork the reader can take the other way
 - **Live**: events, headlines and front line changes, with a timeline back to February 2022
-- **Conflicts**: state of play and directions of attack in 18 conflicts and flashpoints, and a list of hybrid attacks (hacking, sabotage, cables, drones, jamming)
+- **Conflicts**: 51 conflicts and flashpoints with the state of play, sides, timeline, deaths by independent count or marked as a claim, and directions of attack. In Ukraine and twelve other wars the map shows who holds what on any day since 2022, town by town. There is also a list of hybrid attacks (hacking, sabotage, cables, drones, jamming)
 - **Alliances**: seven-step alignment scale, reasons for each country, 12-month shift, 25 pacts with their own profiles that can be shown together with their overlaps, profiles of states with limited recognition
 - **Elections**: polls and the effect of possible results in key countries, and the next vote in every country
 - **Resources**: 30 raw materials with the share of each country in production and reserves, main sites, about 1,850 further deposits and the share of the blue, neutral and red side
 - **Projects**: 25 planned or unfinished pipelines, railways, canals and corridors with the official date, a realistic range and the chance that they are finished by a chosen month
-- **Scenarios** and **Planner**: nine scenarios from the Baltic to the Red Sea and Georgia, outlook from today with probabilities for 6 months to 4 years, combinations of crises and a story mode, and your own plans
+- **Scenarios** and **Planner**: seventeen scenarios from the Baltic to Congo and the Balkans, outlook from today with probabilities for 6 months to 4 years, combinations of crises and a story mode, and your own plans
 - **Click a country**: alignment with reasons, its economic zone, territorial sea, seabed claims and disputed areas light up on the map, with its land claims, sea borders, mineral wealth, elections and events in the profile
 - **Layers**: War, Military, Economy, Politics and Terrain switch on and off independently, All and None at once. They contain bases, fleets, ports, resources, trade and energy routes, disputed borders, maritime zones, relief, sea floor, rivers and lakes
 
@@ -24,14 +24,16 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 | `data/events/*.json` | events from Wikipedia's Current events portal | every 2 hours |
 | `data/markets.json` | prices of the prediction markets in `scripts/markets.json` (Polymarket) | every 2 hours |
 | `data/calendar.json` | last and next election of every country, from Wikipedia | once a day |
-| `data/front-history.json` | monthly front line since April 2022 | by hand |
+| `data/front-history.json` | Ukrainian front since the first day of the full invasion, from DeepStateMap, for the first five weeks from past versions of the map on Wikipedia | every two weeks |
+| `data/towns/*.json` | who holds which town in twelve other wars, monthly since 2022, from the control maps on Wikipedia (CC BY-SA 4.0). The areas are those of the nearest known town (`scripts/towns.py`) | every 2 hours, when a map has changed |
+| `data/routes.json` | courses of pipelines from Global Energy Monitor (CC BY 4.0), data cables from TeleGeography (CC BY-NC-SA 3.0), sea lanes and railways, made by `scripts/build_routes.py` | by hand |
 | `data/areas/*.json` | areas in which each raw material occurs, built by `scripts/build_areas.py` from USGS, PRIO and an open mine database | names of regions in `scripts/area_names.json` |
 | `assets/content/*.js` | alignment, pacts, conflicts, elections, scenarios, risk windows, bases, routes | see [UPDATING.md](UPDATING.md) |
 | `data/zones/*.json`, `data/contested.json` | sea zones, seabed claims and land claims of each state, made by `scripts/build_zones.py` from Marine Regions and Natural Earth | rarely |
 | `data/minerals.json` | production, reserves and deposits, made by `scripts/build_minerals.py` | once a year |
 | `tiles/` | relief and sea floor, made by `scripts/build_relief.py` | rarely |
 
-Update by hand: `pip install beautifulsoup4 && python scripts/update.py`
+Update by hand: `pip install beautifulsoup4 shapely && python scripts/update.py`
 
 Run locally: `python -m http.server`, then open http://localhost:8000
 

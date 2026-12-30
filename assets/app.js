@@ -11,12 +11,13 @@ import { VOTES, voteOdds } from './content/votes.js';
 import { TERR } from './content/disputed.js';
 import { GROUPS_N } from './content/crises.js';
 import { CONFLICTS, AXES, TOP, AS_OF } from './content/conflicts.js';
+import { DETAIL, TALLY } from './content/detail.js';
 import { BASES, FLEETS, CHOKES, ROUTES, RES_TYPES, RESOURCES, PORTS, STRATEGIC } from './content/places.js';
 import { ELECTIONS } from './content/elections.js';
 import { SCENARIOS } from './content/scenarios.js';
 import { WINDOWS, WIN_START, WIN_MONTHS, WIN_SRC, LINKS } from './content/windows.js';
 import { PINFO, BIND } from './content/pacts-info.js';
-import { IDS, mon, winAt, phaseAt, pressure, tension, alone, schedule, calibrate, run, finished, setVotes } from './sim.js';
+import { IDS, mon, winAt, phaseAt, pressure, tension, alone, schedule, calibrate, run, finished, setVotes, setNow } from './sim.js';
 import { STORY } from './content/story.js';
 import { MOMENTS } from './content/moments.js';
 import { FORCES } from './content/forces.js';
@@ -88,6 +89,7 @@ const pct = v => v > 0 && v < .01 ? '<1 %' : v > .99 ? '>99 %' : `${Math.round(v
 const fut = () => S.tab === 'scenarios' && !S.scen && !S.story; // the overview that runs into the future
 const VP = {}, fxKey = {}, mIdx = d => (+d.slice(0, 4) - 2027) * 12 + +d.slice(5, 7) - 1, voteFrom = v => mIdx(v.d) + v.from + 1; S.vf = {}; // chances of election results and what they do to the crises, vf = results chosen by the reader
 S.use = store.get('use', {}); let PARTS = {}; // evidence for each crisis, see content/estimates.js
+setNow(mIdx(TODAY));
 function weigh() { for (const id of IDS) { PARTS[id] = estimate(id, markets.m, pulse, S.use, HWAR[id]); CHANCE[id].p = PARTS[id].p; } for (const v of VOTES) VP[v.iso] = voteOdds(v, markets.m); setVotes(VOTES.map(v => ({ k: v.iso, m: voteFrom(v), p: VP[v.iso].p, e: v.o.map(o => o.eff) }))); CAL = BASELINE = null; simKey = mlKey = ''; for (const o of [effKey, chainKey, fxKey]) for (const k in o) delete o[k]; }
 let CAL = null, BASELINE = null, simKey = '', simVal = null;
 // Everything the overview needs for the current choice: start months, chances with and without the choice, and what is more likely than not
@@ -127,7 +129,7 @@ function paint() {
   M.colors(by); M.land(plain && LAYER.depth ? 0 : 1); M.stripes(used ? strip : null); M.members(sh ? Object.keys(sh).filter(i => Math.abs(sh[i]) >= 4) : S.what ? [S.what.iso] : S.sel?.t === 'pact' ? PACTS.find(x => x.id === S.sel.id).members.filter(i => inPact(PACTS.find(x => x.id === S.sel.id), i, S.date)) : []); legend(plain);
 }
 function legend(plain) {
-  const ro = roles(); let h = ''; $('legend').hidden = !!plain && !S.zone; if (plain) { if (S.zone) $('legend').innerHTML = zoneLegend(); return; }
+  const ro = roles(); let h = ''; $('legend').hidden = !!plain && !S.zone; const tw = S.sel?.t === 'conflict' && TW[S.sel.id] && LAYER.control && !S.story ? twLegend(S.sel.id) : ''; if (plain) { if (S.zone || tw) { $('legend').hidden = false; $('legend').innerHTML = tw + (S.zone ? zoneLegend() : ''); } return; }
   if (S.tab === 'resources') h = minLegend();
   else if (shiftNow()) h = `<div class="grad" style="background:linear-gradient(90deg,${[-100, -60, -35, -15, 0, 15, 38, 65, 100].map(gradient).join(',')})"></div><div class="ends"><span>−100 red</span><span>after this crisis</span><span>+100 blue</span></div><small>Yellow outline: moves by 4 points or more</small>`;
   else if (ro && S.tab === 'elections') h = `<div class="plg">${ECOL.map(x => `<span><i style="background:${x[1]}"></i>${x[2]}</span>`).join('')}<span><i style="background:#8f98a0"></i>no date</span></div><small>Time to the next national election</small>`;
@@ -140,16 +142,16 @@ function legend(plain) {
   else if (S.shade === 'gradient') h = `<div class="grad" style="background:linear-gradient(90deg,${[-100, -60, -35, -15, 0, 15, 38, 65, 100].map(gradient).join(',')})"></div><div class="ends"><span>−100 red</span><span>0</span><span>+100 blue</span></div>`;
   else h = `<div class="bands">${BANDS.map(b => `<button data-band="${b.id}" class="${S.band === b.id ? 'on' : ''}" title="${esc(b.text)}"><i style="background:${b.fill}"></i>${b.name.replace(' ', '<br>')}</button>`).join('')}</div>`;
   if (LAYER.areas && !S.story && S.tab !== 'resources') h += `<div class="plg arg">${S.min ? `<span><i style="background:${ACOL}"></i>${esc(MIN[S.min].n)}</span>` : Object.entries(GROUPS).map(([g, t]) => `<span><i style="background:${GCOL[g]}"></i>${t.split(' and ')[0]}</span>`).join('')}</div>`;
-  if (S.zone && !S.story) h = zoneLegend() + h; $('legend').innerHTML = h;
+  if (S.zone && !S.story) h = zoneLegend() + h; $('legend').innerHTML = tw + h;
 }
 
 // ---------------------------------------------------------------- events
 const cache = {}; const KIND = { strike: 'Strike', ground: 'Ground fighting', naval: 'Naval incident', attack: 'Attack', diplomacy: 'Diplomacy', politics: 'Politics', other: 'Other', news: 'Headline', front: 'Front line' };
-async function month(m) { if (!months.includes(m)) return []; return cache[m] ??= json(`data/events/${m}.json`).then(a => a.map(e => ({ d: e[0], k: e[1], c: [e[2], e[3]], p: e[4], iso: e[5] ? [e[5]] : [], topic: e[6], kill: e[7], inj: e[8], side: e[9], s: e[10], u: e[11], auto: 1 }))).catch(() => []); }
+async function month(m) { if (!months.includes(m)) return []; return cache[m] ??= json(`data/events/${m}.json`).then(a => a.map(e => ({ d: e[0], k: e[1], c: [e[2], e[3]], p: e[4], iso: e[5] ? [e[5]] : [], topic: e[6], kill: e[7], inj: e[8], side: e[9], s: e[10], u: e[11], claim: e[12] || 0, auto: 1 }))).catch(() => []); }
 async function eventsBetween(a, b) { const ms = new Set(); for (let t = a.slice(0, 7); t <= b.slice(0, 7);) { ms.add(t); const [y, m] = t.split('-').map(Number); t = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`; } return (await Promise.all([...ms].map(month))).flat().filter(e => e.d >= a && e.d <= b); }
 const REG = { eu: ['Europe', [-25, 34, 60, 82]], me: ['Middle East', [25, 11, 64, 42]], as: ['Asia and Pacific', [60, -50, 180, 60]], af: ['Africa', [-20, -36, 52, 24]], am: ['Americas', [-170, -57, -32, 75]] };
 const inReg = c => { if (!S.region) return true; const b = REG[S.region][1]; return c && c[0] >= b[0] && c[0] <= b[2] && c[1] >= b[1] && c[1] <= b[3]; };
-const toll = e => [e.kill && `${e.kill} killed`, e.inj && `${e.inj} injured`].filter(Boolean).join(', ');
+const toll = e => { const l = [e.kill && `${e.kill} killed`, e.inj && `${e.inj} injured`].filter(Boolean).join(', '); return l && (e.claim ? `${l}, a claim of one side or of state media, not verified` : `reported ${l}`); };
 const soft = k => k === 'diplomacy' || k === 'politics' || k === 'other';
 const title = e => e.h || (e.k === 'front' || e.k === 'news' ? e.x : soft(e.k) && e.topic ? e.topic : `${KIND[e.k]} in ${e.p}`);
 const CONFLICTY = new Set(['strike', 'ground', 'naval', 'attack']);
@@ -163,11 +165,42 @@ async function refresh() {
   for (const e of on) { const k = e.c.map(x => x.toFixed(1)).join(); (by.get(k) || by.set(k, []).get(k)).push(e); }
   groups = [...by.values()].map(items => { items.sort((x, y) => (y.h ? 1 : 0) - (x.h ? 1 : 0) || y.d.localeCompare(x.d)); return { c: items[0].c, k: items[0].k, side: items[0].side, items }; });
   M.events(groups);
-  const live = atNow(), h = [...hist].reverse().find(x => x.d <= S.date);
-  M.front(live && front ? front : h ? { pre2022: h.p, occupied: h.o } : null);
+  const live = atNow(), h = hist.f.findLast(x => x.d <= S.date);
+  M.front(live && front ? front : { pre2022: hist.p, occupied: h?.o, contested: h?.k, ukr: h?.u }); townsDraw();
   M.conflicts(S.date >= '2026-12-01' && !['scenarios', 'planner', 'elections'].includes(S.tab) ? CONFLICTS : []);
-  axes(); vis(); paint(); if (S.tab === 'live') list(); if (S.sel?.t === 'country') country(S.sel.id, false);
+  axes(); vis(); paint(); if (S.tab === 'live') list(); if (S.sel?.t === 'country') country(S.sel.id, false); if (S.sel?.t === 'conflict' && $('holdbox') && TW[S.sel.id]) $('holdbox').innerHTML = holdHTML(S.sel.id);
 }
+// ---------------------------------------------------------------- who holds what in the other wars, on any day since March 2022
+const TW = {}, NOTOWN = new Set(['resources', 'projects', 'elections', 'planner', 'alliances']);
+const holder = (p, d) => { for (const [t, w] of p[6] || []) if (d < t) return w; return p[2]; }, TKIND = { t: '', a: 'Airfield', b: 'Military base', p: 'Port', x: 'Border crossing', h: 'Height', s: 'Pressure from', i: 'Industry or oil', r: 'Countryside' };
+const twSide = (c, k) => TW[c].sides.find(x => x[0] === k), twName = (c, w) => w.split('+').map(k => twSide(c, k)?.[1] || k).join(' and ');
+const twLegend = id => { const w = TW[id], at = (w.hist.findLast(h => h[0] <= S.date) || w.hist[0])[1]; return `<div class="twl"><b>${esc(CONFLICTS.find(c => c.id === id).name)}, who holds what</b>${w.sides.filter(x => at[x[0]]).map(([, n, c]) => `<span><i class="sw" style="background:${c}"></i>${esc(n)}</span>`).join('')}${at.mix || id === 'gaza' ? `<span><i class="sw mx"></i>${id === 'gaza' ? 'Contested, or between the Yellow and Orange Line' : 'Contested or shared'}</span>` : ''}</div>`; };
+let twKey = '';
+function townsDraw() {
+  const k = S.date + Object.keys(TW).length; if (k === twKey || !Object.keys(TW).length) return; twKey = k; const pts = [], zn = [];
+  for (const c in TW) { const w = TW[c]; if (S.date < w.zones[0][0]) continue;
+    for (const [who, g] of w.zones.findLast(z => z[0] <= S.date)[1]) zn.push({ type: 'Feature', properties: { c, who, col: twSide(c, who)?.[2] || '#777' }, geometry: { type: 'MultiPolygon', coordinates: g } });
+    w.pts.forEach((p, i) => { if ('shr'.includes(p[3])) return; const h = holder(p, S.date), [a, b] = h.split('+'); pts.push({ type: 'Feature', properties: { c, i, n: p[4], z: p[5], col: twSide(c, a)[2], mix: b ? 1 : 0 }, geometry: { type: 'Point', coordinates: [p[0], p[1]] } }); }); }
+  M.towns(pts, zn, Object.keys(TW).flatMap(c => TW[c].iso));
+}
+const townPop = (pr, ll) => { const w = TW[pr.c], p = w.pts[pr.i], h = holder(p, S.date), past = (p[6] || []).map(([d, x], i, l) => `<li>${i ? `From ${fmt(l[i - 1][0])} to` : 'Until'} ${fmt(d)}: ${esc(twName(pr.c, x))}</li>`).join('');
+  M.popup([p[0], p[1]], `<h4>${esc(p[4] || TKIND[p[3]] || 'Place')}</h4><p class="note">${TKIND[p[3]] && p[4] ? TKIND[p[3]] + '. ' : ''}${h.includes('+') ? 'Contested or shared' : 'Held by'}</p><p><i class="sw" style="background:${twSide(pr.c, h.split('+')[0])[2]}"></i> ${esc(twName(pr.c, h))}</p>${past ? `<ul>${past}</ul>` : ''}<p><button class="lk" data-conf="${CONFLICTS.some(c => c.id === pr.c) ? pr.c : 'levant'}">Open the conflict</button></p><p class="note">Map kept by volunteers on Wikipedia, state of ${fmt(w.edited)}. Dates show the month of the change.</p>`); };
+function holdHTML(id) { // shares of the places on the map, their course over time and the latest changes
+  const w = TW[id]; if (!w) return ''; const at = w.hist.findLast(h => h[0] <= S.date) || w.hist[0], sum = c => Object.values(c).reduce((a, b) => a + b, 0), n = sum(at[1]), ks = w.sides.filter(x => w.hist.some(h => h[1][x[0]])), col = k => k === 'mix' ? 'url(#hx)' : twSide(id, k)[2], H = w.hist, W = 320 / H.length;
+  const row = ([k, nm, c]) => { const v = at[1][k] || 0; return `<div class="hold"><i class="sw" style="background:${c}"></i><span>${esc(nm)}</span><b>${v}</b><small>${n ? pct(v / n) : ''}</small></div>`; };
+  const bars = H.map(([d, c], i) => { let y = 0; const t = sum(c); return [...ks.map(x => x[0]), 'mix'].map(k => { const h = (c[k] || 0) / t * 74, r = h ? `<rect x="${(i * W).toFixed(1)}" y="${y.toFixed(1)}" width="${(W + .3).toFixed(1)}" height="${h.toFixed(1)}" fill="${col(k)}"/>` : ''; y += h; return r; }).join(''); }).join('');
+  const seen = w.chg.filter(c => c[0] <= S.date).slice(0, 10);
+  return `<section><h3>Who holds what</h3><p class="note">${n} towns, bases and ports on ${fmt(at[0])}${w.edited < '2026-09-01' && atNow() ? `. The map was last edited on ${fmt(w.edited)}, so newer changes may be missing` : ''}.</p>${ks.filter(x => at[1][x[0]]).map(row).join('')}${at[1].mix ? `<div class="hold"><i class="sw mx"></i><span>Contested or shared</span><b>${at[1].mix}</b><small>${pct(at[1].mix / n)}</small></div>` : ''}
+    ${H.length > 3 ? `<svg class="stack" viewBox="0 0 320 90" role="img" aria-label="Share of places held since ${fmt(H[0][0])}"><defs><pattern id="hx" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><rect width="2.4" height="5" fill="#2b2136"/></pattern></defs>${bars}<text x="0" y="87">${fmt(H[0][0]).slice(3)}</text><text x="320" y="87" text-anchor="end">${fmt(H.at(-1)[0]).slice(3)}</text></svg>` : ''}</section>
+    ${seen.length ? `<section><h3>Places that changed hands</h3>${seen.map(c => `<button class="row slim" data-at="${c[4]},${c[5]}"><i class="sw" style="background:${twSide(id, c[3].split('+')[0])[2]}"></i><span class="grow"><b>${esc(c[1])}</b><small>${esc(twName(id, c[2]))} → ${esc(c[3].includes('+') ? 'contested' : twName(id, c[3]))}</small></span><span class="num">${fmt(c[0]).slice(3)}</span></button>`).join('')}<p class="note">${w.src.map(u => link(['Wikipedia, control map', u])).join('')}</p></section>` : ''}`;
+}
+async function moreData() { // everything that is not needed for the first picture
+  json('data/routes.json').then(r => { RX = r; M.routes(r); PROJECTS.forEach(q => { if (r.proj[q.id]) q.g = r.proj[q.id]; }); pjKey = ''; pjDraw(); }).catch(() => {});
+  const ids = await json('data/towns/index.json').catch(() => ({}));
+  await Promise.all(Object.entries(ids).map(async ([c, iso]) => { try { const [a, z] = await Promise.all([json(`data/towns/${c}.json`), json(`data/towns/${c}-zones.json`)]); TW[c] = { ...a, zones: z, iso }; } catch { /* the war stays without its map */ } }));
+  townsDraw(); if (S.sel?.t === 'conflict' && TW[S.sel.id]) conflict(S.sel.id, false); paint();
+}
+let RX = null;
 function axes() {
   if (S.story) return; // the story draws its own arrows
   if (S.tab === 'scenarios' && S.scen) { M.conflicts([]); return M.axes(S.scen.phases[S.phase].arrows); }
@@ -205,7 +238,7 @@ const VIEW = {
       <p class="note">${{ key: (S.top || []).length ? 'Hand-written summaries with a source.' : 'Largest events of the period, sorted automatically.', all: 'Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.', news: `Latest headlines from ${feed.sources.length} news services, updated ${feed.updated ? fmt(feed.updated) + ' ' + when(feed.updated) : ''}.`, front: 'Changes of the front line as reported by DeepStateMap.' }[S.feedKind]}</p></div>${h || `<p class="empty">Nothing recorded for this period. ${S.date < '2026-01-01' ? 'The event archive starts in January 2026. For earlier dates the map shows the Ukrainian front and alliances.' : 'Try a longer period or another region.'}</p>`}`;
   },
   conflicts() {
-    return `<div class="head"><h2>Conflicts and flashpoints</h2><p class="note">State of play on ${fmt(AS_OF)}. The bars show intensity, the arrow the direction of the last weeks.</p></div>` + [...CONFLICTS].sort((a, b) => b.level - a.level).map(c => `<button class="row" data-conf="${c.id}"><span class="lvl" aria-label="Intensity ${c.level} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'f' : ''}"></i>`).join('')}</span><span class="grow"><b>${esc(c.name)}</b><small>${esc(c.now.split('. ')[0])}.</small></span><span class="tr ${c.trend}">${c.trend === 'up' ? '↗' : '→'}</span></button>`).join('') + `<h3>Hybrid war</h3><p>Hacking, sabotage, cut cables and lies below the threshold of open war. ${esc(HYB_NOTE[0])} ${link(HYB_NOTE[1])}</p>${HYBS.map(hybRow).join('')}<p class="note">Selected cases, not a complete list. “Not proven” means that nobody has been officially blamed.</p>`;
+    return `<div class="head"><h2>Conflicts and flashpoints</h2><p class="note">${CONFLICTS.length} conflicts, state of play on ${fmt(AS_OF)}. The bars show intensity, the arrow the direction of the last weeks. Areas and towns on the map move with the time bar.</p></div>` + [['Wars', 5, 5], ['Heavy fighting', 4, 4], ['Limited fighting and high tension', 3, 3], ['Low level or frozen', 1, 2]].map(([t, lo, hi]) => { const l = CONFLICTS.filter(c => c.level >= lo && c.level <= hi); return `<h3 class="gh">${t} <span>${l.length}</span></h3>` + l.map(c => `<button class="row" data-conf="${c.id}"><span class="lvl" aria-label="Intensity ${c.level} of 5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= c.level ? 'f' : ''}"></i>`).join('')}</span><span class="grow"><b>${esc(c.name)}</b><small>${esc(c.now.split('. ')[0])}.</small></span><span class="tr ${c.trend}">${c.trend === 'up' ? '↗' : '→'}</span></button>`).join(''); }).join('') + `<h3>Hybrid war</h3><p>Hacking, sabotage, cut cables and lies below the threshold of open war. ${esc(HYB_NOTE[0])} ${link(HYB_NOTE[1])}</p>${HYBS.map(hybRow).join('')}<p class="note">Selected cases, not a complete list. “Not proven” means that nobody has been officially blamed.</p>`;
   },
   alliances() {
     const ids = Object.keys(countries).filter(i => !SOV[i] && !DISPUTED[i] && !DEFACTO[i]?.n), mv = ids.map(i => [i, trend(i, S.date)]).filter(x => Math.abs(x[1]) >= 4).sort((a, b) => b[1] - a[1]);
@@ -561,7 +594,7 @@ function storyCombo() {
 }
 const whoName = w => ({ NATO: 'NATO', UN: 'The UN', HOU: 'The Houthi movement', USA: 'The United States', ...GROUPS_N })[w] || name(w);
 let storyT = null, storyN = 0; const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, calm = () => reduced && !store.get('motion', false); if (reduced && store.get('motion', false)) document.body.classList.add('motion');
-const HUSH = ['ar-*', 'hybrid', 'sea-cont', 'chokes', 'fleets', 'disp', 'disp-line', 'disp-pt', 'disp-label', 'claims', 'geo-names', 'ports', 'bases', 'resources', 'strategic', 'units', 'airfields', 'rt-*', 'front-arrows', 'river-names', 'cities', 'capitals', 'sea-eez', 'sea-agreed', 'sea-unset', 'dash', 'regions', 'ctl', 'ctl-line', 'conf-*', 'events', 'events-n', 'elect', 'd-place'];
+const HUSH = ['ar-*', 'hybrid', 'sea-cont', 'chokes', 'fleets', 'disp', 'disp-line', 'disp-pt', 'disp-label', 'claims', 'geo-names', 'ports', 'bases', 'resources', 'strategic', 'units', 'airfields', 'rt-*', 'front-arrows', 'river-names', 'cities', 'capitals', 'sea-eez', 'sea-agreed', 'sea-unset', 'dash', 'regions', 'ctl', 'ctl-line', 'tw-*', 'nt-*', 'conf-*', 'events', 'events-n', 'elect', 'd-place'];
 // ---- the time strip of a story: the date runs, the crises fill their lanes and the marker moves with them
 const dateOf = m => m < 0 ? 'Today' : monName(mon(Math.floor(m + .001)));
 function since(q) { const l = S.story.lanes, m = q.m, a = l.length ? Math.min(...l.map(x => x.start)) : null; if (q.back) return 'Back to the moment before it starts'; if (a === null || a < 0 && m < 0) return 'Where we stand'; if (m < a) { const d = Math.round(a - Math.max(-1, m)); return `${d} month${d === 1 ? '' : 's'} before ${S.story.chain.length ? 'it starts' : 'the next likely step'}`; } const d = Math.floor(m - a + .001); const w = Math.floor((m - a) * 4.35 + .01), dd = Math.floor((m - a) * 30.4 + .01) + 1; return m - a < .5 ? `Day ${dd}` : d < 2 ? `Week ${w + 1}` : `${d} month${d === 1 ? '' : 's'} in, ${l.filter(x => x.start <= m + .01).length > 1 ? `${l.filter(x => x.start <= m + .01).length} crises at once` : 'and counting'}`; }
@@ -705,16 +738,24 @@ function pactInfo(id) {
     <section><h3>Effect on the alignment score</h3><p>${p.w ? `${signed(p.w)} points for a member${sp.length ? `, except ${sp.map(x => `${esc(name(x[0]))} ${signed(x[1])}`).join(', ')}` : ''}.` : 'None. It stands outside the two poles.'}</p>${d ? link(d.src) : ''}</section>`, { t: 'pact', id, from });
   M.select(''); paint();
 }
-const CSC = { nato: 'baltic', taiwan: 'taiwan', iran: 'hormuz', yemen: 'yemen', caucasus: 'georgia', cuba: 'cuba', korea: 'korea', kashmir: 'kashmir' }; // conflict -> scenario
+const CSC = { nato: 'baltic', taiwan: 'taiwan', iran: 'hormuz', iraq: 'hormuz', yemen: 'yemen', caucasus: 'georgia', cuba: 'cuba', korea: 'korea', kashmir: 'kashmir', levant: 'levant', gaza: 'levant', syria: 'levant', sudan: 'horn', ethiopia: 'horn', scs: 'scs', afpak: 'afpak', balochistan: 'afpak', kivu: 'congo', sahel: 'sahel', balkans: 'balkans', moldova: 'moldova' }; // conflict -> scenario
+const lineDate = d => d.length === 4 ? d : d.length === 7 ? fmt(d + '-01').slice(3) : fmt(d);
+function background(id) { // who fights, how it came to this, how many have died and who says so
+  const q = DETAIL[id] || {}, n = TALLY.n[id], TB = { ind: 'Independent', claim: 'Claim, not verified' };
+  const toll = (q.toll || []).map(([l, v, k, x, src]) => `<div class="tl ${k}"><p><b>${esc(v)}</b> <em>${TB[k]}</em></p><p>${esc(l)}</p><small>${esc(x)}</small>${link(src)}</div>`).join('');
+  return `${q.sides ? `<section><h3>Who is involved</h3><dl class="parties">${q.sides.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>` : ''}
+    ${toll || n ? `<section><h3>Deaths</h3>${toll}${n ? `<div class="tl ind"><p><b>${n[1].toLocaleString('en-GB')}</b> <em>Tally of reports</em></p><p>Reported deaths in 2026, after ${n[0].toLocaleString('en-GB')} in 2025</p><small>Added up by Wikipedia editors, mostly from ACLED and news reports, until ${fmt(TALLY.d)}. ${esc(TALLY.note[id] || 'Many deaths are never reported.')}</small>${link(TALLY.src)}</div>` : ''}<p class="note">Figures of armies, governments, armed groups or state media are never shown here as facts.</p></section>` : ''}
+    ${q.line ? `<section><h3>How it came to this</h3><ol class="tline">${q.line.map(([d, x]) => `<li><time>${lineDate(d)}</time><span>${esc(x)}</span></li>`).join('')}</ol></section>` : ''}`;
+}
 function conflict(id, fly = true) {
   const c = CONFLICTS.find(x => x.id === id); if (!c) return;
-  const ch = id === 'ukraine' ? `<section><h3>Territory occupied by Russia</h3>${chart(hist.filter(h => h.d >= '2022-05').map(h => [h.d, Math.round((h.a + h.b) / 100) / 10]), { min: 100, max: 130, label: 'Occupied territory in thousand square kilometres', fmtY: v => v.toFixed(1) + ' thousand km²' })}<p class="note">Including Crimea and the areas held before February 2022. Calculated from DeepStateMap data.</p></section>` : '';
+  const ch = id === 'ukraine' ? `<section><h3>Territory occupied by Russia</h3>${chart(hist.f.filter(h => !h.r && h.d >= '2022-05').map(h => [h.d, Math.round((h.a + h.b) / 100) / 10]), { min: 100, max: 130, label: 'Occupied territory in thousand square kilometres', fmtY: v => v.toFixed(1) + ' thousand km²' })}<p class="note">Including Crimea and the areas held before February 2022. Calculated from DeepStateMap data.</p></section>` : '';
   const ax = AXES.filter(a => a.conf === id), terr = Object.keys(TERR).filter(n => TERR[n].conf === id);
-  open(`<h2>${esc(c.name)}</h2><p class="note">Since ${c.since}. Intensity ${c.level} of 5, ${c.trend === 'up' ? 'escalating' : 'steady'}.</p><p>${esc(c.now)}</p>${c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+  open(`<h2>${esc(c.name)}</h2><p class="note">Since ${c.since}. Intensity ${c.level} of 5, ${c.trend === 'up' ? 'escalating' : 'steady'}.${atNow() ? '' : ` The text describes the present, the map shows ${fmt(S.date)}.`}</p><p>${esc(c.now)}</p>${c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
     <section><h3>What to watch</h3><p>${esc(c.watch)}</p>${CSC[id] ? `<div class="btns"><button class="pri" data-sc="${CSC[id]}">How it could escalate</button></div>` : ''}</section>${ax.length ? `<section><h3>Directions of attack</h3>${ax.map(a => `<div class="mini"><i class="sw" style="background:${SIDE[a.side]}"></i><p>${esc(a.t)} <small>${esc(a.d)}</small></p></div>`).join('')}</section>` : ''}${ch}
-    ${id === 'taiwan' ? INDEX.CHN.slice().reverse().map(ix => indexBlock('CHN', ix)).join('') : ''}${terr.length ? `<section><h3>Disputed territories</h3><p class="chips">${terr.map(n => `<button data-terr="${esc(n)}">${esc(n)}</button>`).join('')}</p></section>` : ''}
+    <div id="holdbox">${holdHTML(id)}</div>${id === 'taiwan' ? INDEX.CHN.slice().reverse().map(ix => indexBlock('CHN', ix)).join('') : ''}${background(id)}${terr.length ? `<section><h3>Disputed territories</h3><p class="chips">${terr.map(n => `<button data-terr="${esc(n)}">${esc(n)}</button>`).join('')}</p></section>` : ''}
     <section><h3>Countries</h3><p class="chips">${c.iso.map(i => `<button data-iso="${i}">${flag(i)} ${esc(name(i))}</button>`).join('')}</p></section>${link(c.src)}`, { t: 'conflict', id });
-  M.select(''); if (fly) M.fly(c.c, c.zoom);
+  M.select(''); paint(); if (fly) M.fly(c.c, c.zoom);
 }
 function election(iso2) { const e = ELECTIONS.filter(x => x.iso === iso2); if (!e.length) return; open(`<div class="ctry"><span class="fl">${flag(iso2)}</span><div><h2>${esc(name(iso2))}</h2><p class="note">Alignment ${signed(score(iso2, S.date))}, ${bandOf(score(iso2, S.date)).name}</p></div></div>${e.map(elBlock).join('')}<section><h3>Election calendar</h3>${calBlock(iso2)}</section><section><button class="row slim" data-iso="${iso2}"><span class="grow"><b>Open the full country profile</b></span></button></section>`, { t: 'election', id: iso2 }); M.select(iso2); M.fly(C(iso2).c, Math.max(3, Math.min(M.map.getZoom(), 4.4))); }
 
@@ -723,11 +764,16 @@ const ST = { open: 'In operation', disrupted: 'Disrupted', closed: 'Not in opera
 const POP = {
   bases: i => { const b = BASES[i]; return [b.name, `${flag(b.iso)} ${name(b.iso)}`, b.note]; }, ports: i => [PORTS[i].name, `Port, ${name(PORTS[i].iso)}`, PORTS[i].note], strategic: i => [STRATEGIC[i].name, name(STRATEGIC[i].iso), STRATEGIC[i].note],
   resources: i => [RESOURCES[i].name, RES_TYPES[RESOURCES[i].t][0], RESOURCES[i].note], chokes: i => [CHOKES[i].name, ST[CHOKES[i].status], CHOKES[i].note, CHOKES[i].src], fleets: i => [FLEETS[i].name, 'Position on 28/12/2026, approximate', FLEETS[i].note, FLEETS[i].src],
-  route: i => [ROUTES[i].name, `${ROUTE_NAME[ROUTES[i].type]}, ${ST[ROUTES[i].status].toLowerCase()}`, ROUTES[i].note, ROUTES[i].src]
+  route: i => [ROUTES[i].name, `${ROUTE_NAME[ROUTES[i].type]}, ${ST[ROUTES[i].status].toLowerCase()}`, ROUTES[i].note, ROUTES[i].src || RX?.src[ROUTES[i].name] && ['Global Energy Monitor', RX.src[ROUTES[i].name]]]
 };
 const pop = (k, i, at) => { const [t, sub, x, src] = POP[k](+i); M.popup(at, `<h4>${esc(t)}</h4><p class="note">${esc(sub)}</p>${x ? `<p>${esc(x)}</p>` : ''}${link(src)}`); };
+const NETST = { operating: 'in operation', construction: 'under construction', mothballed: 'out of use', idled: 'idle' };
+const netPop = (pr, ll) => M.popup(ll, pr.t === 'cable' ? `<h4>${esc(pr.n)}</h4><p class="note">Data cable</p>${link(['TeleGeography', `https://www.submarinecablemap.com/submarine-cable/${pr.w}`])}` : `<h4>${esc(pr.n)}</h4><p class="note">${pr.t === 'gas' ? 'Gas' : 'Oil'} pipeline, ${NETST[pr.s]}</p>${pr.u ? `<p>${esc(pr.u)}</p>` : ''}<p>${pr.cap ? pr.t === 'gas' ? `Capacity ${pr.cap} billion cubic metres a year. ` : `Capacity ${pr.cap} thousand barrels a day. ` : ''}${pr.y ? `In use since ${pr.y}.` : ''}</p>${link(['Global Energy Monitor', `https://www.gem.wiki/${pr.w}`])}`);
 const SETS = { bases: BASES, ports: PORTS, strategic: STRATEGIC, chokes: CHOKES, resources: RESOURCES, fleets: FLEETS };
-function goPlace(k, i) { const o = SETS[k] ? SETS[k][i] : ROUTES[i], at = o.c[0]?.length ? o.c[Math.floor(o.c.length / 2)] : o.c; setLayer(k === 'route' ? o.type : k, true); M.fly(at, k === 'route' ? 2.8 : 5.4); pop(k, i, at); }
+function goPlace(k, i) {
+  const o = SETS[k] ? SETS[k][i] : ROUTES[i]; setLayer(k === 'route' ? o.type : k, true); if (k !== 'route') { M.fly(o.c, 5.4); return pop(k, i, o.c); }
+  const g = RX?.geo[o.name] || [o.c], l = g.reduce((a, b) => b.length > a.length ? b : a); M.fit(g); pop(k, i, l[Math.floor(l.length / 2)]);
+}
 const evHTML = e => `<article><h4>${esc(title(e))}</h4><p class="note">${fmt(e.d)}${e.auto && e.topic ? ', ' + esc(e.topic) : ''}</p>${e.h ? `<p>${esc(e.x)}</p>` : ''}${toll(e) ? `<p>${toll(e)}</p>` : ''}${link([e.s, e.u])}</article>`;
 const showEvent = e => { if (e.c) { M.fly(e.c, Math.max(M.map.getZoom(), 5)); M.popup(e.c, evHTML(e)); } else window.open(e.u, '_blank', 'noopener'); };
 
@@ -836,7 +882,7 @@ function vis() { if (S.story) return; // what the section and the date allow on 
   for (const k of ['front', 'disputes', 'control', 'chokes', 'maritime']) M.layer(k, LAYER[k] && S.tab !== 'resources'); if (S.tab === 'resources') { M.layer('resources', false); M.layer('fleets', false); } M.layer('hybrid', LAYER.hybrid && !quiet); M.hybrid(HYBS.filter(h => h.d <= S.date && h.d >= plus(S.date, -370)));
   if (pj) M.layer('chokes', true); M.layer('areas', LAYER.areas || S.tab === 'resources'); areaDraw();
   M.show(['events', 'events-n'], LAYER.events && !quiet); M.show(['ax-poly', 'ax-line', 'ax-label', 'link-label'], (LAYER.dirs || sce) && !pj && S.tab !== 'resources'); M.show(['conf-ring', 'conf-dot', 'conf-label'], (LAYER.conflicts || sce) && !pj && S.tab !== 'resources'); M.show(['front-arrows'], LAYER.dirs && !pj && S.tab !== 'resources'); if (S.tab !== 'resources') M.layer('resources', LAYER.resources);
-  M.controlVisible(LAYER.control && S.tab !== 'resources' && S.date >= '2026-11-15'); M.layer('fleets', LAYER.fleets && S.date >= '2026-12-21' && !pj && S.tab !== 'resources');
+  M.controlVisible(LAYER.control && !NOTOWN.has(S.tab) && !quiet && S.date >= '2026-11-15', LAYER.control && !NOTOWN.has(S.tab) && !quiet); M.layer('fleets', LAYER.fleets && S.date >= '2026-12-21' && !pj && S.tab !== 'resources');
 }
 function groupsOn(l) {
   S.grp = l; store.set('grp2', l); for (const x of LAYERS) if (x[4] !== 'Labels') setLayer(x[0], l.some(g => GROUP[g].includes(x[0])));
@@ -848,6 +894,7 @@ const layerPanel = () => { let g = '', h = ''; for (const [id, t, , , grp] of LA
 
 // ---------------------------------------------------------------- navigation
 function tab(t) {
+  if (S.sel && (small() || S.sel.t !== 'country')) close(); // a profile of a country may stay open beside the new section, everything else belongs to the old one
   S.tab = t;  S.band = null; S.what = null; S.tool = null; S.from = null; hint(''); document.body.dataset.tab = t; document.body.classList.add('left-open');
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   { const n = $('tabs'), b = n.querySelector('.on'); if (b) n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; }
@@ -877,7 +924,7 @@ function timebar() { // the bar under the map runs through the past, or through 
   if (f) { $('day').value = q ? S.pm : S.win; $('dayText').textContent = shortMon(q ? S.pm : S.win); } if (!timer) $('play').textContent = simT ? '❚❚' : '▶';
 }
 let timer = null;
-function play() { if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶'; return; } if (atNow()) setDate(START); $('play').textContent = '❚❚'; timer = setInterval(() => { const step = S.date < '2025-12-25' ? 30 : 3; setDate(plus(S.date, step)); if (atNow()) play(); }, 420); }
+function play() { if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶'; return; } if (atNow()) setDate(START); $('play').textContent = '❚❚'; timer = setInterval(() => { const step = S.date < '2022-04-10' ? 4 : S.date < '2022-12-01' ? 7 : S.date < '2025-12-25' ? 21 : 4; setDate(plus(S.date, step)); if (atNow()) play(); }, 420); }
 
 function search(q) {
   const n = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), k = n(q.trim()), o = [];
@@ -912,6 +959,8 @@ const M = await createMap('map', { data: { world, control, countries, cities, de
     const tip = $('tip'); if (S.story || !top || matchMedia('(hover:none)').matches) { tip.hidden = true; return; }
     const area = top.layer.id === 'ar-fill' && S.tab !== 'resources' ? top.properties : null, l = area && land ? 'land' : top.layer.id, pr = top.properties; let h = '';
     if (HOV[l]) h = `<b>${esc(HOV[l](pr.i))}</b>`; else if (l.startsWith('pj')) h = `<b>${esc(pr.n)}</b><small>${pct(pr.p)} finished by ${shortMon(pjAt())}</small>`; else if (l.startsWith('rt-')) h = `<b>${esc(pr.name)}</b><small>${ROUTE_NAME[pr.type]}, ${ST[pr.status].toLowerCase()}</small>`;
+    else if (l === 'tw-dot') { const p = TW[pr.c].pts[pr.i]; h = `<b>${esc(p[4] || TKIND[p[3]])}</b><small>${esc(twName(pr.c, holder(p, S.date)))}</small>`; } else if (l === 'tw-fill' || l === 'tw-mix') h = `<b>${pr.who === 'mix' ? pr.c === 'gaza' ? 'Between the Yellow and the Orange Line' : 'Contested or shared' : esc(twName(pr.c, pr.who))}</b><small>${flag(land)} ${esc(name(land))}, area of the nearest known town</small>`; else if (l === 'occ-ukr') h = '<b>Held by Ukraine</b><small>Kursk region</small>';
+    else if (l.startsWith('nt-')) h = `<b>${esc(pr.n)}</b><small>${{ gas: 'Gas pipeline', oil: 'Oil pipeline', cable: 'Data cable' }[pr.t]}${pr.s && pr.s !== 'operating' ? ', ' + esc(NETST[pr.s]) : ''}</small>`;
     else if (l === 'hybrid') h = `<b>${esc(pr.n)}</b><small>${HK[pr.kind]}</small>`; else if (l === 'dep') h = `<b>${esc(pr.n)}</b>${pr.note ? `<small>${esc(pr.note)}</small>` : ''}`; else if (l === 'zn-ov' || l === 'zn-jr' || l === 'sea-cont') h = `<b>${l === 'zn-jr' ? 'Shared by' : 'Claimed by'} ${JSON.parse(pr.w).map(name).map(esc).join(', ')}</b>`;
     else if (l === 'events') { const g = groups[pr.i]; if (!g) return; h = `<b>${esc(title(g.items[0]))}</b>${g.items.length > 1 ? `<small>and ${g.items.length - 1} more</small>` : `<small>${fmt(g.items[0].d)}</small>`}`; }
     else if (l.startsWith('conf') && fut()) h = `<b>${esc(pr.name)}</b><small>Click to open the scenario</small>`; else if (l.startsWith('conf')) h = `<b>${esc(pr.name)}</b><small>Intensity ${pr.level} of 5</small>`; else if (l === 'ax-poly') h = `<b>${esc(pr.t)}</b><small>${esc(pr.d)}</small>`;
@@ -930,10 +979,11 @@ const M = await createMap('map', { data: { world, control, countries, cities, de
     $('tip').hidden = true; if (S.story) return; if (S.tab === 'planner' && S.tool) return planClick(l, pr, ll, land); if (!l) return;
     if (l === 'events') { const g = groups[pr.i]; return M.popup(g.c, `<div class="many">${g.items.slice(0, 12).map(evHTML).join('')}</div>`); }
     if (l === 'hybrid') return hybPop(HYBS.find(h => h.i === pr.i)); if (l === 'dep') return M.popup(ll, `<h4>${esc(pr.n)}</h4>${pr.note ? `<p>${esc(pr.note)}</p>` : ''}`); if (l === 'zn-ov' || l === 'zn-jr' || l === 'sea-cont') return zonePop(pr, ll);
-    if (l.startsWith('conf')) return fut() ? scenario(pr.id) : conflict(pr.id); if (l === 'elect') return election(pr.iso); if (l.startsWith('pj')) return project(pr.id, false); if (POP[l]) return pop(l, pr.i, SETS[l][pr.i].c); if (l.startsWith('rt-')) return pop('route', pr.i, ll);
+    if (l.startsWith('conf')) return fut() ? scenario(pr.id) : conflict(pr.id); if (l === 'elect') return election(pr.iso); if (l.startsWith('pj')) return project(pr.id, false); if (l === 'tw-dot') return townPop(pr, ll); if (l.startsWith('nt-')) return netPop(pr, ll); if (POP[l]) return pop(l, pr.i, SETS[l][pr.i].c); if (l.startsWith('rt-')) return pop('route', pr.i, ll);
     if (l === 'ax-poly') { if (pr.conf) return conflict(pr.conf, false); return M.popup(ll, `<h4>${esc(pr.t)}</h4>`); }
     if (l === 'units' || l === 'airfields') return M.popup(ll, `<h4>${esc(pr.n)}</h4><p class="note">Position published by DeepStateMap</p>`);
     if (l === 'dfc') return country(pr.id, false); if (l.startsWith('disp')) return territory(pr.name, false);
+    if (l === 'tw-fill' || l === 'tw-mix') return CONFLICTS.some(c => c.id === pr.c) ? conflict(pr.c, false) : country(land, false); if (l === 'occ-ukr') return M.popup(ll, '<h4>Held by Ukraine</h4><p>The Ukrainian incursion into the Kursk region began on 6 August 2024. Russia had retaken almost all of it by the end of April 2025.</p>');
     if (l === 'occ' || l === 'pre') return territory(l === 'pre' && ll.lat < 46.3 ? 'Crimea' : 'Occupied regions of Ukraine', false);
     if (l === 'plan-pts') return; if (land) return country(land, false); if (l === 'ar-fill') return M.popup(ll, `<h4>${esc(pr.n)}</h4><p>${esc(MIN[pr.m || S.min].n)}, ${akm(pr.a)}, ${areaKind(pr)}</p><p><button class="lk" data-min="${pr.m || S.min}">Who has it and who needs it</button></p>`);
   }
@@ -946,7 +996,7 @@ fresh(); setDate(TODAY); list(); setTimeout(() => { sim(); mlReady = true; warm(
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-iso]'); if (!e.target.closest('.find')) $('found').hidden = true; if (!b) return; const d = b.dataset; if (b.closest('#found')) $('q').value = '';
-  if (d.tab) return b.classList.contains('on') && small() ? document.body.classList.toggle('left-open') : tab(d.tab);
+  if (d.fold) return document.body.classList.remove('left-open'); if (d.tab) return b.classList.contains('on') && small() ? document.body.classList.toggle('left-open') : tab(d.tab);
   if (d.v && b.parentElement.dataset.seg) { S[b.parentElement.dataset.seg] = d.v; if (b.parentElement.dataset.seg === 'shade') { store.set('shade', d.v); S.band = null; paint(); } return list(); }
   if (d.ev) { showEvent(shown[d.ev]); if (small()) document.body.classList.remove('left-open'); return; }
   if (d.terr) { $('found').hidden = true; return territory(d.terr, true); } if (d.iso) { $('found').hidden = true; return country(d.iso); } if (d.conf) { $('found').hidden = true; return conflict(d.conf); } if (d.el) return election(d.el);
@@ -1011,5 +1061,6 @@ async function live() {
 }
 // a new version of the page replaces an old one that the browser still holds
 async function version() { try { const { v } = await (await fetch('version.json', { cache: 'no-store' })).json(), mine = document.documentElement.dataset.v; if (v && mine && v !== mine && !S.story && new URLSearchParams(location.search).get('v') !== v) location.replace(`${location.pathname}?v=${v}`); } catch { /* offline */ } }
+moreData();
 version(); setInterval(version, 5 * 60e3);
 live(); setInterval(live, 10 * 60e3);
