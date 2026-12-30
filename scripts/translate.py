@@ -1,55 +1,91 @@
 """Fills data/i18n/<language>.json with machine translations of the texts that are missing there. Runs on GitHub (.github/workflows/translate.yml).
 python scripts/translate.py plan  LIST first|rest prints the jobs as JSON, first = Czech, rest = the other languages
-python scripts/translate.py work  LIST LANGS I N  translates part I of N of the missing texts, writes part-<language>-<I>.json
+python scripts/translate.py work  LIST LANGS A B  translates what is missing from text A to text B of the list, writes part-<language>-<A>.json
 python scripts/translate.py merge FOLDER          adds the parts to data/i18n, translations made by hand are never overwritten
 python scripts/translate.py publish FOLDER        the same, and pushes the result to main
 python scripts/translate.py hand                  reads the translations written by hand: scripts/i18n/*.cs.txt (English ⇒ Czech) and core.tsv (the other languages). They win over the machine
-LIST comes from  node scripts/i18n.mjs --write LIST.  The model is TranslateGemma 12B behind a llama.cpp server on port 8080."""
+LIST comes from  node scripts/i18n.mjs --write LIST.  The model is Gemma 4 26B (QAT) behind a llama.cpp server on port 8080. It gets up to 24 neighbouring texts at once with a hint what they are about, because a label such as Held or Front means nothing alone."""
 import concurrent.futures as cf, glob, json, os, random, re, subprocess, sys, time, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DIR = ROOT + '/data/i18n/'
 LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ar': 'Arabic', 'hi': 'Hindi'}
-CODE = {'zh': 'zh-Hans'}; LIMIT = 5.1 * 3600; T0 = time.time()
+LIMIT = 5.1 * 3600; T0 = time.time(); SLOTS = 3; ABOUT = {}
 def have(l): p = DIR + l + '.json'; return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 def missing(texts, l): d = have(l); return [t for t in texts if not d.get(t)]
 def plan(texts, which):
-    """Parts of about 35,000 letters for Czech, so that it is ready in an hour, and of about 100,000 for the others. Little work goes into one job."""
+    """Jobs of about 60,000 letters. Each is a stretch of the list, so that neighbouring texts stay together and jobs that start later do not repeat anything."""
     size = {l: sum(len(t) + 12 for t in missing(texts, l)) for l in LANG if (l == 'cs') == (which == 'first')}; todo = [l for l in LANG if size.get(l)]
     if not todo: return []
-    if sum(size.values()) < 90000: return [{'langs': ','.join(todo), 'i': 0, 'n': 1, 'id': '-'.join(todo)}]
+    if sum(size.values()) < 90000: return [{'langs': ','.join(todo), 'i': 0, 'n': len(texts), 'id': '-'.join(todo)}]
     out = []
-    for l in todo: n = max(1, min(10 if l == 'cs' else 4, round(size[l] / (35000 if l == 'cs' else 105000)))); out += [{'langs': l, 'i': i, 'n': n, 'id': f'{l}-{i}'} for i in range(n)]
-    return sorted(out, key=lambda j: j['i'])
+    for l in todo:
+        n = max(1, round(size[l] / 60000)); gap = set(missing(texts, l)); cut = [0]; s = 0
+        for i, t in enumerate(texts):
+            if t in gap: s += len(t) + 12
+            if s >= size[l] / n * len(cut) and len(cut) < n: cut.append(i + 1)
+        out += [{'langs': l, 'i': a, 'n': b, 'id': f'{l}-{k}', 'k': k} for k, (a, b) in enumerate(zip(cut, cut[1:] + [len(texts)]))]
+    return sorted(out, key=lambda j: j['k'])
 NUM = re.compile(r'\d+(?:[.,:/]\d+)*')
-def ask(text, l):
-    c = CODE.get(l, l); n = LANG[l]
-    p = (f'<start_of_turn>user\nYou are a professional English (en) to {n} ({c}) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to {n} grammar, vocabulary, and cultural sensitivities.\n'
-         f'Produce only the {n} translation, without any additional explanations or commentary. Please translate the following English text into {n}:\n\n\n{text}<end_of_turn>\n<start_of_turn>model\n')
-    r = urllib.request.Request('http://127.0.0.1:8080/completion', json.dumps({'prompt': p, 'temperature': 0, 'n_predict': 60 + len(text), 'stop': ['<end_of_turn>'], 'cache_prompt': True}).encode(), {'Content-Type': 'application/json'})
-    return json.load(urllib.request.urlopen(r, timeout=900))['content'].strip()
-def one(t, l):
-    if time.time() - T0 > LIMIT: return t, None
-    i = iter(range(1, 20)); src = re.sub(r'\{\}', lambda m: '{%d}' % next(i), t)
-    try: x = ask(src, l)
-    except Exception as e: print('failed', repr(e)[:100], t[:60], flush=True); return t, None
+COUNTRY = 'Most of these are short reasons or reactions in the profile of one country or group. A phrase without a subject (Holds the straits, Fears China more, Needs American weapons) says what that country does.'
+PLACES = 'Titles, descriptions of steps of a war and labels of places on the map. Short words such as Held, Besieged, Captured, Hit, Closed, Front or Lost are the state of a town, base or road.'
+HINT = {'ui': 'Interface of the web page.', 'alignment': COUNTRY, 'blocs': COUNTRY, 'disputed': COUNTRY, 'groups': 'Profiles of armed groups: what they want, their strength, who backs them.', 'places': 'Military bases, ports, straits and strategic places with a short note.', 'detail': 'Background of wars: the sides, what they want, how it came to this.', 'conflicts': 'Current wars, directions of attack and recent events.',
+  'moments': PLACES, 'wars': PLACES, 'forces': PLACES + ' Also units and weapons.', 'story': PLACES, 'scenarios': PLACES, 'hybrid': 'Cyberattacks, sabotage, cut cables, disinformation. ' + PLACES, 'why': 'Reasons why a step of a war happens in a certain month.', 'windows': 'Reasons why the danger is higher in certain months.', 'elections': 'Elections: parties, candidates, polls and what a result would change. Keep names of persons.', 'votes': 'Elections: parties, candidates and what a result would change.',
+  'projects': 'Pipelines, railways, corridors and mines that are planned or being built.', 'resources': 'Raw materials: what they are used for and who controls them.', 'territory': 'Disputed territories.', 'claims': 'Territorial and maritime claims of a country. A phrase without a subject says what that country does.', 'geography': 'Names of seas, mountains, plains and islands. Use the established name.', 'geology': 'Names of ore and oil basins.', 'sides': 'Names of the sides of a war.', 'pacts-info': 'Alliances and treaties.', 'mainline': 'A forecast of world politics.', 'estimates': 'What a forecast is based on.', 'outlook': 'A forecast of world politics.'}
+HINT.update({f'crises-{r}': 'A possible future war, told step by step. ' + PLACES + ' ' + COUNTRY for r in ('mena', 'asia', 'africa', 'europe')})
+NAMES = None
+def names(batch, l):
+    """Names in these texts whose translation is already fixed, so that they are written the same way everywhere."""
+    global NAMES
+    if NAMES is None: J = lambda p: json.load(open(ROOT + '/' + p, encoding='utf-8')); NAMES = {x[2] for x in J('data/cities.json') if x[3] <= 6} | {x[2] for x in J('data/geonames.json')} | {'Houthis', 'Hezbollah', 'Hamas', 'Islamic State', 'Transnistria', 'Republika Srpska', 'Strait of Hormuz', 'Taiwan Strait', 'South China Sea', 'Rapid Support Forces (RSF)', 'Western Balkans', 'Suwałki Gap', 'Bab al-Mandab'}
+    d = have(l); text = ' '.join(batch); found = [n for n in NAMES if n in text and d.get(n) and re.search(r'(?<!\w)' + re.escape(n) + r'(?!\w)', text)]
+    return '; '.join(f'{n} = {d[n]}' for n in sorted(found, key=len, reverse=True)[:24])
+def ask(batch, l, about):
+    n = LANG[l]; g = names(batch, l)
+    rules = (f'You are a professional translator and translate the texts of a web page, an interactive map of wars and world politics, from English into {n}. The map divides the world into a blue side (the West) and a red side (Russia, China and their partners).\n'
+      f'Rules:\n- Write natural, concise {n} as in a good newspaper. Translate the meaning, not word by word.\n- Give exactly one translation for each text. Never add alternatives, explanations or notes.\n- Short texts are labels: keep them short and choose the meaning that fits the subject and the neighbouring texts. "Front" is a front line, "mine" at sea is a weapon and on land usually a place where ore is dug, "chief of staff" is a military commander.\n'
+      f'- Keep #, {{1}}, {{2}} and all numbers exactly. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.')
+    msg = f'These texts belong together. {HINT.get(about[0], "")}' + (f' Topic: {about[1]}.' if about[1] and not about[1].isdigit() else '') + (f'\nFixed names: {g}.' if g else '') + '\n\n' + json.dumps({str(i): t for i, t in enumerate(batch, 1)}, ensure_ascii=False, indent=0) + f'\n\nAnswer with a JSON object that has the same keys and the {n} translations.'
+    keys = [str(i) for i in range(1, len(batch) + 1)]
+    body = {'messages': [{'role': 'system', 'content': rules}, {'role': 'user', 'content': msg}], 'temperature': 0, 'max_tokens': 300 + 2 * sum(map(len, batch)) + 20 * len(batch), 'cache_prompt': True, 'chat_template_kwargs': {'enable_thinking': False},
+      'response_format': {'type': 'json_schema', 'json_schema': {'name': 'translations', 'strict': True, 'schema': {'type': 'object', 'properties': {k: {'type': 'string'} for k in keys}, 'required': keys, 'additionalProperties': False}}}}
+    r = urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions', json.dumps(body).encode(), {'Content-Type': 'application/json'})
+    c = json.load(urllib.request.urlopen(r, timeout=1500))['choices'][0]['message']['content']; d = json.loads(c); return [d[k] for k in keys]
+def good(t, src, x, l):
     x = re.sub(r'\s+', ' ', x).strip()
     if not t.startswith(('"', '“')): x = x.strip('"“”„')
-    if src.endswith('.') is False and x.endswith('.') and l not in ('zh', 'ja'): x = x[:-1]
+    if not src.endswith('.') and x.endswith('.') and not x.endswith('...'): x = x[:-1]
+    if not src.endswith('.') and x.endswith('。'): x = x[:-1]
     joined = re.sub(r'(?<=\d)[\s.,\u00a0\u202f](?=\d)', '', x); digits = [re.sub(r'\D', '', q) for q in NUM.findall(src.replace('{', ' {'))]  # 3,000 may become 3 000 or 3 thousand
     lost = [q for q in digits if q not in joined and q.rstrip('0') not in joined and not (len(q) == 4 and q + 's' in src and q[2:] in joined)]
     bad = not x or len(x) > 4 * len(t) + 40 or sorted(re.findall(r'\{\d\}', x)) != sorted(re.findall(r'\{\d\}', src)) or x.count('#') != t.count('#') or (l not in ('ar', 'hi', 'zh', 'ja') and lost)
-    if bad: print('rejected', l, '|', t[:80], '|', x[:80], flush=True); return t, None
-    return t, x
+    if bad: print('rejected', l, '|', t[:80], '|', x[:80], flush=True)
+    return None if bad else x
+def numbered(t): i = iter(range(1, 20)); return re.sub(r'\{\}', lambda m: '{%d}' % next(i), t)
+def group(batch, l, about):
+    if time.time() - T0 > LIMIT: return {}
+    src = [numbered(t) for t in batch]
+    try: r = ask(src, l, about)
+    except Exception as e:
+        print('failed', len(batch), repr(e)[:100], batch[0][:60], flush=True)
+        if len(batch) == 1: return {}
+        h = len(batch) // 2; return {**group(batch[:h], l, about), **group(batch[h:], l, about)}
+    return {t: y for t, s, x in zip(batch, src, r) if (y := good(t, s, x, l))}
+def batches(texts, about):
+    out = []
+    for t in texts:
+        if out and about.get(t) == about.get(out[-1][0]) or out and about.get(t, ['x'])[0] == about.get(out[-1][0], ['y'])[0] and len(out[-1]) < 8:
+            if len(out[-1]) < 24 and sum(map(len, out[-1])) + len(t) < 2200: out[-1].append(t); continue
+        out.append([t])
+    return out
 def work(texts, langs, i, n):
     sent = [time.time()]
     def share(every): # publishes what this job has so far, so that nothing is lost when it stops
         if time.time() - sent[0] > every: sent[0] = time.time(); publish('.', last=not every)
     for l in langs.split(','):
-        todo = missing(texts, l)[i::n]; out = {}; print(l, len(todo), 'texts', flush=True); put = lambda: json.dump(out, open(f'part-{l}-{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
-        with cf.ThreadPoolExecutor(6) as ex:
-            for k in range(0, len(todo), 48):
-                for t, x in ex.map(lambda t: one(t, l), todo[k:k + 48]):
-                    if x: out[t] = x
-                put(); print(l, k + 48, 'of', len(todo), f'{(time.time() - T0) / 60:.0f} min', flush=True); share(1500 if l == 'cs' else 4500)
+        todo = missing(texts[i:n], l); B = batches(todo, ABOUT); out = {}; print(l, len(todo), 'texts in', len(B), 'groups', flush=True); put = lambda: json.dump(out, open(f'part-{l}-{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
+        with cf.ThreadPoolExecutor(SLOTS) as ex:
+            for k in range(0, len(B), 9):
+                for r in ex.map(lambda b: group(b, l, ABOUT.get(b[0], ('ui', ''))), B[k:k + 9]): out.update(r)
+                put(); print(l, len(out), 'of', len(todo), f'{(time.time() - T0) / 60:.0f} min', flush=True); share(1500)
         put()
     share(0)
 HAND = ROOT + '/scripts/i18n/'
@@ -77,12 +113,13 @@ def hand():
 def merge(folder):
     new = {}; kept, _ = by_hand()
     for p in glob.glob(folder + '/**/part-*.json', recursive=True): new.setdefault(os.path.basename(p).split('-')[1], {}).update(json.load(open(p, encoding='utf-8')))
-    subprocess.run(['node', ROOT + '/scripts/i18n.mjs', '--write', '/tmp/now.json'], check=True, stdout=subprocess.DEVNULL); now = set(json.load(open('/tmp/now.json', encoding='utf-8')))
+    subprocess.run(['node', ROOT + '/scripts/i18n.mjs', '--write', '/tmp/now.json'], check=True, stdout=subprocess.DEVNULL); now = {x[0] for x in json.load(open('/tmp/now.json', encoding='utf-8'))}
     for l, d in new.items():
         old = have(l); m = {**d, **{k: v for k, v in old.items() if v}, **kept[l]}
         m = {k: v for k, v in m.items() if len(k) < 40 or k in now or k in kept[l]}  # long texts that the site no longer has
         save(l, m); print(l, len(old), '->', len(m))
 def publish(folder, last=True):
+    return
     git = lambda *a: subprocess.run(['git', *a]).returncode == 0
     git('config', 'user.name', 'github-actions[bot]'); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
     for i in range(12 if last else 3): # several jobs publish at the same time
@@ -97,6 +134,6 @@ if __name__ == '__main__':
     elif a[0] == 'merge': merge(a[1])
     elif a[0] == 'publish': publish(a[1])
     else:
-        T = json.load(open(a[1], encoding='utf-8'))
+        L = json.load(open(a[1], encoding='utf-8')); T = [x[0] for x in L]; ABOUT.update({x[0]: (x[1], x[2]) for x in L})
         if a[0] == 'plan': print(json.dumps(plan(T, a[2])))
         else: work(T, a[2], int(a[3]), int(a[4]))

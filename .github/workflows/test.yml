@@ -1,0 +1,19 @@
+name: Translate test
+on: { push: { branches: [translate-test] } }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { l: cs, m: "" }
+          - { l: ru, m: "" }
+          - { l: cs, m: "https://huggingface.co/unsloth/gemma-4-12b-it-GGUF/resolve/main/gemma-4-12b-it-UD-Q4_K_XL.gguf" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: free -m; scripts/translate.sh sample.json '${{ matrix.l }}' 0 9999
+        env: { GH_TOKEN: "${{ github.token }}", MODEL: "${{ matrix.m }}" }
+      - run: free -m; python3 -c "import json,glob;[print('PAIR',k,'=>',v) for f in glob.glob('part-*.json') for k,v in json.load(open(f)).items()]"; grep -E "eval time|tokens per second" /tmp/llama/server.log | tail -12
+        if: always()
