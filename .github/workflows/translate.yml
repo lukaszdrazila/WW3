@@ -1,4 +1,5 @@
-# Fills the gaps in data/i18n with machine translations. Czech first, it has its own jobs and is published before the others.
+# Fills the gaps in data/i18n with machine translations. Czech has its own jobs. Every job publishes what it has from time to time and at its end.
+# At most 17 jobs at once: the account has 20, and the site itself and the data update need some of them.
 name: Translate
 on:
   push:
@@ -9,7 +10,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: translate
+concurrency:
+  group: translate
+  cancel-in-progress: ${{ contains(github.event.head_commit.message, '[restart translations]') }}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -34,25 +37,16 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 10
       matrix: { job: "${{ fromJSON(needs.plan.outputs.first) }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { name: list }
       - run: scripts/translate.sh list.json '${{ matrix.job.langs }}' ${{ matrix.job.i }} ${{ matrix.job.n }}
         env: { GH_TOKEN: "${{ github.token }}" }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'first-${{ matrix.job.i }}', path: 'part-*.json' }
-  publish_first:
-    needs: first
-    if: always() && needs.first.result != 'skipped'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: parts, pattern: 'first-*' }
-      - run: python3 scripts/translate.py publish parts
   rest:
     needs: plan
     if: needs.plan.outputs.rest != '[]'
@@ -60,22 +54,33 @@ jobs:
     timeout-minutes: 350
     strategy:
       fail-fast: false
+      max-parallel: 7
       matrix: { job: "${{ fromJSON(needs.plan.outputs.rest) }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/i18n.mjs --write list.json
+      - id: p
+        run: |
+          echo "first=$(python3 scripts/translate.py plan list.json first)" | tee -a "$GITHUB_OUTPUT"
+          echo "rest=$(python3 scripts/translate.py plan list.json rest)" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: list, path: list.json }
+  first:
+    needs: plan
+    if: needs.plan.outputs.first != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: { job: "${{ fromJSON(needs.plan.outputs.first) }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - uses: actions/download-artifact@v4
         with: { name: list }
       - run: scripts/translate.sh list.json '${{ matrix.job.langs }}' ${{ matrix.job.i }} ${{ matrix.job.n }}
         env: { GH_TOKEN: "${{ github.token }}" }
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: 'rest-${{ matrix.job.id }}', path: 'part-*.json' }
-  publish_rest:
-    needs: rest
-    if: always() && needs.rest.result != 'skipped'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: parts, pattern: 'rest-*' }
-      - run: python3 scripts/translate.py publish parts

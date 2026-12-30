@@ -5,7 +5,7 @@ python scripts/translate.py merge FOLDER          adds the parts to data/i18n, t
 python scripts/translate.py publish FOLDER        the same, and pushes the result to main
 python scripts/translate.py hand                  reads the translations written by hand: scripts/i18n/*.cs.txt (English ⇒ Czech) and core.tsv (the other languages). They win over the machine
 LIST comes from  node scripts/i18n.mjs --write LIST.  The model is TranslateGemma 12B behind a llama.cpp server on port 8080."""
-import concurrent.futures as cf, glob, json, os, re, subprocess, sys, time, urllib.request
+import concurrent.futures as cf, glob, json, os, random, re, subprocess, sys, time, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DIR = ROOT + '/data/i18n/'
 LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ar': 'Arabic', 'hi': 'Hindi'}
 CODE = {'zh': 'zh-Hans'}; LIMIT = 5.1 * 3600; T0 = time.time()
@@ -40,13 +40,18 @@ def one(t, l):
     if bad: print('rejected', l, '|', t[:80], '|', x[:80], flush=True); return t, None
     return t, x
 def work(texts, langs, i, n):
+    sent = [time.time()]
+    def share(every): # publishes what this job has so far, so that nothing is lost when it stops
+        if time.time() - sent[0] > every: sent[0] = time.time(); publish('.', last=not every)
     for l in langs.split(','):
-        todo = missing(texts, l)[i::n]; out = {}; print(l, len(todo), 'texts', flush=True)
+        todo = missing(texts, l)[i::n]; out = {}; print(l, len(todo), 'texts', flush=True); put = lambda: json.dump(out, open(f'part-{l}-{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
         with cf.ThreadPoolExecutor(6) as ex:
-            for k, (t, x) in enumerate(ex.map(lambda t: one(t, l), todo)):
-                if x: out[t] = x
-                if k % 100 == 99: print(l, k + 1, 'of', len(todo), f'{(time.time() - T0) / 60:.0f} min', flush=True); json.dump(out, open(f'part-{l}-{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
-        json.dump(out, open(f'part-{l}-{i}.json', 'w', encoding='utf-8'), ensure_ascii=False)
+            for k in range(0, len(todo), 48):
+                for t, x in ex.map(lambda t: one(t, l), todo[k:k + 48]):
+                    if x: out[t] = x
+                put(); print(l, k + 48, 'of', len(todo), f'{(time.time() - T0) / 60:.0f} min', flush=True); share(1500 if l == 'cs' else 4500)
+        put()
+    share(0)
 HAND = ROOT + '/scripts/i18n/'
 def save(l, d): os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 def by_hand():
@@ -73,15 +78,15 @@ def merge(folder):
         old = have(l); m = {**d, **{k: v for k, v in old.items() if v}, **kept[l]}
         m = {k: v for k, v in m.items() if len(k) < 40 or k in now or k in kept[l]}  # long texts that the site no longer has
         save(l, m); print(l, len(old), '->', len(m))
-def publish(folder):
+def publish(folder, last=True):
     git = lambda *a: subprocess.run(['git', *a]).returncode == 0
     git('config', 'user.name', 'github-actions[bot]'); git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
-    for i in range(6):
+    for i in range(12 if last else 3): # several jobs publish at the same time
         git('fetch', '-q', 'origin', 'main'); git('reset', '-q', '--hard', 'origin/main'); merge(folder); git('add', 'data/i18n')
         if git('diff', '--cached', '--quiet'): print('nothing new'); return
         if git('commit', '-qm', 'Update translations') and git('push', '-q', 'origin', 'HEAD:main'): return
-        time.sleep(8)
-    sys.exit('could not push')
+        time.sleep(5 + 20 * random.random())
+    if last: sys.exit('could not push')
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'hand': hand()
