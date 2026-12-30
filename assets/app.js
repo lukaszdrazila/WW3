@@ -90,7 +90,7 @@ const fut = () => S.tab === 'scenarios' && !S.scen && !S.story; // the overview 
 const VP = {}, fxKey = {}, mIdx = d => (+d.slice(0, 4) - 2027) * 12 + +d.slice(5, 7) - 1, voteFrom = v => mIdx(v.d) + v.from + 1; S.vf = {}; // chances of election results and what they do to the crises, vf = results chosen by the reader
 S.use = store.get('use', {}); let PARTS = {}; // evidence for each crisis, see content/estimates.js
 setNow(mIdx(TODAY));
-function weigh() { for (const id of IDS) { PARTS[id] = estimate(id, markets.m, pulse, S.use, HWAR[id]); CHANCE[id].p = PARTS[id].p; } for (const v of VOTES) VP[v.iso] = voteOdds(v, markets.m); setVotes(VOTES.map(v => ({ k: v.iso, m: voteFrom(v), p: VP[v.iso].p, e: v.o.map(o => o.eff) }))); CAL = BASELINE = null; simKey = mlKey = ''; for (const o of [effKey, chainKey, fxKey]) for (const k in o) delete o[k]; }
+function weigh() { for (const id of IDS) { PARTS[id] = estimate(id, markets.m, pulse, S.use, HWAR[id]); CHANCE[id].p = PARTS[id].p; } for (const v of VOTES) VP[v.iso] = voteOdds(v, markets.m); setVotes(VOTES.map(v => ({ k: v.iso, m: voteFrom(v), p: VP[v.iso].p, e: v.o.map(o => o.eff) }))); CAL = BASELINE = null; simKey = mlKey = mvKey = ''; for (const o of [effKey, chainKey, fxKey]) for (const k in o) delete o[k]; }
 let CAL = null, BASELINE = null, simKey = '', simVal = null;
 // Everything the overview needs for the current choice: start months, chances with and without the choice, and what is more likely than not
 function sim() {
@@ -216,6 +216,7 @@ async function moreData() { // everything that is not needed for the first pictu
 let RX = null;
 function axes() {
   if (S.story) return; // the story draws its own arrows
+  if (!simOn) M.ground(fut() ? landAt(S.win) : null);
   if (S.tab === 'scenarios' && S.scen) { M.conflicts([]); return M.axes(S.scen.phases[S.phase].arrows); }
   if (fut()) {
     const R = sim(), i = S.win, run = running(i), at = id => sc(id).view.slice(0, 2), hot = Object.fromEntries(run.map(r => [r.id, r.how]));
@@ -485,7 +486,7 @@ function storyMain() {
       const stop = (t, tx, v) => scene(ch, { k: 'The next fork', t, x: tx, v: view(.3), side: 'other', ro: ro(x.k === 'crisis' ? 0 : grow1(id)), clean: 1, html: `${fork(v, 'it escalates further', 'it stays limited')}<button class="go" data-nx="${id}">What if it escalates? ▶</button>` });
       if (x.k === 'crisis') {
         const F = FLARE[id], why0 = whyNow(id, x.m, F ? F.steps[0].y : WHEN[id].p[0], prev);
-        const c = F ? [scene(ch, { x: F.x, v: view(.1), arrows: [], ro: ro(0), big: 1, side: 'red', y: whyNow(id, x.m, null, prev) }), ...F.steps.map(m => ({ ...fromMoment(ch, { z: null, ...m }, ro(0), m.F, [m.y]) }))] : chapters(id, [0], 3, () => ro0, () => ch, () => x.m, .5, prev);
+        const c = F ? [scene(ch, { x: F.x, v: view(.1), arrows: [], ro: ro(0), big: 1, side: 'red', y: whyNow(id, x.m, null, prev) }), ...F.steps.map(m => ({ ...fromMoment(ch, { z: null, ...m }, ro(0), m.F, [m.y]), cr: id }))] : chapters(id, [0], 3, () => ro0, () => ch, () => x.m, .5, prev);
         put(x, [{ ...c[0], k: `${monName(mon(x.m))}, the most likely month`, t: nm, mk: x.key, ph: `${id}:0`, html: `<div class="eco"><h3>The first fork</h3>${fork(x.p, `it starts by ${end}: ${esc(CHANCE[id].what)}`, 'it does not')}</div>${l ? `<div class="eco"><h3>${esc(sc(l[0]).name)} helped</h3>${howHTML(l[0], id)}</div>` : ''}${votePush(id, x.m)}<div class="eco"><h3>What the sources say for 2027</h3>${evLine(id)}${evKeys(false)}</div>` }, ...c.slice(1), ...(x.up ? [] : [stop(LIMITED[id][0], LIMITED[id][1], x.w)])]);
         roles.push(sc(id).phases[0].roles); if (!seen.includes(id)) seen.push(id);
       } else { const q = grow1(id) + (x.top2 ? 1 : 0), d = chapters(id, [q], 3, () => ro0, () => ch, () => x.m, .5, prev); d[0] = { ...d[0], mk: x.key, ph: `${id}:${x.top2 ? 'x' : 'g'}`, html: fork(x.p, 'it grows', 'it stops here') };
@@ -511,15 +512,15 @@ function playMain(at) { if (!mlReady) return; simStop(); if (S.picks.length) { S
 const hybStep = (id, ch, ro, m) => { const W = HWAR[id]; return scene(ch, { k: 'Before the first shot', who: W.who, act: 'prepares the ground', t: W.t, x: W.x, v: W.v, side: W.side, pins: W.p.map(q => q.slice(0, 4)), st: W.p.map(q => q[4]), tour: [0, 1], ro, m, y: [W.when], html: `<div class="eco"><h3>The tools</h3>${hybTools(W)}</div><p class="watch"><b>What you would notice:</b> ${esc(W.sign)}</p>` }); };
 function blocStep(ch, ids, sh, m, t, vw = {}) { const B = BLOCS[ids[ids.length - 1]], x = crossed(sh); return scene(ch, { k: 'How it shapes the blocs', t, x: ids.length === 1 ? B.x : x.length ? `${x.slice(0, 6).map(name).join(', ')} would change sides or give up their place in between.` : 'Nobody changes sides, but the distance between the two sides grows.', v: WIDE, m, clean: 1, bl: sh, side: 'other', ro: [WORLD_TODAY], html: `${ids.length === 1 ? blocText(B) : ids.map(i => `<p class="wn"><b>${esc(sc(i).name)}.</b> ${esc(BLOCS[i].x)}</p>`).join('')}<div class="eco"><h3>Who moves most</h3>${blocRows(sh, { ...blocWhy(ids), ...vw }, Object.keys(vw).length ? 12 : 8)}</div><p class="note">Points of the alignment score, own estimates. Red and blue on the map show the state afterwards.</p>` }); }
 function chapters(id, ks, cut, others, label, at, wide, run = []) {
-  const s = sc(id), out = []; for (const k of ks) { const b = STORY[id].beats[k], ch = label(k), ro = [...others(k), s.phases[k].roles], l = MOMENTS[id][k].slice(0, cut), F = FORCES[id][k]; out.push(scene(ch, { k: s.phases[k].t, t: b.t, x: b.x, v: [s.view[0], s.view[1], s.view[2] - .1], arrows: s.phases[k].arrows, ro, big: 1, side: 'red', m: at(k), ph: `${id}:${k}`, y: whyNow(id, at(k), WHEN[id]?.p[k], run) })); l.forEach((m, j) => out.push({ ...fromMoment(ch, m, ro, F[j], [WHEN[id]?.s[k]?.[j]].filter(Boolean)), m: at(k) + (typeof wide === 'function' ? wide(k) : wide) * (j + 1) / (l.length + 1) })); } return out;
+  const s = sc(id), out = []; for (const k of ks) { const b = STORY[id].beats[k], ch = label(k), ro = [...others(k), s.phases[k].roles], l = MOMENTS[id][k].slice(0, cut), F = FORCES[id][k]; out.push(scene(ch, { k: s.phases[k].t, t: b.t, x: b.x, v: [s.view[0], s.view[1], s.view[2] - .1], arrows: s.phases[k].arrows, ro, big: 1, side: 'red', m: at(k), cr: id, ph: `${id}:${k}`, y: whyNow(id, at(k), WHEN[id]?.p[k], run) })); l.forEach((m, j) => out.push({ ...fromMoment(ch, m, ro, F[j], [WHEN[id]?.s[k]?.[j]].filter(Boolean)), cr: id, m: at(k) + (typeof wide === 'function' ? wide(k) : wide) * (j + 1) / (l.length + 1) })); } return out;
 }
 const nPh = id => sc(id).phases.length, warAt = (id, start) => start + PACE[id].w[0], endAt = (id, start) => start + PACE[id].e, phIdx = (id, dm) => Math.max(0, PACE[id].ph.reduce((k, a, i) => dm >= a - .001 ? i : k, 0)), tail = id => Math.min(2, Math.max(.4, PACE[id].e / 4));
 const laneOf = (id, start) => ({ id, start, segs: [...sc(id).phases.map((q, k) => [start + PACE[id].ph[k], q.t, k + 1, k]), [warAt(id, start), 'The war', 4, 'war'], [endAt(id, start), 'The end', 5, 'end']], end: endAt(id, start) + tail(id) });
 // the war itself and its possible endings. busy = number of other big crises at the same time, which changes the shares of the endings
-function warSteps(id, start, ro, ch, cut = 9) { const W = WARS[id].war.slice(0, cut); return W.map((m, j) => ({ ...fromMoment(ch, { ...m, a: m.a || [], z: m.z || null }, ro, m.F, [WHEN[id]?.w[j]].filter(Boolean)), m: start + PACE[id].w[j], ph: j ? undefined : `${id}:war` })); }
+function warSteps(id, start, ro, ch, cut = 9) { const W = WARS[id].war.slice(0, cut); return W.map((m, j) => ({ ...fromMoment(ch, { ...m, a: m.a || [], z: m.z || null }, ro, m.F, [WHEN[id]?.w[j]].filter(Boolean)), cr: id, m: start + PACE[id].w[j], ph: j ? undefined : `${id}:war` })); }
 function endShares(id, busy) { const l = WARS[id].ends.map(e => Math.max(3, e.p + e.d * Math.min(3, busy))), t = l.reduce((s, x) => s + x, 0); return WARS[id].ends.map((e, i) => ({ ...e, i, base: e.p / 100, now: l[i] / t })); }
 const endRow = (e, busy, tag) => `<div class="cr"><div class="ct"><b>${esc(e.t)}</b><span>${busy && Math.abs(e.now - e.base) >= .02 ? `<small>${n100(e.base)} %</small> → ` : ''}<b>${n100(e.now)} %</b></span></div><div class="tr0"><i class="w-${e.win}" style="width:${e.now * 100}%"></i></div>${tag || ''}</div>`;
-function endStep(id, e, start, ro, ch, k) { return scene(ch, { k, t: e.t, x: e.x, v: e.v, side: e.win === 'none' ? 'other' : e.win, m: endAt(id, start) + tail(id) / 2, pins: e.s.map(q => [q[0], q[1], q[2], '']), st: e.s.map(q => q[3]), tour: [0, 1], end3: 1, land: e.o.map(([iso, side, c]) => ({ iso, side, c })), clean: 1, ro, html: `<div class="eco"><h3>What follows</h3><ul class="cq">${e.c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` }); }
+function endStep(id, e, start, ro, ch, k) { return scene(ch, { k, t: e.t, x: e.x, v: e.v, side: e.win === 'none' ? 'other' : e.win, m: endAt(id, start) + tail(id) / 2, pins: e.s.map(q => [q[0], q[1], q[2], '']), st: e.s.map(q => q[3]), tour: [0, 1], end3: 1, cr: id, land: e.o.map(([iso, side, c]) => ({ iso, side, c })), clean: 1, ro, html: `<div class="eco"><h3>What follows</h3><ul class="cq">${e.c.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` }); }
 const LESS = n => `With ${n === 1 ? 'one other crisis' : `${n} other crises`} at the same time there are fewer ships, aircraft and missiles for this one.`;
 // what the crises of a chain do to all others, the strongest first
 const chainKey = {};
@@ -895,7 +896,7 @@ function vis() { if (S.story) return; // what the section and the date allow on 
   for (const k of ['front', 'disputes', 'control', 'chokes', 'maritime']) M.layer(k, LAYER[k] && S.tab !== 'resources'); if (S.tab === 'resources') { M.layer('resources', false); M.layer('fleets', false); } M.layer('hybrid', LAYER.hybrid && !quiet); M.hybrid(HYBS.filter(h => h.d <= S.date && h.d >= plus(S.date, -370)));
   if (pj) M.layer('chokes', true); M.layer('areas', LAYER.areas || S.tab === 'resources'); areaDraw();
   M.show(['events', 'events-n'], LAYER.events && !quiet); M.show(['ax-poly', 'ax-line', 'ax-label', 'link-label'], (LAYER.dirs || sce) && !pj && S.tab !== 'resources'); M.show(['conf-ring', 'conf-dot', 'conf-label'], (LAYER.conflicts || sce) && !pj && S.tab !== 'resources'); M.show(['front-arrows'], LAYER.dirs && !pj && S.tab !== 'resources'); if (S.tab !== 'resources') M.layer('resources', LAYER.resources);
-  M.controlVisible(LAYER.control && !NOTOWN.has(S.tab) && !quiet && S.date >= '2026-11-15', LAYER.control && !NOTOWN.has(S.tab) && !quiet); M.layer('affected', LAYER.affected && !NOTOWN.has(S.tab) && !quiet); M.affected(S.date); M.layer('fleets', LAYER.fleets && S.date >= '2026-12-21' && !pj && S.tab !== 'resources');
+  M.controlVisible(LAYER.control && !NOTOWN.has(S.tab) && !quiet && S.date >= '2026-11-15', LAYER.control && !NOTOWN.has(S.tab) && (!quiet || fut())); M.layer('affected', LAYER.affected && !NOTOWN.has(S.tab) && !quiet); M.affected(S.date); M.layer('fleets', LAYER.fleets && S.date >= '2026-12-21' && !pj && S.tab !== 'resources');
 }
 function groupsOn(l) {
   S.grp = l; store.set('grp2', l); for (const x of LAYERS) if (x[4] !== 'Labels') setLayer(x[0], l.some(g => GROUP[g].includes(x[0])));
@@ -919,15 +920,57 @@ function tab(t) {
   M.closePopup(); list(); refresh();
 }
 function setDate(d) { S.date = d < START ? START : d > TODAY ? TODAY : d; $('day').value = Math.round((Date.parse(S.date) - Date.parse(START)) / DAY); $('dayText').textContent = atNow() ? 'Today' : fmt(S.date); $('today').disabled = atNow(); refresh(); if (['alliances', 'elections'].includes(S.tab)) list(); }
-function scenario(id, ph = 0) { simStop(); if (S.tab !== 'scenarios') tab('scenarios'); S.scen = SCENARIOS.find(x => x.id === id) || null; S.phase = ph; if (!S.scen) worldView(); if (S.scen) { const [x, y, z] = S.scen.view; close(); M.fly([x, y], innerWidth < 820 ? z - 1 : z); } list(); axes(); paint(); }
+function scenario(id, ph = 0) { simStop(); if (S.tab !== 'scenarios') tab('scenarios'); S.scen = SCENARIOS.find(x => x.id === id) || null; S.phase = ph; if (!S.scen) worldView(); if (S.scen) { const [x, y, z] = S.scen.view; close(); M.fly([x, y], innerWidth < 820 ? z - 1 : z); } list(); axes(); paint(); vis(); }
 
 let simT = null;
 const worldView = () => M.fly([60, 32], small() ? .7 : 1.6, small() ? { offset: [0, -innerHeight * .2] } : {});
 function simDraw() { S.win = Math.min(S.win, S.hz - 1); list(); axes(); paint(); pjDraw(); }
+// ---- "Play on the map": the months run, the camera goes where something happens, and the land that changes hands stays on the map.
+// It uses the steps of the stories without their text. show = seen from close, the others only change the land.
+let mvKey = '', mvVal = [];
+function moves() {
+  const key = JSON.stringify([S.picks, S.man, S.hz, S.likely, S.vf, S.use, mlReady]); if (key === mvKey) return mvVal; mvKey = key; if (!mlReady) return mvVal = [];
+  const l = (S.picks.length ? storyCombo() : storyMain()).steps.filter(q => q.m >= 0 && !q.back && (q.cr || /^[ev]-/.test(q.mk || ''))), size = q => (q.land || []).reduce((a, o) => a + o.c.reduce((b, c) => b + c[2] ** 2, 0), 0), group = {};
+  l.forEach((q, i) => { const g = q.cr ? `${q.cr}:${q.end3 ? 'end' : q.ch}:${Math.floor(q.m)}` : q.mk; (group[g] ??= []).push([q, i]); });
+  const out = l.map(q => ({ ...q, show: false })), pick = [];
+  for (const g of Object.values(group)) { const land = g.filter(([q]) => size(q)), act = g.filter(([q]) => q.arrows?.length && !q.big), use = land.length ? land : act.length ? [act[0]] : [g[0]]; for (const [q, i] of use) pick.push([i, size(q) ? 1e6 + size(q) : q.cr ? 10 : q.mk[0] === 'e' ? 9 : 1]); }
+  for (const [i] of pick.sort((a, b) => b[1] - a[1]).slice(0, 26)) out[i].show = true;
+  return mvVal = out;
+}
+function landTo(n) { // land in other hands after the first n steps. The end of a war replaces what was taken during it
+  const by = {}; moves().slice(0, n).forEach((q, i) => { if (!q.cr) return; if (q.end3) by[q.cr] = []; for (const o of q.land || []) (by[q.cr] ??= []).push({ ...o, i }); }); return Object.values(by).flat().sort((a, b) => a.i - b.i);
+}
+const landAt = m => landTo(moves().filter(q => q.m < m + 1).length), LANDS = l => [...new Set(l.map(o => o.iso))].map(name);
+function simCap(m, t, x, side = 'other') { const el = $('simcap'); el.hidden = m === null; if (m !== null) el.innerHTML = `<span>${esc(shortMon(m))}</span><p class="${side}"><b>${esc(t)}</b>${x ? `<small>${esc(x)}</small>` : ''}</p>`; }
+const SIMHUSH = () => [...HUSH.filter(x => !['conf-*', 'tw-*', 'ctl', 'ctl-line', 'capitals'].includes(x)), 'tw-dot', 'tw-name', 'elect'], CONF = ['conf-ring', 'conf-dot', 'conf-label'];
+let simOn = false;
+function simOver() { simOn = false; document.body.classList.remove('sim-on'); simCap(null); M.stage(null); M.hush(SIMHUSH(), false); for (const l of LAYERS) setLayer(l[0], LAYER[l[0]]); vis(); axes(); }
+
 function pjStep(v) { S.pm = Math.max(0, Math.min(PJM - 1, v)); pjDraw(); list(); paint(); if (S.sel?.t === 'project') project(S.sel.id, false); }
 function pjPlay() { if (simT) { simStop(); return list(); } if (S.pm >= PJM - 1) S.pm = 0; simT = setInterval(() => { if (S.pm + 2 >= PJM - 1) simStop(); pjStep(S.pm + 2); }, 260); list(); }
-function simStop() { if (simT) { clearInterval(simT); simT = null; } }
-function simPlay() { if (simT) { simStop(); return list(); } if (S.win >= S.hz - 1) S.win = 0; worldView(); simT = setInterval(() => { S.win++; if (S.win >= S.hz - 1) simStop(); simDraw(); }, S.hz > 24 ? 650 : 1000); list(); }
+function simStop() { if (simT) { clearInterval(simT); simT = null; } if (simOn) { simN++; simOver(); } }
+let simN = 0;
+function simPlay() {
+  if (simT) { simStop(); return simDraw(); } if (!mlReady) return; close(); M.closePopup(); if (small()) document.body.classList.remove('left-open'); if (S.win >= S.hz - 1) S.win = 0;
+  const run = ++simN, all = moves(), L = all.map((q, i) => ({ q, i })).filter(x => x.q.show && x.q.m < S.hz && x.q.m >= S.win), still = calm(), wait = (ms, f) => { simT = setTimeout(() => run === simN && f(), ms); };
+  simOn = true; document.body.classList.add('sim-on'); vis(); M.hush(SIMHUSH(), true); worldView(); let k = 0, wide = true; simT = 1; simDraw(); simCap(S.win, 'Today', 'The front in Ukraine and who holds what in the other wars', 'other');
+  const world = () => { if (!wide) { wide = true; worldView(); } M.show(CONF, true); };
+  const next = () => {
+    const x = L[k], to = x ? Math.floor(x.q.m) : S.hz - 1;
+    if (S.win < to) { if (!x || to - S.win > 2) world(); S.win++; simDraw(); if (wide) simCap(S.win, 'The months go by', LANDS(landAt(S.win)).length ? `Land in other hands: ${LANDS(landAt(S.win)).join(', ')}` : ''); return wait(S.hz > 24 ? 330 : 460, next); }
+    if (!x) { world(); const l = LANDS(landAt(S.win)); simCap(S.win, 'This is how it stands', l.length ? `Land has changed hands in ${l.join(', ')}` : 'No land has changed hands'); return wait(4200, () => { simStop(); simDraw(); }); }
+    k++; const { q, i } = x, vote = !q.cr && q.mk[0] === 'v', nm = q.cr ? sc(q.cr).name : ''; simCap(S.win, q.cr ? nm : vote ? `${name(q.mk.slice(2))}: ${q.t}` : q.t, q.cr ? q.who && q.act ? `${q.t}. ${whoName(q.who)} ${q.act}.` : q.t : vote ? 'election, most likely result' : q.x.split('. ')[0] + '.', q.side);
+    if (vote) { M.stage(null); M.ground(landTo(i)); return wait(1500, next); }
+    M.stage(null); M.ground(landTo(i)); M.show(CONF, false); wide = false; const pts = [...q.pins.map(p => [p[0], p[1]]), ...q.arrows.map(a => a.c[a.c.length - 1]), ...(q.land || []).flatMap(o => o.c.flatMap(([a, b, r]) => [[a - r / 80, b - r / 111], [a + r / 80, b + r / 111]]))], sm = small(), cam = M.view(q.v, pts, sm ? { left: 30, right: 80, top: 260, bottom: 60 } : { left: 90, right: 190, top: 190, bottom: 90 }), fly = still ? 0 : 1150;
+    M.map.flyTo({ ...cam, duration: fly, essential: true });
+    wait(fly + 60, () => {
+      const n = Math.max(0, ...(q.land || []).map((o, j) => j * 1.2 + o.c.length * 1.5)), hold = still ? 2600 : n ? Math.min(7200, (n + 3.4) / 1.6 * 1000 + 500) : 3000, st = q.st || [];
+      M.stage({ pins: q.pins.slice(0, 3), arrows: q.arrows, zone: q.zone, side: q.side, still, ring: q.ring, extra: q.extra || [], flows: q.flows, land: q.land, land0: landTo(i).filter(o => !q.end3 || !(all[o.i].cr === q.cr)), st: st.slice(0, 3), cls: st.slice(0, 3).map(mood), when: q.pins.map((_, j) => (1.2 + j * .5).toFixed(1)), z0: cam.zoom, free: 0, rate: 1.6 });
+      wait(hold, () => { M.stage(null); M.ground(landTo(i + 1)); next(); });
+    });
+  };
+  wait(1500, next);
+}
 const PJM = 168; // months on the time bar of the projects, 2027 to 2040
 let barMode = '';
 function timebar() { // the bar under the map runs through the past, or through the chosen horizon in the overview of crises

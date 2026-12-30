@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-v="e59348ff19">
+<html lang="en" data-v="f18bcc331b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,7 +9,7 @@
 <meta name="claude:search" content="Interactive world map of current wars, attack directions, alliances and elections, in the spirit of a live conflict map. Browse events and headlines, open a country to see its alignment score with reasons, replay the timeline, step through escalation scenarios and draw your own war plan.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23285cac'/%3E%3Crect x='16' width='16' height='32' fill='%23a92e39'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
-<link rel="stylesheet" href="assets/style.css?v=e59348ff19">
+<link rel="stylesheet" href="assets/style.css?v=f18bcc331b">
 </head>
 <body>
 <header class="top">
@@ -35,6 +35,7 @@
     <div class="layers" id="layers" hidden></div>
     <div class="legend" id="legend"></div>
     <div class="hint" id="hint" hidden></div>
+    <div id="simcap" hidden aria-live="polite"></div>
     <div id="story" hidden aria-live="polite"></div>
     <div id="stl" hidden></div>
   </section>
@@ -49,7 +50,7 @@
 </main>
 <dialog id="about"></dialog>
 <noscript>This map needs JavaScript.</noscript>
-<script type="importmap">{"imports":{"./assets/app.js":"./assets/app.js?v=e59348ff19","./assets/content/alignment.js":"./assets/content/alignment.js?v=e59348ff19","./assets/content/blocs.js":"./assets/content/blocs.js?v=e59348ff19","./assets/content/claims.js":"./assets/content/claims.js?v=e59348ff19","./assets/content/conflicts.js":"./assets/content/conflicts.js?v=e59348ff19","./assets/content/crises-africa.js":"./assets/content/crises-africa.js?v=e59348ff19","./assets/content/crises-asia.js":"./assets/content/crises-asia.js?v=e59348ff19","./assets/content/crises-europe.js":"./assets/content/crises-europe.js?v=e59348ff19","./assets/content/crises-mena.js":"./assets/content/crises-mena.js?v=e59348ff19","./assets/content/crises.js":"./assets/content/crises.js?v=e59348ff19","./assets/content/crisis-kit.js":"./assets/content/crisis-kit.js?v=e59348ff19","./assets/content/detail.js":"./assets/content/detail.js?v=e59348ff19","./assets/content/disputed.js":"./assets/content/disputed.js?v=e59348ff19","./assets/content/elections.js":"./assets/content/elections.js?v=e59348ff19","./assets/content/estimates.js":"./assets/content/estimates.js?v=e59348ff19","./assets/content/forces.js":"./assets/content/forces.js?v=e59348ff19","./assets/content/hybrid.js":"./assets/content/hybrid.js?v=e59348ff19","./assets/content/mainline.js":"./assets/content/mainline.js?v=e59348ff19","./assets/content/moments.js":"./assets/content/moments.js?v=e59348ff19","./assets/content/outlook.js":"./assets/content/outlook.js?v=e59348ff19","./assets/content/pacts-info.js":"./assets/content/pacts-info.js?v=e59348ff19","./assets/content/places.js":"./assets/content/places.js?v=e59348ff19","./assets/content/projects.js":"./assets/content/projects.js?v=e59348ff19","./assets/content/resources.js":"./assets/content/resources.js?v=e59348ff19","./assets/content/scenarios.js":"./assets/content/scenarios.js?v=e59348ff19","./assets/content/story.js":"./assets/content/story.js?v=e59348ff19","./assets/content/votes.js":"./assets/content/votes.js?v=e59348ff19","./assets/content/wars.js":"./assets/content/wars.js?v=e59348ff19","./assets/content/why.js":"./assets/content/why.js?v=e59348ff19","./assets/content/windows.js":"./assets/content/windows.js?v=e59348ff19","./assets/icons.js":"./assets/icons.js?v=e59348ff19","./assets/map.js":"./assets/map.js?v=e59348ff19","./assets/score.js":"./assets/score.js?v=e59348ff19","./assets/sim.js":"./assets/sim.js?v=e59348ff19","./assets/units.js":"./assets/units.js?v=e59348ff19"}}</script>
-<script type="module" src="assets/app.js?v=e59348ff19"></script>
+<script type="importmap">{"imports":{"./assets/app.js":"./assets/app.js?v=f18bcc331b","./assets/content/alignment.js":"./assets/content/alignment.js?v=f18bcc331b","./assets/content/blocs.js":"./assets/content/blocs.js?v=f18bcc331b","./assets/content/claims.js":"./assets/content/claims.js?v=f18bcc331b","./assets/content/conflicts.js":"./assets/content/conflicts.js?v=f18bcc331b","./assets/content/crises-africa.js":"./assets/content/crises-africa.js?v=f18bcc331b","./assets/content/crises-asia.js":"./assets/content/crises-asia.js?v=f18bcc331b","./assets/content/crises-europe.js":"./assets/content/crises-europe.js?v=f18bcc331b","./assets/content/crises-mena.js":"./assets/content/crises-mena.js?v=f18bcc331b","./assets/content/crises.js":"./assets/content/crises.js?v=f18bcc331b","./assets/content/crisis-kit.js":"./assets/content/crisis-kit.js?v=f18bcc331b","./assets/content/detail.js":"./assets/content/detail.js?v=f18bcc331b","./assets/content/disputed.js":"./assets/content/disputed.js?v=f18bcc331b","./assets/content/elections.js":"./assets/content/elections.js?v=f18bcc331b","./assets/content/estimates.js":"./assets/content/estimates.js?v=f18bcc331b","./assets/content/forces.js":"./assets/content/forces.js?v=f18bcc331b","./assets/content/hybrid.js":"./assets/content/hybrid.js?v=f18bcc331b","./assets/content/mainline.js":"./assets/content/mainline.js?v=f18bcc331b","./assets/content/moments.js":"./assets/content/moments.js?v=f18bcc331b","./assets/content/outlook.js":"./assets/content/outlook.js?v=f18bcc331b","./assets/content/pacts-info.js":"./assets/content/pacts-info.js?v=f18bcc331b","./assets/content/places.js":"./assets/content/places.js?v=f18bcc331b","./assets/content/projects.js":"./assets/content/projects.js?v=f18bcc331b","./assets/content/resources.js":"./assets/content/resources.js?v=f18bcc331b","./assets/content/scenarios.js":"./assets/content/scenarios.js?v=f18bcc331b","./assets/content/story.js":"./assets/content/story.js?v=f18bcc331b","./assets/content/votes.js":"./assets/content/votes.js?v=f18bcc331b","./assets/content/wars.js":"./assets/content/wars.js?v=f18bcc331b","./assets/content/why.js":"./assets/content/why.js?v=f18bcc331b","./assets/content/windows.js":"./assets/content/windows.js?v=f18bcc331b","./assets/icons.js":"./assets/icons.js?v=f18bcc331b","./assets/map.js":"./assets/map.js?v=f18bcc331b","./assets/score.js":"./assets/score.js?v=f18bcc331b","./assets/sim.js":"./assets/sim.js?v=f18bcc331b","./assets/units.js":"./assets/units.js?v=f18bcc331b"}}</script>
+<script type="module" src="assets/app.js?v=f18bcc331b"></script>
 </body>
 </html>

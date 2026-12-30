@@ -320,7 +320,7 @@ export async function createMap(el, { data, on, view }) {
     // one step of a story: numbered places, arrows that draw themselves, units moving along them and an optional zone
     stage(st) {
       cancelAnimationFrame(this._raf); (this._pins || []).forEach(m => m.remove()); this._pins = []; this._th ??= theatre(map, () => this._world || data.world);
-      this._still = null; if (!st) { if (this._op !== undefined) map.setPaintProperty('ax-poly', 'fill-opacity', this._op); this._th.clear(); set('zone', empty); set('fx', empty); set('axes', empty); return; }
+      this._still = null; this._gr = null; if (!st) { if (this._op !== undefined) map.setPaintProperty('ax-poly', 'fill-opacity', this._op); this._th.clear(); set('zone', empty); set('fx', empty); set('axes', empty); return; }
       const still = !!st.still, taken = [], W = map.getContainer().clientWidth, free = st.free || 0;
       const dotsAt = st.pins.map(([x, y, n]) => { const c = map.project([x, y]); return { n, b: [c.x - 15, c.y - 15, c.x + 15, c.y + 15] }; });
       // each label goes to the right of its point, or to the left, above or below when another one is there
@@ -337,13 +337,18 @@ export async function createMap(el, { data, on, view }) {
       const frame = now => {
         const k = still ? 1 : Math.min(1, (now - t0 - 250) / 1100), e = k <= 0 ? 0 : 1 - (1 - k) ** 3;
         if (!done && e > .04) { set('axes', arrowFeatures(A.map(a => ({ ...a, c: e < 1 ? part(a.c, e) : a.c, t: e < 1 ? '' : a.t })))); done = e === 1; }
-        this._th.draw(play, still ? 60 : (now - t0) / 1000, along);
+        this._th.draw(play, still ? 60 : (now - t0) / 1000 * (st.rate || 1), along);
         if (still) { if (!this._stillOn) { this._stillOn = true; map.on('move', () => this._still && this._still()); } this._still = () => this._th.draw(play, 60, along); return; } this._still = null;
         if (st.zone && Math.floor(now / 90) !== d) { d = Math.floor(now / 90); const s = d % 10 / 2; map.setPaintProperty('zone-dash', 'line-dasharray', s < 2 ? [0, s, 3, 2 - s] : [s - 2, 2, 5 - s, 0]); }
         this._raf = requestAnimationFrame(frame);
       };
       this._op ??= map.getPaintProperty('ax-poly', 'fill-opacity') ?? 1; map.setPaintProperty('ax-poly', 'fill-opacity', .5);
       if (!A.length) set('axes', empty); this._raf = requestAnimationFrame(frame);
+    },
+    // land that has changed hands, without any movement. It follows the map
+    ground(list) {
+      if (!list?.length) { if (this._gr) { this._gr = null; this._still = null; this._th.clear(); } return; }
+      this._th ??= theatre(map, () => this._world || data.world); this._gr = { arrows: [], land0: list, side: 'red' }; this._still = () => this._gr && this._th.draw(this._gr, 60, along); if (!this._stillOn) { this._stillOn = true; map.on('move', () => this._still && this._still()); } this._still();
     },
     hush(ids, on) { for (const l of map.getStyle().layers) if (ids.some(x => x.endsWith('*') ? l.id.startsWith(x.slice(0, -1)) : l.id === x)) map.setLayoutProperty(l.id, 'visibility', on ? 'none' : 'visible'); },
     // the whole length of a route, inside the free part of the map
