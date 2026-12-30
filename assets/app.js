@@ -1,5 +1,6 @@
 import { createMap, LAYERS, PJ, ROUTE_COL, ROUTE_NAME, DEPTH } from './map.js';
 import { AFF, iconURL, SIDE, texURL } from './icons.js';
+import { phone, phoneTab, snap as sheet } from './phone.js';
 import { PACTS, BANDS, bandOf, SOV, DISPUTED, factors, score, trend, nextBands, gradient, inPact, yearBefore, INDEX, DEFACTO, MOVED, indexValue } from './score.js';
 import { SEA, NOSEA } from './content/claims.js';
 import { MIN, GROUPS, SITES } from './content/resources.js';
@@ -661,7 +662,7 @@ function storyAct(k) { const s = S.story; if (k === 'next' || k === 'text') retu
 const list = () => { const el = $('list'), y = el.dataset.tab === S.tab ? el.scrollTop : 0; el.innerHTML = VIEW[S.tab](); el.dataset.tab = S.tab; el.scrollTop = y; timebar(); };
 
 // ---------------------------------------------------------------- right panel
-function open(html, sel) { S.sel = sel; if (S.zone && !(sel.t === 'country' && (SOV[sel.id] || sel.id) === S.zone.base)) { S.zone = null; M.zones(null); } $('detail').innerHTML = html; $('detail').scrollTop = 0; $('right').hidden = false; document.body.classList.add('has-right'); }
+function open(html, sel) { S.sel = sel; if (S.zone && !(sel.t === 'country' && (SOV[sel.id] || sel.id) === S.zone.base)) { S.zone = null; M.zones(null); } $('detail').innerHTML = html; $('detail').scrollTop = 0; $('right').hidden = false; document.body.classList.add('has-right'); sheet(); }
 function close() { S.sel = null; S.zone = null; M.zones(null); S.what = null; $('right').hidden = true; document.body.classList.remove('has-right'); M.select(''); paint(); }
 function scale(s) { return `<div class="big"><div class="scale big7">${BANDS.map(b => `<span style="background:${b.fill}"></span>`).join('')}<i style="left:${pos(s)}%"></i></div><div class="ends"><span>Core Red</span><span>Neutral</span><span>Core Blue</span></div></div>`; }
 const EDGE = [-100, -54, -24, -9, 10, 25, 55, 100];
@@ -904,12 +905,12 @@ function groupsOn(l) {
 }
 const areaPick = () => `<p class="arp"><label for="arm">Which raw material</label><select id="arm"><option value="">The most important areas of all</option>${Object.entries(GROUPS).map(([g, t]) => `<optgroup label="${t}">${Object.keys(MIN).filter(k => MIN[k].g === g).map(k => `<option value="${k}" ${S.min === k ? 'selected' : ''}>${esc(MIN[k].n)}</option>`).join('')}</optgroup>`).join('')}</select></p>`;
 const layerPanel = () => { let g = '', h = ''; for (const [id, t, , , grp] of LAYERS) { if (grp !== g) { g = grp; h += `<h4>${g}</h4>`; } h += `<label><input type="checkbox" data-layer="${id}" ${LAYER[id] ? 'checked' : ''}>${ROUTE_COL[id] ? `<i class="ln" style="background:${ROUTE_COL[id]}"></i>` : ''}<span>${t}</span></label>`; if (id === 'areas') h += areaPick(); }
-  h += `<h4>Sea depth</h4><div class="grad" style="min-width:0;background:linear-gradient(90deg,${DEPTH.map(d => d[1]).reverse().join(',')})"></div><div class="ends"><span>Shore</span><span>2,500 m</span><span>10,000 m</span></div><h4>Symbols</h4><p class="syms">${['strike', 'ground', 'naval', 'attack', 'diplomacy', 'politics'].map(k => `<span><img src="${ic(k, '')}" width="16" height="16" alt="">${KIND[k]}</span>`).join('')}</p><p class="note">Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned.</p><p class="syms">${Object.values(RES_TYPES).map(r => `<span><i class="sw" style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</p>`; $('layers').innerHTML = h; };
+  h += `<h4>Sea depth</h4><div class="grad" style="min-width:0;background:linear-gradient(90deg,${DEPTH.map(d => d[1]).reverse().join(',')})"></div><div class="ends"><span>Shore</span><span>2,500 m</span><span>10,000 m</span></div><h4>Symbols</h4><p class="syms">${['strike', 'ground', 'naval', 'attack', 'diplomacy', 'politics'].map(k => `<span><img src="${ic(k, '')}" width="16" height="16" alt="">${KIND[k]}</span>`).join('')}</p><p class="note">Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned.</p><p class="syms">${Object.values(RES_TYPES).map(r => `<span><i class="sw" style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</p>`; $('lbody').innerHTML = h; };
 
 // ---------------------------------------------------------------- navigation
 function tab(t) {
   if (S.sel && (small() || S.sel.t !== 'country')) close(); // a profile of a country may stay open beside the new section, everything else belongs to the old one
-  S.tab = t;  S.band = null; S.what = null; S.tool = null; S.from = null; hint(''); document.body.dataset.tab = t; document.body.classList.add('left-open');
+  S.tab = t;  S.band = null; S.what = null; S.tool = null; S.from = null; hint(''); document.body.dataset.tab = t; document.body.classList.add('left-open'); phoneTab(t);
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   { const n = $('tabs'), b = n.querySelector('.on'); if (b) n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; }
   M.elections(t === 'elections' ? ELECTIONS.map(e => ({ iso: e.iso, c: C(e.iso).c, d: e.by || fmt(e.d) })) : []);
@@ -1048,7 +1049,7 @@ $('loading').remove();
 layerPanel(); timebar();
 groupsOn(S.grp);
 const fresh = () => { $('freshText').textContent = front ? `Front ${fmt(front.updated).slice(0, 5)}, news ${feed.updated ? (feed.updated.slice(0, 10) === TODAY ? when(feed.updated) : fmt(feed.updated).slice(0, 5)) : '–'}` : 'Data and method'; $('fresh').classList.toggle('live', S.frontLive); };
-fresh(); setDate(TODAY); list(); setTimeout(() => { sim(); mlReady = true; warm(); if (['live', 'scenarios'].includes(S.tab) && !S.story) list(); $('predict').disabled = false; }, 350); if (!small()) document.body.classList.add('left-open');
+phone(); fresh(); setDate(TODAY); list(); setTimeout(() => { sim(); mlReady = true; warm(); if (['live', 'scenarios'].includes(S.tab) && !S.story) list(); $('predict').disabled = false; }, 350); if (!small()) document.body.classList.add('left-open');
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button,[data-iso]'); if (!e.target.closest('.find')) $('found').hidden = true; if (!b) return; const d = b.dataset; if (b.closest('#found')) $('q').value = '';
