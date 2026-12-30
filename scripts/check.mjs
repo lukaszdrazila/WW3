@@ -60,6 +60,10 @@ for (const [id, w] of Object.entries(J('scripts/places.json'))) {
     h.forEach(([t, k], i) => { if (!/^\d{4}-\d\d-\d\d$/.test(t) || t > w.edited || i && t <= h[i - 1][0]) fail(`places.json: ${n} has a wrong date ${t}`); if (k.split('+').some(q => !ks.has(q)) || i && k === h[i - 1][1]) fail(`places.json: ${n} has a wrong holder ${k}`); });
   }
 }
+// sides of a war take their colour from the scale of the countries, never one of their own
+for (const id of Object.keys(J('data/towns/index.json'))) for (const [k, , v] of J(`data/towns/${id}.json`).sides) for (const part of String(v).split(/@\d{4}-\d\d-\d\d:/)) {
+  const m = /^(own|-?\d+|[A-Z]{3})(?:\/([1-5]))?$/.exec(part); if (!m || !m[2] && m[1] !== 'own' || /^-?\d+$/.test(m[1]) && Math.abs(m[1]) > 100 || /^[A-Z]{3}$/.test(m[1]) && !iso.has(m[1])) fail(`towns/${id}.json: side ${k} has the look ${v}`);
+}
 for (const f of J('data/affected.json').features) if (!C.CONFLICTS.some(c => c.id === f.properties.c)) fail(`affected.json: unknown conflict ${f.properties.c}`);
 for (const f of ['front', 'feed', 'calendar', 'markets', 'pulse', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }

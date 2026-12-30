@@ -63,10 +63,23 @@ export function addIcons(map, RES_TYPES) {
   const hatch = (id, col, w, bg) => map.addImage(id, ...(() => { const [im] = make(8, (c, z) => { if (bg) { c.fillStyle = bg; c.fillRect(0, 0, z, z); } c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'square'; for (const o of [-8, 0, 8]) { c.beginPath(); c.moveTo(o, 8); c.lineTo(o + 8, 0); c.stroke(); } }); return [im, { pixelRatio: 2 }]; })());
   hatch('h-claim', 'rgba(255,170,60,.95)', 1.5, 'rgba(255,150,40,.16)'); hatch('h-joint', 'rgba(140,240,190,.95)', 1.3, 'rgba(70,211,192,.18)'); hatch('h-want', 'rgba(224,60,30,.95)', 1.6, 'rgba(255,120,60,.22)'); hatch('h-hold', 'rgba(20,120,110,.9)', 1.4, 'rgba(70,211,192,.22)');
   hatch('h-dispute', 'rgba(122,78,10,.75)', 1.3); hatch('h-mix', 'rgba(60,40,70,.6)', 1.6); hatch('h-occ', 'rgba(255,255,255,.28)', 1, 'rgba(176,22,34,.86)'); hatch('h-gray', 'rgba(50,58,66,.75)', 1.6, 'rgba(225,225,220,.55)');
-  for (const k in AFF) hatch('h-af-' + k, AFF[k][1], 1.9);
+  for (const i of [0, 1]) for (const k of TEX) map.addImage(`t-${i}-${k}`, ...make(8, c => texture(c, i, k)));
 }
-// Provinces hit by violence where no map of control exists: who is behind it, colour
-export const AFF = { jih: ['Islamist armed groups', '#26262e'], gang: ['Gangs and cartels', '#a3480b'], reb: ['Rebels and separatists', '#6b3fa0'], com: ['Fighting between communities', '#6e6a12'], state: ['Armies of two states', '#0c6a6e'] };
+// Textures over the blue, white and red scale: the colour names the bloc, the texture tells groups apart. x is contested ground. Ink 0 is dark, 1 is white.
+const TEX = ['1', '2', '3', '4', '5', 'x'];
+function texture(c, ink, k) {
+  c.strokeStyle = c.fillStyle = ink ? 'rgba(255,255,255,.5)' : 'rgba(60,40,70,.62)'; c.lineWidth = ink ? 1 : 1.4; c.lineCap = 'square';
+  const l = (...p) => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[2], p[3]); c.stroke(); };
+  if (k === '1' || k === 'x') for (const o of [-8, 0, 8]) l(o, 8, o + 8, 0);
+  if (k === '2' || k === 'x') for (const o of [-8, 0, 8]) l(o, 0, o + 8, 8);
+  if (k === '3') for (const [x, y] of [[2, 2], [6, 6]]) { c.beginPath(); c.arc(x, y, 1.05, 0, 7); c.fill(); }
+  if (k === '4') for (const y of [2, 6]) l(0, y, 8, y);
+  if (k === '5') for (const x of [2, 6]) l(x, 0, x, 8);
+}
+const TU = {};
+export const texURL = (ink, k) => TU[ink + k] ??= (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 16; const c = cv.getContext('2d'); c.scale(2, 2); texture(c, ink, k); return cv.toDataURL(); })();
+// Provinces hit by violence where no map of control exists: who is behind it, texture
+export const AFF = { jih: ['Islamist armed groups', '1'], gang: ['Gangs and cartels', '2'], reb: ['Rebels and separatists', '5'], com: ['Fighting between communities', '3'], state: ['Armies of two states', '4'] };
 // Small inline versions for lists and legends.
 export function iconURL(name, side = '', size = 22) {
   const cv = document.createElement('canvas'); cv.width = cv.height = size * 2; const c = cv.getContext('2d'); c.scale(2, 2); c.lineCap = c.lineJoin = 'round';

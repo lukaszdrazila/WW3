@@ -53,7 +53,7 @@ export const LAYERS = [ // id, label, default, style layers, group
   ['dirs', 'Directions of attack', 1, ['ax-poly', 'ax-line', 'ax-label', 'link-label', 'front-arrows'], 'War'],
   ['events', 'Events', 1, ['events', 'events-n'], 'War'],
   ['conflicts', 'Conflict zones', 1, ['conf-ring', 'conf-dot', 'conf-label'], 'War'],
-  ['control', 'Who holds what in the other wars', 1, ['ctl', 'ctl-line', 'tw-fill', 'tw-mix', 'tw-line', 'tw-dot', 'tw-name'], 'War'],
+  ['control', 'Who holds what in the other wars', 1, ['ctl', 'ctl-line', 'tw-own', 'tw-fill', 'tw-mix', 'tw-line', 'tw-dot', 'tw-name'], 'War'],
   ['affected', 'Regions hit by violence', 1, ['af-fill', 'af-line'], 'War'],
   ['hybrid', 'Hybrid attacks: hacking, sabotage, cables', 1, ['hybrid'], 'War'],
   ['units', 'Russian units and airfields', 0, ['units', 'airfields'], 'War'],
@@ -148,9 +148,10 @@ export async function createMap(el, { data, on, view }) {
       { id: 'disp', type: 'fill', source: 'disputes', filter: ['!', ['in', ['get', 'name'], ['literal', ['Taiwan', 'Crimea', 'Kosovo']]]], paint: { 'fill-pattern': 'h-dispute', 'fill-opacity': .85 } },
       { id: 'zn-an', type: 'fill', source: 'zones', filter: ['==', ['get', 'k'], 'an'], paint: { 'fill-pattern': 'h-claim', 'fill-opacity': .8 } },
       { id: 'zn-l', type: 'fill', source: 'zones', filter: ['==', ['get', 'k'], 'l'], paint: { 'fill-pattern': ['match', ['get', 'm'], 'want', 'h-want', 'h-hold'] } },
-      { id: 'af-fill', type: 'fill', source: 'affected', paint: { 'fill-pattern': ['concat', 'h-af-', ['get', 'k']], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 1, .5, 5, .62, 8, .3] } },
-      { id: 'tw-fill', type: 'fill', source: 'townz', filter: ['!=', ['get', 'who'], 'mix'], paint: { 'fill-color': ['get', 'col'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .94, 8, .78, 11, .45] } },
-      { id: 'tw-mix', type: 'fill', source: 'townz', filter: ['==', ['get', 'who'], 'mix'], paint: { 'fill-pattern': 'h-mix', 'fill-opacity': .8 } },
+      { id: 'af-fill', type: 'fill', source: 'affected', paint: { 'fill-pattern': ['match', ['get', 'k'], ...Object.entries(AFF).flatMap(([k, v]) => [k, 't-0-' + v[1]]), 't-0-1'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 1, .5, 5, .62, 8, .3] } },
+      { id: 'tw-own', type: 'fill', source: 'townz', filter: ['==', ['get', 'own'], 1], paint: { 'fill-color': '#000', 'fill-opacity': 0 } }, // held by the government: the country keeps its colour
+      { id: 'tw-fill', type: 'fill', source: 'townz', filter: ['has', 'col'], paint: { 'fill-color': ['get', 'col'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .94, 8, .78, 11, .45] } },
+      { id: 'tw-mix', type: 'fill', source: 'townz', filter: ['has', 'tex'], paint: { 'fill-pattern': ['get', 'tex'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .9, 8, .75, 11, .45] } },
       { id: 'cont', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'contested'], paint: { 'fill-pattern': 'h-gray', 'fill-opacity': .95 } },
       { id: 'occ', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'occupied'], paint: { 'fill-color': '#bf1626', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .92, 9, .5] } },
       { id: 'pre', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'pre2022'], paint: { 'fill-color': '#7c1030', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .9, 9, .5] } },
@@ -163,8 +164,8 @@ export async function createMap(el, { data, on, view }) {
       { id: 'occ-line', type: 'line', source: 'front', filter: ['==', ['get', 'k'], 'occupied'], paint: { 'line-color': '#6d0611', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .6, 8, 2.2] } },
       { id: 'pre-line', type: 'line', source: 'front', filter: ['==', ['get', 'k'], 'pre2022'], paint: { 'line-color': '#4b0a1e', 'line-width': .8, 'line-dasharray': [3, 2] } },
       { id: 'ctl-line', type: 'line', source: 'control', paint: { 'line-color': '#3a2c46', 'line-width': 1, 'line-dasharray': [3, 2], 'line-opacity': .8 } },
-      { id: 'af-line', type: 'line', source: 'affected', paint: { 'line-color': ['match', ['get', 'k'], ...Object.entries(AFF).flatMap(([k, v]) => [k, v[1]]), '#333'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .5, 6, 1.5], 'line-dasharray': [3, 2] } },
-      { id: 'tw-line', type: 'line', source: 'townz', paint: { 'line-color': '#1d2730', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, .4, 8, 1.4], 'line-opacity': .75 } },
+      { id: 'af-line', type: 'line', source: 'affected', paint: { 'line-color': '#3a2c46', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .5, 6, 1.5], 'line-dasharray': [3, 2] } },
+      { id: 'tw-line', type: 'line', source: 'townz', filter: ['!=', ['get', 'own'], 1], paint: { 'line-color': '#1d2730', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, .4, 8, 1.4], 'line-opacity': .75 } },
       { id: 'disp-line', type: 'line', source: 'disputes', paint: { 'line-color': '#7a4e0a', 'line-width': 1.1, 'line-dasharray': [2, 1.6] } },
       { id: 'claims', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'claim'], paint: { 'line-color': '#7a4e0a', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, .7, 7, 2], 'line-dasharray': [1.4, 1.4] } },
       { id: 'dash', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'dash'], layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ff6b5e', 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 1.6, 6, 4.5] } },
@@ -208,7 +209,7 @@ export async function createMap(el, { data, on, view }) {
       { id: 'front-arrows', type: 'symbol', source: 'fpts', minzoom: 4.6, filter: ['==', ['get', 'k'], 'arrow'], layout: { 'icon-image': 'front-arrow', 'icon-rotate': ['get', 'b'], 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 4.6, .5, 6.3, .85, 9, 1.35] } },
       { id: 'chokes', type: 'symbol', source: 'chokes', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 5, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 3.6, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, 1.1] }) }, paint: { ...HALO, 'text-color': '#0f3a52' } },
       { id: 'fleets', type: 'symbol', source: 'fleets', layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, .6, 5, 1], 'icon-allow-overlap': true, ...T(['step', ['zoom'], '', 4, ['get', 'n']], 11.5, { 'text-anchor': 'top', 'text-offset': [0, 1.4], 'text-max-width': 12 }) }, paint: HALO },
-      { id: 'tw-dot', type: 'circle', source: 'towns', minzoom: 4.6, filter: ['any', ['>=', ['get', 'z'], 14], ['>=', ['zoom'], 6.2]], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4.6, ['+', 1.4, ['*', .07, ['get', 'z']]], 9, ['+', 3, ['*', .16, ['get', 'z']]]], 'circle-color': ['get', 'col'], 'circle-stroke-color': ['match', ['get', 'mix'], 1, '#ffd23f', '#fff'], 'circle-stroke-width': ['match', ['get', 'mix'], 1, 2.2, .9] } },
+      { id: 'tw-dot', type: 'circle', source: 'towns', minzoom: 4.6, filter: ['any', ['>=', ['get', 'z'], 14], ['>=', ['zoom'], 6.2]], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 4.6, ['+', 1.4, ['*', .07, ['get', 'z']]], 9, ['+', 3, ['*', .16, ['get', 'z']]]], 'circle-color': ['get', 'col'], 'circle-stroke-color': ['get', 'rim'], 'circle-stroke-width': ['match', ['get', 'mix'], 1, 2.4, 1] } },
       { id: 'tw-name', type: 'symbol', source: 'towns', minzoom: 6.4, filter: ['any', ['>=', ['get', 'z'], 12], ['>=', ['zoom'], 8]], layout: { ...T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 6, 10.5, 10, 13]), 'text-anchor': 'top', 'text-offset': [0, .5], 'symbol-sort-key': ['-', 0, ['get', 'z']] }, paint: { 'text-color': '#16212b', 'text-halo-color': 'rgba(255,255,255,.92)', 'text-halo-width': 1.5 } },
       { id: 'conf-ring', type: 'circle', source: 'conflicts', maxzoom: 6.5, filter: ['>=', ['get', 'level'], 3], paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 1, ['*', 2.6, ['get', 'level']], 5, ['*', 5.6, ['get', 'level']]], 'circle-color': ['get', 'col'], 'circle-opacity': .17, 'circle-stroke-color': ['get', 'col'], 'circle-stroke-width': 1.4, 'circle-stroke-opacity': .85 } },
       { id: 'conf-dot', type: 'circle', source: 'conflicts', maxzoom: 6.5, paint: { 'circle-radius': 4, 'circle-color': ['get', 'col'], 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5 } },
@@ -240,7 +241,7 @@ export async function createMap(el, { data, on, view }) {
   map.on('error', e => { if (!/openfreemap|osm|fetch|dem|terrarium/i.test(String(e?.error?.message || e?.sourceId || ''))) console.warn('map', e?.error?.message || e); });
 
   // ---- one click handler that takes the topmost meaningful thing
-  const ORDER = ['plan-pts', 'dep', 'events', 'hybrid', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'tw-dot', 'ax-poly', 'pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'nt-oil', 'nt-gas', 'nt-cable', 'disp-pt', 'dfc', 'disp', 'occ', 'pre', 'occ-ukr', 'tw-mix', 'tw-fill', 'af-fill', 'ar-fill', 'land', 'zn-ov', 'zn-jr', 'sea-cont'];
+  const ORDER = ['plan-pts', 'dep', 'events', 'hybrid', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'tw-dot', 'ax-poly', 'pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'nt-oil', 'nt-gas', 'nt-cable', 'disp-pt', 'dfc', 'disp', 'occ', 'pre', 'occ-ukr', 'tw-mix', 'tw-fill', 'tw-own', 'af-fill', 'ar-fill', 'land', 'zn-ov', 'zn-jr', 'sea-cont'];
   const LINES = new Set(['pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'nt-oil', 'nt-gas', 'nt-cable']);
   const pick = p => {
     const near = [[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]], hits = map.queryRenderedFeatures(near, { layers: ORDER.filter(l => map.getLayer(l) && (LINES.has(l) || map.getLayer(l).type !== 'fill')) });
@@ -289,10 +290,10 @@ export async function createMap(el, { data, on, view }) {
     events(groups) { set('events', FC(groups.map((g, i) => pt(g.c, { i, n: g.items.length, icon: `ev-${g.k}-${side(g.side)}` })))); },
     conflicts(list) { set('conflicts', FC(list.map(c => pt(c.c, { id: c.id, name: c.name, level: c.level, col: c.col || '#e4232f' })))); },
     elections(list) { set('elect', FC(list.map(e => pt(e.c, { iso: e.iso, d: e.d })))); },
-    controlVisible(old, now) { for (const [l, v] of [['ctl', old], ['ctl-line', old], ['tw-fill', now], ['tw-mix', now], ['tw-line', now], ['tw-dot', now], ['tw-name', now]]) map.setLayoutProperty(l, 'visibility', v ? 'visible' : 'none'); },
+    controlVisible(old, now) { for (const [l, v] of [['ctl', old], ['ctl-line', old], ['tw-own', now], ['tw-fill', now], ['tw-mix', now], ['tw-line', now], ['tw-dot', now], ['tw-name', now]]) map.setLayoutProperty(l, 'visibility', v ? 'visible' : 'none'); map.setFilter('dfc', now && this._tw ? ['!', ['in', ['get', 'id'], ['literal', ['HOU', 'RSF', 'LNA']]]] : null); }, // the towns draw these three more exactly
     affected(date) { for (const l of ['af-fill', 'af-line']) map.setFilter(l, ['<=', ['get', 'd'], date]); },
     // who holds which town, and the areas drawn from the towns
-    towns(pts, zones, iso) { set('towns', FC(pts)); set('townz', FC(zones)); for (const l of ['ctl', 'ctl-line']) map.setFilter(l, ['!', ['in', ['get', 'iso'], ['literal', iso]]]); },
+    towns(pts, zones, iso) { this._tw = iso.length; set('towns', FC(pts)); set('townz', FC(zones)); for (const l of ['ctl', 'ctl-line']) map.setFilter(l, ['!', ['in', ['get', 'iso'], ['literal', iso]]]); },
     // exact courses of the routes and the networks behind them
     routes(r) {
       const multi = (c, p) => ({ type: 'Feature', properties: p, geometry: { type: 'MultiLineString', coordinates: c } });
