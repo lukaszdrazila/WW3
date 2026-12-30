@@ -53,7 +53,11 @@ def work(texts, langs, i, n):
         put()
     share(0)
 HAND = ROOT + '/scripts/i18n/'
-def save(l, d): os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# the same spelling of names everywhere
+SAME = {'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')]}
+def save(l, d):
+    for a, b in SAME.get(l, []): d = {k: re.sub(a, b, v) for k, v in d.items()}
+    os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 def by_hand():
     out = {l: {} for l in LANG}; ui = []
     for f in ('ui', 'content', 'names'):
