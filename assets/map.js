@@ -1,6 +1,7 @@
 import { theatre, siteOf } from './units.js';
 import * as ml from '../vendor/maplibre-gl.js';
 import { addIcons, AFF, SIDE } from './icons.js';
+import { lang, locData, locField, rtl } from './i18n.js';
 import { BASES, FLEETS, CHOKES, ROUTES, RES_TYPES, RESOURCES, PORTS, STRATEGIC } from './content/places.js';
 ml.setWorkerUrl(new URL('../vendor/maplibre-gl-worker.js', import.meta.url).href);
 
@@ -94,7 +95,8 @@ export async function createMap(el, { data, on, view }) {
   const HALO = { 'text-color': '#13202b', 'text-halo-color': 'rgba(255,255,255,.88)', 'text-halo-width': 1.4 };
   const src = d => ({ type: 'geojson', data: d });
   const cn = FC(Object.entries(data.countries).filter(([i, c]) => c.k <= 7 && i !== 'ATA' && !c.nolabel).map(([id, c]) => pt(c.c, { id, n: c.n, k: c.k })));
-  const cities = data.cities.map(([x, y, n, r, cap]) => pt([x, y], { n, r, cap }));
+  const top = {}; for (const [, , n, r] of data.cities) top[n] = Math.min(top[n] ?? 99, r); // Athens in Georgia keeps its English name, only the largest city of a name is translated
+  const cities = data.cities.map(([x, y, n, r, cap]) => pt([x, y], { n, r, cap, ...(r > top[n] && { 'n~': n }) }));
   const rt = (type, w, dash) => ({ id: 'rt-' + type, type: 'line', source: 'routes', filter: ['==', ['get', 'type'], type], layout: { 'line-cap': 'round', 'line-join': 'round' },
     paint: { 'line-color': RCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, w * .8, 6, w * 1.8], 'line-opacity': ['match', ['get', 'status'], 'closed', .55, 'planned', .6, .95], ...(dash ? { 'line-dasharray': dash } : { 'line-dasharray': ['match', ['get', 'status'], 'open', ['literal', [1, 0]], 'disrupted', ['literal', [3, 1.6]], 'closed', ['literal', [.6, 2.2]], ['literal', [1.4, 2]]] }) } });
   const nt = (t, col) => ({ id: 'nt-' + t, type: 'line', source: 'net', filter: ['==', ['get', 't'], t], layout: { 'line-cap': 'round', 'line-join': 'round' },
@@ -196,7 +198,7 @@ export async function createMap(el, { data, on, view }) {
       { id: 'geo-names', type: 'symbol', source: 'geo', minzoom: 3, filter: ['all', ['!=', ['get', 'k'], 'sea'], ['<=', ['get', 'r'], ['step', ['zoom'], 1, 3.6, 2, 4.2, 3, 5, 9]]], layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 3, 10, 7, 14], { 'text-letter-spacing': .1, 'text-max-width': 7, 'symbol-sort-key': ['+', 5, ['get', 'r']], 'text-padding': 6 }), paint: { 'text-color': '#5a3510', 'text-halo-color': 'rgba(255,255,255,.75)', 'text-halo-width': 1.3 } },
       { id: 'names', type: 'symbol', source: 'names', layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 1, 9.5, 4, 14, 7, 18], { 'symbol-sort-key': ['get', 'k'], 'text-max-width': 7, 'text-padding': 3, 'text-letter-spacing': .03 }), filter: ['<=', ['get', 'k'], ['step', ['zoom'], 2, 1.7, 3, 2.6, 4, 3.4, 5, 4.4, 7]], paint: { ...HALO, 'text-opacity': ['interpolate', ['linear'], ['zoom'], 6.5, 1, 8, .35] } },
       { id: 'cities', type: 'symbol', source: 'cities', minzoom: 3.6, filter: ['all', ['==', ['get', 'cap'], 0], ['<=', ['get', 'r'], ['step', ['zoom'], 1, 4.2, 2, 5, 4, 5.8, 7, 6.6, 9]]], layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 4, 10, 9, 13], { 'icon-image': 'city', 'text-anchor': 'left', 'text-offset': [.55, 0], 'symbol-sort-key': ['get', 'r'], 'text-padding': 2 }), paint: HALO },
-      { id: 'd-place', type: 'symbol', source: 'osm', 'source-layer': 'place', minzoom: 7.4, filter: ['in', ['get', 'class'], ['literal', ['town', 'village', 'suburb']]], layout: T(['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']], ['match', ['get', 'class'], 'town', 12, 10.5], { 'symbol-sort-key': ['get', 'rank'], 'text-padding': 4 }), paint: HALO },
+      { id: 'd-place', type: 'symbol', source: 'osm', 'source-layer': 'place', minzoom: 7.4, filter: ['in', ['get', 'class'], ['literal', ['town', 'village', 'suburb']]], layout: T(['coalesce', ...(lang === 'en' || lang === 'hi' ? [] : [['get', 'name:' + lang]]), ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']], ['match', ['get', 'class'], 'town', 12, 10.5], { 'symbol-sort-key': ['get', 'rank'], 'text-padding': 4 }), paint: HALO },
       { id: 'capitals', type: 'symbol', source: 'cities', minzoom: 2.6, filter: ['==', ['get', 'cap'], 1], layout: T(['step', ['zoom'], '', 3.2, ['get', 'n']], ['interpolate', ['linear'], ['zoom'], 3, 10, 8, 14], { 'icon-image': 'capital', 'icon-size': ['interpolate', ['linear'], ['zoom'], 2.6, .7, 6, 1.1], 'text-anchor': 'left', 'text-offset': [.75, 0], 'symbol-sort-key': ['get', 'r'], 'text-padding': 2 }), paint: HALO },
       { id: 'disp-pt', type: 'symbol', source: 'dpts', filter: ['get', 'small'], layout: { 'icon-image': 'choke-disrupted', 'icon-size': .5, 'icon-allow-overlap': true }, minzoom: 2.4 },
       { id: 'disp-label', type: 'symbol', source: 'dpts', minzoom: 3.4, layout: T(['get', 'name'], 10.5, { 'text-anchor': 'top', 'text-offset': [0, .6], 'text-max-width': 8 }), paint: { 'text-color': '#5d3a04', 'text-halo-color': 'rgba(255,255,255,.9)', 'text-halo-width': 1.4 } },
@@ -236,8 +238,9 @@ export async function createMap(el, { data, on, view }) {
   map.touchZoomRotate.disableRotation();
   await new Promise(r => map.once('load', r));
   addIcons(map, RES_TYPES);
-  for (const [k, v] of Object.entries(style.sources)) map.addSource(k, v);
-  for (const l of style.layers.slice(1)) map.addLayer(l);
+  if (rtl) ml.setRTLTextPlugin(new URL('../vendor/rtl-text.js', import.meta.url).href, false).catch(() => {}); // joins Arabic letters
+  for (const [k, v] of Object.entries(style.sources)) { if (v.data) locData(v.data); map.addSource(k, v); }
+  for (const l of style.layers.slice(1)) { if (l.layout?.['text-field']) l.layout['text-field'] = locField(l.layout['text-field']); map.addLayer(l); }
   map.addControl(new ml.AttributionControl({ compact: true }), 'bottom-right');
   map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
   map.addControl(new ml.NavigationControl({ showCompass: false }), 'top-right');
@@ -262,7 +265,7 @@ export async function createMap(el, { data, on, view }) {
   });
   map.getCanvas().addEventListener('mouseleave', () => { on.hover(null); map.setFilter('hover', ['==', ['get', 'id'], '']); last = ''; });
 
-  const set = (s, d) => map.getSource(s).setData(d);
+  const set = (s, d) => map.getSource(s).setData(locData(d));
   let api; map.on('zoomend', () => map.getZoom() > 5.2 && api?.detail());
   return api = {
     map, ml,

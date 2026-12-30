@@ -73,7 +73,7 @@ for iso in B:
         ls.append({'type': 'Feature', 'properties': {}, 'geometry': rnd(shape(f['geometry']).simplify(0.02), 2)})
 dump('regions.json', {'type': 'FeatureCollection', 'features': ls})
 # city labels
-EXO = {'Kiev': 'Kyiv', 'Odessa': 'Odesa', 'Kharkov': 'Kharkiv', "L'viv": 'Lviv', 'Dnipropetrovsk': 'Dnipro', 'Dnipropetrovsk ': 'Dnipro', 'Zaporizhzhya': 'Zaporizhzhia', 'Mykolayiv': 'Mykolaiv', 'Kryvyy Rih': 'Kryvyi Rih'}
+EXO = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n/spelling.json'), encoding='utf-8'))  # corrected spellings, also for seas and landforms
 P = load('ne_10m_populated_places_simple.json')['features']; cities = []
 for f in P:
     p = f['properties']; r = p['scalerank']
@@ -177,7 +177,7 @@ dump('lakes.json', {'type': 'FeatureCollection', 'features': [{'type': 'Feature'
 gn = []
 def lab(f, kind):
     p = f['properties']; q = shape(f['geometry']).buffer(0); n = p.get('name_en') or p.get('NAME_EN') or p.get('name') or p.get('NAME') or ''
-    if n and not q.is_empty: c = q.representative_point(); n = n.title() if n.isupper() else n; gn.append([round(c.x, 2), round(c.y, 2), n[0].upper() + n[1:], kind, p.get('scalerank', p.get('SCALERANK', 5))])
+    if n and not q.is_empty: c = q.representative_point(); n = n.title() if n.isupper() else n; n = n[0].upper() + n[1:]; n = EXO.get(n, n); n and gn.append([round(c.x, 2), round(c.y, 2), n, kind, p.get('scalerank', p.get('SCALERANK', 5))])
 for f in load('ne_50m_geography_marine_polys.json')['features']: lab(f, 'sea')
 LK = {'Range/mtn': 'mount', 'Desert': 'desert', 'Plateau': 'plateau', 'Plain': 'plain', 'Basin': 'plain', 'Peninsula': 'pen', 'Island group': 'isl', 'Pen/cape': 'pen', 'Lowland': 'plain', 'Tundra': 'plain', 'Wetlands': 'plain'}
 for f in load('ne_50m_geography_regions_polys.json')['features']:

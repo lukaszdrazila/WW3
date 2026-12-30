@@ -1,0 +1,903 @@
+WORLD WAR 3 ⇒ WORLD WAR 3
+WORLD WAR 3 | Live map and planner ⇒ WORLD WAR 3 | Živá mapa a plánovač
+World War 3, back to the world view ⇒ World War 3, zpět na celý svět
+Sections ⇒ Sekce
+Live ⇒ Živě
+Conflicts ⇒ Konflikty
+Scenarios ⇒ Scénáře
+Alliances ⇒ Aliance
+Elections ⇒ Volby
+Resources ⇒ Suroviny
+Projects ⇒ Projekty
+Planner ⇒ Plánovač
+About and sources ⇒ O webu a zdroje
+Search the map ⇒ Hledat na mapě
+Country, base, city, pipeline ⇒ Stát, základna, město, ropovod
+Data sources and freshness ⇒ Zdroje dat a jejich stáří
+Loading ⇒ Načítá se
+Loading. ⇒ Načítá se.
+Loading the map ⇒ Mapa se načítá
+List ⇒ Seznam
+Map ⇒ Mapa
+Menu ⇒ Nabídka
+Hide the list and show the map ⇒ Skrýt seznam a ukázat mapu
+Prediction ⇒ Předpověď
+The prediction ⇒ Předpověď
+Layers ⇒ Vrstvy
+Show everything or nothing ⇒ Ukázat vše, nebo nic
+All ⇒ Vše
+None ⇒ Nic
+What the map shows, each can be switched on and off ⇒ Co mapa ukazuje, každou část lze zapnout a vypnout
+What the map shows ⇒ Co mapa ukazuje
+War ⇒ Válka
+Military ⇒ Armády
+Economy ⇒ Ekonomika
+Raw materials ⇒ Suroviny
+Raw material ⇒ Surovina
+Politics ⇒ Politika
+Terrain ⇒ Terén
+Close ⇒ Zavřít
+Close popup ⇒ Zavřít okénko
+Date ⇒ Datum
+Key ⇒ Legenda
+Details ⇒ Podrobnosti
+Close details ⇒ Zavřít podrobnosti
+Resize the panel ⇒ Změnit velikost panelu
+Play the timeline ⇒ Přehrát čas
+Period of events shown ⇒ Za jaké období ukázat události
+Today ⇒ Dnes
+1 day ⇒ 1 den
+3 days ⇒ 3 dny
+7 days ⇒ 7 dní
+30 days ⇒ 30 dní
+This map needs JavaScript. ⇒ Mapa potřebuje JavaScript.
+Toggle attribution ⇒ Ukázat autory map
+Zoom in ⇒ Přiblížit
+Zoom out ⇒ Oddálit
+Ukrainian front and occupied areas ⇒ Ukrajinská fronta a okupovaná území
+Directions of attack ⇒ Směry útoků
+Events ⇒ Události
+Conflict zones ⇒ Oblasti konfliktů
+Who holds what in the other wars ⇒ Kdo co drží v ostatních válkách
+Regions hit by violence ⇒ Kraje zasažené násilím
+Hybrid attacks: hacking, sabotage, cables ⇒ Hybridní útoky: hackeři, sabotáže, kabely
+Russian units and airfields ⇒ Ruské jednotky a letiště
+Politics and borders ⇒ Politika a hranice
+Colours of alignment ⇒ Barvy podle příklonu k blokům
+Disputed territories and claim lines ⇒ Sporná území a nárokované hranice
+Maritime boundaries (EEZ) ⇒ Námořní hranice (EEZ)
+Regions inside countries ⇒ Kraje uvnitř států
+Geography ⇒ Zeměpis
+Sea depth ⇒ Hloubka moře
+Mountains and hill shading ⇒ Hory a stínování terénu
+Rivers and lakes ⇒ Řeky a jezera
+Names of seas and landforms ⇒ Názvy moří a pohoří
+Strategic places ⇒ Strategická místa
+Military bases ⇒ Vojenské základny
+Carriers at sea ⇒ Letadlové lodě na moři
+Ports ⇒ Přístavy
+Strategic cities and sites ⇒ Strategická města a místa
+Straits and chokepoints ⇒ Průlivy a úzká hrdla
+Trade routes at sea ⇒ Námořní obchodní trasy
+Tanker routes ⇒ Trasy tankerů
+Oil pipelines ⇒ Ropovody
+Gas pipelines ⇒ Plynovody
+Rail corridors ⇒ Železniční koridory
+Planned and under construction ⇒ Plánované a rozestavěné
+Mines, oil fields, chips and grain ⇒ Doly, ropná pole, čipy a obilí
+Areas where raw materials occur ⇒ Oblasti výskytu surovin
+Which raw material ⇒ Která surovina
+The most important areas of all ⇒ Nejdůležitější oblasti všech
+Labels ⇒ Popisky
+Capitals and cities ⇒ Hlavní města a města
+Country names ⇒ Názvy států
+Roads, rivers and towns when zoomed in ⇒ Silnice, řeky a obce po přiblížení
+Shore ⇒ Pobřeží
+Symbols ⇒ Značky
+Strike ⇒ Úder
+Ground fighting ⇒ Pozemní boj
+Naval incident ⇒ Incident na moři
+Diplomacy ⇒ Diplomacie
+Front {}, news {} ⇒ Fronta {1}, zprávy {2}
+What happens next ⇒ Co bude dál
+The model is calculating. ⇒ Model počítá.
+What is happening ⇒ Co se děje
+Key events ⇒ Hlavní události
+All events ⇒ Všechny události
+Headlines ⇒ Titulky
+Region ⇒ Oblast
+Whole world ⇒ Celý svět
+Europe ⇒ Evropa
+Middle East ⇒ Blízký východ
+Asia and Pacific ⇒ Asie a Tichomoří
+Africa ⇒ Afrika
+Americas ⇒ Amerika
+Largest events of the period, sorted automatically. ⇒ Největší události období, seřazené automaticky.
+Hand-written summaries with a source. ⇒ Ručně psaná shrnutí se zdrojem.
+Nothing recorded for this period. Try a longer period or another region. ⇒ Pro toto období nic není. Zkus delší období nebo jinou oblast.
+The most likely course until {}, as our model sees it. ⇒ Nejpravděpodobnější vývoj do {1g} podle našeho modelu.
+Play the prediction ⇒ Přehrát předpověď
+{}, close race ⇒ {1}, těsný souboj
+election, close race ⇒ volby, těsný souboj
+election, favourite ⇒ volby, favorit
+election, clear favourite ⇒ volby, jasný favorit
+from the prediction markets ⇒ podle sázkových trhů
+All chances and other scenarios ⇒ Všechny šance a další scénáře
+All chances ⇒ Všechny šance
+Core ⇒ Jádro
+Light ⇒ Mírně
+Lean ⇒ Příklon
+Red ⇒ červené
+Blue ⇒ modré
+Core Red ⇒ Jádro červených
+Light Red ⇒ Spíše červení
+Lean Red ⇒ Příklon k červeným
+Neutral ⇒ Neutrální
+Lean Blue ⇒ Příklon k modrým
+Light Blue ⇒ Spíše modří
+Core Blue ⇒ Jádro modrých
+Fuels ⇒ Paliva
+Batteries ⇒ Baterie
+Technology ⇒ Technologie
+Industrial ⇒ Průmysl
+Fertilisers ⇒ Hnojiva
+Conflicts and flashpoints ⇒ Konflikty a ohniska napětí
+Wars ⇒ Války
+Heavy fighting ⇒ Těžké boje
+Limited fighting and high tension ⇒ Omezené boje a vysoké napětí
+Low level or frozen ⇒ Nízká intenzita nebo zamrzlé
+Hybrid war ⇒ Hybridní válka
+Intensity # of # ⇒ Intenzita # z #
+# conflicts, state of play on #. The bars show intensity, the arrow the direction of the last weeks. Areas and towns on the map move with the time bar. ⇒ # konfliktů, stav k #. Sloupce ukazují intenzitu, šipka směr posledních týdnů. Území a města na mapě se mění podle časové osy.
+not proven ⇒ neprokázáno
+attributed ⇒ viník určen
+denied ⇒ popírá
+Cables and pipelines ⇒ Kabely a potrubí
+Cyberattack ⇒ Kybernetický útok
+Sabotage and arson ⇒ Sabotáže a žhářství
+Disinformation ⇒ Dezinformace
+Theft of money ⇒ Krádež peněz
+Drones ⇒ Drony
+Jamming of navigation ⇒ Rušení navigace
+Selected cases, not a complete list. “Not proven” means that nobody has been officially blamed. ⇒ Vybrané případy, ne úplný seznam. „Neprokázáno“ znamená, že nikdo nebyl oficiálně obviněn.
+{} grows ⇒ {1}: další stupeň
+{} grows again ⇒ {1}: ještě další stupeň
+{} breaks out ⇒ {1}: začátek
+{} helped ⇒ Přispělo: {1}
+Less likely than not: {}. A direct war between NATO and Russia {}, between the US and China {}. ⇒ Spíše nenastane: {1}. Přímá válka NATO s Ruskem {2}, USA s Čínou {3}.
+At every fork the model takes the way that is more likely. A single number says little about a single event. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Jedno číslo o jedné události mnoho neříká.
+The prediction above follows the most likely way. Here are all the others. Tick a crisis to see what it would change. ⇒ Předpověď nahoře sleduje nejpravděpodobnější cestu. Tady jsou všechny ostatní. Zaškrtni krizi a uvidíš, co by změnila.
+Play on the map ⇒ Přehrát na mapě
+How far ahead ⇒ Jak daleko dopředu
+12 months ⇒ 12 měsíců
+1 year ⇒ 1 rok
+2 years ⇒ 2 roky
+3 years ⇒ 3 roky
+4 years ⇒ 4 roky
+5 years ⇒ 5 let
+# months ⇒ # měsíců
+# years ⇒ # let
+# of # ⇒ # z #
+Out of 100 possible futures until {}, red ones are those in which ⇒ Ze 100 možných budoucností do {1g} jsou červené ty, ve kterých
+at least one crisis escalates a step further ⇒ aspoň jedna krize přejde do dalšího stupně
+NATO and Russia fight directly ⇒ NATO a Rusko bojují přímo proti sobě
+the US and China fight directly ⇒ USA a Čína bojují přímo proti sobě
+Combination ⇒ Kombinace
+Everything ⇒ Všechno
+Most likely course ⇒ Nejpravděpodobnější vývoj
+Will it start by {}? ⇒ Začne to do {1g}?
+chance so far ⇒ šance do té doby
+tense months ⇒ napjaté měsíce
+about even ⇒ půl na půl
+possible ⇒ možné
+likely ⇒ pravděpodobné
+very likely ⇒ velmi pravděpodobné
+unlikely ⇒ nepravděpodobné
+very unlikely ⇒ velmi nepravděpodobné
+{}: {} % by {} ⇒ {1}: {2} % do {3g}
+{} to {}: {} ⇒ {1} až {2}: {3}
+{} to {} ⇒ {1} až {2}
+{} and {} ⇒ {1} a {2}
+{}, {} and {} ⇒ {1}, {2} a {3}
+{} → {} ⇒ {1} → {2}
+{} · {} ⇒ {1} · {2}
+Month ⇒ Měsíc
+{}. Move the slider or point at a curve. ⇒ {1}. Posuň jezdec nebo ukaž na křivku.
+What the chances are based on ⇒ Z čeho šance vycházejí
+What the chance is based on ⇒ Z čeho šance vychází
+Chance of a flare-up in # by source. Switch a source off to see what the others say alone. ⇒ Šance na vzplanutí v roce # podle zdrojů. Vypni některý zdroj a uvidíš, co říkají ostatní samy.
+Reports from the region ⇒ Zprávy z oblasti
+Hybrid attacks ⇒ Hybridní útoky
+Hybrid attack ⇒ Hybridní útok
+our estimate ⇒ náš odhad
+own estimate ⇒ vlastní odhad
+Also play flare-ups that are more likely than not ⇒ Přehrát i vzplanutí, která jsou spíše pravděpodobná
+In this order ⇒ V tomto pořadí
+By then more likely than not. {} that it escalates further ⇒ Do té doby spíše nastane. {1}, že se vyhrotí dál
+Most common outcomes ⇒ Nejčastější výsledky
+No crisis grows beyond today’s level ⇒ Žádná krize nepřeroste dnešní úroveň
+escalates a step further ⇒ se vyhrotí o stupeň
+escalate a step further ⇒ se vyhrotí o stupeň
+Show ⇒ Ukázat
+Pipelines, corridors and mines ⇒ Potrubí, koridory a doly
+Pipelines, corridors and mines by {} ⇒ Potrubí, koridory a doly do {1g}
+Pipelines, corridors and mines to come ⇒ Chystaná potrubí, koridory a doly
+{} of {} big projects are probably finished by then. The most likely ones: ⇒ Do té doby bude nejspíš hotovo {1} z {2} velkých projektů. Nejpravděpodobnější:
+Show projects on the map, solid once they are probably finished ⇒ Ukázat projekty na mapě, plnou čarou, jakmile budou nejspíš hotové
+All projects and their dates ⇒ Všechny projekty a jejich termíny
+The outlook in short ⇒ Výhled ve zkratce
+What the markets say now ⇒ Co teď říkají sázkové trhy
+What forecasters say ⇒ Co říkají prognostici
+little money traded, weak signal ⇒ malý objem sázek, slabý signál
+Drawn into three or more crises, {} ⇒ Zataženi do tří a více krizí, {1}
+How the numbers arise ⇒ Jak čísla vznikají
+At war ⇒ Ve válce
+Bound by treaty ⇒ Vázáni smlouvou
+Support ⇒ Podpora
+Raises the chance elsewhere ⇒ Zvyšuje šanci jinde
+Who stands where ⇒ Kdo kde stojí
+7 steps ⇒ 7 stupňů
+# steps ⇒ # stupňů
+Smooth scale ⇒ Plynulá stupnice
+#-month shift ⇒ Posun za # měsíců
+Number of countries by alignment ⇒ Počet států podle příklonu
+core red #, light red #, lean red #, neutral #, lean blue #, light blue #, core blue # ⇒ červené jádro #, spíše červení #, příklon k červeným #, neutrální #, příklon k modrým #, spíše modří #, modré jádro #
+Alliances and treaties on the map ⇒ Aliance a smlouvy na mapě
+Show several at once and see where they overlap. Click a name below to read what the treaty means. ⇒ Zapni jich víc najednou a uvidíš, kde se překrývají. Kliknutím na název se dozvíš, co smlouva znamená.
+Defence treaties ⇒ Obranné smlouvy
+Western ⇒ Západní
+Russia and China ⇒ Rusko a Čína
+All # ⇒ Všech #
+Moving towards blue in the last # months ⇒ Posun k modrým za posledních # měsíců
+Moving towards red ⇒ Posun k červeným
+Moved towards {} by {} in {} months ⇒ Za {3} měsíců posun o {2} ({1})
+States with limited recognition and rival governments ⇒ Státy s omezeným uznáním a konkurenční vlády
+Western treaties and partnerships ⇒ Západní smlouvy a partnerství
+Russian and Chinese treaties and partnerships ⇒ Ruské a čínské smlouvy a partnerství
+Regional alliances outside the two poles ⇒ Regionální aliance mimo oba póly
+Show {} on the map ⇒ Ukázat na mapě: {1}
+Show on the map ⇒ Ukázat na mapě
+{}, since {}, {} members ⇒ {1}, od roku {2}, členů: {3}
+{}, since {} ⇒ {1}, od roku {2}
+{}, since the {} ⇒ {1}, od {2g}
+{}, since {}, older groups before ⇒ {1}, od roku {2}, starší skupiny už dříve
+Collective defence ⇒ Kolektivní obrana
+Mutual assistance ⇒ Vzájemná pomoc
+Bilateral defence ⇒ Dvoustranná obrana
+Technology and submarines ⇒ Technologie a ponorky
+Intelligence ⇒ Zpravodajské služby
+Consultative ⇒ Konzultace
+Rapid reaction ⇒ Rychlá reakce
+US defence responsibility ⇒ Obranu zajišťují USA
+US designation ⇒ Status od USA
+Political integration ⇒ Politická integrace
+Integrated defence ⇒ Společná obrana
+Mutual defence ⇒ Vzájemná obrana
+Strategic partnership ⇒ Strategické partnerství
+Security cooperation ⇒ Bezpečnostní spolupráce
+Political and economic ⇒ Politická a hospodářská
+Maritime security ⇒ Námořní bezpečnost
+Elections that can move the map ⇒ Volby, které mohou pohnout mapou
+Key elections ⇒ Klíčové volby
+All countries ⇒ Všechny státy
+Importance # of # ⇒ Význam # z #
+Dots show how much the result matters for alliances. Open a country for polls and the effect of each outcome. ⇒ Tečky ukazují, jak moc výsledek ovlivní aliance. Otevři stát a uvidíš průzkumy a dopad každého výsledku.
+Recently held ⇒ Nedávno proběhlo
+Next election in every country ⇒ Příští volby ve všech státech
+Next election ⇒ Příští volby
+Year ⇒ Rok
+All years (# countries) ⇒ Všechny roky (# států)
+No date set ⇒ Bez termínu
+no date ⇒ bez termínu
+not set ⇒ neurčeno
+later ⇒ později
+within # months ⇒ do # měsíců
+Time to the next national election ⇒ Čas do příštích celostátních voleb
+. Refreshed automatically every day, dates often move. ⇒ . Aktualizuje se samo každý den, termíny se často posouvají.
+Production ⇒ Těžba
+Reserves ⇒ Zásoby
+Refining ⇒ Zpracování
+Richest countries ⇒ Nejbohatší státy
+Raw materials with at least # % of the world’s production. ⇒ Suroviny, ve kterých má stát aspoň # % světové těžby.
+Raw materials with at least # % of the world’s reserves. ⇒ Suroviny, ve kterých má stát aspoň # % světových zásob.
+Number of raw materials of which the country has at least # % of the world’s production. Coloured areas: the most important regions of each raw material ⇒ Počet surovin, ve kterých má stát aspoň # % světové těžby. Barevné plochy: nejdůležitější oblasti každé suroviny
+Number of raw materials of which the country has at least # % of the world’s reserves. Coloured areas: the most important regions of each raw material ⇒ Počet surovin, ve kterých má stát aspoň # % světových zásob. Barevné plochy: nejdůležitější oblasti každé suroviny
+Who has what the wars of this century are fought with. Choose a raw material to see it on the map. ⇒ Kdo má to, čím se vedou války tohoto století. Vyber surovinu a uvidíš ji na mapě.
+Where one state decides ⇒ Kde rozhoduje jeden stát
+Share of the largest producer. The strip shows the blue side, the neutral states and the red side. ⇒ Podíl největšího producenta. Pruh ukazuje modrou stranu, neutrální státy a červenou stranu.
+Share of the largest holder. The strip shows the blue side, the neutral states and the red side. ⇒ Podíl státu s největšími zásobami. Pruh ukazuje modrou stranu, neutrální státy a červenou stranu.
+{} and {} more ⇒ {1} a ještě {2}
+What is planned or being built, and how likely it is really finished by {}. {} ⇒ Co se plánuje nebo staví a jaká je šance, že to do {1g} bude opravdu hotové. {2}
+Move the bar under the map to change the date. ⇒ Datum změníš posunutím lišty pod mapou.
+Tap the date to change it. ⇒ Datum změníš klepnutím na něj.
+Play until # ⇒ Přehrát do roku #
+Mines and fields ⇒ Doly a naleziště
+Energy lines ⇒ Energetika
+Transport ⇒ Doprava
+official date ⇒ oficiální termín
+realistic range ⇒ reálné rozmezí
+chosen date ⇒ zvolené datum
+Probably finished by {} ⇒ Do {1g} nejspíš hotovo
+Could be finished by {} ⇒ Do {1g} možná hotovo
+Probably not finished by {} ⇒ Do {1g} nejspíš nebude hotovo
+Probably finished ⇒ Nejspíš hotovo
+Could be finished ⇒ Možná hotovo
+Probably not finished ⇒ Nejspíš nehotovo
+Where official dates are too optimistic ⇒ Kde jsou oficiální termíny příliš optimistické
+officially {} ⇒ oficiálně {1}
+How the dates arise ⇒ Jak termíny vznikají
+The official date is what the builder or a government has said. The realistic range is an own estimate based on what is already built, whether the money and the contracts exist, and how often the project has slipped. The coloured part of the bar covers eight cases in ten. A few projects never get built, which is part of the percentages. ⇒ Oficiální termín uvedl stavitel nebo vláda. Reálné rozmezí je vlastní odhad podle toho, co už stojí, zda existují peníze a smlouvy a jak často se projekt opozdil. Barevná část pruhu pokrývá osm případů z deseti. Některé projekty se nepostaví nikdy, i to je v procentech započítané.
+By {}. Most routes are schematic, {} follow a published course. ⇒ Do {1g}. Většina tras je schematická, {2} vedou podle zveřejněné trasy.
+Pause ⇒ Pozastavit
+Oil pipeline ⇒ Ropovod
+Gas pipeline ⇒ Plynovod
+Railway ⇒ Železnice
+Rail and road corridor ⇒ Železniční a silniční koridor
+Power cable ⇒ Elektrický kabel
+Canal ⇒ Průplav
+Oil or gas field ⇒ Ložisko ropy nebo plynu
+Mine ⇒ Důl
+Mining on the sea floor ⇒ Těžba na mořském dně
+Under construction ⇒ Ve výstavbě
+First works started ⇒ První práce začaly
+Agreed, not started ⇒ Dohodnuto, nezačalo se
+{}, agreed, not started ⇒ {1}, dohodnuto, nezačalo se
+Studies only ⇒ Jen studie
+Waiting for permits ⇒ Čeká na povolení
+Waiting for the final decision ⇒ Čeká na konečné rozhodnutí
+Being tested ⇒ Zkouší se
+Slowed down ⇒ Zpomaleno
+Build your own scenario. Everything is saved in this browser only. ⇒ Sestav si vlastní scénář. Vše se ukládá jen v tomto prohlížeči.
+Tool ⇒ Nástroj
+Join the war ⇒ Vstoupí do války
+Supports ⇒ Podporuje
+Draw an arrow ⇒ Nakreslit šipku
+Place a note ⇒ Přidat poznámku
+Erase ⇒ Smazat
+Move the map ⇒ Posouvat mapu
+Side ⇒ Strana
+Type of arrow ⇒ Druh šipky
+Ground ⇒ Pozemní
+Naval ⇒ Námořní
+Air ⇒ Letecká
+Undo ⇒ Zpět
+Start from today’s alliances ⇒ Začít od dnešních aliancí
+Clear ⇒ Vymazat
+# countries, # arrows, # notes ⇒ států: #, šipek: #, poznámek: #
+File ⇒ Soubor
+Export ⇒ Vyvézt
+Import ⇒ Nahrát
+Plan data ⇒ Data plánu
+Paste an exported plan here and press Import ⇒ Vlož sem vyvezený plán a stiskni Nahrát
+Blue side and Red side ⇒ Modrá a červená strana
+Copied to the clipboard. ⇒ Zkopírováno do schránky.
+Click countries that join the war. ⇒ Klikej na státy, které vstoupí do války.
+Click countries bound by a treaty. ⇒ Klikej na státy vázané smlouvou.
+Click countries that support the side. ⇒ Klikej na státy, které stranu podporují.
+Click countries that stay out. ⇒ Klikej na státy, které zůstanou stranou.
+Click where the arrow should start. ⇒ Klikni tam, kde má šipka začínat.
+Click where the note should be. ⇒ Klikni tam, kde má být poznámka.
+Click an arrow, a note or a country to remove it. ⇒ Klikni na šipku, poznámku nebo stát, který chceš odebrat.
+Data and method ⇒ Data a metoda
+How fresh it is ⇒ Jak jsou data čerstvá
+Ukrainian front: # #, loaded live from DeepStateMap ⇒ Ukrajinská fronta: # #, načtena živě z DeepStateMap
+Election calendar: # ⇒ Kalendář voleb: #
+Headlines: # # ⇒ Titulky: # #
+Events: automatic archive from January #, # months ⇒ Události: automatický archiv od ledna #, měsíců: #
+Conflict summaries, alignment, elections and scenarios: written on # ⇒ Souhrny konfliktů, příklon, volby a scénáře: psáno #
+Alignment score ⇒ Skóre příklonu
+Limits ⇒ Omezení
+Sources ⇒ Zdroje
+Since #. Intensity # of #, steady. ⇒ Od roku #. Intenzita # z #, beze změny.
+Since #. Intensity # of #, escalating. ⇒ Od roku #. Intenzita # z #, vyhrocuje se.
+What to watch ⇒ Co sledovat
+Territory occupied by Russia ⇒ Území okupované Ruskem
+Occupied territory in thousand square kilometres ⇒ Okupované území v tisících km²
+Including Crimea and the areas held before February #. Calculated from DeepStateMap data. ⇒ Včetně Krymu a území drženého před únorem #. Spočítáno z dat DeepStateMap.
+Who is involved ⇒ Kdo je zapojen
+Deaths ⇒ Mrtví
+Claim, not verified ⇒ Tvrzení, neověřeno
+Tally of reports ⇒ Součet zpráv
+daily ⇒ denně
+ongoing ⇒ probíhá
+Reported deaths in #, after # in # ⇒ Hlášených mrtvých v roce #, předtím # v roce #
+Figures of armies, governments, armed groups or state media are never shown here as facts. ⇒ Čísla armád, vlád, ozbrojených skupin nebo státních médií tu nikdy neuvádíme jako fakta.
+How it came to this ⇒ Jak to k tomu došlo
+How it could escalate ⇒ Jak se to může vyhrotit
+Disputed territories ⇒ Sporná území
+Disputed territory ⇒ Sporné území
+Disputed territory. {} ⇒ Sporné území. {1}
+Countries ⇒ Státy
+Who holds what ⇒ Kdo co drží
+{}, who holds what ⇒ {1}: kdo co drží
+# towns, bases and ports on #. ⇒ # měst, základen a přístavů k #.
+# towns, bases and ports on #. The map was last edited on #, so newer changes may be missing. ⇒ # měst, základen a přístavů k #. Mapa byla naposledy upravena #, novější změny mohou chybět.
+Contested or shared ⇒ Sporné nebo sdílené
+contested ⇒ sporné
+Share of places held since # ⇒ Podíl držených míst od roku #
+Places that changed hands ⇒ Místa, která změnila držitele
+Colour: which bloc the holder belongs to. Pattern: which group. ⇒ Barva: ke kterému bloku držitel patří. Vzor: která skupina to je.
+Where it is fought ⇒ Kde se bojuje
+Whole provinces, chosen by this site from reports. Nobody publishes a map of who controls which town here. ⇒ Celé kraje, vybrané na tomto webu podle zpráv. Nikdo tu nezveřejňuje mapu, kdo drží které město.
+Armed groups ⇒ Ozbrojené skupiny
+Armed group ⇒ Ozbrojená skupina
+Separatists ⇒ Separatisté
+Rebels ⇒ Povstalci
+Jihadists ⇒ Džihádisté
+Militia ⇒ Milice
+Criminal organisation ⇒ Zločinecká organizace
+Regional government ⇒ Regionální vláda
+no longer active ⇒ už nepůsobí
+outside both blocs ⇒ mimo oba bloky
+Outside both blocs ⇒ Mimo oba bloky
+No longer active. ⇒ Už nepůsobí.
+Part of the conflict ⇒ Součást konfliktu
+The area you clicked: {} ⇒ Oblast, na kterou jsi klikl: {1}
+What pulls it to each side ⇒ Co ho táhne na kterou stranu
+Towards red ⇒ K červeným
+Towards blue ⇒ K modrým
+Nothing recorded. ⇒ Nic nezaznamenáno.
+No lasting tie to either bloc is known. ⇒ Není známa žádná trvalá vazba na některý z bloků.
+It takes the lean of ⇒ Přebírá příklon podle:
+, which stands behind it. ⇒ (stojí za ní).
+, of which it is a part. ⇒ (je jeho součástí).
+The group ⇒ O skupině
+Wants ⇒ Chce
+Leader ⇒ Velitel
+Fighters ⇒ Síla
+Fights ⇒ Bojuje proti
+The conflict now ⇒ Konflikt teď
+Open the conflict ⇒ Otevřít konflikt
+Other groups in this conflict ⇒ Další skupiny v tomto konfliktu
+Also in this area and conflict ⇒ Další skupiny v této oblasti a konfliktu
+Strength and leaders are estimates that change quickly. ⇒ Síla a velitelé jsou odhady, které se rychle mění.
+# % built ⇒ postaveno # %
+When it is really finished ⇒ Kdy to bude opravdu hotové
+Official ⇒ Oficiálně
+Realistic ⇒ Reálně
+, between # and # ⇒ , mezi # a #
+Never as planned ⇒ Nikdy podle plánu
+finished by {} ⇒ hotovo do {1g}
+end of # ⇒ konec #
+What it adds ⇒ Co přidá
+Why it matters ⇒ Proč je to důležité
+What can stop it ⇒ Co to může zastavit
+What crises would do to it ⇒ Co by s ním udělaly krize
+, about # months later. ⇒ , zhruba o # měsíců později.
+, about # months sooner. ⇒ , zhruba o # měsíců dříve.
+Chance by {}: {} → {} ⇒ Šance do {1g}: {2} → {3}
+Chance by {} ⇒ Šance do {1g}
+What it would change ⇒ Co by změnil
+becomes less likely. ⇒ bude méně pravděpodobné.
+becomes more likely. ⇒ bude pravděpodobnější.
+becomes slightly more likely. ⇒ bude o něco pravděpodobnější.
+becomes slightly less likely. ⇒ bude o něco méně pravděpodobné.
+No date announced ⇒ Termín nebyl oznámen
+Held by ⇒ Drží
+Claimed by ⇒ Nárokuje si
+Shared by ⇒ Sdílí
+Related conflict ⇒ Související konflikt
+How the holders and claimants are aligned ⇒ Kam se kloní držitelé a nárokující
+Recent events nearby ⇒ Nedávné události v okolí
+All raw materials ⇒ Všechny suroviny
+For armies. ⇒ Pro armády.
+Who has it in the ground ⇒ Kdo ji má v zemi
+Who produces it ⇒ Kdo ji těží
+Reserves {}. World: {} billion m³. ⇒ Zásoby {1}. Svět: {2} miliard m³.
+Reserves {}. World: {} billion tonnes. ⇒ Zásoby {1}. Svět: {2} miliard tun.
+Reserves. World: {} billion tonnes. ⇒ Zásoby. Svět: {1} miliard tun.
+Reserves. World: {} million tonnes. ⇒ Zásoby. Svět: {1} milionů tun.
+Reserves. World: {} thousand tonnes. ⇒ Zásoby. Svět: {1} tisíc tun.
+Reserves. World: {} thousand dry tonnes. ⇒ Zásoby. Svět: {1} tisíc tun sušiny.
+Reserves. World: {} million cubic metres. ⇒ Zásoby. Svět: {1} milionů m³.
+Reserves. World: {} kilograms. ⇒ Zásoby. Svět: {1} kg.
+Reserves. World: {} tonnes. ⇒ Zásoby. Svět: {1} tun.
+Production {}. World: {} thousand tonnes. ⇒ Těžba {1}. Svět: {2} tisíc tun.
+Production {}. World: {} thousand dry tonnes. ⇒ Těžba {1}. Svět: {2} tisíc tun sušiny.
+Production {}. World: {} million cubic metres. ⇒ Těžba {1}. Svět: {2} milionů m³.
+Production {}. World: {} kilograms. ⇒ Těžba {1}. Svět: {2} kg.
+Production {}. World: {} tonnes. ⇒ Těžba {1}. Svět: {2} tun.
+Production {}. World: {} TWh. ⇒ Těžba {1}. Svět: {2} TWh.
+Reserves by country are not published, so this is production. ⇒ Zásoby podle států se nezveřejňují, proto je tu těžba.
+Which side controls it ⇒ Která strana ji ovládá
+Blue side {} ⇒ Modrá strana {1}
+Red side {} ⇒ Červená strana {1}
+Neutral {} ⇒ Neutrální {1}
+Blue side ⇒ Modrá strana
+Red side ⇒ Červená strana
+Where it occurs ⇒ Kde se vyskytuje
+New sources to come ⇒ Nové zdroje, které přijdou
+Chance of being finished by the end of #. ⇒ Šance, že budou hotové do konce roku #.
+Main sites ⇒ Hlavní naleziště
+Other raw materials ⇒ Další suroviny
+under # % ⇒ pod # %
+over # % ⇒ nad # %
+# to # % ⇒ # až # %
+# to # ⇒ # až #
+# or more ⇒ # a více
+# % comes from countries that are not listed separately. ⇒ # % pochází ze států, které nejsou uvedeny zvlášť.
+China processes # % of it. Whoever refines decides who gets it. ⇒ Čína jí zpracovává # %. Kdo ji čistí, rozhoduje, kdo ji dostane.
+Share of the world’s reserves, {}. Violet: areas where it occurs, dashed ones are approximate. Large dots: main sites, small dots: other known deposits ⇒ Podíl na světových zásobách: {1}. Fialově oblasti výskytu, čárkované jsou přibližné. Velké tečky: hlavní naleziště, malé: další známá ložiska
+Share of the world’s production, {}. Violet: areas where it occurs, dashed ones are approximate. Large dots: main sites, small dots: other known deposits ⇒ Podíl na světové těžbě: {1}. Fialově oblasti výskytu, čárkované jsou přibližné. Velké tečky: hlavní naleziště, malé: další známá ložiska
+Gallium is not mined on its own. It is a by-product of bauxite, so the map shows the bauxite areas. ⇒ Gallium se netěží samostatně. Vzniká při zpracování bauxitu, proto mapa ukazuje oblasti bauxitu.
+# km², mapped by geologists ⇒ # km², zmapováno geology
+{} km², {} ⇒ {1} km², {2}
+mapped by geologists ⇒ zmapováno geology
+on the sea floor, approximate outline ⇒ na mořském dně, přibližný obrys
+under the sea, approximate outline ⇒ pod mořem, přibližný obrys
+And # more on the map. ⇒ A dalších # na mapě.
+Plans to mine it ⇒ Plány na těžbu
+How binding it is ⇒ Jak je závazná
+What it commits members to. ⇒ K čemu členy zavazuje.
+Where it ends. ⇒ Kde končí.
+Now ⇒ Teď
+Scenarios where it matters: ⇒ Scénáře, kde hraje roli:
+Members ⇒ Členové
+Joined later: {} ⇒ Přistoupili později: {1}
+No longer active: {} ⇒ Už se neúčastní: {1}
+Members it shares with other treaties ⇒ Členové společní s jinými smlouvami
+Effect on the alignment score ⇒ Vliv na skóre příklonu
+{} points for a member. ⇒ {1} bodů za členství.
+{} points for a member, except {}. ⇒ {1} bodů za členství, výjimky: {2}.
+None. It stands outside the two poles. ⇒ Žádný. Stojí mimo oba póly.
+none ⇒ žádné
+Alignment {}, {} ⇒ Příklon {1}, {2}
+Alignment of {} ⇒ Příklon: {1}
+Alignment since # ⇒ Vývoj příklonu od roku #
+Alignment score of {} since 2022 ⇒ Skóre příklonu od roku 2022: {1}
+What a result would change ⇒ Co by výsledek změnil
+What the model expects ⇒ Co očekává model
+What each result would do ⇒ Co by udělal každý výsledek
+What the result changes ⇒ Co výsledek mění
+Second-round polls ⇒ Průzkumy pro druhé kolo
+Opinion polls ⇒ Průzkumy
+same ⇒ beze změny
+Election calendar ⇒ Volební kalendář
+Last vote ⇒ Poslední volby
+Next vote ⇒ Příští volby
+Term ⇒ Volební období
+President ⇒ Prezident
+In power: ⇒ U moci:
+# years ⇒ # let
+List of next general elections ⇒ Seznam příštích voleb
+, updated # ⇒ , aktualizováno #
+Open the full country profile ⇒ Otevřít celý profil státu
+No measurable effect on the crises of this model, only on the blocs. ⇒ Na krize v modelu bez měřitelného vlivu, jen na bloky.
+Conditions: ⇒ Podmínky:
+On the other hand: ⇒ Na druhou stranu:
+On the other hand. ⇒ Na druhou stranu.
+# months before the next likely step ⇒ # měsíců do dalšího pravděpodobného kroku
+Stop ⇒ Zastavit
+Skip ⇒ Přeskočit
+Play on ⇒ Pokračovat
+Next step ⇒ Další krok
+Previous step ⇒ Předchozí krok
+Read the text ⇒ Číst text
+Previous ⇒ Předchozí
+Back ⇒ Zpět
+End the story ⇒ Ukončit příběh
+Finish ⇒ Konec
+Chapters ⇒ Kapitoly
+Until {} ⇒ Do {1g}
+{}, the most likely month ⇒ {1}, nejpravděpodobnější měsíc
+{}, the most likely picture ⇒ {1}, nejpravděpodobnější obraz
+Why now, in {} ⇒ Proč právě teď: {1}
+What does not happen ⇒ Co se nestane
+What probably does not happen ⇒ Co se nejspíš nestane
+Less likely than not until {} ⇒ Do {1g} spíše nenastane
+What if it happens after all? ⇒ Co když se to přece stane?
+Raised by the vote in {}. What if it happens after all? ▶ ⇒ Šanci zvedly volby ({1}). Co když se to přece stane? ▶
+The blocs ⇒ Bloky
+What is built ⇒ Co se postaví
+The result ⇒ Výsledek
+Where it starts ⇒ Kde to začíná
+Day # ⇒ Den #
+Week # ⇒ Týden #
+The first fork ⇒ První rozcestí
+The next fork ⇒ Další rozcestí
+it does not ⇒ nezačne to
+it escalates further ⇒ vyhrotí se to dál
+it stays limited ⇒ zůstane to omezené
+it grows ⇒ přeroste to
+it stops here ⇒ tady se to zastaví
+It grows ⇒ Přeroste to
+It stays limited ⇒ Zůstane to omezené
+What if it escalates? ⇒ Co když se to vyhrotí?
+What the sources say for # ⇒ Co zdroje říkají o roce #
+Supply and economy ⇒ Zásobování a ekonomika
+Who takes part ⇒ Kdo se účastní
+For the blocs. ⇒ Pro bloky.
+it starts by {}: {} ⇒ začne to do {1g}: {2}
+it happens by {} ⇒ stane se to do {1g}
+# red ⇒ červených #
+# blue ⇒ modrých #
+after this crisis ⇒ po této krizi
+Yellow outline: moves by # points or more ⇒ Žlutý obrys: posun o # bodů a více
+votes ⇒ volí
+{} votes ⇒ Volby: {1}
+Who wins? ⇒ Kdo vyhraje?
+What if it ends differently? ⇒ Co když to dopadne jinak?
+The prediction then goes on from the other result. ⇒ Předpověď pak pokračuje od druhého výsledku.
+# months in, # crises at once ⇒ po # měsících, krizí najednou: #
+Most likely ending, about {} in {} ⇒ Nejpravděpodobnější konec, asi {1} z {2}
+Ending # of #, about # in # ⇒ Konec # z #, asi # z #
+What follows ⇒ Co následuje
+The two sides in {} ⇒ Obě strany, {1}
+How it shapes the blocs ⇒ Jak to mění bloky
+What it does to the blocs ⇒ Co to udělá s bloky
+Who moves most ⇒ Kdo se posune nejvíc
+Election: {} ⇒ Volby: {1}
+New routes ⇒ Nové trasy
+More wars, but no world war yet ⇒ Více válek, ale světová zatím ne
+# crises have flared up. One of them grew into something larger. ⇒ Vzplanulo # krizí. Jedna z nich přerostla v něco většího.
+{}: escalated ⇒ {1}: vyhrotilo se
+Who governs then ⇒ Kdo pak vládne
+Where the model is least sure ⇒ Kde si je model nejméně jistý
+Leave the most likely way ⇒ Opustit nejpravděpodobnější cestu
+{} by {} ⇒ {1} do {2g}
+when the wars join up ⇒ když se války propojí
+Back to all crises ⇒ Zpět na všechny krize
+Trigger. ⇒ Spouštěč.
+Treaties in play. ⇒ Smlouvy ve hře.
+that it then escalates further ⇒ že se pak vyhrotí dál
+Tell me the story ⇒ Přehrát příběh
+Play it in time ⇒ Přehrát v čase
+The most likely way there ⇒ Nejpravděpodobnější cesta k tomu
+Where we stand ⇒ Kde jsme teď
+Nothing of it has begun yet ⇒ Zatím nic z toho nezačalo
+{}, otherwise {} ⇒ {1}, jinak {2}
+The most likely road ahead ⇒ Nejpravděpodobnější další vývoj
+First ⇒ Nejdřív
+Then ⇒ Pak
+If it runs its full course ⇒ Pokud proběhne celé
+Phase by phase ⇒ Fáze po fázi
+Next phase ⇒ Další fáze
+At war, Blue ⇒ Ve válce, modří
+At war, Red ⇒ Ve válce, červení
+Support, Blue ⇒ Podpora, modří
+Support, Red ⇒ Podpora, červení
+Bound by treaty, Blue ⇒ Vázáni smlouvou, modří
+Bound by treaty, Red ⇒ Vázáni smlouvou, červení
+Edit in planner ⇒ Upravit v plánovači
+Why then? ⇒ Proč zrovna tehdy?
+Welds together ⇒ Stmelí
+Pulls apart ⇒ Rozdělí
+Stays in between ⇒ Zůstane mezi
+Show the shifted blocs on the map ⇒ Ukázat posunuté bloky na mapě
+Why it raises the danger elsewhere ⇒ Proč to zvyšuje nebezpečí jinde
+as things stand ⇒ za současného stavu
+added by this ⇒ přidá tohle
+The hybrid war around it ⇒ Hybridní válka kolem toho
+Why at that moment. ⇒ Proč zrovna v tu chvíli.
+What you would notice. ⇒ Čeho by sis všiml.
+What you would notice: ⇒ Čeho by sis všiml:
+Already happened ⇒ Už se stalo
+What makes it more likely ⇒ Co zvyšuje pravděpodobnost
+Elections that move it ⇒ Volby, které s tím hnou
+{} Chance of this result {} ⇒ {1} Šance na tento výsledek {2}
+Months by which this crisis would delay them, or speed them up: ⇒ O kolik měsíců by je tato krize zdržela nebo urychlila:
+would raise the risk once finished. ⇒ by po dokončení riziko zvýšil.
+would lower the risk once finished. ⇒ by po dokončení riziko snížil.
+Windows of heightened risk ⇒ Období zvýšeného rizika
+Warning signs ⇒ Varovné signály
+# months before it starts ⇒ # měsíců předtím, než to začne
+Before ⇒ Předtím
+The way there ⇒ Cesta k tomu
+Before the first shot ⇒ Před prvním výstřelem
+Elsewhere ⇒ Jinde
+The road ahead ⇒ Co bude dál
+The war ⇒ Válka
+The end ⇒ Konec
+The war, {} ⇒ Válka, {1}
+The end, {} ⇒ Konec, {1}
+How likely is it by {}? ⇒ Jak pravděpodobné to je do {1g}?
+# of # possible futures ⇒ # z # možných budoucností
+it starts and escalates further ⇒ začne to a vyhrotí se dál
+it starts but stays limited ⇒ začne to, ale zůstane omezené
+it does not happen ⇒ nestane se to
+Starts means: {} ⇒ Začátkem se myslí: {1}
+Most likely around {} ⇒ Nejspíš kolem: {1}
+From today ⇒ Ode dneška
+How it leads to {} ⇒ Jak to vede k: {1}
+Comes first in {} of {} futures in which {} starts. ⇒ Předchází v {1} z {2} budoucností, ve kterých začne: {3}.
+Why it matters here ⇒ Proč na tom tady záleží
+prepares the ground ⇒ připravuje půdu
+The tools ⇒ Nástroje
+defends ⇒ se brání
+negotiates ⇒ jedná
+# possible endings ⇒ # možné konce
+How it can end ⇒ Jak to může skončit
+See this ending ⇒ Ukázat tento konec
+Own estimates of the shares, not a forecast. ⇒ Podíly jsou vlastní odhad, ne předpověď.
+What it sets in motion elsewhere ⇒ Co to spustí jinde
+Chance that they start by {} ⇒ Šance, že začnou do {1g}
+Continue there ⇒ Pokračovat tam
+Next, probably: {} ⇒ Dál nejspíš: {1}
+In the year after it starts ⇒ V roce poté, co to začne
+The way out ⇒ Cesta ven
+Back to the moment before it starts ⇒ Zpět do chvíle, než to začne
+How it could still be stopped ⇒ Jak se tomu dá ještě zabránit
+Or it goes on. Where to? ⇒ Nebo to pokračuje. Kam?
+# → # % by {} ⇒ # → # % do {1g}
+{} → {} by {} ⇒ {1} → {2} do {3g}
+likely within # years: {} ⇒ pravděpodobné do # let: {1}
+Its first phase already describes today ⇒ Jeho první fáze už popisuje dnešek
+for its own reasons ⇒ z vlastních důvodů
+Flare-up in #: {}. Our estimate is ⇒ Vzplanutí v roce #: {1}. Náš odhad je
+Economic zone ⇒ Ekonomická zóna
+Own waters, 12 miles and inland ⇒ Vlastní vody, 12 mil a vnitřní
+Seabed further out ⇒ Mořské dno dál od břehu
+Shared zone ⇒ Sdílená zóna
+Shared zones ⇒ Sdílené zóny
+Disputed or only claimed ⇒ Sporné nebo jen nárokované
+Land it claims ⇒ Území, která si nárokuje
+Land others claim ⇒ Území, která si nárokují jiní
+Land it holds and others claim ⇒ Území, která drží a nárokují si je jiní
+The outline follows the claims of {} itself, on land and at sea. Hatched parts are disputed. ⇒ Obrys ukazuje, co si stát sám nárokuje na pevnině i na moři ({1}). Šrafované části jsou sporné.
+Borders and claims ⇒ Hranice a nároky
+number {} in the world ⇒ {1}. na světě
+Disputed sea ⇒ Sporné moře
+other states claim it too ⇒ nárokují si ho i jiné státy
+Where it collides at sea ⇒ Kde se střetává na moři
+also claimed by {} ⇒ nárokuje si také: {1}
+claimed by this state alone ⇒ nárokuje si jen tento stát
+{}, claimed by {} ⇒ {1}, nárokuje si: {2}
+{}, claimed ⇒ {1}, nárokováno
+Claimed by {}. {} ⇒ Nárokuje si: {1}. {2}
+Held by {}. {} ⇒ Drží: {1}. {2}
+Sea borders with neighbours ⇒ Námořní hranice se sousedy
+not agreed, drawn in the middle ⇒ nedohodnuto, vedeno středem
+agreed by treaty {} ⇒ dohodnuto smlouvou {1}
+set by a court {} ⇒ určil soud {1}
+disputed ⇒ sporné
+run together with a neighbour ⇒ spravováno se sousedem
+Seabed beyond 200 miles ⇒ Mořské dno za 200 mílemi
+claimed, not yet confirmed ⇒ nárokováno, zatím nepotvrzeno
+{} confirmed by the UN commission ⇒ {1} potvrdila komise OSN
+{} overlaps with other claims ⇒ {1} se překrývá s jinými nároky
+Zones: Marine Regions. Simplified and without legal force. ⇒ Zóny: Marine Regions. Zjednodušené a bez právní závaznosti.
+No open claim on land or at sea in the data. ⇒ Data neuvádějí žádný otevřený nárok na pevnině ani na moři.
+Sector of Antarctica ⇒ Sektor Antarktidy
+Frozen by the Antarctic Treaty of 1959. ⇒ Zmrazeno Smlouvou o Antarktidě z roku 1959.
+Capital ⇒ Hlavní město
+City ⇒ Město
+Conflict ⇒ Konflikt
+Alliance ⇒ Aliance
+Project ⇒ Projekt
+Base ⇒ Základna
+Port ⇒ Přístav
+Strategic site ⇒ Strategické místo
+Strait ⇒ Průliv
+Resource ⇒ Surovina
+Fleet ⇒ Flotila
+Nothing found. ⇒ Nic nenalezeno.
+Leaders ⇒ Představitelé
+Population ⇒ Obyvatel
+Government ⇒ Vláda
+Languages ⇒ Jazyky
+Recognition ⇒ Uznání
+Alliances and treaties ⇒ Aliance a smlouvy
+Neighbours ⇒ Sousedé
+Test your own view ⇒ Zkus vlastní pohled
+your own value ⇒ tvoje hodnota
+Reset ⇒ Vrátit
+Scenarios it takes part in ⇒ Scénáře, kterých se účastní
+What it has in the ground ⇒ Co má v zemi
+Recent events ⇒ Nedávné události
+{} points from {}, {} points from {}. ⇒ {1} bodů od: {2}, {3} bodů od: {4}.
+{} points from {}. ⇒ {1} bodů od: {2}.
+since {} ⇒ od {1g}
+{} since {} ⇒ {1} od {2g}
+The United States ⇒ Washington
+The UN ⇒ OSN
+The Houthi movement ⇒ Hnutí Húsíů
+Hezbollah ⇒ Hizballáh
+The RSF militia ⇒ Milice RSF
+The jihadist group JNIM ⇒ Džihádistická skupina JNIM
+The rebel movement ⇒ Povstalecké hnutí
+The Pakistani Taliban group ⇒ Pákistánský Taliban
+Republika Srpska ⇒ Republika srbská
+A Serb militia ⇒ Srbská milice
+Manila ⇒ Manila
+Abu Dhabi ⇒ Abú Zabí
+Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned. ⇒ Modrá a červená ukazují, která strana jednala, šedá znamená neznámého pachatele nebo třetí stranu. Čárkované trasy jsou narušené, tečkované uzavřené nebo plánované.
+Hacking, sabotage, cut cables and lies below the threshold of open war. CSIS counted # violent attacks and plots linked to Russia in Europe between the start of # and November #. Concentric recorded # incidents in August #, more than in any month before. ⇒ Hackeři, sabotáže, přeťaté kabely a lži pod prahem otevřené války. CSIS napočítal v Evropě # násilných útoků a plánů spojených s Ruskem od začátku roku # do listopadu #. Concentric zaznamenal # incidentů za srpen #, víc než v kterémkoli měsíci předtím.
+At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in # of # futures. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Vznikne tak jeden průběh událostí, nejlepší jednotlivý odhad. Každý krok sám o sobě spíše nastane. Že se vše stane přesně takto, je nepravděpodobné, jako u každé dlouhé předpovědi. Při těchto výsledcích voleb dopadnou všechny krize přesně takto v # z # budoucností.
+At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in fewer than # of # futures. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Vznikne tak jeden průběh událostí, nejlepší jednotlivý odhad. Každý krok sám o sobě spíše nastane. Že se vše stane přesně takto, je nepravděpodobné, jako u každé dlouhé předpovědi. Při těchto výsledcích voleb dopadnou všechny krize přesně takto v méně než # z # budoucností.
+Prices on Polymarket, # #, refreshed every two hours. A number on the right is the change in a week. ⇒ Ceny na Polymarketu, # #, obnovují se každé dvě hodiny. Číslo vpravo je změna za týden.
+Each chance for # is a blend of markets, a survey of experts, intelligence services and institutes, history, the number of reports from the region and the level of hybrid attacks. # random runs then add seasons, elections, the big projects and the influence of crises on each other. A flare-up is the first step, not a big war. The further ahead, the less reliable. Sources of the timing: ⇒ Každá šance pro rok # spojuje sázkové trhy, průzkum mezi experty, odhady tajných služeb a institutů, historii, počet zpráv z oblasti a míru hybridních útoků. # náhodných průběhů pak přidá roční období, volby, velké projekty a vliv krizí na sebe navzájem. Vzplanutí je první krok, ne velká válka. Čím dál do budoucna, tím menší spolehlivost. Zdroje k načasování:
+{}. Rings: chance of a flare-up by then, red once it has started. ⇒ {1}. Kruhy: šance na vzplanutí do té doby, červeně, jakmile začne.
+The official date is what the builder or a government has said. The realistic range is an own estimate based on what is already built, whether the money and the contracts exist, and how often the project has slipped. The coloured part of the bar covers eight cases in ten. A few projects never get built, which is part of the percentage too. ⇒ Oficiální termín uvedl stavitel nebo vláda. Reálné rozmezí je vlastní odhad podle toho, co už stojí, zda existují peníze a smlouvy a jak často se projekt opozdil. Barevná část pruhu pokrývá osm případů z deseti. Některé projekty se nepostaví nikdy, i to je v procentech započítané.
+Towns in the other wars: # maps, each read again when it changes, the newest from # ⇒ Města v ostatních válkách: počet map #, každá se načte znovu, když se změní, nejnovější je z #
+Each country gets the sum of dated components: treaties and partnerships, three indicators that are the same for everyone (the UN vote of # March #, sanctions on Russia, foreign bases), and written adjustments with a reason. The total runs from # to # and is divided into seven bands. # is reserved for states openly at war with Ukraine or a NATO member. The weights are an editorial judgement. The score describes political and military proximity, it does not predict who would fight. ⇒ Každý stát dostane součet složek s datem: smlouvy a partnerství, tři ukazatele stejné pro všechny (hlasování v OSN # března #, sankce proti Rusku, cizí základny) a psané úpravy s odůvodněním. Celkem jde od # do # a dělí se na sedm pásem. # mají jen státy v otevřené válce s Ukrajinou nebo členem NATO. Váhy jsou redakční úsudek. Skóre popisuje politickou a vojenskou blízkost, nepředpovídá, kdo by bojoval.
+Control in wars other than Ukraine is drawn from single towns. Colours follow the same scale as the countries: a government keeps the colour of its country, others take the colour of their bloc, groups outside the blocs stay white. Patterns tell groups apart. Every spot takes the colour of the nearest known town, so the edges are only approximate. Volunteers keep these maps up to date at different speeds, the date is stated at each war. ⇒ Území v jiných válkách než ukrajinské je kresleno podle jednotlivých měst. Barvy mají stejnou stupnici jako státy: vláda má barvu své země, ostatní barvu svého bloku, skupiny mimo bloky zůstávají bílé. Skupiny odlišuje vzor. Každé místo má barvu nejbližšího známého města, okraje jsou proto jen přibližné. Dobrovolníci mapy aktualizují různě rychle, datum je uvedeno u každé války.
+Eastern Congo is drawn from dated reports about towns, because no map of it may be reused. Where nobody maps control at all, whole provinces are hatched. ⇒ Východní Kongo je kresleno podle datovaných zpráv o městech, protože žádnou jeho mapu nelze převzít. Kde území nemapuje nikdo, jsou šrafované celé provincie.
+Deaths: a figure counts as independent only if it does not come from a party to the war. Numbers from armies, ministries, armed groups such as Hamas and media run by a state are marked as claims. Automatic events follow the same rule by key words and can miss a case. ⇒ Mrtví: číslo platí za nezávislé jen tehdy, když nepochází od strany války. Čísla armád, ministerstev, ozbrojených skupin jako Hamás a médií řízených státem jsou označena jako tvrzení. Automatické události se řídí stejným pravidlem podle klíčových slov a některý případ mohou přehlédnout.
+The history of the Ukrainian front uses DeepStateMap from # April # and Wikipedia maps for the weeks before. It has a step of five to fourteen days. ⇒ Historie ukrajinské fronty používá DeepStateMap od # dubna # a pro týdny předtím mapy z Wikipedie. Krok je pět až čtrnáct dní.
+Pipelines and data cables follow published courses. Sea lanes are the shortest ways for ships, arrows and most planned projects are schematic. Fleet positions are sea areas published by USNI News. ⇒ Potrubí a datové kabely vedou podle zveřejněných tras. Námořní trasy jsou nejkratší cesty pro lodě, šipky a většina plánovaných projektů jsou schematické. Polohy flotil jsou mořské oblasti, které zveřejňuje USNI News.
+Zones at sea come from Marine Regions and are simplified. A few claims, for example the Turkish one and the sea off Essequibo, are drawn approximately. ⇒ Mořské zóny pocházejí z Marine Regions a jsou zjednodušené. Několik nároků, například turecký a moře u Essequiba, je zakresleno přibližně.
+Areas of raw materials: solid outlines come from geological maps, dashed ones are drawn around known mines and deposits by this site. They show where a raw material occurs, not how much of it is there. ⇒ Oblasti surovin: plné obrysy pocházejí z geologických map, čárkované jsou nakresleny na tomto webu kolem známých dolů a ložisek. Ukazují, kde se surovina vyskytuje, ne kolik jí tam je.
+Shares of raw materials are estimates of the US Geological Survey for #. Fuel reserves are older, the year is stated. ⇒ Podíly surovin jsou odhady americké geologické služby pro rok #. Zásoby paliv jsou starší, rok je uveden.
+Hybrid attacks are selected cases. “Not proven” means that no government or court has blamed anybody. ⇒ Hybridní útoky jsou vybrané případy. „Neprokázáno“ znamená, že žádná vláda ani soud nikoho neobvinily.
+Reasons for the timing, links between crises and shifts of the blocs are editorial reasoning, not forecasts. ⇒ Důvody načasování, vazby mezi krizemi a posuny bloků jsou redakční úvaha, ne prognóza.
+Automatic events are sorted by a script that reads place, type and casualties from text. Follow the source before relying on them. ⇒ Automatické události třídí skript, který z textu čte místo, druh a oběti. Než se na ně spolehneš, otevři zdroj.
+Borders and hatching do not express a view on sovereignty. Crimea is shown as Ukrainian territory under Russian occupation. ⇒ Hranice a šrafování nevyjadřují názor na svrchovanost. Krym je zobrazen jako ukrajinské území pod ruskou okupací.
+Languages other than English are translated by a machine, the Czech interface and main texts by hand. Names of cables, pipelines and units and the headlines stay in the original. The English text is the one that counts. ⇒ Ostatní jazyky než angličtinu překládá stroj, české rozhraní a hlavní texty jsou psané ručně. Názvy kabelů, potrubí a jednotek a titulky zůstávají v originále. Rozhodující je anglický text.
+Moves {}’s alignment by {} points. Drag to test your own view. ⇒ Mění příklon ({1}) o {2} bodů. Posunutím vyzkoušíš vlastní pohled.
+The index measures pressure and readiness. It is not a probability. ⇒ Index měří tlak a připravenost. Není to pravděpodobnost.
+Built from dated reports about # towns, not from a full map. Villages between them may have another holder. The Islamist ADF kills in the north but holds no towns. ⇒ Sestaveno z datovaných zpráv o # městech, ne z úplné mapy. Vesnice mezi nimi může držet někdo jiný. Islamistická ADF zabíjí na severu, ale žádná města nedrží.
+Added up by Wikipedia editors, mostly from ACLED and news reports, until #. ⇒ Sečetli editoři Wikipedie, hlavně podle ACLED a zpráv, do #.
+Both armies and civilians, reported deaths only. ⇒ Obě armády i civilisté, jen hlášení mrtví.
+Many deaths are never reported. ⇒ Mnoho mrtvých nikdo nikdy nenahlásí.
+Counts reported deaths only. ⇒ Počítá jen hlášené mrtvé.
+Researchers expect several times more. ⇒ Vědci odhadují několikanásobně víc.
+All fighting in Afghanistan and across the border. ⇒ Všechny boje v Afghánistánu a přes hranici.
+Includes the north of Nigeria. ⇒ Včetně severu Nigérie.
+Trend ⇒ Vývoj
+Points are an editorial estimate. Click to preview the colour on the map. ⇒ Body jsou redakční odhad. Kliknutím ukážeš barvu na mapě.
+Prediction markets count for # % and our own estimate from polls for the rest. ⇒ Sázkové trhy mají váhu # %, zbytek je vlastní odhad z průzkumů.
+Little money is traded on this question. ⇒ Na tuto otázku se sází málo peněz.
+Our own estimate from polls and seat projections. No prediction market exists. ⇒ Vlastní odhad z průzkumů a přepočtů na mandáty. Sázkový trh neexistuje.
+The result hardly moves the chances. Most of these crises are decided before or elsewhere. ⇒ Výsledek šance téměř nemění. O většině těchto krizí se rozhodne dříve nebo jinde.
+Next {} parliamentary election ⇒ Příští parlamentní volby
+{}, possibly in spring ⇒ {1}, možná na jaře
+by {} ⇒ do {1g}
+by spring # ⇒ do jara #
+With these election results the crises turn out exactly like this in fewer than # of # futures. Click a line to jump there. ⇒ Při těchto výsledcích voleb dopadnou krize přesně takto v méně než # z # budoucností. Kliknutím na řádek tam skočíš.
+With these election results the crises turn out exactly like this in # of # futures. Click a line to jump there. ⇒ Při těchto výsledcích voleb dopadnou krize přesně takto v # z # budoucností. Kliknutím na řádek tam skočíš.
+# conflicts are at the highest level of intensity, and all of them share the same missiles, ships and money. That is why one of them can set off the next. ⇒ Konfliktů s nejvyšší intenzitou je # a všechny čerpají ze stejných raket, lodí a peněz. Proto může jeden spustit další.
+Traders give # % by December #. The months after that are our extrapolation. ⇒ Sázející dávají # % do prosince #. Další měsíce jsou náš odhad.
+These crises stay below # %. That is not zero. Added up, one of them happens more often than none. ⇒ Tyto krize zůstávají pod # %. To není nula. Dohromady častěji nastane aspoň jedna než žádná.
+Raised by the vote in {}. ⇒ Šanci zvedly volby ({1}).
+{} would change sides or give up their place in between. ⇒ Stranu by změnily nebo by se vzdaly místa uprostřed: {1}.
+{} would change sides or give up its place in between. ⇒ Stranu by změnil nebo by se vzdal místa uprostřed stát {1}.
+Limited crises push in the same direction as the full scenarios, only more weakly. The likely election results are included. ⇒ Omezené krize tlačí stejným směrem jako celé scénáře, jen slaběji. Pravděpodobné výsledky voleb jsou započítané.
+Points of the alignment score, own estimates. Red and blue on the map show the state afterwards. ⇒ Body skóre příklonu, vlastní odhady. Červená a modrá na mapě ukazují stav potom.
+While the crises run, these pipelines, railways and corridors come into service. They change who depends on whom. ⇒ Zatímco krize běží, začnou sloužit tato potrubí, železnice a koridory. Mění to, kdo na kom závisí.
+possible within # years: {} ⇒ možné do # let: {1}
+It starts in # of # futures by December #. In half of them between {} and {}. ⇒ Začne v # z # budoucností do prosince #. V polovině z nich mezi {1} a {2}.
+It starts in {} of 100 futures by {}. In half of them between {} and {}. ⇒ Do {2g} začne v {1} ze 100 budoucností. V polovině z nich v době {3} až {4}.
+Percentages: how often it happens before this crisis starts. ⇒ Procenta: jak často k tomu dojde dřív, než tato krize začne.
+Usually also under way by then, without a direct link: {}. ⇒ V té době už obvykle také běží, bez přímé vazby: {1}.
+In # of # cases no linked crisis comes first and it starts for its own reasons. ⇒ V # z # případů nepředchází žádná propojená krize a začne z vlastních důvodů.
+Chance that a crisis which has not started yet starts within a year after. ⇒ Šance, že krize, která ještě nezačala, začne do roka poté.
+Who would move by the end of phase #, in points of the alignment score. Own estimates. ⇒ Kdo by se posunul do konce fáze #, v bodech skóre příklonu. Vlastní odhady.
+Chance of a flare-up within # years, today and if this crisis runs its full course. ⇒ Šance na vzplanutí do # let, dnes a pokud tato krize proběhne celá.
+Change of the monthly odds of an outbreak from the moment the new course counts. Own estimates. ⇒ Změna měsíční šance na vypuknutí od chvíle, kdy platí nový kurz. Vlastní odhady.
+# reports from the region in the last four weeks, before that # on average. ⇒ Zpráv z oblasti za poslední čtyři týdny: #, předtím průměrně #.
+That lowers the estimate a little. ⇒ Odhad to mírně snižuje.
+That raises the estimate a little. ⇒ Odhad to mírně zvyšuje.
+That hardly changes the estimate. ⇒ Odhad to téměř nemění.
+It raises the estimate a little, because such attacks prepare a crisis and can start one. ⇒ Odhad to mírně zvyšuje, protože takové útoky krizi připravují a mohou ji spustit.
+The sources say words, not always numbers. Turning them into per cent is our reading. ⇒ Zdroje uvádějí slova, ne vždy čísla. Převod na procenta je naše čtení.
+This is what usually happens first. None of it is needed, but each of these steps makes the crisis more likely. ⇒ Tohle se obvykle stane nejdřív. Nic z toho není nutné, ale každý krok krizi přibližuje.
+In the futures in which {} starts later, this result comes in {} of 100 cases. Overall it is {}. ⇒ V budoucnostech, kde později začne {1}, padne tento výsledek v {2} ze 100 případů. Celkově je to {3}.
+What follows most often in the model once this crisis has begun. A click goes on with that crisis. ⇒ Co v modelu po začátku této krize následuje nejčastěji. Kliknutím pokračuješ tou krizí.
+Presidential election ⇒ Prezidentské volby
+Presidential election # ⇒ Prezidentské volby #
+Parliamentary election ⇒ Parlamentní volby
+General election ⇒ Všeobecné volby
+Federal election ⇒ Spolkové volby
+Legislative election ⇒ Parlamentní volby
+Next parliamentary election ⇒ Příští parlamentní volby
+Next federal election ⇒ Příští spolkové volby
+Next general election ⇒ Příští všeobecné volby
+National Assembly election ⇒ Volby do Národního shromáždění
+Language ⇒ Jazyk
+Contested, or between the Yellow and Orange Line ⇒ Sporné nebo mezi žlutou a oranžovou linií
+The end: {} ⇒ Konec: {1}
+{}, most likely ending, about # in # ⇒ {1}, nejpravděpodobnější konec, asi # z #
+How it ends ⇒ Jak to skončí
+How these wars end together ⇒ Jak tyto války skončí společně
+Looking back ⇒ Ohlédnutí
+# countries were at war ⇒ Ve válce bylo # států
+How the first crisis could still have been stopped: {} ⇒ Jak šlo první krizi ještě zastavit: {1}
+What your combination changes ⇒ Co tvoje kombinace změní
+How these crises redraw the blocs ⇒ Jak tyto krize překreslí bloky
+Own profile ⇒ Vlastní profil
+officially About # ⇒ oficiálně kolem roku #
+officially About # to # ⇒ oficiálně kolem let # až #
+officially End of # or early # ⇒ oficiálně konec roku # nebo začátek roku #
+officially #, now within the EU budget to # ⇒ oficiálně #, nyní v rámci rozpočtu EU do roku #
+Less likely than not: {}. ⇒ Spíše nenastane: {1}.
+A direct war between NATO and Russia {}, between the US and China {}. ⇒ Přímá válka NATO s Ruskem {1}, USA s Čínou {2}.

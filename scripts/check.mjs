@@ -73,6 +73,11 @@ for (const id of Object.keys(J('data/towns/index.json'))) for (const [k, , v] of
 }
 for (const f of J('data/affected.json').features) if (!C.CONFLICTS.some(c => c.id === f.properties.c)) fail(`affected.json: unknown conflict ${f.properties.c}`);
 for (const f of ['front', 'feed', 'calendar', 'markets', 'pulse', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
+// translations: the changing parts of a text must survive
+for (const f of readdirSync(new URL('data/i18n/', root))) {
+  try { for (const [k, v] of Object.entries(J('data/i18n/' + f))) { const n = (k.match(/\{\}/g) || []).length, q = [...String(v).matchAll(/\{(\d)g?\}/g)].map(m => +m[1]); if (typeof v !== 'string' || q.some(i => i < 1 || i > n) || (v.match(/#/g) || []).length > (k.match(/#/g) || []).length) fail(`i18n/${f}: ${k.slice(0, 80)}`); } }
+  catch (e) { fail(`i18n/${f}: ${e.message}`); }
+}
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log(`OK: ${C.CONFLICTS.length} conflicts, ${C.AXES.length} axes, ${C.TOP.length} events, ${C.ELECTIONS.length} elections (${C.VOTES.length} in the model), ${C.PACTS.length} pacts, ${C.SCENARIOS.length} scenarios, ${C.PROJECTS.length} projects, ${Object.keys(C.MIN).length} raw materials, ${C.HYB.length} hybrid attacks, as of ${C.AS_OF}`);
 await import('./stamp.mjs');

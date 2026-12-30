@@ -1,0 +1,115 @@
+en	de	es	fr	pt	ru	zh	ja	ar	hi
+Live	Aktuell	En vivo	En direct	Ao vivo	Сейчас	实时	最新	مباشر	लाइव
+Conflicts	Konflikte	Conflictos	Conflits	Conflitos	Конфликты	冲突	紛争	النزاعات	संघर्ष
+Scenarios	Szenarien	Escenarios	Scénarios	Cenários	Сценарии	情景	シナリオ	السيناريوهات	परिदृश्य
+Alliances	Bündnisse	Alianzas	Alliances	Alianças	Альянсы	联盟	同盟	التحالفات	गठबंधन
+Elections	Wahlen	Elecciones	Élections	Eleições	Выборы	选举	選挙	الانتخابات	चुनाव
+Resources	Rohstoffe	Recursos	Ressources	Recursos	Ресурсы	资源	資源	الموارد	संसाधन
+Projects	Projekte	Proyectos	Projets	Projetos	Проекты	项目	計画	المشاريع	परियोजनाएँ
+Planner	Planer	Planificador	Planificateur	Planejador	Планировщик	规划器	プランナー	المخطِّط	योजनाकार
+About and sources	Über die Seite und Quellen	Acerca de y fuentes	À propos et sources	Sobre e fontes	О сайте и источники	关于与来源	概要と出典	حول الموقع والمصادر	परिचय और स्रोत
+Search the map	Karte durchsuchen	Buscar en el mapa	Rechercher sur la carte	Pesquisar no mapa	Поиск по карте	搜索地图	地図を検索	البحث في الخريطة	नक्शे में खोजें
+Country, base, city, pipeline	Land, Basis, Stadt, Pipeline	País, base, ciudad, gasoducto	Pays, base, ville, pipeline	País, base, cidade, gasoduto	Страна, база, город, трубопровод	国家、基地、城市、管道	国、基地、都市、パイプライン	دولة، قاعدة، مدينة، خط أنابيب	देश, अड्डा, शहर, पाइपलाइन
+Menu	Menü	Menú	Menu	Menu	Меню	菜单	メニュー	القائمة	मेनू
+Language	Sprache	Idioma	Langue	Idioma	Язык	语言	言語	اللغة	भाषा
+Loading	Lädt	Cargando	Chargement	Carregando	Загрузка	加载中	読み込み中	جارٍ التحميل	लोड हो रहा है
+Loading the map	Karte wird geladen	Cargando el mapa	Chargement de la carte	Carregando o mapa	Карта загружается	正在加载地图	地図を読み込み中	جارٍ تحميل الخريطة	नक्शा लोड हो रहा है
+Prediction	Prognose	Predicción	Prévision	Previsão	Прогноз	预测	予測	التوقع	पूर्वानुमान
+Play the prediction	Prognose abspielen	Reproducir la predicción	Lancer la prévision	Reproduzir a previsão	Показать прогноз	播放预测	予測を再生	تشغيل التوقع	पूर्वानुमान चलाएँ
+Layers	Ebenen	Capas	Couches	Camadas	Слои	图层	レイヤー	الطبقات	परतें
+All	Alle	Todo	Tout	Tudo	Все	全部	すべて	الكل	सभी
+None	Keine	Nada	Aucun	Nada	Ничего	无	なし	لا شيء	कोई नहीं
+War	Krieg	Guerra	Guerre	Guerra	Война	战争	戦争	الحرب	युद्ध
+Military	Militär	Militar	Militaire	Militar	Армии	军事	軍事	الجيوش	सेना
+Economy	Wirtschaft	Economía	Économie	Economia	Экономика	经济	経済	الاقتصاد	अर्थव्यवस्था
+Raw materials	Rohstoffe	Materias primas	Matières premières	Matérias-primas	Сырьё	原材料	原材料	المواد الخام	कच्चा माल
+Politics	Politik	Política	Politique	Política	Политика	政治	政治	السياسة	राजनीति
+Terrain	Gelände	Relieve	Relief	Relevo	Рельеф	地形	地形	التضاريس	भू-आकृति
+Key	Legende	Leyenda	Légende	Legenda	Легенда	图例	凡例	مفتاح الخريطة	संकेत-सूची
+List	Liste	Lista	Liste	Lista	Список	列表	一覧	القائمة	सूची
+Map	Karte	Mapa	Carte	Mapa	Карта	地图	地図	الخريطة	नक्शा
+Details	Details	Detalles	Détails	Detalhes	Подробности	详情	詳細	التفاصيل	विवरण
+Close	Schließen	Cerrar	Fermer	Fechar	Закрыть	关闭	閉じる	إغلاق	बंद करें
+Today	Heute	Hoy	Aujourd’hui	Hoje	Сегодня	今天	今日	اليوم	आज
+1 day	1 Tag	1 día	1 jour	1 dia	1 день	1 天	1 日	يوم واحد	1 दिन
+3 days	3 Tage	3 días	3 jours	3 dias	3 дня	3 天	3 日	3 أيام	3 दिन
+7 days	7 Tage	7 días	7 jours	7 dias	7 дней	7 天	7 日	7 أيام	7 दिन
+30 days	30 Tage	30 días	30 jours	30 dias	30 дней	30 天	30 日	30 يومًا	30 दिन
+What happens next	Was als Nächstes passiert	Qué pasará después	Ce qui va suivre	O que vem a seguir	Что будет дальше	接下来会发生什么	これから何が起きるか	ما الذي سيحدث لاحقًا	आगे क्या होगा
+The most likely course until {}, as our model sees it.	Der wahrscheinlichste Verlauf bis {1} laut unserem Modell.	El curso más probable hasta {1}, según nuestro modelo.	Le déroulement le plus probable jusqu’en {1}, selon notre modèle.	O curso mais provável até {1}, segundo o nosso modelo.	Самый вероятный ход событий до {1g} по нашей модели.	根据我们的模型，到{1}为止最可能的走向。	当モデルによる{1}までの最も可能性の高い展開。	المسار الأرجح حتى {1} وفق نموذجنا.	हमारे मॉडल के अनुसार {1} तक का सबसे संभावित क्रम।
+All chances and other scenarios	Alle Wahrscheinlichkeiten und andere Szenarien	Todas las probabilidades y otros escenarios	Toutes les probabilités et autres scénarios	Todas as probabilidades e outros cenários	Все вероятности и другие сценарии	所有概率与其他情景	すべての確率と他のシナリオ	كل الاحتمالات والسيناريوهات الأخرى	सभी संभावनाएँ और अन्य परिदृश्य
+election, close race	Wahl, knappes Rennen	elección, resultado reñido	élection, résultat serré	eleição, disputa acirrada	выборы, равная борьба	选举，势均力敌	選挙、接戦	انتخابات، منافسة متقاربة	चुनाव, कड़ा मुकाबला
+election, favourite	Wahl, Favorit	elección, favorito	élection, favori	eleição, favorito	выборы, фаворит	选举，领先者	選挙、有力	انتخابات، المرشح الأوفر حظًا	चुनाव, आगे
+election, clear favourite	Wahl, klarer Favorit	elección, claro favorito	élection, net favori	eleição, claro favorito	выборы, явный фаворит	选举，明显领先	選挙、圧倒的優勢	انتخابات، مرشح واضح	चुनाव, स्पष्ट बढ़त
+from the prediction markets	aus den Prognosemärkten	según los mercados de predicción	selon les marchés prédictifs	segundo os mercados de previsão	по рынкам предсказаний	来自预测市场	予測市場より	من أسواق التوقعات	पूर्वानुमान बाज़ारों से
+Core	Kern	Núcleo	Noyau	Núcleo	Ядро	核心	中核	نواة	मुख्य
+Light	Eher	Más bien	Plutôt	Mais para	Скорее	较	やや	أقرب إلى	हल्का
+Lean	Neigt zu	Tiende a	Penche vers	Inclina-se a	Склон к	偏	寄り	يميل إلى	झुकाव
+Red	Rot	rojo	rouge	vermelho	красные	红	赤	الأحمر	लाल
+Blue	Blau	azul	bleu	azul	синие	蓝	青	الأزرق	नीला
+Neutral	Neutral	Neutral	Neutre	Neutro	Нейтральные	中立	中立	محايد	तटस्थ
+Core Red	Kern Rot	Núcleo rojo	Noyau rouge	Núcleo vermelho	Ядро красных	核心红方	赤の中核	نواة الأحمر	मुख्य लाल
+Light Red	Eher Rot	Más bien rojo	Plutôt rouge	Mais para vermelho	Скорее красные	较红	やや赤	أقرب إلى الأحمر	हल्का लाल
+Lean Red	Neigt zu Rot	Tiende al rojo	Penche vers le rouge	Inclina-se ao vermelho	Склоняются к красным	偏红	赤寄り	يميل إلى الأحمر	लाल की ओर झुकाव
+Lean Blue	Neigt zu Blau	Tiende al azul	Penche vers le bleu	Inclina-se ao azul	Склоняются к синим	偏蓝	青寄り	يميل إلى الأزرق	नीले की ओर झुकाव
+Light Blue	Eher Blau	Más bien azul	Plutôt bleu	Mais para azul	Скорее синие	较蓝	やや青	أقرب إلى الأزرق	हल्का नीला
+Core Blue	Kern Blau	Núcleo azul	Noyau bleu	Núcleo azul	Ядро синих	核心蓝方	青の中核	نواة الأزرق	मुख्य नीला
+Fuels	Brennstoffe	Combustibles	Combustibles	Combustíveis	Топливо	燃料	燃料	الوقود	ईंधन
+Batteries	Batterien	Baterías	Batteries	Baterias	Батареи	电池	電池	البطاريات	बैटरी
+Technology	Technologie	Tecnología	Technologie	Tecnologia	Технологии	科技	技術	التقنية	तकनीक
+Industrial	Industrie	Industria	Industrie	Indústria	Промышленность	工业	工業	الصناعة	उद्योग
+Fertilisers	Düngemittel	Fertilizantes	Engrais	Fertilizantes	Удобрения	化肥	肥料	الأسمدة	उर्वरक
+Front {}, news {}	Front {1}, Nachrichten {2}	Frente {1}, noticias {2}	Front {1}, actualités {2}	Frente {1}, notícias {2}	Фронт {1}, новости {2}	战线 {1}，新闻 {2}	前線 {1}、ニュース {2}	الجبهة {1}، الأخبار {2}	मोर्चा {1}, समाचार {2}
+Conflicts and flashpoints	Konflikte und Krisenherde	Conflictos y focos de tensión	Conflits et points chauds	Conflitos e focos de tensão	Конфликты и горячие точки	冲突与热点	紛争と火種	النزاعات وبؤر التوتر	संघर्ष और तनाव के केंद्र
+Wars	Kriege	Guerras	Guerres	Guerras	Войны	战争	戦争	الحروب	युद्ध
+Hybrid war	Hybrider Krieg	Guerra híbrida	Guerre hybride	Guerra híbrida	Гибридная война	混合战争	ハイブリッド戦争	الحرب الهجينة	हाइब्रिड युद्ध
+Heavy fighting	Schwere Kämpfe	Combates intensos	Combats intenses	Combates intensos	Тяжёлые бои	激烈战斗	激しい戦闘	قتال عنيف	भीषण लड़ाई
+Limited fighting and high tension	Begrenzte Kämpfe und hohe Spannung	Combates limitados y alta tensión	Combats limités et forte tension	Combates limitados e alta tensão	Ограниченные бои и высокая напряжённость	有限战斗与高度紧张	限定的な戦闘と高い緊張	قتال محدود وتوتر شديد	सीमित लड़ाई और भारी तनाव
+Low level or frozen	Geringe Intensität oder eingefroren	Baja intensidad o congelado	Faible intensité ou gelé	Baixa intensidade ou congelado	Низкая интенсивность или заморожен	低强度或冻结	低強度または凍結	منخفض الشدة أو مجمّد	कम तीव्रता या ठहरा हुआ
+Play on the map	Auf der Karte abspielen	Reproducir en el mapa	Jouer sur la carte	Reproduzir no mapa	Показать на карте	在地图上播放	地図で再生	التشغيل على الخريطة	नक्शे पर चलाएँ
+Tell me the story	Geschichte abspielen	Contar la historia	Raconter l’histoire	Contar a história	Показать историю	播放故事	ストーリーを見る	احكِ لي القصة	कहानी दिखाएँ
+Stop	Stopp	Detener	Arrêter	Parar	Стоп	停止	停止	إيقاف	रोकें
+Skip	Überspringen	Saltar	Passer	Pular	Пропустить	跳过	スキップ	تخطٍّ	छोड़ें
+Back	Zurück	Atrás	Retour	Voltar	Назад	返回	戻る	رجوع	वापस
+Next step	Nächster Schritt	Siguiente paso	Étape suivante	Próximo passo	Следующий шаг	下一步	次へ	الخطوة التالية	अगला चरण
+Previous	Zurück	Anterior	Précédent	Anterior	Назад	上一步	前へ	السابق	पिछला
+Who stands where	Wer wo steht	Quién está dónde	Qui est où	Quem está onde	Кто где стоит	谁站在哪一边	各国の立場	من يقف أين	कौन कहाँ खड़ा है
+Elections that can move the map	Wahlen, die die Karte verändern können	Elecciones que pueden mover el mapa	Des élections qui peuvent changer la carte	Eleições que podem mudar o mapa	Выборы, способные изменить карту	可能改变地图的选举	地図を動かしうる選挙	انتخابات قد تغيّر الخريطة	चुनाव जो नक्शा बदल सकते हैं
+Who has what the wars of this century are fought with. Choose a raw material to see it on the map.	Wer das hat, womit die Kriege dieses Jahrhunderts geführt werden. Wähle einen Rohstoff, um ihn auf der Karte zu sehen.	Quién tiene aquello con lo que se libran las guerras de este siglo. Elige una materia prima para verla en el mapa.	Qui possède ce qui sert à mener les guerres de ce siècle. Choisissez une matière première pour la voir sur la carte.	Quem tem aquilo com que se travam as guerras deste século. Escolha uma matéria-prima para vê-la no mapa.	У кого есть то, чем ведутся войны этого века. Выберите сырьё, чтобы увидеть его на карте.	谁拥有本世纪战争所需之物。选择一种原材料即可在地图上查看。	今世紀の戦争を支える資源を誰が持つのか。原材料を選ぶと地図に表示されます。	من يملك ما تُخاض به حروب هذا القرن. اختر مادة خامًا لرؤيتها على الخريطة.	इस सदी के युद्ध जिनसे लड़े जाते हैं, वे किसके पास हैं। नक्शे पर देखने के लिए कच्चा माल चुनें।
+Whole world	Ganze Welt	Todo el mundo	Monde entier	Mundo inteiro	Весь мир	全世界	全世界	العالم كله	पूरी दुनिया
+Europe	Europa	Europa	Europe	Europa	Европа	欧洲	ヨーロッパ	أوروبا	यूरोप
+Middle East	Naher Osten	Oriente Medio	Moyen-Orient	Oriente Médio	Ближний Восток	中东	中東	الشرق الأوسط	मध्य पूर्व
+Asia and Pacific	Asien und Pazifik	Asia y Pacífico	Asie-Pacifique	Ásia e Pacífico	Азия и Тихий океан	亚太	アジア太平洋	آسيا والمحيط الهادئ	एशिया और प्रशांत
+Africa	Afrika	África	Afrique	África	Африка	非洲	アフリカ	أفريقيا	अफ़्रीका
+Americas	Amerika	América	Amériques	Américas	Америка	美洲	南北アメリカ	الأمريكتان	अमेरिका महाद्वीप
+What is happening	Was gerade passiert	Qué está pasando	Ce qui se passe	O que está acontecendo	Что происходит	正在发生什么	いま起きていること	ما الذي يحدث	क्या हो रहा है
+Key events	Wichtige Ereignisse	Hechos clave	Événements clés	Eventos principais	Главные события	关键事件	主な出来事	أحداث رئيسية	मुख्य घटनाएँ
+Headlines	Schlagzeilen	Titulares	Titres	Manchetes	Заголовки	头条	見出し	العناوين	सुर्खियाँ
+Sources	Quellen	Fuentes	Sources	Fontes	Источники	来源	出典	المصادر	स्रोत
+The United States	Washington	Washington	Washington	Washington	Вашингтон	美国	アメリカ	واشنطن	अमेरिका
+WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3	WORLD WAR 3
+Oil	Öl	Petróleo	Pétrole	Petróleo	Нефть	石油	石油	النفط	तेल
+Natural gas	Erdgas	Gas natural	Gaz naturel	Gás natural	Природный газ	天然气	天然ガス	الغاز الطبيعي	प्राकृतिक गैस
+Coal	Kohle	Carbón	Charbon	Carvão	Уголь	煤炭	石炭	الفحم	कोयला
+Rare earths	Seltene Erden	Tierras raras	Terres rares	Terras raras	Редкоземельные металлы	稀土	レアアース	العناصر الأرضية النادرة	दुर्लभ मृदा
+Baltic incident	Zwischenfall im Baltikum	Incidente en el Báltico	Incident balte	Incidente no Báltico	Инцидент в Балтии	波罗的海事件	バルト海での衝突	حادث البلطيق	बाल्टिक घटना
+Taiwan blockade	Blockade Taiwans	Bloqueo de Taiwán	Blocus de Taïwan	Bloqueio de Taiwan	Блокада Тайваня	封锁台湾	台湾封鎖	حصار تايوان	ताइवान की नाकाबंदी
+Gulf war widens	Golfkrieg weitet sich aus	Se amplía la guerra del Golfo	La guerre du Golfe s’étend	A guerra do Golfo se amplia	Война в Заливе расширяется	海湾战争扩大	湾岸戦争の拡大	اتساع حرب الخليج	खाड़ी युद्ध का फैलाव
+Red Sea war	Krieg am Roten Meer	Guerra del mar Rojo	Guerre de la mer Rouge	Guerra do Mar Vermelho	Война в Красном море	红海战争	紅海戦争	حرب البحر الأحمر	लाल सागर युद्ध
+Russian move on Georgia	Russischer Vorstoß in Georgien	Movimiento ruso sobre Georgia	Intervention russe en Géorgie	Avanço russo sobre a Geórgia	Удар России по Грузии	俄罗斯对格鲁吉亚采取行动	ロシアのジョージア侵攻	تحرك روسي ضد جورجيا	जॉर्जिया पर रूसी कदम
+Caribbean escalation	Eskalation in der Karibik	Escalada en el Caribe	Escalade dans les Caraïbes	Escalada no Caribe	Эскалация в Карибском море	加勒比局势升级	カリブ海の緊張激化	تصعيد في الكاريبي	कैरिबियन में तनाव
+Second Korean front	Zweite Front in Korea	Segundo frente en Corea	Second front en Corée	Segunda frente na Coreia	Второй фронт в Корее	朝鲜半岛第二战线	朝鮮半島の第二戦線	جبهة ثانية في كوريا	कोरिया में दूसरा मोर्चा
+India–Pakistan war	Krieg zwischen Indien und Pakistan	Guerra entre India y Pakistán	Guerre indo-pakistanaise	Guerra entre Índia e Paquistão	Война Индии и Пакистана	印巴战争	印パ戦争	الحرب بين الهند وباكستان	भारत–पाकिस्तान युद्ध
+Israel, Lebanon and Syria	Israel, Libanon und Syrien	Israel, Líbano y Siria	Israël, Liban et Syrie	Israel, Líbano e Síria	Израиль, Ливан и Сирия	以色列、黎巴嫩与叙利亚	イスラエル・レバノン・シリア	إسرائيل ولبنان وسوريا	इज़राइल, लेबनान और सीरिया
+Sudan, Ethiopia and the Nile	Sudan, Äthiopien und der Nil	Sudán, Etiopía y el Nilo	Soudan, Éthiopie et Nil	Sudão, Etiópia e o Nilo	Судан, Эфиопия и Нил	苏丹、埃塞俄比亚与尼罗河	スーダン・エチオピア・ナイル川	السودان وإثيوبيا والنيل	सूडान, इथियोपिया और नील
+South China Sea clash	Zusammenstoß im Südchinesischen Meer	Choque en el mar de China Meridional	Affrontement en mer de Chine méridionale	Confronto no Mar do Sul da China	Столкновение в Южно-Китайском море	南海冲突	南シナ海での衝突	اشتباك في بحر الصين الجنوبي	दक्षिण चीन सागर में टकराव
+Pakistan and Afghanistan	Pakistan und Afghanistan	Pakistán y Afganistán	Pakistan et Afghanistan	Paquistão e Afeganistão	Пакистан и Афганистан	巴基斯坦与阿富汗	パキスタンとアフガニスタン	باكستان وأفغانستان	पाकिस्तान और अफ़ग़ानिस्तान
+Congo, Rwanda and Burundi	Kongo, Ruanda und Burundi	Congo, Ruanda y Burundi	Congo, Rwanda et Burundi	Congo, Ruanda e Burundi	Конго, Руанда и Бурунди	刚果、卢旺达与布隆迪	コンゴ・ルワンダ・ブルンジ	الكونغو ورواندا وبوروندي	कांगो, रवांडा और बुरुंडी
+Collapse in the Sahel	Zusammenbruch im Sahel	Colapso en el Sahel	Effondrement au Sahel	Colapso no Sahel	Крах в Сахеле	萨赫勒崩溃	サヘルの崩壊	انهيار في الساحل	साहेल में पतन
+Balkan border crisis	Grenzkrise auf dem Balkan	Crisis fronteriza en los Balcanes	Crise aux frontières des Balkans	Crise de fronteira nos Bálcãs	Пограничный кризис на Балканах	巴尔干边境危机	バルカンの国境危機	أزمة حدود في البلقان	बाल्कन सीमा संकट
+Transnistria and Moldova	Transnistrien und Moldau	Transnistria y Moldavia	Transnistrie et Moldavie	Transnístria e Moldávia	Приднестровье и Молдавия	德涅斯特河左岸与摩尔多瓦	沿ドニエストルとモルドバ	ترانسنيستريا ومولدوفا	ट्रांसनिस्ट्रिया और मोल्दोवा
+{} and {}	{1} und {2}	{1} y {2}	{1} et {2}	{1} e {2}	{1} и {2}	{1}和{2}	{1}と{2}	{1} و{2}	{1} और {2}
+{} to {}	{1} bis {2}	{1} a {2}	{1} à {2}	{1} a {2}	{1} – {2}	{1}至{2}	{1}〜{2}	{1} إلى {2}	{1} से {2}
+{}: {}	{1}: {2}	{1}: {2}	{1} : {2}	{1}: {2}	{1}: {2}	{1}：{2}	{1}：{2}	{1}: {2}	{1}: {2}
+Languages other than English are translated by a machine, the Czech interface and main texts by hand. Names of cables, pipelines and units and the headlines stay in the original. The English text is the one that counts.	Andere Sprachen als Englisch übersetzt eine Maschine, die tschechische Oberfläche und Haupttexte wurden von Hand übersetzt. Namen von Kabeln, Pipelines und Einheiten sowie die Schlagzeilen bleiben im Original. Maßgeblich ist der englische Text.	Los idiomas distintos del inglés los traduce una máquina, la interfaz y los textos principales en checo están hechos a mano. Los nombres de cables, conductos y unidades y los titulares quedan en el original. El texto que cuenta es el inglés.	Les langues autres que l’anglais sont traduites par une machine, l’interface et les textes principaux en tchèque à la main. Les noms des câbles, pipelines et unités ainsi que les titres restent dans l’original. Seul le texte anglais fait foi.	Os idiomas que não são o inglês são traduzidos por máquina, a interface e os textos principais em tcheco à mão. Nomes de cabos, dutos e unidades e as manchetes ficam no original. Vale o texto em inglês.	Все языки, кроме английского, переводит машина, чешский интерфейс и главные тексты переведены вручную. Названия кабелей, трубопроводов и частей и заголовки остаются в оригинале. Решающим является английский текст.	除英语外的语言由机器翻译，捷克语界面和主要文本为人工翻译。电缆、管道和部队名称以及新闻标题保留原文。以英文文本为准。	英語以外は機械翻訳です（チェコ語の画面と主な文章は手作業）。ケーブル、パイプライン、部隊の名称と見出しは原文のままです。正本は英語版です。	تُترجم اللغات غير الإنجليزية آليًا، أما الواجهة التشيكية والنصوص الرئيسية فتُرجمت يدويًا. تبقى أسماء الكابلات وخطوط الأنابيب والوحدات والعناوين بالأصل. النص الإنجليزي هو المعتمد.	अंग्रेज़ी के अलावा अन्य भाषाओं का अनुवाद मशीन करती है, चेक इंटरफ़ेस और मुख्य पाठ हाथ से किए गए हैं। केबल, पाइपलाइन और इकाइयों के नाम तथा सुर्खियाँ मूल में रहती हैं। मान्य पाठ अंग्रेज़ी वाला है।
+Sahel	Sahelzone	Sahel	Sahel	Sahel	Сахель	萨赫勒	サヘル地域	الساحل	साहेल

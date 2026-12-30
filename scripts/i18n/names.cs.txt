@@ -1,0 +1,482 @@
+Arctic Ocean ⇒ Severní ledový oceán
+Southern Ocean ⇒ Jižní oceán
+Atlantic Ocean ⇒ Atlantský oceán
+Pacific Ocean ⇒ Tichý oceán
+Indian Ocean ⇒ Indický oceán
+Black Sea ⇒ Černé moře
+Philippine Sea ⇒ Filipínské moře
+Tasman Sea ⇒ Tasmanovo moře
+Bay of Bengal ⇒ Bengálský záliv
+Arabian Sea ⇒ Arabské moře
+Beaufort Sea ⇒ Beaufortovo moře
+Caribbean Sea ⇒ Karibské moře
+Gulf of Mexico ⇒ Mexický záliv
+Labrador Sea ⇒ Labradorské moře
+Hudson Bay ⇒ Hudsonův záliv
+Caspian Sea ⇒ Kaspické moře
+Baffin Bay ⇒ Baffinův záliv
+Gulf of Alaska ⇒ Aljašský záliv
+Red Sea ⇒ Rudé moře
+Sea of Okhotsk ⇒ Ochotské moře
+Weddell Sea ⇒ Weddellovo moře
+Persian Gulf ⇒ Perský záliv
+Mediterranean Sea ⇒ Středozemní moře
+Ross Sea ⇒ Rossovo moře
+Coral Sea ⇒ Korálové moře
+Sea of Japan ⇒ Japonské moře
+Celebes Sea ⇒ Celebeské moře
+Sulu Sea ⇒ Suluské moře
+Norwegian Sea ⇒ Norské moře
+Greenland Sea ⇒ Grónské moře
+Banda Sea ⇒ Bandské moře
+Bay of Biscay ⇒ Biskajský záliv
+Mozambique Channel ⇒ Mosambický průliv
+Gulf of Guinea ⇒ Guinejský záliv
+Scotia Sea ⇒ Moře Scotia
+Baltic Sea ⇒ Baltské moře
+Barents Sea ⇒ Barentsovo moře
+North Sea ⇒ Severní moře
+Irish Sea ⇒ Irské moře
+Java Sea ⇒ Jávské moře
+Andaman Sea ⇒ Andamanské moře
+Yellow Sea ⇒ Žluté moře
+East China Sea ⇒ Východočínské moře
+Chukchi Sea ⇒ Čukotské moře
+Bay of Campeche ⇒ Campechský záliv
+Arafura Sea ⇒ Arafurské moře
+Timor Sea ⇒ Timorské moře
+Gulf of Thailand ⇒ Thajský záliv
+Laccadive Sea ⇒ Lakadivské moře
+Bellingshausen Sea ⇒ Bellingshausenovo moře
+Amundsen Sea ⇒ Amundsenovo moře
+Davis Strait ⇒ Davisův průliv
+Kara Sea ⇒ Karské moře
+Laptev Sea ⇒ Moře Laptěvů
+Drake Passage ⇒ Drakeův průliv
+Bering Sea ⇒ Beringovo moře
+Sargasso Sea ⇒ Sargasové moře
+Great Australian Bight ⇒ Velký australský záliv
+Gulf of Aden ⇒ Adenský záliv
+Gulf of Oman ⇒ Ománský záliv
+Tyrrhenian Sea ⇒ Tyrhénské moře
+White Sea ⇒ Bílé moře
+James Bay ⇒ Jamesův záliv
+Gulf of Carpentaria ⇒ Carpentarský záliv
+Gulf of California ⇒ Kalifornský záliv
+Hudson Strait ⇒ Hudsonův průliv
+English Channel ⇒ Lamanšský průliv
+Gulf of Honduras ⇒ Honduraský záliv
+Gulf of Bothnia ⇒ Botnický záliv
+Adriatic Sea ⇒ Jaderské moře
+Great Barrier Reef ⇒ Velký bariérový útes
+Bristol Channel ⇒ Bristolský záliv
+Sea of the Hebrides ⇒ Hebridské moře
+Gulf of Lion ⇒ Lví záliv
+Straits of Florida ⇒ Floridský průliv
+Bay of Plenty ⇒ Záliv hojnosti
+Northwest Passage ⇒ Severozápadní průjezd
+Ionian Sea ⇒ Jónské moře
+Gulf of Saint Lawrence ⇒ Záliv svatého Vavřince
+Molucca Sea ⇒ Molucké moře
+Bismarck Sea ⇒ Bismarckovo moře
+Solomon Sea ⇒ Šalomounovo moře
+Gulf of Tonkin ⇒ Tonkinský záliv
+Bay of Fundy ⇒ Záliv Fundy
+Singapore Strait ⇒ Singapurský průliv
+Makassar Strait ⇒ Makassarský průliv
+Ceram Sea ⇒ Seramské moře
+Seto Inland Sea ⇒ Vnitřní moře Seto
+Bristol Bay ⇒ Bristolský záliv
+Melville Bay ⇒ Melvillův záliv
+Gulf of Maine ⇒ Mainský záliv
+Chesapeake Bay ⇒ Chesapeakská zátoka
+San Jorge Gulf ⇒ Záliv svatého Jiří
+Balearic Sea ⇒ Baleárské moře
+Aegean Sea ⇒ Egejské moře
+Gulf of Mannar ⇒ Mannarský záliv
+Shelikhov Gulf ⇒ Šelichovův záliv
+Bohai Sea ⇒ Pochajské moře
+Gulf of Kutch ⇒ Kaččhský záliv
+Gulf of Panama ⇒ Panamský záliv
+Amundsen Gulf ⇒ Amundsenův záliv
+Ungava Bay ⇒ Ungavský záliv
+Amazon ⇒ Amazonka
+Yangtze ⇒ Jang-c’-ťiang
+Korea Strait ⇒ Korejský průliv
+Melanesia ⇒ Melanésie
+Polynesia ⇒ Polynésie
+Malay Archipelago ⇒ Malajské souostroví
+Canadian Shield ⇒ Kanadský štít
+Great Dividing Range ⇒ Velké předělové pohoří
+Alps ⇒ Alpy
+Tian Shan ⇒ Ťan-šan
+Ural Mountains ⇒ Ural
+Caucasus Mountains ⇒ Kavkaz
+Himalayas ⇒ Himálaj
+Andes ⇒ Andy
+Rocky Mountains ⇒ Skalnaté hory
+North China Plain ⇒ Velká čínská nížina
+Kazakh Steppe ⇒ Kazašská step
+North European Plain ⇒ Severoevropská nížina
+Great Plains ⇒ Velké pláně
+Congo Basin ⇒ Konžská pánev
+Amazon Basin ⇒ Amazonská nížina
+Indian subcontinent ⇒ Indický subkontinent
+Scandinavia ⇒ Skandinávie
+Mainland Southeast Asia ⇒ Zadní Indie
+Arabian Peninsula ⇒ Arabský poloostrov
+Gobi Desert ⇒ Gobi
+Western Plateau ⇒ Západoaustralská plošina
+Iberian Peninsula ⇒ Pyrenejský poloostrov
+Tibetan Plateau ⇒ Tibetská náhorní plošina
+Transantarctic Mountains ⇒ Transantarktické pohoří
+Antarctic Peninsula ⇒ Antarktický poloostrov
+Antarctic Plateau ⇒ Antarktická plošina
+West Indies ⇒ Západní Indie
+Hawaiian Islands ⇒ Havajské ostrovy
+Line Islands ⇒ Rovníkové ostrovy
+Caroline Islands ⇒ Karolíny
+Hawaii ⇒ Havaj
+Greater Sunda Islands ⇒ Velké Sundy
+Canadian Arctic Archipelago ⇒ Kanadské arktické souostroví
+British Isles ⇒ Britské ostrovy
+Taymyr Peninsula ⇒ Tajmyr
+Yamal Peninsula ⇒ Jamal
+Kamchatka Peninsula ⇒ Kamčatka
+Malay Peninsula ⇒ Malajský poloostrov
+Great Basin ⇒ Velká pánev
+Great Artesian Basin ⇒ Velká artéská pánev
+Ethiopian Highlands ⇒ Etiopská vysočina
+Zagros Mountains ⇒ Zagros
+Altai Mountains ⇒ Altaj
+Greater Khingan ⇒ Velký Chingan
+Stanovoy Range ⇒ Stanové pohoří
+Annamite Range ⇒ Annamské pohoří
+Pamir Mountains ⇒ Pamír
+Hindu Kush ⇒ Hindúkuš
+Karakoram ⇒ Karákóram
+Kunlun Mountains ⇒ Kchun-lun
+Atlas Mountains ⇒ Atlas
+Appalachian Mountains ⇒ Apalačské pohoří
+Coast Mountains ⇒ Pobřežní hory
+Cascade Range ⇒ Kaskádové pohoří
+Alaska Range ⇒ Aljašské pohoří
+Manchurian Plain ⇒ Mandžuská nížina
+Turan Depression ⇒ Turanská nížina
+Pontic–Caspian Steppe ⇒ Ponticko-kaspická step
+Atlantic Coastal Plain ⇒ Atlantická pobřežní nížina
+Pampas ⇒ Pampy
+Indo-Gangetic Plain ⇒ Indoganžská nížina
+Brazilian Highlands ⇒ Brazilská vysočina
+Central Siberian Plateau ⇒ Středosibiřská vysočina
+Mongolian Plateau ⇒ Mongolská plošina
+Deccan Plateau ⇒ Dekánská plošina
+Horn of Africa ⇒ Africký roh
+Balkans ⇒ Balkán
+Punjab ⇒ Paňdžáb
+Kalahari Desert ⇒ Kalahari
+Andaman Islands ⇒ Andamany
+Nicobar Islands ⇒ Nikobary
+Maluku Islands ⇒ Moluky
+Aleutian Islands ⇒ Aleuty
+Queen Elizabeth Islands ⇒ Ostrovy královny Alžběty
+Saharan Atlas ⇒ Saharský Atlas
+High Atlas ⇒ Vysoký Atlas
+Drakensberg ⇒ Dračí hory
+Lesser Khingan ⇒ Malý Chingan
+Sikhote-Alin ⇒ Sichote-Alin
+Verkhoyansk Range ⇒ Verchojanské pohoří
+Eastern Sayan Mountains ⇒ Východní Sajany
+Western Sayan ⇒ Západní Sajany
+Western Ghats ⇒ Západní Ghát
+Eastern Ghats ⇒ Východní Ghát
+Elburz Mountains ⇒ Alborz
+Scandinavian Mountains ⇒ Skandinávské pohoří
+Carpathian Mountains ⇒ Karpaty
+Pyrenees ⇒ Pyreneje
+Crimean Peninsula ⇒ Krym
+Florida ⇒ Florida
+Baja California Peninsula ⇒ Kalifornský poloostrov
+Yucatan Peninsula ⇒ Yucatánský poloostrov
+Alaska Peninsula ⇒ Aljašský poloostrov
+Shandong Peninsula ⇒ Šan-tungský poloostrov
+Central Russian Upland ⇒ Středoruská vrchovina
+Colorado Plateau ⇒ Koloradská plošina
+Mexican Plateau ⇒ Mexická plošina
+Guiana Highlands ⇒ Guyanská vysočina
+Western Desert ⇒ Západní poušť
+Nubian Desert ⇒ Núbijská poušť
+Great Sandy Desert ⇒ Velká písečná poušť
+Libyan Desert ⇒ Libyjská poušť
+Great Victoria Desert ⇒ Velká Viktoriina poušť
+Thar Desert ⇒ Thárská poušť
+Syrian Desert ⇒ Syrská poušť
+Karakum Desert ⇒ Karakum
+Kyzyl Kum ⇒ Kyzylkum
+Atacama Desert ⇒ Atacama
+Sichuan Basin ⇒ Sečuánská pánev
+Tarim Basin ⇒ Tarimská pánev
+North Siberian Lowland ⇒ Severosibiřská nížina
+West Siberian Plain ⇒ Západosibiřská rovina
+Caspian Depression ⇒ Kaspická nížina
+Ryukyu Islands ⇒ Rjúkjú
+Bismarck Archipelago ⇒ Bismarckovo souostroví
+Severnaya Zemlya ⇒ Severní země
+Falkland Islands ⇒ Falklandy
+Svalbard ⇒ Špicberky
+Franz Josef Land ⇒ Země Františka Josefa
+Novaya Zemlya ⇒ Nová země
+Balearic Islands ⇒ Baleáry
+Lesser Sunda Islands ⇒ Malé Sundy
+Spratly Islands ⇒ Spratlyovy ostrovy
+New Siberian Islands ⇒ Novosibiřské ostrovy
+Greater Antilles ⇒ Velké Antily
+Bahama Islands ⇒ Bahamské ostrovy
+Lesser Antilles ⇒ Malé Antily
+New Britain ⇒ Nová Británie
+New Ireland ⇒ Nové Irsko
+Azores ⇒ Azory
+Lesser Caucasus ⇒ Malý Kavkaz
+Pontic Mountains ⇒ Pontské hory
+Balkan Mountains ⇒ Stara planina
+Dinaric Alps ⇒ Dinárské hory
+Cantabrian Mountains ⇒ Kantaberské pohoří
+Taklamakan ⇒ Taklamakan
+Chukchi Peninsula ⇒ Čukotský poloostrov
+Sonoran Desert ⇒ Sonorská poušť
+Kuril Islands ⇒ Kurily
+Cape Verde ⇒ Kapverdy
+Canary Islands ⇒ Kanárské ostrovy
+Virgin Islands ⇒ Panenské ostrovy
+South Shetland Islands ⇒ Jižní Shetlandy
+Southern Cook Islands ⇒ Jižní Cookovy ostrovy
+Northern Cook Islands ⇒ Severní Cookovy ostrovy
+Naples ⇒ Neapol
+Athens ⇒ Athény
+Alexandria ⇒ Alexandrie
+Trieste ⇒ Terst
+Leipzig ⇒ Lipsko
+Kherson ⇒ Cherson
+Odesa ⇒ Oděsa
+St. Petersburg ⇒ Petrohrad
+Zaporizhzhia ⇒ Záporoží
+Edinburgh ⇒ Edinburgh
+Sukhumi ⇒ Suchumi
+Kryvyi Rih ⇒ Kryvyj Rih
+Dnipro ⇒ Dnipro
+Donetsk ⇒ Doněck
+Constanța ⇒ Konstanca
+Iași ⇒ Jasy
+The Hague ⇒ Haag
+Ljubljana ⇒ Lublaň
+Gdańsk ⇒ Gdaňsk
+Doha ⇒ Dauhá
+Podgorica ⇒ Podgorica
+Quetta ⇒ Kvéta
+Pristina ⇒ Priština
+Dresden ⇒ Drážďany
+Kyoto ⇒ Kjóto
+Tabriz ⇒ Tabríz
+Gaza City ⇒ Gaza
+Manama ⇒ Manáma
+Belgorod ⇒ Bělgorod
+Vyborg ⇒ Vyborg
+Novorossiysk ⇒ Novorossijsk
+Sevastopol ⇒ Sevastopol
+Samarkand ⇒ Samarkand
+Ashgabat ⇒ Ašchabad
+Dushanbe ⇒ Dušanbe
+Seville ⇒ Sevilla
+Aden ⇒ Aden
+Islamabad ⇒ Islámábád
+Peshawar ⇒ Péšávar
+Kathmandu ⇒ Káthmándú
+Panama City ⇒ Panamá
+Marrakesh ⇒ Marrákeš
+Chișinău ⇒ Kišiněv
+Archangel ⇒ Archangelsk
+Nizhny Novgorod ⇒ Nižnij Novgorod
+Yekaterinburg ⇒ Jekatěrinburg
+Kazan ⇒ Kazaň
+Novosibirsk ⇒ Novosibirsk
+Mogadishu ⇒ Mogadišo
+Muscat ⇒ Maskat
+Colombo ⇒ Kolombo
+Krasnoyarsk ⇒ Krasnojarsk
+Chita ⇒ Čita
+Yakutsk ⇒ Jakutsk
+Anadyr ⇒ Anadyr
+Ulaanbaatar ⇒ Ulánbátar
+Petropavlovsk-Kamchatsky ⇒ Petropavlovsk-Kamčatskij
+Amman ⇒ Ammán
+Bishkek ⇒ Biškek
+Tarakan ⇒ Tarakan
+Zagreb ⇒ Záhřeb
+Kashgar ⇒ Kašgar
+Lhasa ⇒ Lhasa
+Tallinn ⇒ Tallinn
+N’Djamena ⇒ Ndžamena
+Asmara ⇒ Asmara
+Guatemala City ⇒ Guatemala
+Nouakchott ⇒ Nuakšott
+Thessaloniki ⇒ Soluň
+Beirut ⇒ Bejrút
+Tbilisi ⇒ Tbilisi
+Astana ⇒ Astana
+Isfahan ⇒ Isfahán
+Shiraz ⇒ Šíráz
+Varanasi ⇒ Váránasí
+Bhopal ⇒ Bhópál
+Vientiane ⇒ Vientiane
+Belgrade ⇒ Bělehrad
+Tirana ⇒ Tirana
+Yerevan ⇒ Jerevan
+Kandahar ⇒ Kandahár
+Phnom Penh ⇒ Phnompenh
+Sofia ⇒ Sofie
+Thimphu ⇒ Thimbú
+Naypyidaw ⇒ Neipyijto
+Jerusalem ⇒ Jeruzalém
+Nicosia ⇒ Nikósie
+Hanoi ⇒ Hanoj
+Ho Chi Minh City ⇒ Ho Či Minovo Město
+Budapest ⇒ Budapešť
+Sanaa ⇒ Saná
+Bucharest ⇒ Bukurešť
+Aleppo ⇒ Halab
+Damascus ⇒ Damašek
+Zürich ⇒ Curych
+Lisbon ⇒ Lisabon
+Khartoum ⇒ Chartúm
+Jeddah ⇒ Džidda
+Mecca ⇒ Mekka
+Lahore ⇒ Láhaur
+Karachi ⇒ Karáčí
+Warsaw ⇒ Varšava
+Pyongyang ⇒ Pchjongjang
+Milan ⇒ Milán
+Lanzhou ⇒ Lan-čou
+Nanning ⇒ Nan-ning
+Guiyang ⇒ Kuej-jang
+Chongqing ⇒ Čchung-čching
+Fuzhou ⇒ Fu-čou
+Guangzhou ⇒ Kanton
+Dongguan ⇒ Tung-kuan
+Shenzhen ⇒ Šen-čen
+Xiamen ⇒ Sia-men
+Zhanjiang ⇒ Čan-ťiang
+Havana ⇒ Havana
+Munich ⇒ Mnichov
+Prague ⇒ Praha
+Frankfurt ⇒ Frankfurt
+Kuwait City ⇒ Kuvajt
+Xi’an ⇒ Si-an
+Taiyuan ⇒ Tchaj-jüan
+Wuhan ⇒ Wu-chan
+Changsha ⇒ Čchang-ša
+Kunming ⇒ Kchun-ming
+Zhengzhou ⇒ Čeng-čou
+Shenyang ⇒ Šen-jang
+Jinan ⇒ Ťi-nan
+Tianjin ⇒ Tchien-ťin
+Nanchang ⇒ Nan-čchang
+Nanjing ⇒ Nanking
+Hangzhou ⇒ Chang-čou
+Hiroshima ⇒ Hirošima
+Changchun ⇒ Čchang-čchun
+Baotou ⇒ Pao-tchou
+Harbin ⇒ Charbin
+Qingdao ⇒ Čching-tao
+Daqing ⇒ Ta-čching
+Ürümqi ⇒ Urumči
+Chengdu ⇒ Čcheng-tu
+Shanghai ⇒ Šanghaj
+Beijing ⇒ Peking
+Kaohsiung ⇒ Kao-siung
+Taipei ⇒ Tchaj-pej
+Taichung ⇒ Tchaj-čung
+Tainan ⇒ Tchaj-nan
+Hualien ⇒ Chua-lien
+Hsinchu ⇒ Sin-ču
+Keelung ⇒ Ťi-lung
+Taoyuan ⇒ Tchao-jüan
+Macau ⇒ Macao
+Tel Aviv ⇒ Tel Aviv
+Mashhad ⇒ Mašhad
+Jaipur ⇒ Džajpur
+Kanpur ⇒ Kánpur
+Delhi ⇒ Dillí
+New Delhi ⇒ Nové Dillí
+Ahmedabad ⇒ Ahmadábád
+Chennai ⇒ Čennaí
+Copenhagen ⇒ Kodaň
+Brussels ⇒ Brusel
+Dhaka ⇒ Dháka
+Algiers ⇒ Alžír
+Yangon ⇒ Rangún
+Kyiv ⇒ Kyjev
+Dubai ⇒ Dubaj
+Tashkent ⇒ Taškent
+Geneva ⇒ Ženeva
+Seoul ⇒ Soul
+Berlin ⇒ Berlín
+Paris ⇒ Paříž
+Osaka ⇒ Ósaka
+Bengaluru ⇒ Bengalúr
+Baghdad ⇒ Bagdád
+Addis Ababa ⇒ Addis Abeba
+Tehran ⇒ Teherán
+Kabul ⇒ Kábul
+Vienna ⇒ Vídeň
+London ⇒ Londýn
+Istanbul ⇒ Istanbul
+Riyadh ⇒ Rijád
+Cape Town ⇒ Kapské Město
+Moscow ⇒ Moskva
+Mexico City ⇒ Mexiko
+Rome ⇒ Řím
+Jakarta ⇒ Jakarta
+Cairo ⇒ Káhira
+Tokyo ⇒ Tokio
+Mumbai ⇒ Bombaj
+Kolkata ⇒ Kalkata
+Luxor ⇒ Luxor
+Timbuktu ⇒ Timbuktu
+Taiz ⇒ Taizz
+Marib ⇒ Marib
+Hodeidah ⇒ Hudajda
+Haifa ⇒ Haifa
+Tripoli ⇒ Tripolis
+Benghazi ⇒ Benghází
+Busan ⇒ Pusan
+Incheon ⇒ Inčchon
+Gedaref ⇒ Gedáref
+El Fasher ⇒ Fášir
+El Obeid ⇒ Ubajd
+Port Sudan ⇒ Port Súdán
+Srinagar ⇒ Šrínagar
+Jammu ⇒ Džammú
+Clarion–Clipperton Zone ⇒ Zóna Clarion–Clipperton
+Western Pacific seamounts ⇒ Podmořské hory západního Pacifiku
+Mid-Atlantic Ridge ⇒ Středoatlantský hřbet
+Peru Basin ⇒ Peruánská pánev
+West Siberian Basin ⇒ Západosibiřská pánev
+Southwest Indian Ridge ⇒ Jihozápadní indický hřbet
+Cook Islands nodules ⇒ Konkrece u Cookových ostrovů
+Central Indian Ridge ⇒ Středoindický hřbet
+Central Indian Ocean Basin ⇒ Středoindická pánev
+Appalachian Basin ⇒ Apalačská pánev
+North Caspian Basin ⇒ Severokaspická pánev
+South Caspian Basin ⇒ Jihokaspická pánev
+Lithium Triangle ⇒ Lithiový trojúhelník
+Central African Copperbelt ⇒ Středoafrický měděný pás
+Kivu and Rwanda ⇒ Kivu a Rwanda
+Kara Sea shelf ⇒ Šelf Karského moře
+South Barents Basin ⇒ Jihobarentsovská pánev
+Zechstein basin ⇒ Zechsteinská pánev
+Atacama copper belt ⇒ Měděný pás Atacama
+Straits of Florida ⇒ Floridský průliv
+Cook Inlet ⇒ Cookův záliv
+Apennines ⇒ Apeniny
+Hoggar Mountains ⇒ Ahaggar
+Nullarbor Plain ⇒ Nullarborská planina
