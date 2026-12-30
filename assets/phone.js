@@ -1,8 +1,8 @@
-// The phone layout: a sheet that is dragged by its handle, the menu behind "More" and the panel of layers.
+// The phone layout: a sheet that is dragged by its handle, the menu of sections, search and time behind small buttons, and the panel of layers. No bars, the map fills the screen.
 const $ = i => document.getElementById(i), B = document.body.classList, root = document.documentElement.style;
 export const isPhone = () => innerWidth < 820;
 let at = 'half';
-const nav = () => $('tabs').offsetHeight || 58, HEIGHT = { low: () => 104, half: () => Math.round(innerHeight * .46), full: () => innerHeight - nav() - 60 };
+const HEIGHT = { low: () => 104, half: () => Math.round(innerHeight * .46), full: () => innerHeight - 66 };
 export function snap(k = 'half') { if (!isPhone()) return; at = k; root.setProperty('--sh', HEIGHT[k]() + 'px'); B.toggle('sheet-full', k === 'full'); B.toggle('sheet-low', k === 'low'); }
 function grab(el, shut) {
   const g = document.createElement('button'); g.className = 'grab'; g.setAttribute('aria-label', 'Resize the panel'); el.prepend(g); let y0 = 0, h0 = 0, h = 0, t0 = 0, moved = false;
@@ -18,10 +18,15 @@ function grab(el, shut) {
 }
 export function phone() {
   grab($('left'), () => { B.remove('left-open'); snap(); }); grab($('right'), () => { $('closeRight').click(); snap(); });
-  const more = $('more'), key = $('key'), shut = () => { B.remove('more-open'); more.setAttribute('aria-expanded', false); };
-  more.onclick = () => more.setAttribute('aria-expanded', B.toggle('more-open')); document.addEventListener('click', e => { if (!e.target.closest('#more')) shut(); }); $('moreAbout').onclick = () => $('fresh').click();
+  const menu = $('menu'), clock = $('clock'), key = $('key'), q = $('q');
+  menu.onclick = () => menu.setAttribute('aria-expanded', B.toggle('menu-open')); clock.onclick = () => clock.setAttribute('aria-expanded', B.toggle('time-open'));
+  $('findBtn').onclick = () => { B.add('find-open'); q.focus(); };
+  document.addEventListener('click', e => { if (!e.target.closest('#menu')) { B.remove('menu-open'); menu.setAttribute('aria-expanded', false); } if (!e.target.closest('.find') || e.target.closest('#found button')) B.remove('find-open'); });
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.blur(); B.remove('find-open'); } });
+  const day = $('dayText'), tell = () => { clock.textContent = day.textContent; }; new MutationObserver(tell).observe(day, { childList: true, characterData: true, subtree: true }); tell();
+  $('moreAbout').onclick = () => $('fresh').click();
   key.onclick = () => key.setAttribute('aria-expanded', B.toggle('key-open')); $('layersX').onclick = () => $('layersBtn').click();
   const place = () => { const q = $('lquick'), bar = document.querySelector('.mapbar'), l = [$('allnone'), $('presets')]; if (isPhone()) l.forEach(x => q.append(x)); else l.forEach(x => bar.append(x)); snap(at); };
   matchMedia('(max-width:819px)').addEventListener('change', place); addEventListener('resize', () => snap(at)); place();
 }
-export function phoneTab(t) { queueMicrotask(() => $('more').classList.toggle('on', !!b)); const b = document.querySelector(`#tabs .mo [data-tab="${t}"]`); $('moreT').textContent = b ? b.textContent : 'More'; snap(); }
+export function phoneTab(t) { $('menuT').textContent = document.querySelector(`#tabs [data-tab="${t}"]`)?.textContent || 'Menu'; snap(); }
