@@ -3,7 +3,7 @@
 Source: the town-by-town control maps that volunteers keep on Wikipedia (Module:… detailed map, CC BY-SA 4.0).
 Writes data/towns/<conflict>.json with the towns, bases and crossings, areas drawn from them, the monthly count since January 2026
 and the places that changed hands. A map is read again only when its page has changed. Needs shapely."""
-import collections, datetime as dt, json, os, re, time, urllib.parse
+import collections, datetime as dt, json, os, re, time, urllib.parse, zlib
 from shapely.geometry import MultiPoint, Point, shape
 from shapely.ops import unary_union, voronoi_diagram
 
@@ -26,6 +26,7 @@ MAPS = {
     'westbank': dict(pages=[ISRAEL], iso=['PSE'], box=(34.85, 31.3, 35.6, 32.6), reach=.1, sides=[('pa', 'Palestinian Authority', '#2f8f63', r'Palestin(?:e|ian)'), ('isr', 'Israel, settlements and army posts', '#2f6fd0', r'Israel')]),
     'gaza': dict(pages=[ISRAEL], iso=['PSE'], box=(34.1, 31.2, 34.6, 31.62), edge=.004, reach=.09, sides=[('ham', 'Hamas', '#2f8f63', r'Hamas'), ('isr', 'Israel', '#2f6fd0', r'Israel'), ('pop', 'Anti-Hamas militias', '#c9a227', r'Popular Forces')]),
 }
+HAND = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'places.json'), encoding='utf-8'))
 # pages without a legend, and names used instead of icons in older versions of the Syrian map
 PLAIN = {'red': 'Hezbollah', 'blue': 'Israel', 'purple': 'locals'}
 VAR = {'gov': 'red', 'SDF': 'yellow', 'opp': 'lime', 'Trk': 'lime', 'JaN': 'grey', 'RCA': 'teal', 'lcl': 'blue', 'ISIL': 'black'}
@@ -154,11 +155,33 @@ def land_of(cid, m, w):
 def store(save, cid, m, rev, edited, pts, hist, chg, frames):
     save(f'towns/{cid}.json', {'rev': rev, 'edited': edited, 'src': [f'https://en.wikipedia.org/wiki/Module:{t.replace(" ", "_")}_detailed_map' for t in m['pages']], 'sides': [x[:3] for x in m['sides']], 'pts': [p[:6] + ([p[6]] if len(p) > 6 else []) for p in pts], 'hist': hist, 'chg': tops(chg)})
     save(f'towns/{cid}-zones.json', frames)
-    save('towns/index.json', {c: x['iso'] for c, x in MAPS.items()})
+    save('towns/index.json', index())
+
+def by_hand(save, data):
+    """Wars without a map on Wikipedia: dated reports about single towns in scripts/places.json. Drawn again whenever that file changes."""
+    w = None
+    for cid, m in HAND.items():
+        rev = [zlib.crc32(json.dumps(m, sort_keys=True).encode())]; path = os.path.join(data, 'towns', cid + '.json')
+        if os.path.exists(path) and json.load(open(path, encoding='utf-8'))['rev'] == rev: continue
+        w = w or world(data); land = land_of(cid, m, w); at = lambda h, d: ([m.get('first', m['sides'][0][0])] + [k for x, k in h if x <= d])[-1]
+        days, y, mo = [m['start']], int(m['start'][:4]), int(m['start'][5:7])
+        while (d := f'{y + mo // 12}-{mo % 12 + 1:02d}-01') <= m['edited']: days.append(d); y, mo = y + mo // 12, mo % 12 + 1
+        days = sorted({*days, *(x for p in m['pts'] for x, _ in p[4])}); hist, fr, chg, pts = [], [], [], []
+        for d in days:
+            pts = [[p[1], p[2], at(p[4], d), 't', p[0], float(p[3])] for p in m['pts']]; z = zones(pts, land, m['reach'])
+            if not fr or z != fr[-1][1]: fr.append([d, z])
+            hist.append([d, count(pts)])
+        for p, q in zip(m['pts'], pts):
+            h = [[m['start'], at([], '')]] + p[4]; past = [[h[i + 1][0], h[i][1]] for i in range(len(h) - 1)]
+            chg += [[h[i + 1][0], p[0], h[i][1], h[i + 1][1], p[1], p[2], float(p[3])] for i in range(len(h) - 1)]
+            if past: q.append(past)
+        save(f'towns/{cid}.json', {'rev': rev, 'edited': m['edited'], 'src': m['src'], 'note': m.get('note', ''), 'sides': m['sides'], 'pts': sorted(pts, key=lambda p: -p[5]), 'hist': hist, 'chg': tops(chg)})
+        save(f'towns/{cid}-zones.json', fr); save('towns/index.json', index())
+index = lambda: {c: x['iso'] for c, x in {**MAPS, **HAND}.items()}
 
 def towns(get, save, data, today):
     """The daily job: only maps that have changed since the last run."""
-    w = None; head = pages(get, sorted({t for m in MAPS.values() for t in m['pages']})); texts = {}
+    by_hand(save, data); w = None; head = pages(get, sorted({t for m in MAPS.values() for t in m['pages']})); texts = {}
     for cid, m in MAPS.items():
         path = os.path.join(data, 'towns', cid + '.json')
         if not os.path.exists(path): continue

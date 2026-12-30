@@ -50,6 +50,10 @@ The site has to describe the world as it is tonight. Every evening ask of the wh
 
 Compare the list of conflicts with the [list of ongoing armed conflicts](https://en.wikipedia.org/wiki/List_of_ongoing_armed_conflicts), ACLED, Crisis Group and the Africa File of Critical Threats. None may be missing. All of them deserve the same care as Ukraine: who holds what, directions of attack, sides, timeline, deaths.
 
+Eastern Congo has no such map. Its towns stand in `scripts/places.json`: name, longitude, latitude, size and the days on which the holder changed. **Check it every day** against new reports (search for M23, FRN, Uvira, Lubero, Walikale), add the change with the day of the report, `gov+m23` while a town is contested, and set `edited` to today. A new town needs coordinates from OpenStreetMap. The job `towns` of `scripts/update.py` draws the map from the file.
+
+Wars without any map have hatched provinces (`data/affected.json`). When the violence reaches or leaves a province for good, change the list in `scripts/build_affected.py` and run it with the file of provinces from Natural Earth.
+
 The areas and towns on the map (`data/towns`) come from maps kept by volunteers on Wikipedia and refresh themselves, and so does the history of the Ukrainian front. When a text contradicts them, find out which one is right and say so in the text. Maps with a copyright that forbids their use, such as those of Critical Threats, are read and linked but not copied.
 
 One block a day gets a full check against current sources, even when nothing in the news points to it:

@@ -121,6 +121,11 @@ SHORT = {'Russian Federation': 'Russia', "Dem. Rep. Korea": 'North Korea', 'Repu
 for lay in g.values():
     for v in lay.values(): v[2] = SHORT.get(v[2], v[2])
 for bad in ('federal', 'general'): g['city'].pop(bad, None); g['region'].pop(bad, None)
+# a country beats a namesake town, names of people and words are no places, and in reports about wars some names mean another place than the largest one
+for n in g['country']: g['city'].pop(n, None) if n in g['city'] and g['city'][n][4] != g['country'][n][4] else None; g['region'].pop(n, None) if n in g['region'] and g['region'][n][4] != g['country'][n][4] else None
+for n in 'vladimir hun david diana mary nelson flores duarte herrera miranda concordia montana maritime gulf northeastern coast zealand salvador georgetown balboa rosario of bougainville salah victoria alexander maria carlos jose francisco martin peter paul daniel jordan sara laura charlotte sidney marion augusta florence clinton carter lincoln jackson houston hamilton stanley francis cook hope gore bush rubio vance harris walker nasir amal aziz karim'.split(): g['city'].pop(n, None); g['region'].pop(n, None)
+MEANT = {'somali':(46.2,5.2,'Somalia','SOM'),'blida':(35.54,33.14,'Blida, Lebanon','LBN'),'hangu':(71.06,33.53,'Hangu, Pakistan','PAK'),'saravan':(62.33,27.37,'Saravan, Iran','IRN'),'bari':(50.18,9.96,'Bari, Puntland','SOM'),'iraqi kurdistan':(44.2,36.2,'Iraqi Kurdistan','IRQ'),'kurdistan region':(44.2,36.2,'Iraqi Kurdistan','IRQ'),'nasir, south sudan':(33.07,8.6,'Nasir','SSD')}
+for n, (x, y, t, i) in MEANT.items(): g['special'][n] = [x, y, t, 1, i]
 json.dump(g, open(ROOT + '/scripts/gazetteer.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # ---- disputed territories, claim lines and maritime boundaries

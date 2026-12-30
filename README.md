@@ -21,11 +21,12 @@ Interactive map of current wars, alliances, elections and escalation scenarios. 
 | --- | --- | --- |
 | `data/front.json` | Ukrainian front from DeepStateMap | every 2 hours by GitHub Actions, and live in the browser |
 | `data/feed.json` | headlines from public RSS feeds | every 2 hours |
-| `data/events/*.json` | events from Wikipedia's Current events portal | every 2 hours |
+| `data/events/*.json` | events since January 2022 from Wikipedia's Current events portal | every 2 hours |
 | `data/markets.json` | prices of the prediction markets in `scripts/markets.json` (Polymarket) | every 2 hours |
 | `data/calendar.json` | last and next election of every country, from Wikipedia | once a day |
 | `data/front-history.json` | Ukrainian front since the first day of the full invasion, from DeepStateMap, for the first five weeks from past versions of the map on Wikipedia | every two weeks |
-| `data/towns/*.json` | who holds which town in twelve other wars, monthly since 2022, from the control maps on Wikipedia (CC BY-SA 4.0). The areas are those of the nearest known town (`scripts/towns.py`) | every 2 hours, when a map has changed |
+| `data/towns/*.json` | who holds which town in thirteen other wars, monthly since 2022, from the control maps on Wikipedia (CC BY-SA 4.0). Eastern Congo is drawn from the dated reports in `scripts/places.json`. The areas are those of the nearest known town (`scripts/towns.py`) | every 2 hours, when a map has changed |
+| `data/affected.json` | provinces hit by violence in conflicts without a map of control, made by `scripts/build_affected.py` | by hand |
 | `data/routes.json` | courses of pipelines from Global Energy Monitor (CC BY 4.0), data cables from TeleGeography (CC BY-NC-SA 3.0), sea lanes and railways, made by `scripts/build_routes.py` | by hand |
 | `data/areas/*.json` | areas in which each raw material occurs, built by `scripts/build_areas.py` from USGS, PRIO and an open mine database | names of regions in `scripts/area_names.json` |
 | `assets/content/*.js` | alignment, pacts, conflicts, elections, scenarios, risk windows, bases, routes | see [UPDATING.md](UPDATING.md) |

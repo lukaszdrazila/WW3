@@ -167,7 +167,7 @@ NUM = {w: i for i, w in enumerate('zero one two three four five six seven eight 
 NRE = r'(\d[\d,]*|' + '|'.join(NUM) + r')'
 def num(s): s = s.lower(); return NUM[s] if s in NUM else int(s.replace(',', ''))
 # Running totals and years are not the toll of one event
-TOTAL = re.compile(r"death toll|total (?:number|of|death)|since (?:the|\w+ \d|\d|october|february|march|april)|(?:rise|rises|risen|rose|reach\w*|surpass\w*|exceed\w*|climb\w*) to|have been killed (?:since|in|during)|over the (?:past|last)|so far|overall|in the first \w+ days|between (?:january|february|march|april|may|june|july|august|september|october|november|december)|in (?:two|three|four|\d+) (?:days|weeks|months)|(?:last|this) (?:month|year)|since \w+ began|we.ve killed", re.I)
+TOTAL = re.compile(r"death toll|total (?:number|of|death)|since (?:the|\w+ \d|\d|january|february|march|april|may|june|july|august|september|october|november|december)|(?:rise|rises|risen|rose|reach\w*|surpass\w*|exceed\w*|climb\w*|increas\w*) to|update\w* the (?:toll|losses|casualt)|(?:have|has) been killed (?:since|in|during|by|under)|over the (?:past|last|course)|(?:past|last|within) (?:\w+ )?(?:weeks|months|years)|(?:week|month|year)-long|(?:week|month) operation|killed or (?:injured|wounded)|every day|per day|defen[cs]e for children|so far|overall|in the first \w+ days|between (?:january|february|march|april|may|june|july|august|september|october|november|december)|in (?:two|three|four|five|six|seven|eight|nine|ten|\d+) (?:days|weeks|months)|during (?:january|february|march|april|may|june|july|august|september|october|november|december)|\bin 20\d\d\b|(?:last|this) (?:month|year)|since \w+ began|we.ve killed", re.I)
 def casualties(t):
     q = r'(?:at least |over |more than |around |nearly |about |up to )?'
     k = re.search(r'\bkill(?:s|ed|ing)?\s+' + q + NRE + r'\b(?! others? (?:injur|wound))', t, re.I) or \
@@ -180,9 +180,10 @@ def casualties(t):
     if w > 2999 or w > 40 and TOTAL.search(t): w = 0
     return k, w
 # A figure or claim that rests on one side of a war or on media run or paid by a state: shown as unverified
-PARTY = re.compile(r"health ministry|ministry of health|civil defen[cs]e|hamas|houthi|hezbollah|al[- ]masirah|media office|(?:military|army|forces|idf|irgc|junta|rsf|ministry of defen[cs]e|defen[cs]e ministry|general staff|taliban|rebels|insurgents|militants) (?:say|says|said|claim|claims|claimed|report|reports|reported|announce|announces|announced)|state media|state television", re.I)
+PARTY = re.compile(r"health ministry|ministry of health|civil defen[cs]e|hamas|houthi|hezbollah|al[- ]masirah|media office|(?:military|army|forces|idf|irgc|junta|rsf|ministry of defen[cs]e|defen[cs]e ministry|general staff|taliban|rebels|insurgents|militants) (?:say|says|said|claim|claims|claimed|report|reports|reported|announce|announces|announced)|state media|state television|\bclaim(?:s|ed|ing)?\b(?! responsib)|alleg\w+|accus\w+|says? (?:that )?(?:it|they|its \w+) (?:has |have )?killed|(?:troops|army|soldiers|armed forces|military|air force|air ?strikes?)\b.{0,90}\bkill\w*\b.{0,50}(?:militants|insurgents|terrorists|suspected|gunmen|rebels|bandits)", re.I)
 STATE = re.compile(r"al jazeera|aje\.|aljazeera|al arabiya|al[- ]mayadeen|al[- ]manar|al[- ]masirah|trt|anadolu|\baa\b|aa\.com\.tr|xinhua|news\.cn|cgtn|global times|china daily|people.s daily|tass|\brt\b|rt\.com|ria novosti|sputnik|izvestia|press ?tv|irna|tasnim|fars|mehr news|isna|telesur|prensa latina|granma|kcna|\bsana\b|wafa|palestine chronicle|saba|quds|the new arab|middle east eye|middle east monitor|antara|spa\.gov|wam\b|ukrinform", re.I)
 
+GAZA = {'Gaza', 'Gaza Strip', 'Gaza City', 'Khan Younis', 'Rafah', 'Jabalia', 'Deir al-Balah', 'Beit Hanoun', 'Beit Lahia'}  # tolls from here go back to offices run by Hamas, whoever prints them
 def kind(t, sec):
     if sec == 'diplomacy' or sec == 'politics': return sec
     if re.search(r'tanker|vessel|\bships?\b|naval|seafarer|warship|blockade', t, re.I): return 'naval'
@@ -233,7 +234,7 @@ def parse_events(page, year, month):
             k, w = casualties(text) if sec == 'conflict' else (0, 0)
             out.append([date, kind(text, sec), pl[0], pl[1], pl[2], pl[4] if len(pl) > 4 else '', topic, k, w,
                         actor(text) if sec == 'conflict' else '', (src := ext[0].get_text(' ', strip=True).strip('() ')), ext[0]['href']])
-            if (k or w) and (PARTY.search(text) or STATE.search(src) or STATE.search(ext[0]['href'][:60])): out[-1].append(1)
+            if (k or w) and (pl[2] in GAZA and not re.search(r'israeli (?:soldiers?|civilians?|hostages?)|idf soldiers?|united nations|\bUN\b', text, re.I) or PARTY.search(text) or STATE.search(src) or STATE.search(ext[0]['href'][:60])): out[-1].append(1)
     seen, res = set(), []
     for e in out:
         key = (e[0], e[11], e[4])

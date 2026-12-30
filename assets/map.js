@@ -1,6 +1,6 @@
 import { theatre, siteOf } from './units.js';
 import * as ml from '../vendor/maplibre-gl.js';
-import { addIcons, SIDE } from './icons.js';
+import { addIcons, AFF, SIDE } from './icons.js';
 import { BASES, FLEETS, CHOKES, ROUTES, RES_TYPES, RESOURCES, PORTS, STRATEGIC } from './content/places.js';
 ml.setWorkerUrl(new URL('../vendor/maplibre-gl-worker.js', import.meta.url).href);
 
@@ -32,13 +32,15 @@ const part = (c, k) => { const [s, m, e] = curve(c); return [inv(s), inv(mix(s, 
 const oval = ([x, y, w, h]) => [Array.from({ length: 73 }, (_, i) => { const a = i / 36 * Math.PI; return [x + w / 111.3 / Math.cos(y * Math.PI / 180) * Math.cos(a), y + h / 111.3 * Math.sin(a)]; })];
 export function arrowFeatures(list) {
   const f = [];
-  for (const a of list) { const g = arrow(a.c, a.kind, a.side === 'link' ? .62 : .45), p = { side: a.side === 'link' ? 'link' : side(a.side), kind: a.kind, t: a.t || '', d: a.d || '', conf: a.conf || '', id: a.id ?? '' };
+  for (const a of list) { const g = arrow(a.c, a.kind, a.side === 'link' ? .62 : .45), p = { side: a.side === 'link' ? 'link' : side(a.side), kind: a.kind, t: a.t || '', d: a.d || '', conf: a.conf || '', id: a.id ?? '', len: Math.round(Math.hypot(a.c.at(-1)[0] - a.c[0][0], a.c.at(-1)[1] - a.c[0][1])) };
     if (a.side !== 'link') f.push({ type: 'Feature', properties: { ...p, g: 'poly' }, geometry: { type: 'Polygon', coordinates: g.poly } });
     if (a.kind === 'air') f.push({ ...line(g.mid, { ...p, g: 'line' }) });
     f.push(pt(g.label, { ...p, g: 'label' })); }
   return FC(f);
 }
 
+// the head of an arrow across an ocean would cover a whole country once the reader comes close, so it fades
+const FAR = ['interpolate', ['linear'], ['zoom'], 4.8, ['match', ['get', 'kind'], 'naval', .78, .92], 6.6, ['case', ['>', ['get', 'len'], 7], .1, ['match', ['get', 'kind'], 'naval', .78, .92]]];
 const SCOL = ['match', ['get', 'side'], 'blue', SIDE.blue, 'red', SIDE.red, 'link', '#b45f06', '#46525e'];
 const RCOL = ['match', ['get', 'type'], 'sea', '#d7e6ef', 'energy', '#f0a63a', 'oil', '#1d1d1d', 'gas', '#d9700e', 'rail', '#7a4a2b', 'cable', '#a968d6', '#888'];
 export const PJ = ['#5f6e79', '#c26a00', '#0b8a4a']; // probably not finished, could be, probably finished
@@ -52,6 +54,7 @@ export const LAYERS = [ // id, label, default, style layers, group
   ['events', 'Events', 1, ['events', 'events-n'], 'War'],
   ['conflicts', 'Conflict zones', 1, ['conf-ring', 'conf-dot', 'conf-label'], 'War'],
   ['control', 'Who holds what in the other wars', 1, ['ctl', 'ctl-line', 'tw-fill', 'tw-mix', 'tw-line', 'tw-dot', 'tw-name'], 'War'],
+  ['affected', 'Regions hit by violence', 1, ['af-fill', 'af-line'], 'War'],
   ['hybrid', 'Hybrid attacks: hacking, sabotage, cables', 1, ['hybrid'], 'War'],
   ['units', 'Russian units and airfields', 0, ['units', 'airfields'], 'War'],
   ['colours', 'Colours of alignment', 1, [], 'Politics and borders'],
@@ -98,7 +101,7 @@ export async function createMap(el, { data, on, view }) {
     paint: { 'line-color': col, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .35, 4, .9, 8, 2], 'line-opacity': ['match', ['get', 's'], ['operating', ''], .62, .4] } });
   const style = {
     version: 8, sources: {
-      world: { ...src(data.world), promoteId: 'id', attribution: 'Natural Earth' }, control: src(data.control), regions: src('data/regions.json'),
+      world: { ...src(data.world), promoteId: 'id', attribution: 'Natural Earth' }, control: src(data.control), affected: src('data/affected.json'), regions: src('data/regions.json'),
       bounds: { ...src('data/boundaries.json'), attribution: '<a href="https://www.marineregions.org/">Marine Regions</a> (CC BY 4.0)' }, disputes: src('data/disputes.json'),
       front: { ...src(empty), attribution: '<a href="https://deepstatemap.live/en">DeepStateMap</a>' }, fpts: src(empty), axes: src(empty), events: src(empty), plan: src(empty), planpts: src(empty),
       conflicts: src(empty), routes: src(routes), net: { ...src(empty), attribution: '<a href="https://globalenergymonitor.org/">Global Energy Monitor</a> (CC BY 4.0), <a href="https://www.submarinecablemap.com/">TeleGeography</a>' }, towns: { ...src(empty), attribution: 'War maps: <a href="https://en.wikipedia.org/wiki/User:Tradedia">Wikipedia</a> (CC BY-SA 4.0)' }, townz: src(empty), names: src(cn), cities: src(FC(cities)),
@@ -145,6 +148,7 @@ export async function createMap(el, { data, on, view }) {
       { id: 'disp', type: 'fill', source: 'disputes', filter: ['!', ['in', ['get', 'name'], ['literal', ['Taiwan', 'Crimea', 'Kosovo']]]], paint: { 'fill-pattern': 'h-dispute', 'fill-opacity': .85 } },
       { id: 'zn-an', type: 'fill', source: 'zones', filter: ['==', ['get', 'k'], 'an'], paint: { 'fill-pattern': 'h-claim', 'fill-opacity': .8 } },
       { id: 'zn-l', type: 'fill', source: 'zones', filter: ['==', ['get', 'k'], 'l'], paint: { 'fill-pattern': ['match', ['get', 'm'], 'want', 'h-want', 'h-hold'] } },
+      { id: 'af-fill', type: 'fill', source: 'affected', paint: { 'fill-pattern': ['concat', 'h-af-', ['get', 'k']], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 1, .5, 5, .62, 8, .3] } },
       { id: 'tw-fill', type: 'fill', source: 'townz', filter: ['!=', ['get', 'who'], 'mix'], paint: { 'fill-color': ['get', 'col'], 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .94, 8, .78, 11, .45] } },
       { id: 'tw-mix', type: 'fill', source: 'townz', filter: ['==', ['get', 'who'], 'mix'], paint: { 'fill-pattern': 'h-mix', 'fill-opacity': .8 } },
       { id: 'cont', type: 'fill', source: 'front', filter: ['==', ['get', 'k'], 'contested'], paint: { 'fill-pattern': 'h-gray', 'fill-opacity': .95 } },
@@ -159,6 +163,7 @@ export async function createMap(el, { data, on, view }) {
       { id: 'occ-line', type: 'line', source: 'front', filter: ['==', ['get', 'k'], 'occupied'], paint: { 'line-color': '#6d0611', 'line-width': ['interpolate', ['linear'], ['zoom'], 3, .6, 8, 2.2] } },
       { id: 'pre-line', type: 'line', source: 'front', filter: ['==', ['get', 'k'], 'pre2022'], paint: { 'line-color': '#4b0a1e', 'line-width': .8, 'line-dasharray': [3, 2] } },
       { id: 'ctl-line', type: 'line', source: 'control', paint: { 'line-color': '#3a2c46', 'line-width': 1, 'line-dasharray': [3, 2], 'line-opacity': .8 } },
+      { id: 'af-line', type: 'line', source: 'affected', paint: { 'line-color': ['match', ['get', 'k'], ...Object.entries(AFF).flatMap(([k, v]) => [k, v[1]]), '#333'], 'line-width': ['interpolate', ['linear'], ['zoom'], 1, .5, 6, 1.5], 'line-dasharray': [3, 2] } },
       { id: 'tw-line', type: 'line', source: 'townz', paint: { 'line-color': '#1d2730', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, .4, 8, 1.4], 'line-opacity': .75 } },
       { id: 'disp-line', type: 'line', source: 'disputes', paint: { 'line-color': '#7a4e0a', 'line-width': 1.1, 'line-dasharray': [2, 1.6] } },
       { id: 'claims', type: 'line', source: 'bounds', filter: ['==', ['get', 't'], 'claim'], paint: { 'line-color': '#7a4e0a', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, .7, 7, 2], 'line-dasharray': [1.4, 1.4] } },
@@ -178,9 +183,9 @@ export async function createMap(el, { data, on, view }) {
       { id: 'zone-line', type: 'line', source: 'zone', layout: { 'line-cap': 'butt' }, paint: { 'line-color': '#fff', 'line-width': 5, 'line-opacity': .85 } },
       { id: 'zone-dash', type: 'line', source: 'zone', paint: { 'line-color': SCOL, 'line-width': 3, 'line-dasharray': [3, 2] } },
       { id: 'ax-line', type: 'line', source: 'axes', filter: ['==', ['get', 'g'], 'line'], paint: { 'line-color': SCOL, 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1.3, 7, 3.4], 'line-dasharray': [2.2, 1.4] } },
-      { id: 'ax-poly', type: 'fill', source: 'axes', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': ['match', ['get', 'kind'], 'naval', .78, .92] } },
+      { id: 'ax-poly', type: 'fill', source: 'axes', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': FAR } },
       { id: 'plan-line', type: 'line', source: 'plan', filter: ['==', ['get', 'g'], 'line'], paint: { 'line-color': SCOL, 'line-width': 2.4, 'line-dasharray': [2.2, 1.4] } },
-      { id: 'plan-poly', type: 'fill', source: 'plan', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': .92 } },
+      { id: 'plan-poly', type: 'fill', source: 'plan', filter: ['==', ['get', 'g'], 'poly'], paint: { 'fill-color': SCOL, 'fill-outline-color': '#fff', 'fill-opacity': FAR } },
       { id: 'river-names', type: 'symbol', source: 'rivers', minzoom: 4, filter: ['<=', ['get', 'r'], ['step', ['zoom'], 3, 5, 6, 6, 9]], layout: { 'symbol-placement': 'line', 'text-field': ['get', 'n'], 'text-size': 11, 'symbol-spacing': 380 }, paint: { 'text-color': '#0f4f74', 'text-halo-color': 'rgba(255,255,255,.85)', 'text-halo-width': 1.3 } },
       { id: 'sea-names', type: 'symbol', source: 'geo', filter: ['all', ['==', ['get', 'k'], 'sea'], ['<=', ['get', 'r'], ['step', ['zoom'], 0, 1.8, 1, 3, 2, 4, 9]]], layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 1, ['case', ['==', ['get', 'r'], 0], 12, 10], 5, 15], { 'text-letter-spacing': .12, 'text-max-width': 7, 'symbol-sort-key': ['get', 'r'], 'text-padding': 4 }), paint: { 'text-color': '#cfe8f3', 'text-halo-color': 'rgba(8,30,45,.65)', 'text-halo-width': 1.2 } },
       { id: 'geo-names', type: 'symbol', source: 'geo', minzoom: 3, filter: ['all', ['!=', ['get', 'k'], 'sea'], ['<=', ['get', 'r'], ['step', ['zoom'], 1, 3.6, 2, 4.2, 3, 5, 9]]], layout: T(['get', 'n'], ['interpolate', ['linear'], ['zoom'], 3, 10, 7, 14], { 'text-letter-spacing': .1, 'text-max-width': 7, 'symbol-sort-key': ['+', 5, ['get', 'r']], 'text-padding': 6 }), paint: { 'text-color': '#5a3510', 'text-halo-color': 'rgba(255,255,255,.75)', 'text-halo-width': 1.3 } },
@@ -235,7 +240,7 @@ export async function createMap(el, { data, on, view }) {
   map.on('error', e => { if (!/openfreemap|osm|fetch|dem|terrarium/i.test(String(e?.error?.message || e?.sourceId || ''))) console.warn('map', e?.error?.message || e); });
 
   // ---- one click handler that takes the topmost meaningful thing
-  const ORDER = ['plan-pts', 'dep', 'events', 'hybrid', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'tw-dot', 'ax-poly', 'pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'nt-oil', 'nt-gas', 'nt-cable', 'disp-pt', 'dfc', 'disp', 'occ', 'pre', 'occ-ukr', 'tw-mix', 'tw-fill', 'ar-fill', 'land', 'zn-ov', 'zn-jr', 'sea-cont'];
+  const ORDER = ['plan-pts', 'dep', 'events', 'hybrid', 'fleets', 'conf-dot', 'elect', 'units', 'airfields', 'bases', 'strategic', 'ports', 'resources', 'chokes', 'conf-ring', 'tw-dot', 'ax-poly', 'pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'nt-oil', 'nt-gas', 'nt-cable', 'disp-pt', 'dfc', 'disp', 'occ', 'pre', 'occ-ukr', 'tw-mix', 'tw-fill', 'af-fill', 'ar-fill', 'land', 'zn-ov', 'zn-jr', 'sea-cont'];
   const LINES = new Set(['pj', 'pj-done', 'rt-oil', 'rt-gas', 'rt-rail', 'rt-energy', 'rt-cable', 'rt-sea', 'nt-oil', 'nt-gas', 'nt-cable']);
   const pick = p => {
     const near = [[p.x - 5, p.y - 5], [p.x + 5, p.y + 5]], hits = map.queryRenderedFeatures(near, { layers: ORDER.filter(l => map.getLayer(l) && (LINES.has(l) || map.getLayer(l).type !== 'fill')) });
@@ -285,6 +290,7 @@ export async function createMap(el, { data, on, view }) {
     conflicts(list) { set('conflicts', FC(list.map(c => pt(c.c, { id: c.id, name: c.name, level: c.level, col: c.col || '#e4232f' })))); },
     elections(list) { set('elect', FC(list.map(e => pt(e.c, { iso: e.iso, d: e.d })))); },
     controlVisible(old, now) { for (const [l, v] of [['ctl', old], ['ctl-line', old], ['tw-fill', now], ['tw-mix', now], ['tw-line', now], ['tw-dot', now], ['tw-name', now]]) map.setLayoutProperty(l, 'visibility', v ? 'visible' : 'none'); },
+    affected(date) { for (const l of ['af-fill', 'af-line']) map.setFilter(l, ['<=', ['get', 'd'], date]); },
     // who holds which town, and the areas drawn from the towns
     towns(pts, zones, iso) { set('towns', FC(pts)); set('townz', FC(zones)); for (const l of ['ctl', 'ctl-line']) map.setFilter(l, ['!', ['in', ['get', 'iso'], ['literal', iso]]]); },
     // exact courses of the routes and the networks behind them
@@ -296,7 +302,7 @@ export async function createMap(el, { data, on, view }) {
     // what a state claims: its zones at sea, disputed areas and land
     zones(l) { set('zones', FC(l || [])); set('znpts', FC((l || []).filter(f => f.properties.t).map(f => pt(f.properties.c, { t: f.properties.t, m: f.properties.k === 'l' ? f.properties.m : 'sea', o: f.properties.small ? 2 : 1 })))); },
     hybrid(l) { set('hybrid', FC(l.map(x => pt(x.c, { i: x.i, kind: x.k, n: x.t })))); },
-    areas(l, soft) { set('areas', FC(l)); map.setPaintProperty('ar-fill', 'fill-opacity', ['case', ['has', 'w'], soft ? .08 : .12, soft ? .36 : .46]); map.setPaintProperty('ar-case', 'line-opacity', soft ? .5 : .75); set('apts', FC(l.filter(f => !f.properties.w).map(f => pt(f.properties.q, f.properties)))); },
+    areas(l, soft) { set('areas', FC(l)); map.setPaintProperty('ar-fill', 'fill-opacity', ['case', ['has', 'w'], soft ? .08 : .12, [.46, .36, .1][soft || 0]]); map.setPaintProperty('ar-case', 'line-opacity', soft ? .5 : .75); set('apts', FC(l.filter(f => !f.properties.w).map(f => pt(f.properties.q, f.properties)))); },
     deposits(l) { set('deps', FC(l.map((x, i) => pt([x[0], x[1]], { n: x[2], note: x[3] || '', b: x[4], i })))); },
     select(id) { map.setFilter('selected', ['==', ['get', 'id'], id || '']); map.setFilter('dfc-line', ['==', ['get', 'id'], id || '']); },
     members(ids) { map.setFilter('member', ['in', ['get', 'id'], ['literal', ids || []]]); },

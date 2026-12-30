@@ -52,6 +52,15 @@ for (const [id, F] of Object.entries(C.FLARE)) if (!C.WINDOWS[id] || !F.t || !F.
 for (const l of C.LINKS) { const h = C.HOW[`${l[0]}>${l[1]}`]; if (!h || h[0].length !== 3 || !h[1]) fail(`link ${l[0]} to ${l[1]}: explanation in blocs.js missing`); }
 for (const id in C.MOMENTS) { const y = C.WHEN[id], p = C.PACE[id], b = C.BLOCS[id]; if (!y || !p || !b || !C.HWAR[id]) { fail(`${id}: missing in why.js, blocs.js or hybrid.js`); continue; }
   if (y.p.length !== C.MOMENTS[id].length || C.MOMENTS[id].some((s, k) => s.length !== y.s[k].length) || y.w.length !== C.WARS[id].war.length) fail(`${id}: why.js must have one reason per step`); if (p.ph.length !== C.MOMENTS[id].length || p.w.length !== C.WARS[id].war.length || [...p.ph, ...p.w, p.e].some((v, i, a) => i && v < a[i - 1])) fail(`${id}: PACE`); I(b.s.map(x => x[0]), `blocs ${id}`); if (!b.x || !b.weld || !b.split || !b.hedge) fail(`blocs ${id}: text`); }
+// towns noted by hand, and the provinces hit by violence
+for (const [id, w] of Object.entries(J('scripts/places.json'))) {
+  const ks = new Set(w.sides.map(x => x[0])), [a, b, c, d] = w.box; if (!C.CONFLICTS.some(x => x.id === id)) fail(`places.json: unknown conflict ${id}`);
+  for (const [n, x, y, z, h] of w.pts) {
+    if (x < a || x > c || y < b || y > d || !(z > 0)) fail(`places.json: ${n} lies outside the box or has no size`);
+    h.forEach(([t, k], i) => { if (!/^\d{4}-\d\d-\d\d$/.test(t) || t > w.edited || i && t <= h[i - 1][0]) fail(`places.json: ${n} has a wrong date ${t}`); if (k.split('+').some(q => !ks.has(q)) || i && k === h[i - 1][1]) fail(`places.json: ${n} has a wrong holder ${k}`); });
+  }
+}
+for (const f of J('data/affected.json').features) if (!C.CONFLICTS.some(c => c.id === f.properties.c)) fail(`affected.json: unknown conflict ${f.properties.c}`);
 for (const f of ['front', 'feed', 'calendar', 'markets', 'pulse', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 console.log(`OK: ${C.CONFLICTS.length} conflicts, ${C.AXES.length} axes, ${C.TOP.length} events, ${C.ELECTIONS.length} elections (${C.VOTES.length} in the model), ${C.PACTS.length} pacts, ${C.SCENARIOS.length} scenarios, ${C.PROJECTS.length} projects, ${Object.keys(C.MIN).length} raw materials, ${C.HYB.length} hybrid attacks, as of ${C.AS_OF}`);
