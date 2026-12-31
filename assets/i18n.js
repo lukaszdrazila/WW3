@@ -10,6 +10,9 @@ if (LANGS[asked]) try { localStorage.setItem('ww3-lang', JSON.stringify(asked));
 let AND = ''; const D = new Map(), P = [], cache = new Map(), names = new Map(), months = new Map(), NUM = /[−+]?\d+(?:[.,:/]\d+)*/g;
 export const miss = new Map(); // texts without a translation, for scripts/i18n_check.py
 const sent = s => s.split(/(?<=[.?!…]["”’)]?) (?=[\p{Lu}\d“"‘(])/u);
+// the same in the chosen language: '28. Februar' is no end of a sentence, Arabic and Hindi have no capitals, Chinese and Japanese no spaces
+const ends = { ar: /(?<=[.؟!]["”)]?) /u, hi: /(?<=[।?!]["”)]?) /u, zh: /(?<=[。？！]["”）]?)(?!["”）])/u, ja: /(?<=[。？！]["”）」]?)(?!["”）」])/u }[lang] || /(?<=[.?!…]["”’»“)]?)(?<!(?<!\d)\d{1,2}\.) (?=[\p{Lu}\d¿¡“"‘«„(])/u, sent2 = s => s.split(ends).filter(Boolean);
+const GLUE = lang === 'zh' || lang === 'ja' ? '' : ' ';
 const low = s => s.charAt(0).toLowerCase() + s.slice(1), up = s => s.charAt(0).toUpperCase() + s.slice(1);
 // {} stands for any text, # for a number. t: the kind of each group in the order in which they appear
 const N1 = '([−+<]?\\d+(?:[.,:/]\\d+)*)', rx = k => ({ r: new RegExp('^' + k.split(/(\{\}|#)/).map(x => x === '{}' ? '(.+?)' : x === '#' ? N1 : x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('') + '$', 's'), t: k.match(/\{\}|#/g) });
@@ -20,7 +23,7 @@ if (lang !== 'en') {
   for (const c of Object.values(countries)) if (c.f && /^[A-Z]{2}$/.test(c.f)) { try { const t = dn.of(c.f); if (t && t !== c.f) names.set(c.n, t); } catch { /* unknown code */ } }
   for (const [k, v] of Object.entries(dict)) { // ' in {}': the part is the name of a place and may stay as it is
     if (!v) continue; if (k.includes('{}')) { P.push([rx(k), v, k.replace(/\{\}/g, '').trim().length, / in \{\}$/.test(k)]); if (k === '{} and {}') AND = v; continue; }
-    D.set(k, v); const a = sent(k); if (a.length > 1) { const b = sent(v); if (a.length === b.length) a.forEach((x, i) => { if (!D.has(x) && !(x in dict)) D.set(x, b[i]); }); }
+    D.set(k, v); const a = sent(k); if (a.length > 1) { const b = sent2(v), all = a.length === b.length; a.forEach((x, i) => { if ((all || !i) && b[i] && !D.has(x) && !(x in dict)) D.set(x, b[i]); }); } // lists show the first sentence alone
   }
   P.sort((a, b) => b[2] - a[2]); // the most specific pattern first
   const M = 'January February March April May June July August September October November December'.split(' '); M.forEach((m, i) => { months.set(m, [i, 'long']); months.set(m.slice(0, 3), [i, m === 'May' ? 'long' : 'short']); });
@@ -47,6 +50,7 @@ function core(s, deep = 0, gen = false) {
   let m = s.match(/^([A-Z][a-z]+) (\d{4})$/); if (m && months.has(m[1])) return [date(m[1], +m[2], gen), true];
   m = s.match(/^(\d{1,2}) ([A-Z][a-z]+)(?: (\d{4}))?$/); if (m && months.has(m[2])) return [fmt({ day: 'numeric', month: months.get(m[2])[1], ...(m[3] && { year: 'numeric' }) }).format(utc(m[2], +(m[3] || 2027), +m[1])), true];
   const d = known(s); if (d) return d;
+  if (/^[A-Z][a-z]{2}$/.test(s) && months.has(s)) return [/^(cs|ru)$/.test(lang) ? gen ? date(s, 2027, true).split(' ')[0] : fmt({ month: 'long' }).format(utc(s, 2027)) : fmt({ month: 'short' }).format(utc(s, 2027)), true]; // since Jul
   const n = s.match(NUM); if (n) { const h = D.get(s.replace(NUM, '#')); if (h !== undefined) { let i = 0; return [h.replace(/#(\d)?/g, (x, j) => num(n[j ? j - 1 : i++] ?? '')), true]; } }
   m = s.match(/^([^:]+): ([^.]+)$/); if (m && names.has(m[1])) return [names.get(m[1]) + ': ' + any(m[2], deep + 1)[0], true]; // France: Marine Le Pen
   let half = null;
@@ -56,9 +60,9 @@ function core(s, deep = 0, gen = false) {
   }
   if (AND && deep < 4) for (let i = s.indexOf(' and '); i > 0; i = s.indexOf(' and ', i + 1)) { const x = known(s.slice(0, i)), y = known(s.slice(i + 5)); if (x && y) return [AND.replace('{1}', x[0]).replace('{2}', y[0]), true]; }
   const l = list(s, deep); if (l) return [l, true];
-  for (const [cut, glue] of [[s.includes(' · ') && s.split(' · '), ' · '], [s.includes(' / ') && s.split(' / '), ' / '], [sent(s), ' '], [/[:] /.test(s) && s.split(/(?<=:) /), ' '], [s.includes(' + ') && s.split(' + '), ' + ']]) {
+  for (const [cut, glue] of [[s.includes(' · ') && s.split(' · '), ' · '], [s.includes(' / ') && s.split(' / '), ' / '], [sent(s), GLUE || '\u200b'], [/[:] /.test(s) && s.split(/(?<=:) /), ' '], [s.includes(' + ') && s.split(' + '), ' + ']]) {
     if (!cut || cut.length < 2 || deep > 5) continue; const a = cut.map(x => any(x, deep + 1)); if (a.every(x => x[1])) return [a.map(x => x[0]).join(glue), true];
-    if (!half && glue === ' ' && a.reduce((q, x, i) => q + (x[1] ? cut[i].length : 0), 0) > s.length * .5) half = [a.map(x => x[0]).join(glue), false];
+    if (!half && /^[ \u200b]$/.test(glue) && a.reduce((q, x, i) => q + (x[1] ? cut[i].length : 0), 0) > s.length * .5) half = [a.map(x => x[0]).join(glue), false];
   }
   return half || [s, false];
 }
