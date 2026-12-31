@@ -12,9 +12,11 @@ LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'B
 LIMIT = 5.1 * 3600; T0 = time.time(); SLOTS = 3; ABOUT = {}
 def have(l): p = DIR + l + '.json'; return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 KEPT = {}
-def stale(l, k, v):  # several numbers in a machine translation without their places (#1, #2): another word order would swap them
+USUAL = {'zh': .33, 'ja': .44, 'ar': .88, 'hi': 1.04}  # length of a translation compared with English
+def cut_off(l, k, v): return len(k) >= 45 and len(v) < .3 * USUAL.get(l, 1.1) * len(k)
+def stale(l, k, v):  # several numbers in a machine translation without their places (#1, #2): another word order would swap them. Or only the beginning is there
     if not KEPT: KEPT.update(by_hand()[0])
-    return k.count('#') > 1 and '#1' not in v and k not in KEPT[l]
+    return k not in KEPT[l] and (k.count('#') > 1 and '#1' not in v or cut_off(l, k, v))
 def missing(texts, l): d = have(l); return [t for t in texts if not d.get(t) or stale(l, t, d[t])]
 def plan(texts):
     """Jobs of about 20,000 letters. Each is a stretch of the list, so that neighbouring texts stay together and jobs that start later do not repeat anything."""
@@ -47,16 +49,18 @@ def ask(batch, l, about):
     n = LANG[l]; g = names(batch, l)
     rules = (f'You are a professional translator and translate the texts of a web page, an interactive map of wars and world politics, from English into {n}. The map divides the world into a blue side (the West) and a red side (Russia, China and their partners).\n'
       f'Rules:\n- Write natural, concise {n} as in a good newspaper. Translate the meaning, not word by word.\n- Give exactly one translation for each text. Never add alternatives, explanations or notes.\n- Short texts are labels: keep them short and choose the meaning that fits the subject and the neighbouring texts. "Front" is a front line, "mine" at sea is a weapon and on land usually a place where ore is dug, "chief of staff" is a military commander.\n'
-      f'- Keep #, #1, #2, {{1}}, {{2}} and all numbers exactly, each at the place where the sentence needs it. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.\n- No semicolons and no dashes between clauses. Use a comma or a new sentence.')
+      f'- Keep #, #1, #2, {{1}}, {{2}} and all numbers exactly, each at the place where the sentence needs it. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.\n- No semicolons and no dashes between clauses. Use a comma or a new sentence.\n- Quotation marks inside a translation are “ ” or the ones usual in {n}, never the straight ".')
     msg = f'These texts belong together. {HINT.get(about[0], "")}' + (f' Topic: {about[1]}.' if about[1] and not about[1].isdigit() else '') + (f'\nFixed names: {g}.' if g else '') + '\n\n' + json.dumps({str(i): t for i, t in enumerate(batch, 1)}, ensure_ascii=False, indent=0) + f'\n\nAnswer with a JSON object that has the same keys and the {n} translations.'
     keys = [str(i) for i in range(1, len(batch) + 1)]
     body = {'messages': [{'role': 'system', 'content': rules}, {'role': 'user', 'content': msg}], 'temperature': 0, 'max_tokens': 300 + 2 * sum(map(len, batch)) + 20 * len(batch), 'cache_prompt': True, 'chat_template_kwargs': {'enable_thinking': False},
       'response_format': {'type': 'json_schema', 'json_schema': {'name': 'translations', 'strict': True, 'schema': {'type': 'object', 'properties': {k: {'type': 'string'} for k in keys}, 'required': keys, 'additionalProperties': False}}}}
     r = urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions', json.dumps(body).encode(), {'Content-Type': 'application/json'})
     c = json.load(urllib.request.urlopen(r, timeout=1500))['choices'][0]['message']['content']; d = json.loads(c); return [d[k] for k in keys]
+JUNK = re.compile(r'^[\s;:,.。、，•>\]})<?/|*=$-]+')  # ;// or ]} before a translation: rests of the answer of the model
+def clean(k, v): return JUNK.sub('', v).replace('$', '') if re.match(r'[A-Za-z0-9“]', k) and '$' not in k and JUNK.match(v) else v
 SCRIPTS = {'ru': '[\u0400-\u04ff]', 'zh': '[\u4e00-\u9fff]', 'ja': '[\u3040-\u30ff]', 'ar': '[\u0600-\u06ff]', 'hi': '[\u0900-\u097f]'}  # letters of another language are a slip of the model
 def good(t, src, x, l):
-    x = re.sub(r'\s+', ' ', x).strip()
+    x = clean(t, re.sub(r'\s+', ' ', x).strip())
     if x[:1] in '"“„' and x[-1:] in '"“”' and not t.startswith(('"', '“')): x = x[1:-1]
     for a, b in ('«»', '„“'): x += b * (x.count(a) == x.count(b) + 1 and not x.endswith('"') and not (a == '„' and '”' in x))  # a closing quotation mark got lost
     if not src.endswith('.') and x.endswith('.') and not x.endswith('...'): x = x[:-1]
@@ -77,6 +81,10 @@ def group(batch, l, about):
     try: r = ask(src, l, about)
     except Exception as e:
         print('failed', len(batch), repr(e)[:100], batch[0][:60], flush=True)
+        if len(batch) == 1: return {}
+        h = len(batch) // 2; return {**group(batch[:h], l, about), **group(batch[h:], l, about)}
+    if any(cut_off(l, t, x) for t, x in zip(batch, r)):  # a quotation mark ended a text too early and the ones after it are shifted by one: none of them counts
+        print('cut off', l, len(batch), batch[0][:60], flush=True)
         if len(batch) == 1: return {}
         h = len(batch) // 2; return {**group(batch[:h], l, about), **group(batch[h:], l, about)}
     return {t: y for t, s, x in zip(batch, src, r) if (y := good(t, s, x, l))}
@@ -101,17 +109,18 @@ def work(texts, langs, i, n):
     share(0)
 HAND = ROOT + '/scripts/i18n/'
 # the same spelling of names everywhere
-SAME = {'ru': [('\u0301', '')], 'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')],
+SAME = {'ru': [('\u0301', '')], 'hi': [(r'\bRepublican Turkish Party\b', 'रिपब्लिकन तुर्किश पार्टी'), (r'\bRussian\b', 'रूसी'), (r'\bIsraeli\b', 'इज़राइली'), (r'\bChinese\b', 'चीनी'), (r'\bIranian\b', 'ईरानी'), (r'\bSyrian\b', 'सीरियाई'), (r'\bTurkish\b', 'तुर्की'), (r'^Chad–Cameroon$', 'चाड–कैमरून')], 'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')],
   'pt': [(r'\bMoscovo', 'Moscou'), (r'\bPolónia', 'Polônia'), (r'\bRoménia', 'Romênia'), (r'\bEstónia', 'Estônia'), (r'\bLetónia', 'Letônia'), (r'\bArménia', 'Armênia'), (r'\bMacedónia', 'Macedônia'), (r'\bColónia', 'Colônia'), (r'\bIrão', 'Irã'), (r'\bTeerão', 'Teerã'), (r'\bIémen', 'Iêmen'), (r'\bQuénia', 'Quênia'), (r'\bMónaco', 'Mônaco'), (r'\bVietname', 'Vietnã'), (r'\bGronelândia', 'Groenlândia'), (r'\bNova Iorque', 'Nova York'), (r'\bMédio Oriente', 'Oriente Médio'), (r'\bNATO', 'OTAN'), (r'\barméni', 'armêni'), (r'\beconómic', 'econômic'), (r'\bquilómetr', 'quilômetr'), (r'\batómic', 'atômic'), (r'\bautónom', 'autônom'), (r'\bcontrolo', 'controle'), (r'\bcontact(?=os?)', 'contat'), (r'\bfacto', 'fato'), (r'\bmil milhões', 'bilhões'), (r'\bregisto(?=s?\b)', 'registro')]}
 # traditional characters, mostly in names of Natural Earth, and the simplified ones
 SIMPLE = str.maketrans(dict(re.findall('(.)(.)', '亞亚來来倫伦傑杰儂侬兒儿內内凱凯別别劍剑勞劳區区喬乔國国圓圆圖图夢梦奧奥孫孙實实寧宁寬宽將将岡冈島岛峽峡崑昆幾几庫库廣广彥彦徹彻恆恒愛爱懷怀戶户揚扬擔担東东極极樂乐樓楼橋桥檳槟欽钦歐欧歷历沖冲溫温漢汉澤泽濕湿濟济濱滨灘滩灣湾烏乌爾尔瑪玛瓊琼當当盧卢碼码磯矶節节約约紅红納纳紐纽級级細细紹绍組组結结絕绝給给統统經经綠绿維维網网緊紧線线縣县總总繩绳繼继續续罰罚罷罢羅罗義义習习聖圣聞闻聯联聲声職职聽听脅胁脈脉腦脑臉脸興兴艙舱艦舰茲兹華华萊莱萬万葉叶蓋盖薩萨蘇苏蘭兰處处虛虚號号裏里補补裝装裡里複复見见規规視视親亲覺觉覽览觀观訊讯討讨記记訥讷許许訴诉診诊評评詞词試试話话該该詳详誇夸語语誤误說说調调談谈請请論论諫谏諾诺謀谋謝谢證证識识譯译議议護护譽誉讀读變变讓让豐丰貝贝負负財财貢贡貨货責责費费貿贸賈贾賓宾賣卖質质賴赖賽赛贊赞趕赶趙赵趨趋跡迹蹤踪車车軌轨軍军軟软較较載载輕轻輛辆輪轮輸输轉转辦办農农連连進进運运過过達达遜逊遞递遠远適适遲迟遷迁選选邁迈還还邊边郵邮鄉乡鄧邓鄭郑鄰邻釋释針针鈦钛鈮铌鈳钶鈷钴鈾铀鉑铂鉛铅銀银銅铜銻锑鋅锌鋰锂鋼钢錢钱錫锡錳锰鍺锗鎂镁鎖锁鎢钨鎮镇鎳镍鎵镓鏈链鐵铁長长門门開开間间關关陰阴陸陆陽阳隊队際际險险雙双離离難难雲云電电韋韦頁页頂顶順顺頓顿頭头顛颠風风飛飞馬马魚鱼魯鲁鮑鲍鮭鲑鮮鲜鳥鸟鷹鹰鹽盐麗丽麥麦麼么齊齐龍龙龐庞')))
 # languages in which a name of a place that stayed in Latin letters is replaced by the local form, no endings are needed there
 LOCAL = ('zh', 'ja', 'hi', 'ar'); NOT_PLACES = {'Praia', 'Santos', 'Palma', 'Frontera', 'Popular Forces', 'Cobalt'}
 def save(l, d):
+    d = {k: y for k, v in d.items() if (y := clean(k, v))}
     for a, b in SAME.get(l, []): d = {k: re.sub(a, b, v) for k, v in d.items()}
     if l == 'zh': d = {k: v.translate(SIMPLE) for k, v in d.items()}
     if l in LOCAL:
-        name = {k: v for k, v in d.items() if len(k) > 4 and k not in NOT_PLACES and re.fullmatch(r"[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,2}", k) and not re.search('[A-Za-z]', v)}
+        name = json.load(open(HAND + 'countries.json', encoding='utf-8'))[l] | {k: v for k, v in d.items() if len(k) > 4 and k not in NOT_PLACES and re.fullmatch(r"[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,2}", k) and not re.search('[A-Za-z]', v)}
         d = {k: v if v == k else re.sub(r"(?<![A-Za-zÀ-ž.])[A-Z][A-Za-zÀ-ž'’-]*(?: [A-Z][A-Za-zÀ-ž'’-]*)*(?![A-Za-zÀ-ž])", lambda m: name.get(m[0], m[0]), v) for k, v in d.items()}
     if l in ('zh', 'ja'): d = {k: re.sub(r'(?<=[\u3040-\u30ff\u4e00-\u9fff]) (?=[\u3040-\u30ff\u4e00-\u9fff])', '', v) for k, v in d.items()}
     os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
