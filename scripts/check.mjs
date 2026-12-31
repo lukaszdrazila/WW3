@@ -1,5 +1,6 @@
 // Validates the hand-written content: node scripts/check.mjs
 // Run it before every commit that touches assets/content or data.
+import { spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 const root = new URL('../', import.meta.url), J = f => JSON.parse(readFileSync(new URL(f, root))), bad = [], fail = m => bad.push(m);
 const C = {}; for (const f of readdirSync(new URL('assets/content/', root))) Object.assign(C, await import(new URL('assets/content/' + f, root)));
@@ -73,6 +74,8 @@ for (const id of Object.keys(J('data/towns/index.json'))) for (const [k, , v] of
 }
 for (const f of J('data/affected.json').features) if (!C.CONFLICTS.some(c => c.id === f.properties.c)) fail(`affected.json: unknown conflict ${f.properties.c}`);
 for (const f of ['front', 'feed', 'calendar', 'markets', 'pulse', 'front-history', 'events/index']) try { J(`data/${f}.json`); } catch (e) { fail(`data/${f}.json: ${e.message}`); }
+// a slip in the code of the page
+for (const f of readdirSync(new URL('assets/', root)).filter(f => f.endsWith('.js'))) { const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(new URL('assets/' + f, root)) }); if (r.status) fail(`assets/${f}: ${String(r.stderr).split('\n').find(l => /Error/.test(l))}`); }
 // translations: the changing parts of a text must survive
 for (const f of readdirSync(new URL('data/i18n/', root))) {
   try { for (const [k, v] of Object.entries(J('data/i18n/' + f))) { const n = (k.match(/\{\}/g) || []).length, q = [...String(v).matchAll(/\{(\d)g?\}/g)].map(m => +m[1]); if (typeof v !== 'string' || q.some(i => i < 1 || i > n) || (v.match(/#/g) || []).length > (k.match(/#/g) || []).length) fail(`i18n/${f}: ${k.slice(0, 80)}`); } }

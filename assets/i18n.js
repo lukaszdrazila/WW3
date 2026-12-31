@@ -18,8 +18,8 @@ if (lang !== 'en') {
   const [dict, countries] = await Promise.all([fetch(`data/i18n/${lang}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})), fetch('data/countries.json').then(r => r.json()).catch(() => ({}))]);
   const dn = new Intl.DisplayNames([lang], { type: 'region' });
   for (const c of Object.values(countries)) if (c.f && /^[A-Z]{2}$/.test(c.f)) { try { const t = dn.of(c.f); if (t && t !== c.f) names.set(c.n, t); } catch { /* unknown code */ } }
-  for (const [k, v] of Object.entries(dict)) {
-    if (!v) continue; if (k.includes('{}')) { P.push([rx(k), v, k.replace(/\{\}/g, '').trim().length]); if (k === '{} and {}') AND = v; continue; }
+  for (const [k, v] of Object.entries(dict)) { // ' in {}': the part is the name of a place and may stay as it is
+    if (!v) continue; if (k.includes('{}')) { P.push([rx(k), v, k.replace(/\{\}/g, '').trim().length, / in \{\}$/.test(k)]); if (k === '{} and {}') AND = v; continue; }
     D.set(k, v); const a = sent(k); if (a.length > 1) { const b = sent(v); if (a.length === b.length) a.forEach((x, i) => { if (!D.has(x) && !(x in dict)) D.set(x, b[i]); }); }
   }
   P.sort((a, b) => b[2] - a[2]); // the most specific pattern first
@@ -50,13 +50,13 @@ function core(s, deep = 0, gen = false) {
   const n = s.match(NUM); if (n) { const h = D.get(s.replace(NUM, '#')); if (h !== undefined) { let i = 0; return [h.replace(/#(\d)?/g, (x, j) => num(n[j ? j - 1 : i++] ?? '')), true]; } }
   m = s.match(/^([^:]+): ([^.]+)$/); if (m && names.has(m[1])) return [names.get(m[1]) + ': ' + any(m[2], deep + 1)[0], true]; // France: Marine Le Pen
   let half = null;
-  if (deep < 5) for (const [{ r, t: kinds }, v, len] of P) {
-    m = s.match(r); if (!m) continue; let ok = true, j = 0; const all = m.slice(1), numbers = all.filter((x, i) => kinds[i] === '#'), forms = [...v.matchAll(/\{(\d)(g?)\}/g)]; const a = all.filter((x, i) => kinds[i] !== '#').map((x, i) => { const f = forms.find(f => +f[1] === i + 1); if (!f) return ''; const y = any(x, deep + 1, f[2]); ok &&= y[1]; return y[0]; });
+  if (deep < 5) for (const [{ r, t: kinds }, v, len, place] of P) {
+    m = s.match(r); if (!m) continue; let ok = true, j = 0; const all = m.slice(1), numbers = all.filter((x, i) => kinds[i] === '#'), forms = [...v.matchAll(/\{(\d)(g?)\}/g)]; const a = all.filter((x, i) => kinds[i] !== '#').map((x, i) => { const f = forms.find(f => +f[1] === i + 1); if (!f) return ''; const y = any(x, deep + 1, f[2]); ok &&= y[1] || place && !/\d|\. |, a claim/.test(x); return y[0]; });
     const t = v.replace(/#/g, () => num(numbers[j++] ?? '')).replace(/\{(\d)g?\}/g, (x, i) => a[i - 1] ?? ''); if (ok) return [t, true]; if (len >= 12 && !half) half = [t, false];
   }
   if (AND && deep < 4) for (let i = s.indexOf(' and '); i > 0; i = s.indexOf(' and ', i + 1)) { const x = known(s.slice(0, i)), y = known(s.slice(i + 5)); if (x && y) return [AND.replace('{1}', x[0]).replace('{2}', y[0]), true]; }
   const l = list(s, deep); if (l) return [l, true];
-  for (const [cut, glue] of [[s.includes(' · ') && s.split(' · '), ' · '], [sent(s), ' '], [/[:] /.test(s) && s.split(/(?<=:) /), ' '], [s.includes(' + ') && s.split(' + '), ' + ']]) {
+  for (const [cut, glue] of [[s.includes(' · ') && s.split(' · '), ' · '], [s.includes(' / ') && s.split(' / '), ' / '], [sent(s), ' '], [/[:] /.test(s) && s.split(/(?<=:) /), ' '], [s.includes(' + ') && s.split(' + '), ' + ']]) {
     if (!cut || cut.length < 2 || deep > 5) continue; const a = cut.map(x => any(x, deep + 1)); if (a.every(x => x[1])) return [a.map(x => x[0]).join(glue), true];
     if (!half && glue === ' ' && a.reduce((q, x, i) => q + (x[1] ? cut[i].length : 0), 0) > s.length * .5) half = [a.map(x => x[0]).join(glue), false];
   }
@@ -65,7 +65,7 @@ function core(s, deep = 0, gen = false) {
 function any(s, deep, gen) {
   let r = core(s, deep, gen); if (r[1]) return r;
   let m = s.match(/^([\s▶■❚×↗→←·•(“"‘<\u{1F1E6}-\u{1F1FF}]*)(.*?)([\s▶·:;,.)”"’…?!]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + m[3], true]; }
-  m = s.match(/^([\s▶■❚×↗→←]*)(.*?)([\s▶·]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + m[3], true]; }
+  m = s.match(/^([\s▶■❚×↗→←\u{1F1E6}-\u{1F1FF}]*)(.*?)([\s▶·]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + m[3], true]; }
   m = s.match(TAIL); if (m && deep < 6) { const q = any(m[1], deep + 1, gen); if (q[1]) return [q[0] + num(m[2]), true]; }
   for (const [a, b] of [[up, low], [low, x => lang === 'de' ? x : up(x)]]) { const x = a(s); if (x !== s && D.has(x)) return [b(D.get(x)), true]; }
   return r;
@@ -87,7 +87,7 @@ function walk(e) {
   const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); let n; const l = []; while (n = w.nextNode()) l.push(n); for (const x of l) x.nodeType === 3 ? text(x) : attrs(x);
 }
 // ---- texts on the map: every label property x gets a twin x~ in the chosen language
-const LAB = ['n', 's', 't', 'name', 'label'], onMap = lang !== 'en' && lang !== 'hi'; // the map cannot join Devanagari letters
+const LAB = ['n', 's', 't', 'd', 'name', 'label'], onMap = lang !== 'en' && lang !== 'hi'; // the map cannot join Devanagari letters
 export const locField = f => !onMap ? f : Array.isArray(f) ? f[0] === 'get' && LAB.includes(f[1]) ? ['coalesce', ['get', f[1] + '~'], f] : f.map(locField) : f;
 export const locData = d => { if (!onMap || !d?.features) return d; for (const f of d.features) { const p = f.properties; if (p) for (const k of LAB) if (typeof p[k] === 'string' && p[k + '~'] === undefined) { const t = tr(p[k], true); if (t !== p[k]) p[k + '~'] = t; } } return d; };
 export const rtl = lang === 'ar';

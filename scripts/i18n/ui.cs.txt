@@ -907,3 +907,152 @@ A direct war between NATO and Russia {}, between the US and China {}. ⇒ Přím
 , about # month sooner. ⇒ , zhruba o # měsíc dříve.
 , about # years later. ⇒ , zhruba o # let později.
 # month ⇒ # měsíc
+No shift in 12 months ⇒ Za 12 měsíců beze změny
+Moved towards blue by # in 12 months ⇒ Za 12 měsíců o # blíž k modrým
+Moved towards red by # in 12 months ⇒ Za 12 měsíců o # blíž k červeným
+Elections and what could change ⇒ Volby a co by mohly změnit
+Government and military ⇒ Vláda a armáda
+Military spending 2025 ⇒ Vojenské výdaje 2025
+# bn USD, # % of GDP ⇒ # mld. USD, # % HDP
+Nuclear warheads ⇒ Jaderné hlavice
+about # ⇒ asi #
+No military or political alliance tracked on this map. ⇒ Žádná vojenská ani politická aliance sledovaná na této mapě.
+No event in the last 30 days. ⇒ Za posledních 30 dní žádná událost.
+Prime Minister ⇒ Premiér
+Your own assessment is applied. ⇒ Použito tvoje vlastní hodnocení.
+Territory of {}. ⇒ Území státu {1}.
+This map assigns it to neither side. ⇒ Tato mapa ho nepřiřazuje žádné straně.
+Turkish shelf claim, approximate ⇒ Turecký nárok na šelf, přibližně
+Sea off Essequibo, approximate ⇒ Moře u Essequiba, přibližně
+Area inside the dashed line ⇒ Území uvnitř čárkované linie
+Antarctic claim ⇒ Nárok v Antarktidě
+Donetsk, Luhansk, Zaporizhzhia and Kherson regions ⇒ Doněcká, Luhanská, Záporožská a Chersonská oblast
+Doklam and the north of Bhutan ⇒ Doklam a sever Bhútánu
+Demchok and nearby valleys ⇒ Demčok a okolní údolí
+Kalapani and Lipulekh ⇒ Kálapání a Lipulékh
+Ceuta, Melilla and small islands ⇒ Ceuta, Melilla a malé ostrovy
+Serranilla and Bajo Nuevo ⇒ Serranilla a Bajo Nuevo
+Southern Patagonian Ice Field ⇒ Jižní patagonské ledovcové pole
+Greenland ⇒ Grónsko
+Falkland / Malvinas Islands ⇒ Falklandy / Malvíny
+Senkaku Islands ⇒ Ostrovy Senkaku
+Liancourt Rocks ⇒ Skály Liancourt
+Easter Island ⇒ Velikonoční ostrov
+Galapagos ⇒ Galapágy
+Alaska ⇒ Aljaška
+French Polynesia ⇒ Francouzská Polynésie
+New Caledonia ⇒ Nová Kaledonie
+French Guiana ⇒ Francouzská Guyana
+Cayman Islands ⇒ Kajmanské ostrovy
+Bermuda ⇒ Bermudy
+Isle of Man ⇒ Ostrov Man
+Faeroe ⇒ Faerské ostrovy
+South Georgia and the South Sandwich Islands ⇒ Jižní Georgie a Jižní Sandwichovy ostrovy
+Puerto Rico ⇒ Portoriko
+Northern Mariana Islands ⇒ Severní Mariany
+American Samoa ⇒ Americká Samoa
+British Virgin Islands ⇒ Britské Panenské ostrovy
+United States Virgin Islands ⇒ Americké Panenské ostrovy
+Christmas Island ⇒ Vánoční ostrov
+Cocos Islands ⇒ Kokosové ostrovy
+Norfolk Island ⇒ Ostrov Norfolk
+Réunion ⇒ Réunion
+Antarctica ⇒ Antarktida
+Australia and New Zealand ⇒ Austrálie a Nový Zéland
+Caribbean ⇒ Karibik
+Central America ⇒ Střední Amerika
+Central Asia ⇒ Střední Asie
+Eastern Asia ⇒ Východní Asie
+Micronesia ⇒ Mikronésie
+Middle Africa ⇒ Střední Afrika
+Northern America ⇒ Severní Amerika
+Northern Europe ⇒ Severní Evropa
+Seven seas (open ocean) ⇒ Otevřený oceán
+South America ⇒ Jižní Amerika
+South-Eastern Asia ⇒ Jihovýchodní Asie
+Southern Africa ⇒ Jižní Afrika
+Southern Asia ⇒ Jižní Asie
+Southern Europe ⇒ Jižní Evropa
+Western Africa ⇒ Západní Afrika
+Western Asia ⇒ Západní Asie
+Western Europe ⇒ Západní Evropa
+Attack in {} ⇒ {1}: útok
+Strike in {} ⇒ {1}: úder
+Ground fighting in {} ⇒ {1}: pozemní boje
+Naval incident in {} ⇒ {1}: incident na moři
+Politics in {} ⇒ {1}: politika
+reported # killed ⇒ hlášeno mrtvých: #
+reported # injured ⇒ hlášeno zraněných: #
+# killed ⇒ mrtvých: #
+# injured ⇒ zraněných: #
+a claim of one side or of state media, not verified ⇒ tvrzení jedné strany nebo státních médií, neověřeno
+{} prepares the ground ⇒ {1}: příprava půdy
+# km² ⇒ # km²
+# million km² ⇒ # mil. km²
+claimed, not yet confirmed, {} overlaps with other claims ⇒ nárokováno, zatím nepotvrzeno, {1} se překrývá s jinými nároky
+{} confirmed by the UN commission, {} overlaps with other claims ⇒ {1} potvrdila komise OSN, {2} se překrývá s jinými nároky
+ruins ⇒ ruiny
+tapped ⇒ odposloucháváno
+blinded ⇒ oslepeno
+garrison ⇒ posádka
+arrested ⇒ zatčen
+broadcasts ⇒ vysílání
+not stated ⇒ neuvedeno
+In operation ⇒ V provozu
+in operation ⇒ v provozu
+Not in operation ⇒ Mimo provoz
+not in operation ⇒ mimo provoz
+disrupted ⇒ narušeno
+cut ⇒ přerušeno
+Exists since ⇒ Existuje od
+Sea lane ⇒ Námořní trasa
+Data cable ⇒ Datový kabel
+Tanker route ⇒ Trasa tankerů
+Rail corridor ⇒ Železniční koridor
+Mineral wealth ⇒ Nerostné bohatství
+Your own score ⇒ Tvoje skóre
+Your own assessment ⇒ Tvoje hodnocení
+Back to the calculated score ⇒ Zpět na vypočítané skóre
+# US elections ⇒ Americké volby #
+Seat of government ⇒ Sídlo vlády
+Minister of State ⇒ Státní ministr
+Major non-NATO ally ⇒ Hlavní spojenec mimo NATO
+Compact of Free Association ⇒ Dohoda o volném přidružení
+Position on #, approximate ⇒ Poloha k #, přibližně
+# months in, and counting ⇒ # měsíců a stále běží
+Troops or decisive influence ⇒ Vojáci nebo rozhodující vliv
+Obligation to negotiate access ⇒ Povinnost jednat o přístupu
+No national election on record. ⇒ Žádné celostátní volby v datech.
+Exclusive economic zone of {} ⇒ Výlučná ekonomická zóna: {1}
+President of the People's Party ⇒ Předseda Lidové strany
+Chairman of the People's Council ⇒ Předseda Lidové rady
+Chairman of the Sovereignty Council ⇒ Předseda Rady svrchovanosti
+Chairman of the Presidential Council ⇒ Předseda prezidentské rady
+Chief of the High Command ⇒ Šéf vrchního velení
+First Secretary of the Communist Party ⇒ První tajemník komunistické strany
+General Secretary of the Communist Party ⇒ Generální tajemník komunistické strany
+General Secretary of the Workers' Party ⇒ Generální tajemník Strany práce
+General Secretary of the People's Revolutionary Party ⇒ Generální tajemník Lidové revoluční strany
+President of the State Affairs Commission ⇒ Předseda Komise pro státní záležitosti
+President of the Presidential Leadership Council ⇒ Předseda prezidentské rady
+Chairman of the All-Belarusian People's Assembly ⇒ Předseda Všeběloruského lidového shromáždění
+Shown for {}, which this territory belongs to. ⇒ Ukázáno pro stát {1}, ke kterému území patří.
+Quiet between crises. That changes nothing. ⇒ Mezi krizemi klid. Na odhadu to nic nemění.
+That changes nothing. ⇒ Na odhadu to nic nemění.
+# report from the region in the last four weeks, before that # on average. ⇒ Zpráv z oblasti za poslední čtyři týdny: #, předtím průměrně #.
+suspected or not attributed ⇒ podezření, viník neurčen
+attributed by a government or a court ⇒ viníka určila vláda nebo soud
+{} → {} ⇒ {1} → {2}
+about even within # years: {} ⇒ půl na půl do # let: {1}
+unlikely within # years: {} ⇒ nepravděpodobné do # let: {1}
+very likely within # years: {} ⇒ velmi pravděpodobné do # let: {1}
+very unlikely within # years: {} ⇒ velmi nepravděpodobné do # let: {1}
+No separate national vote on this list. It follows the politics of {}. ⇒ V seznamu nemá vlastní celostátní volby. Řídí se politikou státu {1}.
+This crisis does not need another one. It can start for its own reasons at any time. ⇒ Tato krize žádnou další nepotřebuje. Může začít kdykoli z vlastních důvodů.
+No raw material on this map with at least # % of world production or # % of reserves. ⇒ Na této mapě nemá žádnou surovinu s aspoň # % světové těžby nebo # % zásob.
+Share of the world total. Sources: USGS #, Our World in Data, World Nuclear Association. ⇒ Podíl na světovém celku. Zdroje: USGS #, Our World in Data, World Nuclear Association.
+Share of the world total. # smaller ones are left out. Sources: USGS #, Our World in Data, World Nuclear Association. ⇒ Podíl na světovém celku. Menších položek vynecháno: #. Zdroje: USGS #, Our World in Data, World Nuclear Association.
+In the futures in which {} starts later, this result comes in # of # cases. ⇒ V budoucnostech, kde později začne {1}, padne tento výsledek v # z # případů.
+Overall it is #. ⇒ Celkově je to #.
+President until # December # ⇒ Prezident do # prosince #
+President from # January # ⇒ Prezident od # ledna #
