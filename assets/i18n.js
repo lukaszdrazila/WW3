@@ -28,7 +28,8 @@ if (lang !== 'en') {
   P.sort((a, b) => b[2] - a[2]); // the most specific pattern first
   const M = 'January February March April May June July August September October November December'.split(' '); M.forEach((m, i) => { months.set(m, [i, 'long']); months.set(m.slice(0, 3), [i, m === 'May' ? 'long' : 'short']); });
 }
-const fmt = o => new Intl.DateTimeFormat(lang, { ...o, timeZone: 'UTC' }), utc = (m, y, d = 15) => Date.UTC(y, months.get(m)[0], d);
+const fmt = o => { const f = new Intl.DateTimeFormat(lang, { ...o, timeZone: 'UTC' }); return { format: d => f.format(d).replace(/\s?г\.$/, ''), formatToParts: d => f.formatToParts(d) }; }, // Russian adds 'г.' to a year
+  utc = (m, y, d = 15) => Date.UTC(y, months.get(m)[0], d);
 const date = (m, y, gen) => { // gen: the form after a preposition, in Czech and Russian it differs (prosinec, do prosince)
   const t = fmt({ month: months.get(m)[1], year: 'numeric' }).format(utc(m, y)); if (!gen || !/^(cs|ru)$/.test(lang)) return t;
   return fmt({ day: 'numeric', month: 'long' }).formatToParts(utc(m, y)).find(x => x.type === 'month').value + ' ' + y;
@@ -56,7 +57,7 @@ function core(s, deep = 0, gen = false) {
   let half = null;
   if (deep < 5) for (const [{ r, t: kinds }, v, len, place] of P) {
     m = s.match(r); if (!m) continue; let ok = true, j = 0; const all = m.slice(1), numbers = all.filter((x, i) => kinds[i] === '#'), forms = [...v.matchAll(/\{(\d)(g?)\}/g)]; const a = all.filter((x, i) => kinds[i] !== '#').map((x, i) => { const f = forms.find(f => +f[1] === i + 1); if (!f) return ''; const y = any(x, deep + 1, f[2]); ok &&= y[1] || place && !/\d|\. |, a claim/.test(x); return y[0]; });
-    const t = v.replace(/#/g, () => num(numbers[j++] ?? '')).replace(/\{(\d)g?\}/g, (x, i) => a[i - 1] ?? ''); if (ok) return [t, true]; if (len >= 12 && !half) half = [t, false];
+    const t = v.replace(/#(\d)?/g, (x, i) => num(numbers[i ? i - 1 : j++] ?? '')).replace(/\{(\d)g?\}/g, (x, i) => a[i - 1] ?? ''); if (ok) return [t, true]; if (len >= 12 && !half) half = [t, false];
   }
   if (AND && deep < 4) for (let i = s.indexOf(' and '); i > 0; i = s.indexOf(' and ', i + 1)) { const x = known(s.slice(0, i)), y = known(s.slice(i + 5)); if (x && y) return [AND.replace('{1}', x[0]).replace('{2}', y[0]), true]; }
   const l = list(s, deep); if (l) return [l, true];

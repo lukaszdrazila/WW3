@@ -127,6 +127,7 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);bo
 
 /* long words in other languages: the search gives way before the last tab does */
 @media(min-width:820px){.tabs{flex:1 1 auto}.find{flex:0 100 250px;min-width:120px}}
+@media(min-width:820px) and (max-width:1500px){html:not([lang=en]) .top{gap:16px}html:not([lang=en]) .tabs button{padding:0 9px}}
 @media(max-width:1180px){.fresh{display:none}.find{width:180px}.left-open.has-right main{grid-template-columns:0 minmax(0,1fr) 392px}.left-open.has-right .left{display:none}}
 .fold,.grab,#key,#more,#moreAbout,.lhead,.tabs svg{display:none}.tabs .mo{display:contents}
 #dock,#findBtn{display:none}

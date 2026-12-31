@@ -11,15 +11,19 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DIR = ROO
 LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'Brazilian Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ar': 'Arabic', 'hi': 'Hindi'}
 LIMIT = 5.1 * 3600; T0 = time.time(); SLOTS = 3; ABOUT = {}
 def have(l): p = DIR + l + '.json'; return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
-def missing(texts, l): d = have(l); return [t for t in texts if not d.get(t)]
+KEPT = {}
+def stale(l, k, v):  # several numbers in a machine translation without their places (#1, #2): another word order would swap them
+    if not KEPT: KEPT.update(by_hand()[0])
+    return k.count('#') > 1 and '#1' not in v and k not in KEPT[l]
+def missing(texts, l): d = have(l); return [t for t in texts if not d.get(t) or stale(l, t, d[t])]
 def plan(texts):
-    """Jobs of about 60,000 letters. Each is a stretch of the list, so that neighbouring texts stay together and jobs that start later do not repeat anything."""
+    """Jobs of about 20,000 letters. Each is a stretch of the list, so that neighbouring texts stay together and jobs that start later do not repeat anything."""
     size = {l: sum(len(t) + 12 for t in missing(texts, l)) for l in LANG if l != 'cs'}; todo = [l for l in size if size[l]]
     if not todo: return []
-    if sum(size.values()) < 90000: return [{'langs': ','.join(todo), 'i': 0, 'n': len(texts), 'id': '-'.join(todo)}]
+    if sum(size.values()) < 30000: return [{'langs': ','.join(todo), 'i': 0, 'n': len(texts), 'id': '-'.join(todo)}]
     out = []
     for l in todo:
-        n = max(1, round(size[l] / 60000)); gap = set(missing(texts, l)); cut = [0]; s = 0
+        n = max(1, round(size[l] / 20000)); gap = set(missing(texts, l)); cut = [0]; s = 0
         for i, t in enumerate(texts):
             if t in gap: s += len(t) + 12
             if s >= size[l] / n * len(cut) and len(cut) < n: cut.append(i + 1)
@@ -43,7 +47,7 @@ def ask(batch, l, about):
     n = LANG[l]; g = names(batch, l)
     rules = (f'You are a professional translator and translate the texts of a web page, an interactive map of wars and world politics, from English into {n}. The map divides the world into a blue side (the West) and a red side (Russia, China and their partners).\n'
       f'Rules:\n- Write natural, concise {n} as in a good newspaper. Translate the meaning, not word by word.\n- Give exactly one translation for each text. Never add alternatives, explanations or notes.\n- Short texts are labels: keep them short and choose the meaning that fits the subject and the neighbouring texts. "Front" is a front line, "mine" at sea is a weapon and on land usually a place where ore is dug, "chief of staff" is a military commander.\n'
-      f'- Keep #, {{1}}, {{2}} and all numbers exactly. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.\n- No semicolons and no dashes between clauses. Use a comma or a new sentence.')
+      f'- Keep #, #1, #2, {{1}}, {{2}} and all numbers exactly, each at the place where the sentence needs it. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.\n- No semicolons and no dashes between clauses. Use a comma or a new sentence.')
     msg = f'These texts belong together. {HINT.get(about[0], "")}' + (f' Topic: {about[1]}.' if about[1] and not about[1].isdigit() else '') + (f'\nFixed names: {g}.' if g else '') + '\n\n' + json.dumps({str(i): t for i, t in enumerate(batch, 1)}, ensure_ascii=False, indent=0) + f'\n\nAnswer with a JSON object that has the same keys and the {n} translations.'
     keys = [str(i) for i in range(1, len(batch) + 1)]
     body = {'messages': [{'role': 'system', 'content': rules}, {'role': 'user', 'content': msg}], 'temperature': 0, 'max_tokens': 300 + 2 * sum(map(len, batch)) + 20 * len(batch), 'cache_prompt': True, 'chat_template_kwargs': {'enable_thinking': False},
@@ -57,13 +61,16 @@ def good(t, src, x, l):
     for a, b in ('«»', '„“'): x += b * (x.count(a) == x.count(b) + 1 and not x.endswith('"') and not (a == '„' and '”' in x))  # a closing quotation mark got lost
     if not src.endswith('.') and x.endswith('.') and not x.endswith('...'): x = x[:-1]
     if not src.endswith('.') and x.endswith('。'): x = x[:-1]
-    joined = re.sub(r'(?<=\d)[\s.,\u00a0\u202f](?=\d)', '', x); digits = [re.sub(r'\D', '', q) for q in NUM.findall(src.replace('{', ' {'))]  # 3,000 may become 3 000 or 3 thousand
+    joined = re.sub(r'(?<=\d)(?:[\s.,:/\u00a0\u202f]| ?h ?)(?=\d)', '', x); digits = [re.sub(r'\D', '', q) for q in NUM.findall(re.sub(r'#\d+|\{\d\}', ' ', src))]  # 3,000 may become 3 000 or 3 thousand
     lost = [q for q in digits if q not in joined and q.rstrip('0') not in joined and not (len(q) == 4 and q + 's' in src and q[2:] in joined)]
-    bad = not x or len(x) > 4 * len(t) + 40 or sorted(re.findall(r'\{\d\}', x)) != sorted(re.findall(r'\{\d\}', src)) or x.count('#') != t.count('#') or (l not in ('ar', 'hi', 'zh', 'ja') and lost)
+    bad = not x or len(x) > 4 * len(t) + 40 or sorted(re.findall(r'\{\d\}', x)) != sorted(re.findall(r'\{\d\}', src)) or sorted(re.findall(r'#\d*', x)) != sorted(re.findall(r'#\d*', src)) or (l not in ('ar', 'hi', 'zh', 'ja') and lost)
     bad = bad or any(re.search(r, x) for q, r in SCRIPTS.items() if q != l and not (q == 'zh' and l == 'ja'))
     if bad: print('rejected', l, '|', t[:80], '|', x[:80], flush=True)
     return None if bad else x
-def numbered(t): i = iter(range(1, 20)); return re.sub(r'\{\}', lambda m: '{%d}' % next(i), t)
+def numbered(t):
+    i = iter(range(1, 20)); t = re.sub(r'\{\}', lambda m: '{%d}' % next(i), t)
+    if t.count('#') > 1: j = iter(range(1, 20)); t = re.sub('#', lambda m: '#%d' % next(j), t)
+    return t
 def group(batch, l, about):
     if time.time() - T0 > LIMIT: return {}
     src = [numbered(t) for t in batch]
@@ -131,7 +138,7 @@ def merge(folder):
     for p in glob.glob(folder + '/**/part-*.json', recursive=True): new.setdefault(os.path.basename(p).split('-')[1], {}).update(json.load(open(p, encoding='utf-8')))
     subprocess.run(['node', ROOT + '/scripts/i18n.mjs', '--write', '/tmp/now.json'], check=True, stdout=subprocess.DEVNULL); now = {x[0] for x in json.load(open('/tmp/now.json', encoding='utf-8'))}
     for l, d in new.items():
-        old = have(l); m = {**d, **{k: v for k, v in old.items() if v}, **kept[l]}
+        old = have(l); m = {**d, **{k: v for k, v in old.items() if v and not (d.get(k) and stale(l, k, v))}, **kept[l]}
         m = {k: v for k, v in m.items() if len(k) < 40 or k in now or k in kept[l]}  # long texts that the site no longer has
         save(l, m); print(l, len(old), '->', len(m))
 def publish(folder, last=True):
