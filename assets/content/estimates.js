@@ -9,7 +9,7 @@ import { into } from './crises.js';
 export const SRC_KIND = { market: ['Prediction markets', .25], experts: ['Survey of experts', .25], analysts: ['Intelligence and institutes', .25], history: ['History', .25] };
 const CFRS = ['CFR, Conflicts to Watch in 2027', 'https://www.cfr.org/report/conflicts-to-watch-in-2027/'];
 export const EST = {
-  hormuz: { market: { id: 'ir-strike', y: 2, note: 'US air strikes resume by the end of January, extended to the whole year' },
+  hormuz: { market: { id: 'ir-strike', y: 2, note: 'Israel and Iran strike each other again by the end of January, extended to the whole year. The market on US strikes is no longer used. It is about to be settled, apparently because smaller US strikes on the coast count' },
     experts: { p: .75, note: 'Likelihood high: probable to highly likely', src: CFRS },
     analysts: { p: .75, note: 'ACLED expects more fighting over sea passages, Hormuz among them', src: ['Newsweek on ACLED', 'https://newsweek.com/five-ways-world-going-to-get-worse-2027-12820085'] },
     history: { n: [3, 3], note: 'Israel or the US struck Iran in 2024, 2025 and 2026' } },
