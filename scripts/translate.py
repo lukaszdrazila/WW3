@@ -1,26 +1,25 @@
 """Fills data/i18n/<language>.json with machine translations of the texts that are missing there. Runs on GitHub (.github/workflows/translate.yml).
-python scripts/translate.py plan  LIST first|rest prints the jobs as JSON, first = Czech, rest = the other languages
+python scripts/translate.py plan  LIST            prints the jobs as JSON
 python scripts/translate.py work  LIST LANGS A B  translates what is missing from text A to text B of the list, writes part-<language>-<A>.json
 python scripts/translate.py merge FOLDER          adds the parts to data/i18n, translations made by hand are never overwritten
 python scripts/translate.py publish FOLDER        the same, and pushes the result to main
 python scripts/translate.py hand                  reads the translations written by hand: scripts/i18n/*.cs.txt (English ⇒ Czech: ui interface, content, labels short texts, names on the map) and core.tsv (the other languages). They win over the machine
-LIST comes from  node scripts/i18n.mjs --write LIST.  The model runs behind a llama.cpp server on port 8080. Czech: TranslateGemma 12B, one text at a time, which makes better sentences there, labels are written by hand. The others: Gemma 4 26B (QAT). It gets up to 24 neighbouring texts at once with a hint what they are about, because a label such as Held or Front means nothing alone."""
+python scripts/translate.py open                  prints the English texts that have no Czech yet, one per line
+LIST comes from  node scripts/i18n.mjs --write LIST.  The model runs behind a llama.cpp server on port 8080. Czech is not among the languages of the machine: small models turned the meaning of sentences around, so all of it is in scripts/i18n/*.cs.txt. The model is Gemma 4 26B (QAT). It gets up to 24 neighbouring texts at once with a hint what they are about, because a label such as Held or Front means nothing alone."""
 import concurrent.futures as cf, glob, json, os, random, re, subprocess, sys, time, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DIR = ROOT + '/data/i18n/'
 LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ar': 'Arabic', 'hi': 'Hindi'}
 LIMIT = 5.1 * 3600; T0 = time.time(); SLOTS = 3; ABOUT = {}
 def have(l): p = DIR + l + '.json'; return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
-def missing(texts, l):
-    d = have(l); m = [t for t in texts if not d.get(t)]
-    return [t for t in m if len(t) > 60] if l == 'cs' and sum(len(t) <= 60 for t in m) > 300 else m  # many Czech labels are missing: they are being written by hand
-def plan(texts, which):
-    """Jobs of about 60,000 letters, of 22,000 for Czech because its model is slower. Each is a stretch of the list, so that neighbouring texts stay together and jobs that start later do not repeat anything."""
-    size = {l: sum(len(t) + 12 for t in missing(texts, l)) for l in LANG if (l == 'cs') == (which == 'first')}; todo = [l for l in LANG if size.get(l)]
+def missing(texts, l): d = have(l); return [t for t in texts if not d.get(t)]
+def plan(texts):
+    """Jobs of about 60,000 letters. Each is a stretch of the list, so that neighbouring texts stay together and jobs that start later do not repeat anything."""
+    size = {l: sum(len(t) + 12 for t in missing(texts, l)) for l in LANG if l != 'cs'}; todo = [l for l in size if size[l]]
     if not todo: return []
     if sum(size.values()) < 90000: return [{'langs': ','.join(todo), 'i': 0, 'n': len(texts), 'id': '-'.join(todo)}]
     out = []
     for l in todo:
-        n = max(1, round(size[l] / (22000 if l == 'cs' else 60000))); gap = set(missing(texts, l)); cut = [0]; s = 0
+        n = max(1, round(size[l] / 60000)); gap = set(missing(texts, l)); cut = [0]; s = 0
         for i, t in enumerate(texts):
             if t in gap: s += len(t) + 12
             if s >= size[l] / n * len(cut) and len(cut) < n: cut.append(i + 1)
@@ -37,26 +36,20 @@ NAMES = None
 def names(batch, l):
     """Names in these texts whose translation is already fixed, so that they are written the same way everywhere."""
     global NAMES
-    if NAMES is None: J = lambda p: json.load(open(ROOT + '/' + p, encoding='utf-8')); NAMES = {x[2] for x in J('data/cities.json') if x[3] <= 6} | {x[2] for x in J('data/geonames.json')} | {'Houthis', 'Houthi', 'Hezbollah', 'Hamas', 'Islamic State', 'Transnistria', 'Republika Srpska', 'Strait of Hormuz', 'Taiwan Strait', 'South China Sea', 'Rapid Support Forces (RSF)', 'Western Balkans', 'Suwałki Gap', 'Bab al-Mandab'}
+    if NAMES is None: J = lambda p: json.load(open(ROOT + '/' + p, encoding='utf-8')); NAMES = {x[2] for x in J('data/cities.json') if x[3] <= 6} | {x[2] for x in J('data/geonames.json')} | {'Houthis', 'Houthi', 'Hezbollah', 'Hamas', 'Islamic State', 'Transnistria', 'Republika Srpska', 'Strait of Hormuz', 'Taiwan Strait', 'South China Sea', 'Rapid Support Forces (RSF)', 'Western Balkans', 'Suwałki Gap', 'Bab al-Mandab', 'Mecca Defence Alliance', 'Northern Limit Line', 'Yellow Line'}
     d = have(l); text = ' '.join(batch); found = [n for n in NAMES if n in text and d.get(n) and re.search(r'(?<!\w)' + re.escape(n) + r'(?!\w)', text)]
     return '; '.join(f'{n} = {d[n]}' for n in sorted(found, key=len, reverse=True)[:24])
 def ask(batch, l, about):
     n = LANG[l]; g = names(batch, l)
     rules = (f'You are a professional translator and translate the texts of a web page, an interactive map of wars and world politics, from English into {n}. The map divides the world into a blue side (the West) and a red side (Russia, China and their partners).\n'
       f'Rules:\n- Write natural, concise {n} as in a good newspaper. Translate the meaning, not word by word.\n- Give exactly one translation for each text. Never add alternatives, explanations or notes.\n- Short texts are labels: keep them short and choose the meaning that fits the subject and the neighbouring texts. "Front" is a front line, "mine" at sea is a weapon and on land usually a place where ore is dug, "chief of staff" is a military commander.\n'
-      f'- Keep #, {{1}}, {{2}} and all numbers exactly. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.')
+      f'- Keep #, {{1}}, {{2}} and all numbers exactly. Do not convert units.\n- Keep names of ships, companies, media, pipelines and persons. Use the usual {n} names of countries, cities and organisations.\n- A text without a full stop at the end gets none.\n- No semicolons and no dashes between clauses. Use a comma or a new sentence.')
     msg = f'These texts belong together. {HINT.get(about[0], "")}' + (f' Topic: {about[1]}.' if about[1] and not about[1].isdigit() else '') + (f'\nFixed names: {g}.' if g else '') + '\n\n' + json.dumps({str(i): t for i, t in enumerate(batch, 1)}, ensure_ascii=False, indent=0) + f'\n\nAnswer with a JSON object that has the same keys and the {n} translations.'
     keys = [str(i) for i in range(1, len(batch) + 1)]
     body = {'messages': [{'role': 'system', 'content': rules}, {'role': 'user', 'content': msg}], 'temperature': 0, 'max_tokens': 300 + 2 * sum(map(len, batch)) + 20 * len(batch), 'cache_prompt': True, 'chat_template_kwargs': {'enable_thinking': False},
       'response_format': {'type': 'json_schema', 'json_schema': {'name': 'translations', 'strict': True, 'schema': {'type': 'object', 'properties': {k: {'type': 'string'} for k in keys}, 'required': keys, 'additionalProperties': False}}}}
     r = urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions', json.dumps(body).encode(), {'Content-Type': 'application/json'})
     c = json.load(urllib.request.urlopen(r, timeout=1500))['choices'][0]['message']['content']; d = json.loads(c); return [d[k] for k in keys]
-def ask_one(text, l): # TranslateGemma knows only this prompt
-    n = LANG[l]; p = (f'<start_of_turn>user\nYou are a professional English (en) to {n} ({l}) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to {n} grammar, vocabulary, and cultural sensitivities.\n'
-         f'Produce only the {n} translation, without any additional explanations or commentary. Please translate the following English text into {n}:\n\n\n{text}<end_of_turn>\n<start_of_turn>model\n')
-    r = urllib.request.Request('http://127.0.0.1:8080/completion', json.dumps({'prompt': p, 'temperature': 0, 'n_predict': 60 + len(text), 'stop': ['<end_of_turn>'], 'cache_prompt': True}).encode(), {'Content-Type': 'application/json'})
-    x = json.load(urllib.request.urlopen(r, timeout=900))['content'].strip()
-    return x if re.search(r'[.!?] ', text) or text.endswith('.') else re.split(r'[.\n]\s+(?=[A-ZÁ-Ž(])', x)[0]  # it likes to offer alternatives for a label
 def good(t, src, x, l):
     x = re.sub(r'\s+', ' ', x).strip()
     if x[:1] in '"“„' and x[-1:] in '"“”' and not t.startswith(('"', '“')): x = x[1:-1]
@@ -72,7 +65,7 @@ def numbered(t): i = iter(range(1, 20)); return re.sub(r'\{\}', lambda m: '{%d}'
 def group(batch, l, about):
     if time.time() - T0 > LIMIT: return {}
     src = [numbered(t) for t in batch]
-    try: r = [ask_one(t, l) for t in src] if l == 'cs' else ask(src, l, about)
+    try: r = ask(src, l, about)
     except Exception as e:
         print('failed', len(batch), repr(e)[:100], batch[0][:60], flush=True)
         if len(batch) == 1: return {}
@@ -139,9 +132,11 @@ def publish(folder, last=True):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'hand': hand()
+    elif a[0] == 'open':
+        subprocess.run(['node', ROOT + '/scripts/i18n.mjs', '--write', '/tmp/now.json'], check=True, stdout=subprocess.DEVNULL); print('\n'.join(missing([x[0] for x in json.load(open('/tmp/now.json', encoding='utf-8'))], 'cs')) or 'Czech is complete')
     elif a[0] == 'merge': merge(a[1])
     elif a[0] == 'publish': publish(a[1])
     else:
         L = json.load(open(a[1], encoding='utf-8')); T = [x[0] for x in L]; ABOUT.update({x[0]: (x[1], x[2]) for x in L})
-        if a[0] == 'plan': print(json.dumps(plan(T, a[2])))
+        if a[0] == 'plan': print(json.dumps(plan(T)))
         else: work(T, a[2], int(a[3]), int(a[4]))

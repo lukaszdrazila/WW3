@@ -43,8 +43,8 @@ Check the hand-written content: `node scripts/check.mjs`
 ## Languages
 The site is written in English. The switch at the top right (in the menu on a phone) offers Czech, German, Spanish, French, Portuguese, Russian, Chinese, Japanese, Arabic and Hindi, `?lang=cs` in the address does the same.
 - `assets/i18n.js` translates every text at the moment it appears, from `data/i18n/<language>.json` (English text -> translation). The other code does not know about languages, so a new English text works at once and is translated later. `#` in a key stands for any number, `{}` for a part that changes. Names of states and months come from the browser.
-- `scripts/i18n/*.cs.txt` holds the Czech written by hand (interface, content, names on the map), `scripts/i18n/core.tsv` the most visible texts of the other languages. After a change run `python scripts/translate.py hand`.
-- `.github/workflows/translate.yml` runs after every change of the content and every night. It fills what is missing with TranslateGemma 12B on GitHub's machines and never overwrites a translation made by hand. `node scripts/i18n.mjs` prints how much is missing.
+- `scripts/i18n/*.cs.txt` holds all of the Czech (interface, content, names on the map), `python scripts/translate.py open` prints what is missing there, `scripts/i18n/core.tsv` the most visible texts of the other languages. After a change run `python scripts/translate.py hand`.
+- `.github/workflows/translate.yml` runs after every change of the content and every night. It fills what is missing in the nine other languages with Gemma 4 26B on GitHub's machines and never overwrites the texts of `scripts/i18n`. `node scripts/i18n.mjs` prints how much is missing.
 - Names of cities, seas and landforms: `scripts/build_names.py` from Natural Earth. Names of cables, pipelines and Russian units, headlines and automatic events stay in the original.
 
 ## Changing the alignment of a country

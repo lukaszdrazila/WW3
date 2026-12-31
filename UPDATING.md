@@ -91,8 +91,9 @@ One block a day gets a full check against current sources, even when nothing in 
 - The phone has no bars: menu, date and search are buttons over the map (`assets/phone.js`). On a computer the stories play by themselves and have a Stop button.
 
 ## Languages and quiet claims (added 30/12/2026)
-- Write all content in English as before. New texts are translated by the workflow `translate.yml` after the push, nothing else is needed.
-- Translate by hand into Czech what a reader sees first, one line per text in `scripts/i18n/content.cs.txt` in the form `English ⇒ Czech`: names of conflicts, scenarios, projects and endings, summaries of the three most intense wars, the outlook. A new text of the interface (written in app.js, not in assets/content) goes to `scripts/i18n/ui.cs.txt` with `#` for numbers and `{}` for changing parts. Then run `python3 scripts/translate.py hand` and `node scripts/check.mjs`.
-- When an English sentence changes, its old line in `content.cs.txt` has no effect any more. Change both or delete the line.
-- Read some new machine translations in `data/i18n/cs.json` and correct bad ones through `content.cs.txt`.
+- Write all content in English as before. The workflow `translate.yml` translates new texts into nine languages after the push, nothing else is needed.
+- **Czech is written by you, never by the machine.** Before every push run `python3 scripts/translate.py open`. It prints every English text without Czech. Translate each one, one line per text as `English ⇒ Czech` in `scripts/i18n/content.cs.txt`, until the command says `Czech is complete`. Texts of the interface (written in app.js, not in assets/content) are not in that list and go to `scripts/i18n/ui.cs.txt` with `#` for numbers and `{}` for changing parts. Then run `python3 scripts/translate.py hand` and `node scripts/check.mjs`.
+- Czech style: short sentences as in a good newspaper, no semicolons and no dashes between clauses, names as in the lines that are already there (Húsíové, Hizballáh, Taizz, Báb al-Mandab, Gruzínský sen, Studentská listina, Mekkská obranná aliance). Check who does what to whom, and that every number and date is the same as in English.
+- When an English sentence changes, its old line in `content.cs.txt` has no effect any more. Delete it and write a new one.
+- If `git pull --rebase` stops at a conflict in `data/i18n`, take the version from main (`git checkout --ours data/i18n`), run `python3 scripts/translate.py hand`, add the folder and continue.
 - `QUIET` in `scripts/build_outlines.py` lists claims that a state no longer pushes (Olivenza, Sabah, Rockall and others). They are not drawn. `NEW` lists disputes that are missing in Natural Earth (Al-Fashaga, the temples on the Thai–Cambodian border).
