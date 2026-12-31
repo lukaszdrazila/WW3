@@ -802,8 +802,8 @@ Manila ⇒ Manila
 Abu Dhabi ⇒ Abú Zabí
 Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned. ⇒ Modrá a červená ukazují, která strana jednala, šedá znamená neznámého pachatele nebo třetí stranu. Čárkované trasy jsou narušené, tečkované uzavřené nebo plánované.
 Hacking, sabotage, cut cables and lies below the threshold of open war. CSIS counted # violent attacks and plots linked to Russia in Europe between the start of # and November #. Concentric recorded # incidents in August #, more than in any month before. ⇒ Hackeři, sabotáže, přeťaté kabely a lži pod prahem otevřené války. CSIS napočítal v Evropě # násilných útoků a plánů spojených s Ruskem od začátku roku # do listopadu #. Concentric zaznamenal # incidentů za srpen #, víc než v kterémkoli měsíci předtím.
-At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in # of # futures. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Vznikne tak jeden průběh událostí, nejlepší jednotlivý odhad. Každý krok sám o sobě spíše nastane. Že se vše stane přesně takto, je nepravděpodobné, jako u každé dlouhé předpovědi. Při těchto výsledcích voleb dopadnou všechny krize přesně takto v # z # budoucností.
-At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in fewer than # of # futures. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Vznikne tak jeden průběh událostí, nejlepší jednotlivý odhad. Každý krok sám o sobě spíše nastane. Že se vše stane přesně takto, je nepravděpodobné, jako u každé dlouhé předpovědi. Při těchto výsledcích voleb dopadnou všechny krize přesně takto v méně než # z # budoucností.
+At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in # of # futures. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Vznikne tak jeden průběh událostí, nejlepší jednotlivý odhad. Každý krok sám o sobě spíše nastane. Že se vše stane přesně takto, je nepravděpodobné, jako u každé dlouhé předpovědi. Při těchto výsledcích voleb dopadnou všechny krize přesně takto v # ze # budoucností.
+At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in fewer than # of # futures. ⇒ Na každém rozcestí model volí pravděpodobnější cestu. Vznikne tak jeden průběh událostí, nejlepší jednotlivý odhad. Každý krok sám o sobě spíše nastane. Že se vše stane přesně takto, je nepravděpodobné, jako u každé dlouhé předpovědi. Při těchto výsledcích voleb dopadnou všechny krize přesně takto v méně než # ze # budoucností.
 Prices on Polymarket, # #, refreshed every two hours. A number on the right is the change in a week. ⇒ Ceny na Polymarketu, # #, obnovují se každé dvě hodiny. Číslo vpravo je změna za týden.
 Each chance for # is a blend of markets, a survey of experts, intelligence services and institutes, history, the number of reports from the region and the level of hybrid attacks. # random runs then add seasons, elections, the big projects and the influence of crises on each other. A flare-up is the first step, not a big war. The further ahead, the less reliable. Sources of the timing: ⇒ Každá šance pro rok # spojuje sázkové trhy, průzkum mezi experty, odhady tajných služeb a institutů, historii, počet zpráv z oblasti a míru hybridních útoků. # náhodných průběhů pak přidá roční období, volby, velké projekty a vliv krizí na sebe navzájem. Vzplanutí je první krok, ne velká válka. Čím dál do budoucna, tím menší spolehlivost. Zdroje k načasování:
 {}. Rings: chance of a flare-up by then, red once it has started. ⇒ {1}. Kruhy: šance na vzplanutí do té doby, červeně, jakmile začne.
@@ -843,8 +843,8 @@ Next {} parliamentary election ⇒ Příští parlamentní volby
 {}, possibly in spring ⇒ {1}, možná na jaře
 by {} ⇒ do {1g}
 by spring # ⇒ do jara #
-With these election results the crises turn out exactly like this in fewer than # of # futures. Click a line to jump there. ⇒ Při těchto výsledcích voleb dopadnou krize přesně takto v méně než # z # budoucností. Kliknutím na řádek tam skočíš.
-With these election results the crises turn out exactly like this in # of # futures. Click a line to jump there. ⇒ Při těchto výsledcích voleb dopadnou krize přesně takto v # z # budoucností. Kliknutím na řádek tam skočíš.
+With these election results the crises turn out exactly like this in fewer than # of # futures. Click a line to jump there. ⇒ Při těchto výsledcích voleb dopadnou krize přesně takto v méně než # ze # budoucností. Kliknutím na řádek tam skočíš.
+With these election results the crises turn out exactly like this in # of # futures. Click a line to jump there. ⇒ Při těchto výsledcích voleb dopadnou krize přesně takto v # ze # budoucností. Kliknutím na řádek tam skočíš.
 # conflicts are at the highest level of intensity, and all of them share the same missiles, ships and money. That is why one of them can set off the next. ⇒ Konfliktů s nejvyšší intenzitou je # a všechny čerpají ze stejných raket, lodí a peněz. Proto může jeden spustit další.
 Traders give # % by December #. The months after that are our extrapolation. ⇒ Sázející dávají # % do prosince #. Další měsíce jsou náš odhad.
 These crises stay below # %. That is not zero. Added up, one of them happens more often than none. ⇒ Tyto krize zůstávají pod # %. To není nula. Dohromady častěji nastane aspoň jedna než žádná.
@@ -855,7 +855,7 @@ Limited crises push in the same direction as the full scenarios, only more weakl
 Points of the alignment score, own estimates. Red and blue on the map show the state afterwards. ⇒ Body skóre příklonu, vlastní odhady. Červená a modrá na mapě ukazují stav potom.
 While the crises run, these pipelines, railways and corridors come into service. They change who depends on whom. ⇒ Zatímco krize běží, začnou sloužit tato potrubí, železnice a koridory. Mění to, kdo na kom závisí.
 possible within # years: {} ⇒ možné do # let: {1}
-It starts in # of # futures by December #. In half of them between {} and {}. ⇒ Začne v # z # budoucností do prosince #. V polovině z nich mezi {1} a {2}.
+It starts in # of # futures by December #. In half of them between {} and {}. ⇒ Začne v # ze # budoucností do prosince #. V polovině z nich mezi {1} a {2}.
 It starts in {} of 100 futures by {}. In half of them between {} and {}. ⇒ Do {2g} začne v {1} ze 100 budoucností. V polovině z nich v době {3} až {4}.
 Percentages: how often it happens before this crisis starts. ⇒ Procenta: jak často k tomu dojde dřív, než tato krize začne.
 Usually also under way by then, without a direct link: {}. ⇒ V té době už obvykle také běží, bez přímé vazby: {1}.
@@ -1056,3 +1056,35 @@ In the futures in which {} starts later, this result comes in # of # cases. ⇒ 
 Overall it is #. ⇒ Celkově je to #.
 President until # December # ⇒ Prezident do # prosince #
 President from # January # ⇒ Prezident od # ledna #
+raised ⇒ zvýšené
+high ⇒ vysoké
+acute ⇒ akutní
+jammed ⇒ zarušeno
+bought ⇒ koupeno
+plundered ⇒ vyrabováno
+Your choice ⇒ Tvůj výběr
+Your scenario ⇒ Tvůj scénář
+Your combination ⇒ Tvoje kombinace
+without your choice ⇒ bez tvého výběru
+part of your choice ⇒ součást tvého výběru
+Month when it starts ⇒ Měsíc, kdy začne
+The wars of today go on ⇒ Dnešní války pokračují
+Delayed by: {}. ⇒ Zdrží je: {1}.
+Sped up by: {}. ⇒ Urychlí je: {1}.
+Chosen, runs its full course ⇒ Vybráno, proběhne celé
+Most common outcomes with your choice ⇒ Nejčastější výsledky s tvým výběrem
+another crisis escalates a step further too ⇒ i další krize se vyhrotí o stupeň dál
+# months earlier than on its own ({}). ⇒ O # měsíců dřív než samo o sobě ({1}).
+# months later than on its own ({}). ⇒ O # měsíců později než samo o sobě ({1}).
+On its own {} ⇒ Samo o sobě {1}
+Percentages: how often it happens before the last of them starts. ⇒ Procenta: jak často se to stane, než začne poslední z nich.
+Percentages: how often it happens before this crisis starts. ⇒ Procenta: jak často se to stane, než tato krize začne.
+# of # big projects are probably finished by then. ⇒ Do té doby bude pravděpodobně hotovo # z # velkých projektů.
+Your choice does not change that. ⇒ Tvůj výběr na tom nic nemění.
+Your choice delays or speeds up these: ⇒ Tvůj výběr zdrží nebo urychlí tyto:
+Your choice breaks out for certain. The numbers show how it changes everything else. ⇒ Tvůj výběr nastane s jistotou. Čísla ukazují, jak změní všechno ostatní.
+Chance that a crisis which has not started yet starts within a year after the last of them. ⇒ Šance, že krize, která ještě nezačala, začne do roka po poslední z nich.
+Chance that a crisis which has not started yet starts within a year after. ⇒ Šance, že krize, která ještě nezačala, začne do roka potom.
+All of it together happens in # of # futures by {}. ⇒ Všechno dohromady nastane v # ze # budoucností do {1g}.
+In half of them the last one starts between {} and {}. ⇒ V polovině z nich začne poslední v období {1} až {2}.
+{}, cut ⇒ {1}: přerušeno

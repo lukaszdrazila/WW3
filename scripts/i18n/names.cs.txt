@@ -570,3 +570,65 @@ Sulu Archipelago ⇒ Suluské souostroví
 Alexander Archipelago ⇒ Alexandrovo souostroví
 Mascarene Islands ⇒ Maskarény
 Channel Islands of California ⇒ Kalifornské ostrovy
+Lviv ⇒ Lvov
+Zhytomyr ⇒ Žytomyr
+Kharkiv ⇒ Charkov
+Rostov ⇒ Rostov
+Voronezh ⇒ Voroněž
+Yalta ⇒ Jalta
+Chernobyl ⇒ Černobyl
+Homyel ⇒ Homel
+Cluj-Napoca ⇒ Kluž
+Lipetsk ⇒ Lipeck
+Orel ⇒ Orel
+Kostiantynivka ⇒ Kosťantynivka
+Kramatorsk ⇒ Kramatorsk
+Sloviansk ⇒ Slovjansk
+Kupiansk ⇒ Kupjansk
+Kupyansk ⇒ Kupjansk
+Dobropillia ⇒ Dobropillja
+Huliaipole ⇒ Huljajpole
+Orikhiv ⇒ Orichiv
+Siversk ⇒ Siversk
+Izium ⇒ Izjum
+Vovchansk ⇒ Vovčansk
+Bakhmut ⇒ Bachmut
+Avdiivka ⇒ Avdijivka
+Chasiv Yar ⇒ Časiv Jar
+Shostka ⇒ Šostka
+Dzhankoy ⇒ Džankoj
+Yevpatoriya ⇒ Jevpatorija
+Kerch ⇒ Kerč
+Nizhyn ⇒ Nižyn
+Chernivtsi ⇒ Černovice
+Cherkasy ⇒ Čerkasy
+Kirovohrad ⇒ Kropyvnyckyj
+Izmayil ⇒ Izmajil
+Vinnytsya ⇒ Vinnycja
+Lysychansk ⇒ Lysyčansk
+Kremenchuk ⇒ Kremenčuk
+Brașov ⇒ Brašov
+Klintsy ⇒ Klincy
+Zheleznogorsk ⇒ Železnogorsk
+Gryazi ⇒ Grjazi
+Shakhty ⇒ Šachty
+Starsy Oskol ⇒ Staryj Oskol
+Alekseyevka ⇒ Aleksejevka
+Valuyki ⇒ Valujki
+Gelendzhik ⇒ Gelendžik
+Timashevsk ⇒ Timaševsk
+Tikhoretsk ⇒ Tichoreck
+Yeysk ⇒ Jejsk
+Mazyr ⇒ Mazyr
+Mykolaiv ⇒ Mykolajiv
+Chernihiv ⇒ Černihiv
+Khmelnytskyy ⇒ Chmelnyckyj
+Kamyanets-Podilskyy ⇒ Kamjanec-Podilskyj
+Drohobych ⇒ Drohobyč
+Uzhgorod ⇒ Užhorod
+Uman ⇒ Umaň
+Bila Tserkva ⇒ Bila Cerkva
+Illichivsk ⇒ Čornomorsk
+Makiyivka ⇒ Makijivka
+Berdyansk ⇒ Berďansk
+Tirgu Mures ⇒ Târgu Mureș
