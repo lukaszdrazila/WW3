@@ -8,11 +8,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { l: cs, m: "" }
-          - { l: ru, m: "" }
+          - { l: cs, m: "", x: "--no-repack" }
+          - { l: cs, m: "", x: "-np 2" }
+          - { l: cs, m: "https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/resolve/main/gemma-4-26B-A4B-it-UD-Q3_K_XL.gguf", x: "-t 4" }
     steps:
       - uses: actions/checkout@v4
-      - run: free -m; scripts/translate.sh sample.json '${{ matrix.l }}' 0 9999
-        env: { GH_TOKEN: "${{ github.token }}", MODEL: "${{ matrix.m }}" }
+      - run: sudo systemctl stop docker docker.socket containerd snapd php8.3-fpm 2>/dev/null; free -m; (while sleep 60; do free -m | sed -n '2,3p' | tr '\n' ' '; echo; done) & scripts/translate.sh sample.json '${{ matrix.l }}' 0 9999
+        env: { GH_TOKEN: "${{ github.token }}", MODEL: "${{ matrix.m }}", EXTRA: "${{ matrix.x }}" }
       - run: free -m; python3 -c "import json,glob;[print('PAIR',k,'=>',v) for f in glob.glob('part-*.json') for k,v in json.load(open(f)).items()]"; grep -E "eval time|tokens per second" /tmp/llama/server.log | tail -12
         if: always()
