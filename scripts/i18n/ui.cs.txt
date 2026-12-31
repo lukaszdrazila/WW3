@@ -855,7 +855,7 @@ Limited crises push in the same direction as the full scenarios, only more weakl
 Points of the alignment score, own estimates. Red and blue on the map show the state afterwards. ⇒ Body skóre příklonu, vlastní odhady. Červená a modrá na mapě ukazují stav potom.
 While the crises run, these pipelines, railways and corridors come into service. They change who depends on whom. ⇒ Zatímco krize běží, začnou sloužit tato potrubí, železnice a koridory. Mění to, kdo na kom závisí.
 possible within # years: {} ⇒ možné do # let: {1}
-It starts in # of # futures by December #. In half of them between {} and {}. ⇒ Začne v # ze # budoucností do prosince #. V polovině z nich mezi {1} a {2}.
+It starts in # of # futures by December #. In half of them between {} and {}. ⇒ Začne v # ze # budoucností do prosince #. V polovině z nich v období {1} až {2}.
 It starts in {} of 100 futures by {}. In half of them between {} and {}. ⇒ Do {2g} začne v {1} ze 100 budoucností. V polovině z nich v době {3} až {4}.
 Percentages: how often it happens before this crisis starts. ⇒ Procenta: jak často k tomu dojde dřív, než tato krize začne.
 Usually also under way by then, without a direct link: {}. ⇒ V té době už obvykle také běží, bez přímé vazby: {1}.
