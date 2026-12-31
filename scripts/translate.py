@@ -8,7 +8,7 @@ python scripts/translate.py open                  prints the English texts that 
 LIST comes from  node scripts/i18n.mjs --write LIST.  The model runs behind a llama.cpp server on port 8080. Czech is not among the languages of the machine: small models turned the meaning of sentences around, so all of it is in scripts/i18n/*.cs.txt. The model is Gemma 4 26B (QAT). It gets up to 24 neighbouring texts at once with a hint what they are about, because a label such as Held or Front means nothing alone."""
 import concurrent.futures as cf, glob, json, os, random, re, subprocess, sys, time, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DIR = ROOT + '/data/i18n/'
-LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ar': 'Arabic', 'hi': 'Hindi'}
+LANG = {'cs': 'Czech', 'de': 'German', 'es': 'Spanish', 'fr': 'French', 'pt': 'Brazilian Portuguese', 'ru': 'Russian', 'zh': 'Chinese (Simplified)', 'ja': 'Japanese', 'ar': 'Arabic', 'hi': 'Hindi'}
 LIMIT = 5.1 * 3600; T0 = time.time(); SLOTS = 3; ABOUT = {}
 def have(l): p = DIR + l + '.json'; return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
 def missing(texts, l): d = have(l); return [t for t in texts if not d.get(t)]
@@ -50,6 +50,7 @@ def ask(batch, l, about):
       'response_format': {'type': 'json_schema', 'json_schema': {'name': 'translations', 'strict': True, 'schema': {'type': 'object', 'properties': {k: {'type': 'string'} for k in keys}, 'required': keys, 'additionalProperties': False}}}}
     r = urllib.request.Request('http://127.0.0.1:8080/v1/chat/completions', json.dumps(body).encode(), {'Content-Type': 'application/json'})
     c = json.load(urllib.request.urlopen(r, timeout=1500))['choices'][0]['message']['content']; d = json.loads(c); return [d[k] for k in keys]
+SCRIPTS = {'ru': '[\u0400-\u04ff]', 'zh': '[\u4e00-\u9fff]', 'ja': '[\u3040-\u30ff]', 'ar': '[\u0600-\u06ff]', 'hi': '[\u0900-\u097f]'}  # letters of another language are a slip of the model
 def good(t, src, x, l):
     x = re.sub(r'\s+', ' ', x).strip()
     if x[:1] in '"“„' and x[-1:] in '"“”' and not t.startswith(('"', '“')): x = x[1:-1]
@@ -59,6 +60,7 @@ def good(t, src, x, l):
     joined = re.sub(r'(?<=\d)[\s.,\u00a0\u202f](?=\d)', '', x); digits = [re.sub(r'\D', '', q) for q in NUM.findall(src.replace('{', ' {'))]  # 3,000 may become 3 000 or 3 thousand
     lost = [q for q in digits if q not in joined and q.rstrip('0') not in joined and not (len(q) == 4 and q + 's' in src and q[2:] in joined)]
     bad = not x or len(x) > 4 * len(t) + 40 or sorted(re.findall(r'\{\d\}', x)) != sorted(re.findall(r'\{\d\}', src)) or x.count('#') != t.count('#') or (l not in ('ar', 'hi', 'zh', 'ja') and lost)
+    bad = bad or any(re.search(r, x) for q, r in SCRIPTS.items() if q != l and not (q == 'zh' and l == 'ja'))
     if bad: print('rejected', l, '|', t[:80], '|', x[:80], flush=True)
     return None if bad else x
 def numbered(t): i = iter(range(1, 20)); return re.sub(r'\{\}', lambda m: '{%d}' % next(i), t)
@@ -92,9 +94,19 @@ def work(texts, langs, i, n):
     share(0)
 HAND = ROOT + '/scripts/i18n/'
 # the same spelling of names everywhere
-SAME = {'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')]}
+SAME = {'ru': [('\u0301', '')], 'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')],
+  'pt': [(r'\bMoscovo', 'Moscou'), (r'\bPolónia', 'Polônia'), (r'\bRoménia', 'Romênia'), (r'\bEstónia', 'Estônia'), (r'\bLetónia', 'Letônia'), (r'\bArménia', 'Armênia'), (r'\bMacedónia', 'Macedônia'), (r'\bColónia', 'Colônia'), (r'\bIrão', 'Irã'), (r'\bTeerão', 'Teerã'), (r'\bIémen', 'Iêmen'), (r'\bQuénia', 'Quênia'), (r'\bMónaco', 'Mônaco'), (r'\bVietname', 'Vietnã'), (r'\bGronelândia', 'Groenlândia'), (r'\bNova Iorque', 'Nova York'), (r'\bMédio Oriente', 'Oriente Médio'), (r'\bNATO', 'OTAN'), (r'\barméni', 'armêni'), (r'\beconómic', 'econômic'), (r'\bquilómetr', 'quilômetr'), (r'\batómic', 'atômic'), (r'\bautónom', 'autônom'), (r'\bcontrolo', 'controle'), (r'\bcontact(?=os?)', 'contat'), (r'\bfacto', 'fato'), (r'\bmil milhões', 'bilhões'), (r'\bregisto(?=s?\b)', 'registro')]}
+# traditional characters, mostly in names of Natural Earth, and the simplified ones
+SIMPLE = str.maketrans(dict(re.findall('(.)(.)', '亞亚來来倫伦傑杰儂侬兒儿內内凱凯別别劍剑勞劳區区喬乔國国圓圆圖图夢梦奧奥孫孙實实寧宁寬宽將将岡冈島岛峽峡崑昆幾几庫库廣广彥彦徹彻恆恒愛爱懷怀戶户揚扬擔担東东極极樂乐樓楼橋桥檳槟欽钦歐欧歷历沖冲溫温漢汉澤泽濕湿濟济濱滨灘滩灣湾烏乌爾尔瑪玛瓊琼當当盧卢碼码磯矶節节約约紅红納纳紐纽級级細细紹绍組组結结絕绝給给統统經经綠绿維维網网緊紧線线縣县總总繩绳繼继續续罰罚罷罢羅罗義义習习聖圣聞闻聯联聲声職职聽听脅胁脈脉腦脑臉脸興兴艙舱艦舰茲兹華华萊莱萬万葉叶蓋盖薩萨蘇苏蘭兰處处虛虚號号裏里補补裝装裡里複复見见規规視视親亲覺觉覽览觀观訊讯討讨記记訥讷許许訴诉診诊評评詞词試试話话該该詳详誇夸語语誤误說说調调談谈請请論论諫谏諾诺謀谋謝谢證证識识譯译議议護护譽誉讀读變变讓让豐丰貝贝負负財财貢贡貨货責责費费貿贸賈贾賓宾賣卖質质賴赖賽赛贊赞趕赶趙赵趨趋跡迹蹤踪車车軌轨軍军軟软較较載载輕轻輛辆輪轮輸输轉转辦办農农連连進进運运過过達达遜逊遞递遠远適适遲迟遷迁選选邁迈還还邊边郵邮鄉乡鄧邓鄭郑鄰邻釋释針针鈦钛鈮铌鈳钶鈷钴鈾铀鉑铂鉛铅銀银銅铜銻锑鋅锌鋰锂鋼钢錢钱錫锡錳锰鍺锗鎂镁鎖锁鎢钨鎮镇鎳镍鎵镓鏈链鐵铁長长門门開开間间關关陰阴陸陆陽阳隊队際际險险雙双離离難难雲云電电韋韦頁页頂顶順顺頓顿頭头顛颠風风飛飞馬马魚鱼魯鲁鮑鲍鮭鲑鮮鲜鳥鸟鷹鹰鹽盐麗丽麥麦麼么齊齐龍龙龐庞')))
+# languages in which a name of a place that stayed in Latin letters is replaced by the local form, no endings are needed there
+LOCAL = ('zh', 'ja', 'hi', 'ar'); NOT_PLACES = {'Praia', 'Santos', 'Palma', 'Frontera', 'Popular Forces', 'Cobalt'}
 def save(l, d):
     for a, b in SAME.get(l, []): d = {k: re.sub(a, b, v) for k, v in d.items()}
+    if l == 'zh': d = {k: v.translate(SIMPLE) for k, v in d.items()}
+    if l in LOCAL:
+        name = {k: v for k, v in d.items() if len(k) > 4 and k not in NOT_PLACES and re.fullmatch(r"[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,2}", k) and not re.search('[A-Za-z]', v)}
+        d = {k: v if v == k else re.sub(r"(?<![A-Za-zÀ-ž.])[A-Z][A-Za-zÀ-ž'’-]*(?: [A-Z][A-Za-zÀ-ž'’-]*)*(?![A-Za-zÀ-ž])", lambda m: name.get(m[0], m[0]), v) for k, v in d.items()}
+    if l in ('zh', 'ja'): d = {k: re.sub(r'(?<=[\u3040-\u30ff\u4e00-\u9fff]) (?=[\u3040-\u30ff\u4e00-\u9fff])', '', v) for k, v in d.items()}
     os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 def by_hand():
     out = {l: {} for l in LANG}; ui = []
@@ -108,6 +120,8 @@ def by_hand():
     rows = [r.rstrip('\n').split('\t') for r in open(HAND + 'core.tsv', encoding='utf-8') if r.strip()]
     for r in rows[1:]:
         for l, t in zip(rows[0][1:], r[1:]): out[l][r[0]] = t
+    for r in open(HAND + 'fixes.tsv', encoding='utf-8'):  # corrections of single texts: language, English, translation
+        if r.strip(): l, a, b = r.rstrip('\n').split('\t'); out[l][a] = b
     return out, ui
 def hand():
     out, ui = by_hand(); json.dump(ui, open(HAND + 'ui.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

@@ -8,8 +8,10 @@ if [ -n "$u" ]; then curl -sSL --retry 5 -o pack "$u"; case "$u" in *.zip) unzip
 else /home/linuxbrew/.linuxbrew/bin/brew install -q llama.cpp; bin=/home/linuxbrew/.linuxbrew/bin/llama-server; fi
 url=https://huggingface.co/unsloth/gemma-4-26B-A4B-it-qat-GGUF/resolve/main/gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf; opt="-c 12288 -np 3 --jinja --no-mmproj"
 curl -sSL --retry 5 -o m.gguf "$url"; sudo systemctl stop docker docker.socket containerd snapd || true  # every bit of memory counts
+# more swap and a low priority, otherwise about one runner in seven dies or loses its connection to GitHub
+{ sudo fallocate -l 6G /extra.swap && sudo chmod 600 /extra.swap && sudo mkswap -q /extra.swap && sudo swapon /extra.swap; } || true
 # no prompt cache in memory: it grows to 8 GB and the machine dies
-nohup "$bin" -m m.gguf $opt -t 4 --cache-ram 0 --ctx-checkpoints 1 --port 8080 > server.log 2>&1 &
+nohup nice -n 10 "$bin" -m m.gguf $opt -t 4 --cache-ram 0 --ctx-checkpoints 1 --port 8080 > server.log 2>&1 &
 for i in $(seq 150); do curl -sf http://127.0.0.1:8080/health && break; sleep 4; done
 curl -sf http://127.0.0.1:8080/health || { tail -40 server.log; exit 1; }
 popd > /dev/null; python3 "$here/translate.py" work "$1" "$2" "$3" "$4"
