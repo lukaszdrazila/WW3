@@ -144,7 +144,7 @@ de	# → # % by {}	#1 → #2 % bis {1}
 fr	# → # % by {}	#1 → #2 % d’ici {1}
 es	# → # % by {}	#1 → #2 % hasta {1}
 pt	# → # % by {}	#1 → #2 % até {1}
-ru	# → # % by {}	#1 → #2 % к {1}
+ru	# → # % by {}	#1 → #2 % до {1g}
 ar	# → # % by {}	#1 ← #2 % بحلول {1}
 hi	# → # % by {}	{1} तक #1 → #2 %
 ja	# → # % by {}	{1}までに #1 → #2 %
@@ -386,7 +386,7 @@ de	Chance by {}	Wahrscheinlichkeit bis {1}
 fr	Chance by {}	Probabilité d’ici {1}
 es	Chance by {}	Probabilidad hasta {1}
 pt	Chance by {}	Chance até {1}
-ru	Chance by {}	Вероятность к {1}
+ru	Chance by {}	Вероятность до {1g}
 ar	Chance by {}	الاحتمال بحلول {1}
 hi	Chance by {}	{1} तक संभावना
 ja	Chance by {}	{1}までの確率
@@ -395,7 +395,7 @@ de	Chance by {}: {} → {}	Wahrscheinlichkeit bis {1}: {2} → {3}
 fr	Chance by {}: {} → {}	Probabilité d’ici {1} : {2} → {3}
 es	Chance by {}: {} → {}	Probabilidad hasta {1}: {2} → {3}
 pt	Chance by {}: {} → {}	Chance até {1}: {2} → {3}
-ru	Chance by {}: {} → {}	Вероятность к {1}: {2} → {3}
+ru	Chance by {}: {} → {}	Вероятность до {1g}: {2} → {3}
 ar	Chance by {}: {} → {}	الاحتمال بحلول {1}: {2} ← {3}
 hi	Chance by {}: {} → {}	{1} तक संभावना: {2} → {3}
 ja	Chance by {}: {} → {}	{1}までの確率：{2} → {3}
@@ -405,7 +405,7 @@ ru	Chance of a flare-up in # by source. Switch a source off to see what the othe
 ja	Chance of a flare-up in # by source. Switch a source off to see what the others say alone.	#年に紛争が勃発する確率（情報源別）。ある情報源をオフにすると、ほかの情報源だけの値が見られます。
 zh	Chance of a flare-up in # by source. Switch a source off to see what the others say alone.	# 年爆发冲突的概率（按来源）。关闭某个来源，即可查看其他来源单独给出的数值。
 es	Chance that they start by {}	Probabilidad de que empiecen antes de {1}
-ru	Chance that they start by {}	Вероятность, что они начнутся до {1}
+ru	Chance that they start by {}	Вероятность, что они начнутся до {1g}
 zh	Chance that they start by {}	它们在 {1} 前爆发的概率
 hi	China loses its monopoly on cobalt.	कोबाल्ट पर चीन का एकाधिकार समाप्त होता है।
 de	China processes # % of it. Whoever refines decides who gets it.	China verarbeitet # % davon. Wer raffiniert, entscheidet, wer es bekommt.
@@ -465,6 +465,7 @@ ru	Continue there	Продолжить там
 ja	Continue there	そこで続ける
 zh	Continue there	转到那里继续
 zh	Could be finished	可能已完工
+ru	Could be finished by {}	Может быть завершено до {1g}
 ja	Counts reported deaths only.	報告された死者のみを数える。
 ru	Crowded	Переполнено
 ru	Cuciurgan	Кучурган
@@ -622,7 +623,7 @@ ru	How it leads to {}	Как это к этому ведет: {1}
 ja	How it leads to {}	{1}につながる経緯
 ja	How it shapes the blocs	ブロックへの影響
 fr	How likely is it by {}?	Quelle est la probabilité d’ici {1} ?
-ru	How likely is it by {}?	Насколько это вероятно к {1}?
+ru	How likely is it by {}?	Насколько это вероятно до {1g}?
 de	How the numbers arise	Wie die Zahlen entstehen
 fr	How the numbers arise	D’où viennent les chiffres
 es	How the numbers arise	Cómo se obtienen las cifras
@@ -840,6 +841,7 @@ es	Most common outcomes with your choice	Resultados más frecuentes con tu elecc
 ru	Most common outcomes with your choice	Самые частые исходы при вашем выборе
 ja	Most common outcomes with your choice	あなたの選択で最も多い結果
 fr	Most likely around {}	Le plus probable vers {1}
+ru	Most likely around {}	Наиболее вероятно около {1g}
 hi	Most likely around {}	सबसे अधिक संभावना {1} के आसपास
 de	Most likely ending, about {} in {}	Wahrscheinlichstes Ende, etwa {1} von {2}
 es	Most likely ending, about {} in {}	Final más probable, cerca de {1} de cada {2}
@@ -993,7 +995,7 @@ ja	Open the conflict	紛争の詳細を見る
 zh	Open the conflict	查看冲突
 ja	Oromo Liberation Army	オロモ解放軍
 zh	Oromo Liberation Army	奥罗莫解放军
-ru	Out of 100 possible futures until {}, red ones are those in which	Из 100 возможных сценариев до {1} красные — те, в которых
+ru	Out of 100 possible futures until {}, red ones are those in which	Из 100 возможных сценариев до {1g} красные — те, в которых
 hi	Out of 100 possible futures until {}, red ones are those in which	{1} तक के 100 संभावित भविष्यों में लाल वे हैं जिनमें
 ja	Out of 100 possible futures until {}, red ones are those in which	{1}までの100通りの未来のうち、赤は次の場合を示す
 zh	Out of 100 possible futures until {}, red ones are those in which	截至 {1} 的 100 种可能未来中，红色表示以下情况：
@@ -1021,7 +1023,7 @@ de	Pipelines, corridors and mines by {}	Pipelines, Korridore und Bergwerke bis {
 fr	Pipelines, corridors and mines by {}	Pipelines, corridors et mines d’ici {1}
 es	Pipelines, corridors and mines by {}	Oleoductos, corredores y minas hasta {1}
 pt	Pipelines, corridors and mines by {}	Dutos, corredores e minas até {1}
-ru	Pipelines, corridors and mines by {}	Трубопроводы, коридоры и рудники к {1}
+ru	Pipelines, corridors and mines by {}	Трубопроводы, коридоры и рудники до {1g}
 ar	Pipelines, corridors and mines by {}	خطوط الأنابيب والممرات والمناجم بحلول {1}
 hi	Pipelines, corridors and mines by {}	{1} तक पाइपलाइन, गलियारे और खदानें
 ja	Pipelines, corridors and mines by {}	{1}までのパイプライン、回廊、鉱山
@@ -1093,7 +1095,9 @@ fr	President until # December #	Président jusqu’au #1 décembre #2
 ja	President until # December #	#2年12月#1日まで大統領
 zh	President until # December #	总统，任期至 #2 年 12 月 #1 日
 zh	Probably finished	很可能已完工
+ru	Probably finished by {}	Вероятно, будет завершено до {1g}
 zh	Probably not finished	很可能尚未完工
+ru	Probably not finished by {}	Скорее всего, не будет завершено до {1g}
 de	Production {}. World: {} TWh.	Erzeugung {1}. Weltweit: {2} TWh.
 ru	Production {}. World: {} TWh.	Производство {1}. Мир: {2} ТВт·ч.
 ja	Production {}. World: {} million cubic metres.	生産量 {1}。世界合計：{2}（単位は100万m³）。
@@ -1450,6 +1454,7 @@ hi	What is built	क्या बनता है
 ja	What is built	建設されるもの
 zh	What is built	建成的项目
 fr	What is planned or being built, and how likely it is really finished by {}. {}	Ce qui est prévu ou en construction, et la probabilité que ce soit vraiment achevé d’ici {1}. {2}
+ru	What is planned or being built, and how likely it is really finished by {}. {}	Что планируется или строится, и какова вероятность завершения до {1g}. {2}
 de	What it adds	Was es bringt
 fr	What it adds	Ce que cela apporte
 ru	What it adds	Что это дает
@@ -1598,6 +1603,7 @@ hi	Why then?	उसी समय क्यों?
 ja	Why then?	なぜその時期なのか？
 zh	Why then?	为什么是那时？
 es	Will it start by {}?	¿Empezará antes de {1}?
+ru	Will it start by {}?	Начнется ли это до {1g}?
 ja	Will it start by {}?	{1}までに始まるか？
 de	With these election results the crises turn out exactly like this in # of # futures. Click a line to jump there.	Mit diesen Wahlergebnissen verlaufen die Krisen in #1 von #2 Szenarien genau so. Klicken Sie auf eine Zeile, um dorthin zu springen.
 ru	With these election results the crises turn out exactly like this in # of # futures. Click a line to jump there.	При таких результатах выборов кризисы развиваются именно так в #1 из #2 сценариев. Нажмите на строку, чтобы перейти к ней.
@@ -1695,6 +1701,7 @@ zh	by spring 2029, five state votes in 2027	2029年春季前，2027年有五场�
 fr	by {}	d’ici {1}
 es	by {}	hasta {1}
 pt	by {}	até {1}
+ru	by {}	до {1g}
 hi	by {}	{1} तक
 ja	by {}	{1}までに
 zh	by {}	{1} 前
@@ -1732,6 +1739,7 @@ pt	end of #	fim de #
 hi	end of #	# का अंत
 ja	end of #	#年末
 zh	end of #	# 年底
+ru	finished by {}	завершено до {1g}
 de	in operation	in Betrieb
 fr	in operation	en service
 ru	in operation	действует
@@ -1757,7 +1765,7 @@ de	it happens by {}	tritt bis {1} ein
 fr	it happens by {}	cela se produit d’ici {1}
 es	it happens by {}	ocurre antes de {1}
 pt	it happens by {}	acontece até {1}
-ru	it happens by {}	произойдет до {1}
+ru	it happens by {}	произойдет до {1g}
 ar	it happens by {}	يحدث بحلول {1}
 hi	it happens by {}	{1} तक होता है
 ja	it happens by {}	{1}までに起こる
@@ -1779,7 +1787,7 @@ de	it starts by {}: {}	Beginn bis {1}: {2}
 fr	it starts by {}: {}	début d’ici {1} : {2}
 es	it starts by {}: {}	empieza antes de {1}: {2}
 pt	it starts by {}: {}	começa até {1}: {2}
-ru	it starts by {}: {}	начнется до {1}: {2}
+ru	it starts by {}: {}	начнется до {1g}: {2}
 ar	it starts by {}: {}	يبدأ بحلول {1}: {2}
 hi	it starts by {}: {}	{1} तक शुरू होता है: {2}
 ja	it starts by {}: {}	{1}までに始まる：{2}
@@ -1850,6 +1858,7 @@ ja	set by a court {}	{1}年に裁判所が決定
 zh	set by a court {}	由法院于 {1} 年裁定
 ru	since Jul	с июля
 ar	since Jul	منذ يوليو
+ru	since {}	с {1g}
 ru	suspected or not attributed	подозрение или виновный не установлен
 hi	suspected or not attributed	संदेह है या ज़िम्मेदार तय नहीं
 ja	suspected or not attributed	疑いの段階、または実行者不明
@@ -1898,6 +1907,7 @@ de	{} by {}	{1} bis {2}
 fr	{} by {}	{1} d’ici {2}
 es	{} by {}	{1} hasta {2}
 pt	{} by {}	{1} até {2}
+ru	{} by {}	{1} до {2g}
 ar	{} by {}	{1} بحلول {2}
 hi	{} by {}	{2} तक {1}
 ja	{} by {}	{2}までに{1}
@@ -1951,7 +1961,7 @@ zh	{} points from {}.	距{2}还差{1}分。
 hi	{} prepares the ground	{1} ज़मीन तैयार करता है
 ja	{} prepares the ground	{1}が下地を作る
 zh	{} prepares the ground	{1}做好铺垫
-ru	{} since {}	{1} с {2}
+ru	{} since {}	{1} с {2g}
 hi	{} since {}	{2} से {1}
 ja	{} since {}	{1}、{2}から
 zh	{} since {}	{1}，自 {2} 起
@@ -1960,7 +1970,7 @@ de	{} → {} by {}	{1} → {2} bis {3}
 fr	{} → {} by {}	{1} → {2} d’ici {3}
 es	{} → {} by {}	{1} → {2} hasta {3}
 pt	{} → {} by {}	{1} → {2} até {3}
-ru	{} → {} by {}	{1} → {2} к {3}
+ru	{} → {} by {}	{1} → {2} до {3g}
 ar	{} → {} by {}	{1} ← {2} بحلول {3}
 hi	{} → {} by {}	{3} तक {1} → {2}
 ja	{} → {} by {}	{3}までに {1} → {2}
@@ -1992,17 +2002,17 @@ pt	{}, since the {}	{1}, desde os {2}
 ru	{}, since the {}	{1}, с {2}
 ja	{}, since the {}	{1}、{2}から
 zh	{}, since the {}	{1}，自 {2} 起
-ru	{}, since {}	{1}, с {2}
+ru	{}, since {}	{1}, с {2g}
 ja	{}, since {}	{1}、{2}から
 zh	{}, since {}	{1}，自 {2} 起
 de	{}, since {}, older groups before	{1}, seit {2}, davor ältere Gruppen
 fr	{}, since {}, older groups before	{1}, depuis {2}, groupes plus anciens auparavant
 es	{}, since {}, older groups before	{1}, desde {2}, antes hubo grupos más antiguos
 pt	{}, since {}, older groups before	{1}, desde {2}, antes houve grupos mais antigos
-ru	{}, since {}, older groups before	{1}, с {2}, до этого более ранние группы
+ru	{}, since {}, older groups before	{1}, с {2g}, до этого более ранние группы
 ja	{}, since {}, older groups before	{1}、{2}から、それ以前にも前身の組織
 zh	{}, since {}, older groups before	{1}，自 {2} 起，此前已有更早的组织
-ru	{}, since {}, {} members	{1}, с {2}, участников: {3}
+ru	{}, since {}, {} members	{1}, с {2g}, участников: {3}
 ja	{}, since {}, {} members	{1}、{2}から、加盟{3}
 fr	{}: escalated	{1} : aggravé
 es	{}: escalated	{1}: se agravó
@@ -2010,7 +2020,8 @@ pt	{}: escalated	{1}: agravou-se
 ru	{}: escalated	{1}: обострение
 hi	{}: escalated	{1}: और बिगड़ा
 zh	{}: escalated	{1}：已升级
-ru	{}: {} % by {}	{1}: {2} % к {3}
+ru	{}: {} % by {}	{1}: {2} % до {3g}
 ja	{}: {} % by {}	{1}：{3}までに{2} %
 zh	Ādaži	阿达日
 ru	İncirlik	Инджирлик
+de	Presidential and National Assembly election	Präsidentschafts- und Parlamentswahl
