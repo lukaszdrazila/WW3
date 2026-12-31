@@ -3,7 +3,7 @@ python scripts/translate.py plan  LIST first|rest prints the jobs as JSON, first
 python scripts/translate.py work  LIST LANGS A B  translates what is missing from text A to text B of the list, writes part-<language>-<A>.json
 python scripts/translate.py merge FOLDER          adds the parts to data/i18n, translations made by hand are never overwritten
 python scripts/translate.py publish FOLDER        the same, and pushes the result to main
-python scripts/translate.py hand                  reads the translations written by hand: scripts/i18n/*.cs.txt (English ⇒ Czech) and core.tsv (the other languages). They win over the machine
+python scripts/translate.py hand                  reads the translations written by hand: scripts/i18n/*.cs.txt (English ⇒ Czech: ui interface, content, labels short texts, names on the map) and core.tsv (the other languages). They win over the machine
 LIST comes from  node scripts/i18n.mjs --write LIST.  The model runs behind a llama.cpp server on port 8080. Czech: TranslateGemma 12B, one text at a time, which makes better sentences there, labels are written by hand. The others: Gemma 4 26B (QAT). It gets up to 24 neighbouring texts at once with a hint what they are about, because a label such as Held or Front means nothing alone."""
 import concurrent.futures as cf, glob, json, os, random, re, subprocess, sys, time, urllib.request
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); DIR = ROOT + '/data/i18n/'
@@ -105,7 +105,7 @@ def save(l, d):
     os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 def by_hand():
     out = {l: {} for l in LANG}; ui = []
-    for f in ('ui', 'content', 'names'):
+    for f in ('labels', 'names', 'content', 'ui'):  # the later one wins
         for i, line in enumerate(open(f'{HAND}{f}.cs.txt', encoding='utf-8'), 1):
             if not line.strip(): continue
             if '⇒' not in line: sys.exit(f'{f}.cs.txt line {i}: ⇒ missing')

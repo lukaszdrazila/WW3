@@ -8,7 +8,7 @@ const url = x => typeof x === 'string' && /^https?:/.test(x), word = /\p{L}{2}/u
 const land = J('data/countries.json'), names = new Set(Object.values(land).map(c => c.n)); // names of states come from the browser
 const { GROUPS_N } = await import(new URL('assets/content/crises.js', root)), WHO = { NATO: 'NATO', UN: 'The UN', HOU: 'The Houthi movement', USA: 'The United States', ...GROUPS_N };
 const add = x => { if (/\{[a-z]+-[a-z0-9-]+\}/.test(x)) x = x.replace(/\{[a-z]+-[a-z0-9-]+\}/g, '# %').replace(/\d+(?:[.,:/]\d+)*/g, '#'); // {id of a market} becomes a number on the page
-  const t = x.replace(/\s+/g, ' ').trim(); if (t.length < 3 || !word.test(t) || url(t) || names.has(t) || /^[a-z0-9_:.\-/#]+$/.test(t) || /^[A-Z0-9]{2,6}$/.test(t) || /^(\d{1,2} )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)( \d{4})?$/.test(t)) return; if (!out.has(t)) out.set(t, at); };
+  const t = x.replace(/\s+/g, ' ').trim(); if (t.length < 3 || !word.test(t) || url(t) || names.has(t) || /^[a-z0-9_:.\-/#]+$/.test(t) || /^>?[A-Z0-9]{2,6}$/.test(t) || /^(\d{1,2} )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)( \d{4})?$/.test(t)) return; if (!out.has(t)) out.set(t, at); };
 const CODE = new Set(['id', 'k', 'iso', 'side', 'type', 'icon', 'conf', 'u', 'f2', 'st', 'trend', 'src']);
 const walk = (x, key) => {
   if (typeof x === 'string') { if (!CODE.has(key)) add(x); return; }
