@@ -54,7 +54,7 @@ export const TERR = {
   'East Jerusalem': T(['ISR'], ['PSE'], 'Annexed by Israel in 1980, claimed by Palestine as its capital.', 'westbank'),
   'West Bank': T(['ISR', 'PSE'], ['PSE'], 'Occupied since 1967, with more than half a million Israeli settlers.', 'westbank'),
   'Gaza Strip': T(['ISR'], ['PSE'], 'Israel holds 55 % behind the Yellow Line. The rest is ruled by Hamas.', 'gaza'),
-  'Essequibo': T(['GUY'], ['VEN'], 'Two thirds of Guyana with large oil fields offshore. The case is before the International Court of Justice.'),
+  'Essequibo': T(['GUY'], ['VEN'], 'Two thirds of Guyana with large oil fields offshore. The International Court of Justice is expected to rule in January 2027.'),
   'Falkland Islands': T(['GBR'], ['ARG'], 'British since 1833, invaded by Argentina in 1982. Oil exploration has revived the dispute.'),
   'Southern Kuril Islands': T(['RUS'], ['JPN'], 'Taken by the Soviet Union in 1945. Because of them, Russia and Japan have no peace treaty. They protect access to the Sea of Okhotsk for Russian nuclear submarines.'),
   'Senkaku / Diaoyu Islands': T(['JPN'], ['CHN', 'TWN'], 'Uninhabited islands covered by the US–Japan treaty. Chinese coast guard ships patrol around them almost daily.', 'taiwan'),
