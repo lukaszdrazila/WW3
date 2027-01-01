@@ -68,7 +68,7 @@ def good(t, src, x, l):
     joined = re.sub(r'(?<=\d)(?:[\s.,:/\u00a0\u202f]| ?h ?)(?=\d)', '', x); digits = [re.sub(r'\D', '', q) for q in NUM.findall(re.sub(r'#\d+|\{\d\}', ' ', src))]  # 3,000 may become 3 000 or 3 thousand
     lost = [q for q in digits if q not in joined and q.rstrip('0') not in joined and not (len(q) == 4 and q + 's' in src and q[2:] in joined)]
     bad = not x or len(x) > 4 * len(t) + 40 or sorted(re.findall(r'\{\d\}', x)) != sorted(re.findall(r'\{\d\}', src)) or sorted(re.findall(r'#\d*', x)) != sorted(re.findall(r'#\d*', src)) or (l not in ('ar', 'hi', 'zh', 'ja') and lost)
-    bad = bad or any(re.search(r, x) for q, r in SCRIPTS.items() if q != l and not (q == 'zh' and l == 'ja'))
+    bad = bad or any(re.search(r, x) for q, r in SCRIPTS.items() if q != l and not (q == 'zh' and l == 'ja')) or bool(re.search('[\u0590-\u05ff\u0980-\u0dff\u0e00-\u0eff\u1100-\u11ff\uac00-\ud7af]', x))
     if bad: print('rejected', l, '|', t[:80], '|', x[:80], flush=True)
     return None if bad else x
 def numbered(t):
@@ -109,20 +109,49 @@ def work(texts, langs, i, n):
     share(0)
 HAND = ROOT + '/scripts/i18n/'
 # the same spelling of names everywhere
-SAME = {'ru': [('\u0301', '')], 'hi': [(r'\bRepublican Turkish Party\b', 'रिपब्लिकन तुर्किश पार्टी'), (r'\bRussian\b', 'रूसी'), (r'\bIsraeli\b', 'इज़राइली'), (r'\bChinese\b', 'चीनी'), (r'\bIranian\b', 'ईरानी'), (r'\bSyrian\b', 'सीरियाई'), (r'\bTurkish\b', 'तुर्की'), (r'^Chad–Cameroon$', 'चाड–कैमरून')], 'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')],
-  'pt': [(r'\bMoscovo', 'Moscou'), (r'\bPolónia', 'Polônia'), (r'\bRoménia', 'Romênia'), (r'\bEstónia', 'Estônia'), (r'\bLetónia', 'Letônia'), (r'\bArménia', 'Armênia'), (r'\bMacedónia', 'Macedônia'), (r'\bColónia', 'Colônia'), (r'\bIrão', 'Irã'), (r'\bTeerão', 'Teerã'), (r'\bIémen', 'Iêmen'), (r'\bQuénia', 'Quênia'), (r'\bMónaco', 'Mônaco'), (r'\bVietname', 'Vietnã'), (r'\bGronelândia', 'Groenlândia'), (r'\bNova Iorque', 'Nova York'), (r'\bMédio Oriente', 'Oriente Médio'), (r'\bNATO', 'OTAN'), (r'\barméni', 'armêni'), (r'\beconómic', 'econômic'), (r'\bquilómetr', 'quilômetr'), (r'\batómic', 'atômic'), (r'\bautónom', 'autônom'), (r'\bcontrolo', 'controle'), (r'\bcontact(?=os?)', 'contat'), (r'\bfacto', 'fato'), (r'\bmil milhões', 'bilhões'), (r'\bregisto(?=s?\b)', 'registro')]}
+SAME = {'ru': [('\u0301', ''), ('Тай?из', 'Таиз'), ('Тайз', 'Таиз'), (r'\bTaiz\b', 'Таиз'), (r'«?\bPower of Siberia»?(?: 2\b|\b.{0,3}2»)', '«Сила Сибири — 2»'), (r'«Сила Сибири» 2\b', '«Сила Сибири — 2»'), (r'\bPower of Siberia\b', '«Сила Сибири»')], 'hi': [('ताज़(?!ा)|ताएज़', 'ताइज़'), ('मक्का डिफेंस एलायंस', 'मक्का रक्षा गठबंधन'), (r'\bPower of Siberia\b', 'पावर ऑफ साइबेरिया'), (r'\bRepublican Turkish Party\b', 'रिपब्लिकन तुर्किश पार्टी'), (r'\bRussian\b', 'रूसी'), (r'\bIsraeli\b', 'इज़राइली'), (r'\bChinese\b', 'चीनी'), (r'\bIranian\b', 'ईरानी'), (r'\bSyrian\b', 'सीरियाई'), (r'\bTurkish\b', 'तुर्की'), (r'^Chad–Cameroon$', 'चाड–कैमरून')],
+  # one name for one thing in the whole site
+  'de': [(r'\bHouthi', 'Huthi'), (r'\bPower of Siberia\b', 'Kraft Sibiriens')], 'fr': [(r'\bTaïz\b', 'Taiz'), (r'\bPower of Siberia\b', 'Force de Sibérie')],
+  'es': [(r'^Houthis\b', 'Hutíes'), (r'\b[Hh]outhis\b', 'hutíes'), (r'\b[Hh]outhi\b', 'hutí'), (r'\bPower of Siberia\b', 'Fuerza de Siberia')],
+  'ja': [('ターイズ', 'タイズ'), ('Power of Siberia', 'シベリアの力')], 'zh': [('泰兹|台兹|塔兹', '塔伊兹'), ('Power of Siberia', '西伯利亚力量')], 'ar': [('Power of Siberia', 'قوة سيبيريا')], 'cs': [(r'He[zs]bol+[aá]h', 'Hizballáh'), (r'([Hh])ú(?:tí|thí|sit)(?=(?:ov|ů|jsk|sk|e\b))', r'\1úsí'), (r'([Hh])úsísk', r'\1úsíjsk'), (r'\bTaiz\b', 'Taizz'), (r'\bSan[au]\b(?= *$|[ ,.])', 'Saná'), (r'\bKongo – Brazzaville\b', 'Kongo')],
+  'pt': [(r'\bPower of Siberia\b', 'Força da Sibéria'), (r'\bMoscovo', 'Moscou'), (r'\bPolónia', 'Polônia'), (r'\bRoménia', 'Romênia'), (r'\bEstónia', 'Estônia'), (r'\bLetónia', 'Letônia'), (r'\bArménia', 'Armênia'), (r'\bMacedónia', 'Macedônia'), (r'\bColónia', 'Colônia'), (r'\bIrão', 'Irã'), (r'\bTeerão', 'Teerã'), (r'\bIémen', 'Iêmen'), (r'\bQuénia', 'Quênia'), (r'\bMónaco', 'Mônaco'), (r'\bVietname', 'Vietnã'), (r'\bGronelândia', 'Groenlândia'), (r'\bNova Iorque', 'Nova York'), (r'\bMédio Oriente', 'Oriente Médio'), (r'\bNATO', 'OTAN'), (r'\barméni', 'armêni'), (r'\beconómic', 'econômic'), (r'\bquilómetr', 'quilômetr'), (r'\batómic', 'atômic'), (r'\bautónom', 'autônom'), (r'\bcontrolo', 'controle'), (r'\bcontact(?=os?)', 'contat'), (r'\bfacto', 'fato'), (r'\bmil milhões', 'bilhões'), (r'\bregisto(?=s?\b)', 'registro')]}
 # traditional characters, mostly in names of Natural Earth, and the simplified ones
 SIMPLE = str.maketrans(dict(re.findall('(.)(.)', '亞亚來来倫伦傑杰儂侬兒儿內内凱凯別别劍剑勞劳區区喬乔國国圓圆圖图夢梦奧奥孫孙實实寧宁寬宽將将岡冈島岛峽峡崑昆幾几庫库廣广彥彦徹彻恆恒愛爱懷怀戶户揚扬擔担東东極极樂乐樓楼橋桥檳槟欽钦歐欧歷历沖冲溫温漢汉澤泽濕湿濟济濱滨灘滩灣湾烏乌爾尔瑪玛瓊琼當当盧卢碼码磯矶節节約约紅红納纳紐纽級级細细紹绍組组結结絕绝給给統统經经綠绿維维網网緊紧線线縣县總总繩绳繼继續续罰罚罷罢羅罗義义習习聖圣聞闻聯联聲声職职聽听脅胁脈脉腦脑臉脸興兴艙舱艦舰茲兹華华萊莱萬万葉叶蓋盖薩萨蘇苏蘭兰處处虛虚號号裏里補补裝装裡里複复見见規规視视親亲覺觉覽览觀观訊讯討讨記记訥讷許许訴诉診诊評评詞词試试話话該该詳详誇夸語语誤误說说調调談谈請请論论諫谏諾诺謀谋謝谢證证識识譯译議议護护譽誉讀读變变讓让豐丰貝贝負负財财貢贡貨货責责費费貿贸賈贾賓宾賣卖質质賴赖賽赛贊赞趕赶趙赵趨趋跡迹蹤踪車车軌轨軍军軟软較较載载輕轻輛辆輪轮輸输轉转辦办農农連连進进運运過过達达遜逊遞递遠远適适遲迟遷迁選选邁迈還还邊边郵邮鄉乡鄧邓鄭郑鄰邻釋释針针鈦钛鈮铌鈳钶鈷钴鈾铀鉑铂鉛铅銀银銅铜銻锑鋅锌鋰锂鋼钢錢钱錫锡錳锰鍺锗鎂镁鎖锁鎢钨鎮镇鎳镍鎵镓鏈链鐵铁長长門门開开間间關关陰阴陸陆陽阳隊队際际險险雙双離离難难雲云電电韋韦頁页頂顶順顺頓顿頭头顛颠風风飛飞馬马魚鱼魯鲁鮑鲍鮭鲑鮮鲜鳥鸟鷹鹰鹽盐麗丽麥麦麼么齊齐龍龙龐庞')))
 # languages in which a name of a place that stayed in Latin letters is replaced by the local form, no endings are needed there
 LOCAL = ('zh', 'ja', 'hi', 'ar'); NOT_PLACES = {'Praia', 'Santos', 'Palma', 'Frontera', 'Popular Forces', 'Cobalt'}
+SEPARATE = {'de': '.,', 'es': '.,', 'pt': '.,', 'fr': '\u202f,', 'ru': '\u00a0,', 'cs': '\u00a0,'}; QUOTE = {'de': '„“', 'fr': '«»', 'ru': '«»', 'ja': '「」', 'es': '«»', 'ar': '«»'}
+def typography(l, k, v):  # numbers, quotation marks and the full stop at the end as the language writes them, the same in every text
+    if l in SEPARATE:
+        for n in set(re.findall(r'(?<![\d.,/:])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+)(?![\d/:]|[.,]\d)', k)): v = re.sub(r'(?<![\d.,/:])' + re.escape(n) + r'(?![\d/:]|[.,]\d)', n.translate(str.maketrans(',.', SEPARATE[l])), v)
+    if v.count('"') % 2 == 0 and '"' in v: q = QUOTE.get(l, '“”'); g = '\u00a0' if l == 'fr' else ''; v = re.sub(r'"([^"]*)"', lambda m: q[0] + g + m[1].strip() + g + q[1], v)
+    if l in ('fr', 'pt', 'es', 'de'): v = re.sub(r"(?<=[A-Za-zÀ-ž])'(?=[A-Za-zÀ-ž0-9])", '’', v)
+    dot = {'zh': '。', 'ja': '。', 'hi': '।'}.get(l, '.')
+    if len(k) > 40 and k.endswith('.') and re.search(r'[\w%)]$', v): v += dot
+    elif not re.search(r'[.!?:…”)]$', k) and not re.search(r'[.?!] ', k): v = re.sub(r'[。।]$' if dot != '.' else r'(?<=[a-zà-žа-яё\u0620-\u064a]{5})\.$', '', v)
+    return v
+TIDY = {'ru': [(a, b) for a, b in re.findall(r'(.+?)=(.+?);', 'администрации Трамп\\b=администрации Трампа;просит «Хезболла»=просит «Хезболлу»;для «Хезболла»=для «Хезболлы»;оператор «Аль-Джазира»=оператор «Аль-Джазиры»;срока Жуан Лоренсу=срока Жуана Лоренсу;Партия Милойко Спаич\\b=Партия Милойко Спаича;Партия Гжегож Браун\\b=Партия Гжегожа Брауна;Убийство президента Жовенель Моиз\\b=Убийство президента Жовенеля Моиза;правлению Орбан\\b=правлению Орбана;Правительство Бабиш\\b=Правительство Бабиша;захватили Николас =захватили Николаса ;на Армия Аракана=на Армию Аракана;\\bTaipei\\b=Тайбэй;Student List=Студенческий список;')],
+  'zh': [('([岛省州])\\1+', r'\1'), ('海峡海峡', '海峡')], 'ja': [('([島州])\\1+', r'\1'), ('デルガード州州', 'デルガード州')]}  # after the names are put in
+def latin(l):  # names of people, places and groups that the model leaves in Latin letters: scripts/i18n/latin.tsv
+    c = {'ru': 1, 'ar': 2, 'hi': 3, 'ja': 4, 'zh': 5}.get(l); return {} if not c else {r[0]: r[c] for r in (x.rstrip('\n').split('\t') for x in open(HAND + 'latin.tsv', encoding='utf-8')) if len(r) == 6}
 def save(l, d):
     d = {k: y for k, v in d.items() if (y := clean(k, v))}
     for a, b in SAME.get(l, []): d = {k: re.sub(a, b, v) for k, v in d.items()}
     if l == 'zh': d = {k: v.translate(SIMPLE) for k, v in d.items()}
+    people = latin(l)
+    for a in [a for a in people if re.search(r' [a-z]', a) or '-' in a]: d = {k: re.sub(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])', people[a], v) for k, v in d.items()}
     if l in LOCAL:
-        name = json.load(open(HAND + 'countries.json', encoding='utf-8'))[l] | {k: v for k, v in d.items() if len(k) > 4 and k not in NOT_PLACES and re.fullmatch(r"[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,2}", k) and not re.search('[A-Za-z]', v)}
-        d = {k: v if v == k else re.sub(r"(?<![A-Za-zÀ-ž.])[A-Z][A-Za-zÀ-ž'’-]*(?: [A-Z][A-Za-zÀ-ž'’-]*)*(?![A-Za-zÀ-ž])", lambda m: name.get(m[0], m[0]), v) for k, v in d.items()}
+        name = people | json.load(open(HAND + 'countries.json', encoding='utf-8'))[l] | {k: v for k, v in d.items() if len(k) > 4 and k not in NOT_PLACES and re.fullmatch(r"[A-Z][\w'’-]+(?: [A-Z][\w'’-]+){0,2}", k) and not re.search('[A-Za-z]', v)}
+    else: name = people
+    if name:
+        d = {k: v if v == k and k not in people else re.sub(r"(?<![A-Za-zÀ-ž.])[A-Z][A-Za-zÀ-ž'’-]*(?: [A-Z][A-Za-zÀ-ž'’-]*)*(?![A-Za-zÀ-ž])", lambda m: name.get(m[0], m[0]), v) for k, v in d.items()}
+    for r in (x.rstrip('\n').split('\t') for x in open(HAND + 'variants.tsv', encoding='utf-8') if x.startswith(l + '\t')):  # other spellings of a name, only where the English text has the name
+        for k in [k for k in d if r[1] in k]: d[k] = re.sub(r[2], r[3], d[k])
+    if l == 'ja':  # 北京市 is the name of the administration, a map and a sentence say 北京
+        cities = {v: re.sub('(?:特別|広域)?市$', '', v) for k, v in d.items() if re.fullmatch(r"[A-Z][\w'’-]+(?: [A-Z][\w'’-]+)?", k) and 'City' not in k and re.search('(?<!都)市$', v) and len(re.sub('(?:特別|広域)?市$', '', v)) > 1}
+        long = re.compile('|'.join(map(re.escape, sorted(cities, key=len, reverse=True))) or '$^'); d = {k: long.sub(lambda m: cities[m[0]], v) if 'City' not in k else v for k, v in d.items()}
+    for a, b in TIDY.get(l, []): d = {k: re.sub(a, b, v) for k, v in d.items()}
     if l in ('zh', 'ja'): d = {k: re.sub(r'(?<=[\u3040-\u30ff\u4e00-\u9fff]) (?=[\u3040-\u30ff\u4e00-\u9fff])', '', v) for k, v in d.items()}
+    d = {k: typography(l, k, v) for k, v in d.items()}
     os.makedirs(DIR, exist_ok=True); json.dump(dict(sorted(d.items())), open(DIR + l + '.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 def by_hand():
     out = {l: {} for l in LANG}; ui = []

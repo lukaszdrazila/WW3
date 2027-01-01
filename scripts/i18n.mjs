@@ -24,6 +24,10 @@ for (const x of J('scripts/land_claims.json')) add(x[3]);
 at = ['geology', '']; for (const f of J('data/areas/top.json').features) { add(f.properties.n); if (f.properties.x) add(f.properties.x); }
 at = ['geography', '']; for (const g of J('data/geonames.json')) if (g[4] === undefined || g[4] < 5) add(g[2]);
 // names of cities come from scripts/build_names.py and scripts/i18n/names.cs.txt, a machine would translate them as words
+at = ['state and government', '']; for (const x of Object.values(J('data/calendar.json').c)) for (const y of (x.note || '').split(/, (?!security|and )/)) { const t = y.replace(/\.$/, ''); if (t) add(t[0].toUpperCase() + t.slice(1)); }
+for (const c of Object.values(land)) for (const y of c.l || []) { const t = y.split(':')[0]; if (!/\d/.test(t)) add(t); } // President: Name
+at = ['question of a prediction market', '']; for (const q of Object.values(J('data/markets.json').m)) add(q.q.replace(/\d+/g, '#'));
+at = ['name of a war, a crisis or an election', '']; { const n = {}; for (const f of readdirSync(new URL('data/events', root)).filter(f => /^\d{4}-\d\d\.json$/.test(f)).sort().slice(-3)) for (const e of J('data/events/' + f)) { const t = e[6].replace(/^\d{4} /, ''); if (t) n[t] = (n[t] || 0) + 1; } for (const t in n) if (n[t] > 2) add(t); } // topics of the automatic events that come back
 at = ['sides', '']; for (const f of readdirSync(new URL('data/towns', root))) { const t = J('data/towns/' + f); (t.sides || []).forEach(s => add(s[1])); }
 export const texts = [...out.keys()];
 if (process.argv[2] === '--write') writeFileSync(process.argv[3], JSON.stringify([...out].map(([t, a]) => [t, ...a])));

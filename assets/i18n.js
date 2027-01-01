@@ -22,7 +22,7 @@ if (lang !== 'en') {
   const dn = new Intl.DisplayNames([lang], { type: 'region' });
   for (const c of Object.values(countries)) if (c.f && /^[A-Z]{2}$/.test(c.f)) { try { const t = dn.of(c.f); if (t && t !== c.f) names.set(c.n, t); } catch { /* unknown code */ } }
   for (const [k, v] of Object.entries(dict)) { // ' in {}': the part is the name of a place and may stay as it is
-    if (!v) continue; if (k.includes('{}')) { P.push([rx(k), v, k.replace(/\{\}/g, '').trim().length, / in \{\}$/.test(k)]); if (k === '{} and {}') AND = v; continue; }
+    if (!v) continue; if (k.includes('{}')) { P.push([rx(k), v, k.replace(/\{\}/g, '').trim().length, /coalition$/.test(k) ? 2 : /( in| near) \{\}$|^The (enemy|Ukrainian)\b/.test(k) ? 1 : 0, /\. \{\}$/.test(k)]); if (k === '{} and {}') AND = v; continue; }
     D.set(k, v); const a = sent(k); if (a.length > 1) { const b = sent2(v), all = a.length === b.length; a.forEach((x, i) => { if ((all || !i) && b[i] && !D.has(x) && !(x in dict)) D.set(x, b[i]); }); } // lists show the first sentence alone
   }
   P.sort((a, b) => b[2] - a[2]); // the most specific pattern first
@@ -55,29 +55,37 @@ function core(s, deep = 0, gen = false) {
   const n = s.match(NUM); if (n) { const h = D.get(s.replace(NUM, '#')); if (h !== undefined) { let i = 0; return [h.replace(/#(\d)?/g, (x, j) => num(n[j ? j - 1 : i++] ?? '')), true]; } }
   m = s.match(/^([^:]+): ([^.]+)$/); if (m && names.has(m[1])) return [names.get(m[1]) + ': ' + any(m[2], deep + 1)[0], true]; // France: Marine Le Pen
   let half = null;
-  if (deep < 5) for (const [{ r, t: kinds }, v, len, place] of P) {
-    m = s.match(r); if (!m) continue; let ok = true, j = 0; const all = m.slice(1), numbers = all.filter((x, i) => kinds[i] === '#'), forms = [...v.matchAll(/\{(\d)(g?)\}/g)]; const a = all.filter((x, i) => kinds[i] !== '#').map((x, i) => { const f = forms.find(f => +f[1] === i + 1); if (!f) return ''; const y = any(x, deep + 1, f[2]); ok &&= y[1] || place && !/\d|\. |, a claim/.test(x); return y[0]; });
+  if (deep < 5) for (const [{ r, t: kinds }, v, len, place, open] of P) {
+    m = s.match(r); if (!m || m.slice(1).some((x, i) => kinds[i] !== '#' && !(open && i === kinds.length - 1) && (/[.!?] \p{Lu}/u.test(x) && sent(x).length > 1 || /[^.]\.$/.test(x) && !/\.$/.test(s.slice(0, -1)) && !/\b\p{L}{1,3}\.$/u.test(x)))) continue; /* a changing part never runs over the end of a sentence */ let ok = true, j = 0; const all = m.slice(1), numbers = all.filter((x, i) => kinds[i] === '#'), forms = [...v.matchAll(/\{(\d)(g?)\}/g)]; const a = all.filter((x, i) => kinds[i] !== '#').map((x, i) => { const f = forms.find(f => +f[1] === i + 1); if (!f) return ''; const y = any(x, deep + 1, f[2]); ok &&= y[1] || place === 2 || place && !/\d|\. |, a claim/.test(x); return !y[1] && place && AND ? x.split(', ').map(z => z.split(/^and | and /).filter(Boolean).map(w => any(w, deep + 2)[0]).reduce((p, q) => AND.replace('{1}', p).replace('{2}', q))).join(', ') : y[0]; });
     const t = v.replace(/#(\d)?/g, (x, i) => num(numbers[i ? i - 1 : j++] ?? '')).replace(/\{(\d)g?\}/g, (x, i) => a[i - 1] ?? ''); if (ok) return [t, true]; if (len >= 12 && !half) half = [t, false];
   }
   if (AND && deep < 4) for (let i = s.indexOf(' and '); i > 0; i = s.indexOf(' and ', i + 1)) { const x = known(s.slice(0, i)), y = known(s.slice(i + 5)); if (x && y) return [AND.replace('{1}', x[0]).replace('{2}', y[0]), true]; }
+  m = s.match(/^(20\d\d) (.+)$/); if (m && known(m[2])) return [known(m[2])[0] + ' ' + m[1], true]; // 2026 Lebanon war
   const l = list(s, deep); if (l) return [l, true];
   for (const [cut, glue] of [[s.includes(' · ') && s.split(' · '), ' · '], [s.includes(' / ') && s.split(' / '), ' / '], [sent(s), GLUE || '\u200b'], [/[:] /.test(s) && s.split(/(?<=:) /), ' '], [s.includes(' + ') && s.split(' + '), ' + ']]) {
-    if (!cut || cut.length < 2 || deep > 5) continue; const a = cut.map(x => any(x, deep + 1)); if (a.every(x => x[1])) return [a.map(x => x[0]).join(glue), true];
+    if (!cut || cut.length < 2 || deep > 5) continue; const a = cut.map(x => any(x, deep + 1)); if (glue === ' · ' && a.some(x => x[1])) return [a.map(x => x[0]).join(glue), true]; /* what is left is the name of a newspaper */ if (a.every(x => x[1])) return [a.map(x => x[0]).join(glue), true];
     if (!half && /^[ \u200b]$/.test(glue) && a.reduce((q, x, i) => q + (x[1] ? cut[i].length : 0), 0) > s.length * .5) half = [a.map(x => x[0]).join(glue), false];
   }
   return half || [s, false];
 }
+// German nouns keep their capital letter in the middle of a sentence: a noun is a word that the other texts write so after a small letter
+let words = null; const noun = x => {
+  if (!words) { words = new Map(); for (const v of D.values()) for (const m of v.matchAll(/(?<=[a-zäöüß,] )\p{L}+/gu)) words.set(m[0], (words.get(m[0]) || 0) + 1); }
+  const w = x.match(/^\p{L}+/u)?.[0]; return w && (words.get(w) || 0) >= (words.get(low(w)) || 0) && (words.has(w) || !/\s/.test(x)) ? x : low(x);
+};
+const STOP = { zh: { '.': '。', ',': '，', ':': '：' }, ja: { '.': '。', ',': '、', ':': '：' }, hi: { '.': '।' }, ar: { ',': '،' } }[lang], stop = t => STOP ? t.replace(/^[.,:](?![.\d])/, c => STOP[c] || c) : t;
 function any(s, deep, gen) {
   let r = core(s, deep, gen); if (r[1]) return r;
-  let m = s.match(/^([\s▶■❚×↗→←·•(“"‘<\u{1F1E6}-\u{1F1FF}]*)(.*?)([\s▶·:;,.)”"’…?!]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + m[3], true]; }
-  m = s.match(/^([\s▶■❚×↗→←\u{1F1E6}-\u{1F1FF}]*)(.*?)([\s▶·]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + m[3], true]; }
+  const e = s.match(/^(.+[^.])([.:,])$/s); if (e) { const q = core(e[1], deep + 1, gen); if (q[1]) return [q[0] + (/[.。।!?…]$/.test(q[0]) ? '' : stop(e[2])), true]; }
+  let m = s.match(/^([\s▶■❚×↗→←·•(“"‘<\u{1F1E6}-\u{1F1FF}]*)(.*?)([\s▶·:;,.)”"’…?!]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + (/[.。।!?…]$/.test(q[0]) ? m[3].replace(/^\./, '') : stop(m[3])), true]; }
+  m = s.match(/^([\s▶■❚×↗→←\u{1F1E6}-\u{1F1FF}]*)(.*?)([\s▶·]*)$/su); if (m && (m[1] || m[3]) && m[2]) { const q = core(m[2], deep + 1, gen); if (q[1]) return [m[1] + q[0] + (/[.。।!?…]$/.test(q[0]) ? m[3].replace(/^\./, '') : stop(m[3])), true]; }
   m = s.match(TAIL); if (m && deep < 6) { const q = any(m[1], deep + 1, gen); if (q[1]) return [q[0] + num(m[2]), true]; }
-  for (const [a, b] of [[up, low], [low, x => lang === 'de' ? x : up(x)]]) { const x = a(s); if (x !== s && D.has(x)) return [b(D.get(x)), true]; }
+  for (const [a, b] of [[up, lang === 'de' ? noun : low], [low, x => lang === 'de' ? x : up(x)]]) { const x = a(s); if (x !== s && D.has(x)) return [b(D.get(x)), true]; }
   return r;
 }
 // Czech counts in three forms: 1 měsíc, 3 měsíce, 5 měsíců. After do, od, během and posledních the last one stays.
 const FORMS = lang === 'cs' ? { měsíců: ['měsíc', 'měsíce'], let: ['rok', 'roky'], států: ['stát', 'státy'], konfliktů: ['konflikt', 'konflikty'], krizí: ['krize', 'krize'], budoucností: ['budoucnost', 'budoucnosti'], bodů: ['bod', 'body'] } : null;
-const count = t => !FORMS ? t : t.replace(/(^|\S+ )([−+]?[1-4]) (měsíců|let|států|konfliktů|krizí|budoucností|bodů)(?!\p{L})/gu, (x, a, n, w) => /^(do|od|během|posledních|z|ze|Z) $/i.test(a) ? x : `${a}${n} ${FORMS[w][/1$/.test(n) ? 0 : 1]}`);
+const count = t => !FORMS ? t : t.replace(/(\d,\d+) let(?!\p{L})/gu, '$1 roku').replace(/(^|\S+ )([−+]?[1-4]) (měsíců|let|států|konfliktů|krizí|budoucností|bodů)(?!\p{L})/gu, (x, a, n, w) => /^(do|od|během|posledních|z|ze|Z) $/i.test(a) ? x : `${a}${n} ${FORMS[w][/1$/.test(n) ? 0 : 1]}`);
 export function tr(s, quiet) {
   if (lang === 'en' || !s) return s; if (cache.has(s)) return cache.get(s);
   const t = s.replace(/\s+/g, ' ').trim(); if (!t) return s; const [x, ok] = any(t, 0); if (!ok && !quiet) miss.set(t, (miss.get(t) || 0) + 1);

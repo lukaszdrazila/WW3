@@ -12,7 +12,7 @@ Projects ⇒ Projekty
 Planner ⇒ Plánovač
 About and sources ⇒ O webu a zdroje
 Search the map ⇒ Hledat na mapě
-Country, base, city, pipeline ⇒ Stát, základna, město, ropovod
+Country, base, city, pipeline ⇒ Stát, město, základna
 Data sources and freshness ⇒ Zdroje dat a jejich stáří
 Loading ⇒ Načítá se
 Loading. ⇒ Načítá se.
@@ -1088,3 +1088,164 @@ Chance that a crisis which has not started yet starts within a year after. ⇒ �
 All of it together happens in # of # futures by {}. ⇒ Všechno dohromady nastane v # ze # budoucností do {1g}.
 In half of them the last one starts between {} and {}. ⇒ V polovině z nich začne poslední v období {1} až {2}.
 {}, cut ⇒ {1}: přerušeno
+Dominant-party system ⇒ Systém s dominantní stranou
+Alleged fraud ⇒ Podezření z podvodů
+Political suppression ⇒ Potlačování opozice
+Coup d'état ⇒ Státní převrat
+Civil war ⇒ Občanská válka
+Recent civil war ⇒ Nedávná občanská válka
+Insurgency ⇒ Povstání
+Protests ⇒ Protesty
+One-party state ⇒ Stát jedné strany
+Totalitarian One-party state ⇒ Totalitní stát jedné strany
+Does not hold elections ⇒ Volby se nekonají
+Absolute monarchy ⇒ Absolutní monarchie
+Parliament has very limited powers ⇒ Parlament má velmi omezené pravomoci
+Recent political, security, and economic crisis ⇒ Nedávná politická, bezpečnostní a hospodářská krize
+Political crisis ⇒ Politická krize
+Political unrest ⇒ Politické nepokoje
+Gang war ⇒ Válka gangů
+Violence ⇒ Násilí
+Drug war ⇒ Drogová válka
+Disputed elections ⇒ Zpochybněné volby
+Autocratic Theocracy ⇒ Autokratická teokracie
+Authoritarian state ⇒ Autoritářský stát
+Competitive authoritarianism ⇒ Soutěživý autoritarismus
+Sham elections ⇒ Volby jen naoko
+Indirectly elected legislature ⇒ Nepřímo volený parlament
+Candidates must be approved by Guardian Council ⇒ Kandidáty schvaluje Rada dohlížitelů
+Elections to Consultative Assembly ⇒ Volí se poradní shromáždění
+Clashes ⇒ Střety
+No elections held for over 20 years ⇒ Přes 20 let bez voleb
+Legislature appointed by the emir ⇒ Parlament jmenuje emír
+Provisional government ⇒ Prozatímní vláda
+Independent organs interference ⇒ Zasahování do nezávislých úřadů
+Indirect election to advisory Federal National Council ⇒ Nepřímá volba poradní Federální národní rady
+Chosen by conclave ⇒ Volí ho konkláve
+Military junta ⇒ Vojenská junta
+{} coalition ⇒ Koalice {1}
+{} minority coalition ⇒ Menšinová koalice {1}
+{} -led coalition ⇒ Koalice v čele s {1}
+Multi-party coalition ⇒ Koalice více stran
+Centre-right coalition ⇒ Středopravá koalice
+Broad coalition ⇒ Široká koalice
+See Federal Council ⇒ Viz Spolková rada
+(no political parties) ⇒ (bez politických stran)
+Independents ⇒ Nezávislí
+Independent ⇒ Nezávislý
+Transitional Presidential Council ⇒ Přechodná prezidentská rada
+Syrian transitional government ⇒ Syrská přechodná vláda
+Acting President ⇒ Úřadující prezident
+Interim President ⇒ Prozatímní prezident
+Transitional President ⇒ Prezident přechodného období
+President-elect ⇒ Zvolený prezident
+Co-Presidents ⇒ Spoluprezidenti
+Acting Prime Minister ⇒ Úřadující premiér
+Interim Prime Minister ⇒ Prozatímní premiér
+Caretaker Prime Minister ⇒ Premiér v demisi
+Chancellor ⇒ Kancléř
+Premier ⇒ Premiér
+King ⇒ Král
+Emperor ⇒ Císař
+Emir ⇒ Emír
+Sultan ⇒ Sultán
+Pope ⇒ Papež
+Prince ⇒ Kníže
+Sovereign Prince ⇒ Vládnoucí kníže
+Crown Prince ⇒ Korunní princ
+Regent ⇒ Regent
+Grand Duke ⇒ Velkovévoda
+Supreme Leader ⇒ Nejvyšší vůdce
+Captains Regent ⇒ Kapitáni regenti
+Collective presidency of three members ⇒ Tříčlenné předsednictvo
+Israel and Iran strike each other again by the end of January # ⇒ Izrael a Írán na sebe znovu zaútočí do konce ledna #
+Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January # ⇒ Írán ztratí ostrov Chárg, Hormuz, Hengám nebo Fársí do konce ledna #
+Traffic through Hormuz back to normal by the end of # ⇒ Doprava v Hormuzu zpět v normálu do konce roku #
+Ceasefire in Ukraine by the end of # ⇒ Příměří na Ukrajině do konce roku #
+Houthis take the castle of Taiz by the end of March # ⇒ Húsíové obsadí pevnost v Taizzu do konce března #
+Houthis enter Aden by the end of March # ⇒ Húsíové vstoupí do Adenu do konce března #
+Another US strike on Cuba by the end of January # ⇒ Další americký úder na Kubu do konce ledna #
+Communist Party loses power in Cuba by the end of # ⇒ Komunistická strana přijde na Kubě o moc do konce roku #
+Russian strike hits an EU country by the end of # ⇒ Ruský úder zasáhne stát EU do konce roku #
+Russia invades another country by the end of # ⇒ Rusko vpadne do další země do konce roku #
+New NATO consultations under Article # by the end of # ⇒ Nové konzultace NATO podle článku #1 do konce roku #2
+China blockades Taiwan by the end of # ⇒ Čína do konce roku # zablokuje Tchaj-wan
+China invades Taiwan by the end of # ⇒ Čína vpadne na Tchaj-wan do konce roku #
+Indian strike on Pakistan by the end of March # ⇒ Indický úder na Pákistán do konce března #
+Marine Le Pen wins the French presidential election ⇒ Marine Le Penová vyhraje francouzské prezidentské volby
+Jean-Luc Mélenchon wins the French presidential election ⇒ Jean-Luc Mélenchon vyhraje francouzské prezidentské volby
+DPP wins the Taiwanese presidential election ⇒ DPP vyhraje tchajwanské prezidentské volby
+KMT wins the Taiwanese presidential election ⇒ Kuomintang vyhraje tchajwanské prezidentské volby
+Democrats win the US presidential election ⇒ Demokraté vyhrají americké prezidentské volby
+Republicans win the US presidential election ⇒ Republikáni vyhrají americké prezidentské volby
+Giorgia Meloni is the next prime minister of Italy ⇒ Giorgia Meloniová bude příští premiérkou Itálie
+Petr Pavel wins the Czech presidential election ⇒ Petr Pavel vyhraje české prezidentské volby
+Javier Milei wins the Argentine presidential election ⇒ Javier Milei vyhraje argentinské prezidentské volby
+The enemy has advanced near {} ⇒ Ruské síly postoupily u {1}
+The enemy advanced near {} ⇒ Ruské síly postoupily u {1}
+The enemy advanced near {} and in {} ⇒ Ruské síly postoupily u {1} a v {2}
+The enemy has advanced in {} ⇒ Ruské síly postoupily v místě {1}
+The enemy has occupied {} ⇒ Ruské síly obsadily {1}
+The enemy has occupied {} and advanced near {} ⇒ Ruské síly obsadily {1} a postoupily u {2}
+The enemy’s presence near {} has been confirmed ⇒ Přítomnost ruských sil u {1} je potvrzena
+The Ukrainian Armed Forces have liberated {} ⇒ Ukrajinská armáda osvobodila {1}
+The Ukrainian Armed Forces liberated {} and cleared areas near {} ⇒ Ukrajinská armáda osvobodila {1} a vyčistila okolí {2}
+The Ukrainian Armed Forces have regained control of the area near {} ⇒ Ukrajinská armáda znovu ovládla okolí {1}
+The Ukrainian Armed Forces have regained control near {} ⇒ Ukrajinská armáda znovu ovládla okolí {1}
+The Ukrainian Defense Forces cleared an area near {} ⇒ Ukrajinské síly vyčistily oblast u {1}
+The Ukrainian Defense Forces repelled the enemy near {} ⇒ Ukrajinské síly odrazily ruský útok u {1}
+# km², our outline around # known sites ⇒ #1 km², náš obrys kolem známých ložisek: #2
+# km², approximate outline ⇒ # km², přibližný obrys
+# km², under the sea, approximate outline ⇒ # km², pod mořem, přibližný obrys
+# km², on the sea floor, approximate outline ⇒ # km², na mořském dně, přibližný obrys
+# km², belt in which such deposits can form, mapped by the USGS ⇒ # km², pás, kde taková ložiska mohou vznikat, podle USGS
+Moved towards red ⇒ Posun k červeným
+Moved towards blue ⇒ Posun k modrým
+Alliances on the map ⇒ Aliance na mapě
+Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means. ⇒ Zaškrtněte libovolný počet smluv a uvidíte je na mapě. Země, které jsou ve více z nich, mají pruhy. Kliknutím na název zjistíte, co smlouva znamená.
+Full profile ⇒ Celý profil
+Stripes mark countries in several of them. ⇒ Pruhy mají země, které jsou ve více z nich.
+Back to alignment ⇒ Zpět na příklon států
+Largest overlap ⇒ Největší překryv
+In treaties of both poles ⇒ Ve smlouvách obou pólů
+and # more ⇒ a další: #
+# election ⇒ Volby #
+# calendar ⇒ Kalendář #
+, index # of # ⇒ , index #1 ze #2
+Khyber Pakhtunkhwa, the former tribal areas ⇒ Chajbar Paštúnchwá, bývalé kmenové oblasti
+Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong. ⇒ Automaticky roztříděno z denního přehledu událostí na Wikipedii. Místo, druh a oběti čte program a mohou být chybně.
+Latest headlines from # news services, updated {} ⇒ Nejnovější titulky, počet zdrojů: #, aktualizováno {1}
+Changes of the front line as reported by DeepStateMap. ⇒ Změny frontové linie, jak je hlásí DeepStateMap.
+# killed, # injured ⇒ mrtvých: #1, zraněných: #2
+reported # killed, # injured ⇒ hlášeno mrtvých: #1, zraněných: #2
+Status ⇒ Postavení
+San Francisco System ⇒ Sanfranciský systém
+Quadrilateral Security Dialogue ⇒ Čtyřstranný bezpečnostní dialog (Quad)
+Pukpuk Treaty ⇒ Smlouva Pukpuk
+Enlargement of the EU ⇒ Rozšiřování EU
+Russia–Iran treaty ⇒ Rusko-íránská smlouva
+Unified Military Command ⇒ Jednotné vojenské velení
+Shusha Declaration ⇒ Šušská deklarace
+Sahrawi Republic ⇒ Saharská republika
+Northern Limit Line ⇒ Severní hraniční linie
+Lebanon–Israel agreement ⇒ Dohoda Libanonu a Izraele
+Haitian independence debt ⇒ Haitský dluh za nezávislost
+Somalia v. Kenya ⇒ Somálsko proti Keni
+Maritime delimitation in the Black Sea ⇒ Vymezení mořské hranice v Černém moři
+Territorial claims in the Arctic ⇒ Územní nároky v Arktidě
+Workers' rights in Turkey ⇒ Práva pracujících v Turecku
+{}–{} relations ⇒ Vztahy: {1} a {2}
+Haitian conflict ⇒ Konflikt na Haiti
+Lebanese protests ⇒ Protesty v Libanonu
+Attacks in Russia during the Russo-Ukrainian war ⇒ Útoky v Rusku během rusko-ukrajinské války
+Prisoners of war in the Russo-Ukrainian war ⇒ Zajatci v rusko-ukrajinské válce
+Presidential election in {} ⇒ Prezidentské volby: {1}
+Nigerian presidential election ⇒ Prezidentské volby v Nigérii
+Multi-party supply and confidence of Independent government ⇒ Nezávislá vláda s podporou více stran
+Sultan of Oman ⇒ Sultán Ománu
+Republican ⇒ Republikáni
+Principlists ⇒ Principalisté (konzervativci)
+An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison ⇒ Atol mezi Tchaj-wanem a Hongkongem s letištní dráhou a posádkou pobřežní stráže
+The largest natural island of the Spratlys, guarded by the Taiwanese coast guard ⇒ Největší přírodní ostrov Spratlyů, hlídá ho tchajwanská pobřežní stráž
+The area of enemy infiltration on east of {} has been claryfied ⇒ Upřesněno, kam východně od {1} pronikly ruské síly
+DeepStateMap, ISW and Critical Threats, International Crisis Group, USNI News, Wikipedia with its town-by-town war maps and its portal of current events (CC BY-SA 4.0), Global Energy Monitor for oil and gas pipelines (CC BY 4.0), TeleGeography for data cables (CC BY-NC-SA 3.0), OCHA for the lines in Gaza, searoute for sea lanes, Natural Earth, Marine Regions (CC BY 4.0), USGS Mineral Commodity Summaries 2026, Professional Paper 1802, assessments of copper and potash and compilations of coalfields and mineral industries, PRIO Petroleum Dataset 1.2 (Lujala, Rød and Thieme 2007), Open database on global coal and metal mine production (Jasansky et al., CC BY 4.0), Our World in Data (Energy Institute, EIA), World Nuclear Association, SIPRI spending data via Wikipedia, FAS warhead estimates via Wikipedia, OpenStreetMap through OpenFreeMap, elevation and sea depth from Terrain Tiles (SRTM, GEBCO, ETOPO1 and others), plus the services named at each item. ⇒ DeepStateMap, ISW a Critical Threats, International Crisis Group, USNI News, Wikipedie včetně map válek po jednotlivých obcích a přehledu aktuálních událostí (CC BY-SA 4.0), Global Energy Monitor pro ropovody a plynovody (CC BY 4.0), TeleGeography pro datové kabely (CC BY-NC-SA 3.0), OCHA pro linie v Gaze, searoute pro námořní trasy, Natural Earth, Marine Regions (CC BY 4.0), USGS Mineral Commodity Summaries 2026, Professional Paper 1802, odhady zásob mědi a draslíku a přehledy uhelných pánví a těžebního průmyslu, PRIO Petroleum Dataset 1.2 (Lujala, Rød a Thieme 2007), Open database on global coal and metal mine production (Jasansky et al., CC BY 4.0), Our World in Data (Energy Institute, EIA), World Nuclear Association, výdaje podle SIPRI přes Wikipedii, odhady počtu hlavic od FAS přes Wikipedii, OpenStreetMap přes OpenFreeMap, výšky a hloubky moře z Terrain Tiles (SRTM, GEBCO, ETOPO1 a další), a dále služby uvedené u jednotlivých položek.

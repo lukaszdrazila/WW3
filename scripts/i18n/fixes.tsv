@@ -12,6 +12,15 @@ zh	# blue	蓝方 #
 fr	# bn USD, # % of GDP	#1 Md USD, #2 % du PIB
 hi	# bn USD, # % of GDP	#1 अरब USD, GDP का #2 %
 ja	# bn USD, # % of GDP	#1（10億米ドル）、GDP比#2 %
+de	# calendar	Kalender #
+fr	# calendar	Calendrier #
+es	# calendar	Calendario #
+pt	# calendar	Calendário #
+ru	# calendar	Календарь #
+ar	# calendar	تقويم #
+hi	# calendar	# का कैलेंडर
+ja	# calendar	#年カレンダー
+zh	# calendar	# 年日历
 ru	# conflicts are at the highest level of intensity, and all of them share the same missiles, ships and money. That is why one of them can set off the next.	# конфликтов находятся на высшем уровне интенсивности, и всем им нужны одни и те же ракеты, корабли и деньги. Поэтому один из них может вызвать следующий.
 hi	# conflicts are at the highest level of intensity, and all of them share the same missiles, ships and money. That is why one of them can set off the next.	# संघर्ष तीव्रता के उच्चतम स्तर पर हैं और सभी एक ही मिसाइलों, जहाजों और पैसे पर निर्भर हैं। इसलिए उनमें से एक अगले को भड़का सकता है।
 ja	# conflicts are at the highest level of intensity, and all of them share the same missiles, ships and money. That is why one of them can set off the next.	#件の紛争が最高の強度にあり、そのすべてが同じミサイル、艦船、資金を奪い合っている。だから一つが次の引き金になりうる。
@@ -36,6 +45,78 @@ es	# crises have flared up. One of them grew into something larger.	# crisis han
 ru	# crises have flared up. One of them grew into something larger.	Вспыхнуло кризисов: #. Один из них перерос в нечто большее.
 ja	# crises have flared up. One of them grew into something larger.	#件の危機が発生した。そのうち一つがより大きな事態に発展した。
 zh	# crises have flared up. One of them grew into something larger.	已爆发 # 场危机，其中一场演变成更大的冲突。
+de	# election	Wahl #
+fr	# election	Élection #
+es	# election	Elecciones #
+pt	# election	Eleição #
+ru	# election	Выборы #
+ar	# election	انتخابات #
+hi	# election	# का चुनाव
+ja	# election	#年選挙
+zh	# election	# 年选举
+de	# killed, # injured	#1 Tote, #2 Verletzte
+fr	# killed, # injured	#1 morts, #2 blessés
+es	# killed, # injured	#1 muertos, #2 heridos
+pt	# killed, # injured	#1 mortos, #2 feridos
+ru	# killed, # injured	#1 погибших, #2 раненых
+ar	# killed, # injured	#1 قتيل، #2 جريح
+hi	# killed, # injured	#1 मारे गए, #2 घायल
+ja	# killed, # injured	死者#1人、負傷者#2人
+zh	# killed, # injured	死亡 #1 人，受伤 #2 人
+de	# km², approximate outline	# km², ungefährer Umriss
+fr	# km², approximate outline	# km², contour approximatif
+es	# km², approximate outline	# km², contorno aproximado
+pt	# km², approximate outline	# km², contorno aproximado
+ru	# km², approximate outline	# км², приблизительный контур
+ar	# km², approximate outline	# كم²، حدود تقريبية
+hi	# km², approximate outline	# km², अनुमानित रूपरेखा
+ja	# km², approximate outline	# km²、おおよその輪郭
+zh	# km², approximate outline	# 平方公里，大致轮廓
+de	# km², belt in which such deposits can form, mapped by the USGS	# km², Gürtel, in dem solche Vorkommen entstehen können, kartiert vom USGS
+fr	# km², belt in which such deposits can form, mapped by the USGS	# km², ceinture où de tels gisements peuvent se former, cartographiée par l’USGS
+es	# km², belt in which such deposits can form, mapped by the USGS	# km², cinturón donde pueden formarse estos yacimientos, cartografiado por el USGS
+pt	# km², belt in which such deposits can form, mapped by the USGS	# km², cinturão onde tais jazidas podem se formar, mapeado pelo USGS
+ru	# km², belt in which such deposits can form, mapped by the USGS	# км², пояс, где могут образоваться такие месторождения, по карте USGS
+ar	# km², belt in which such deposits can form, mapped by the USGS	# كم²، حزام يمكن أن تتكون فيه هذه الرواسب، وفق خرائط USGS
+hi	# km², belt in which such deposits can form, mapped by the USGS	# km², वह पट्टी जहाँ ऐसे भंडार बन सकते हैं, USGS का मानचित्र
+ja	# km², belt in which such deposits can form, mapped by the USGS	# km²、こうした鉱床ができうる帯、USGSが作図
+zh	# km², belt in which such deposits can form, mapped by the USGS	# 平方公里，此类矿床可能形成的地带，由 USGS 测绘
+de	# km², mapped by geologists	# km², von Geologen kartiert
+fr	# km², mapped by geologists	# km², cartographié par des géologues
+es	# km², mapped by geologists	# km², cartografiado por geólogos
+pt	# km², mapped by geologists	# km², mapeado por geólogos
+ru	# km², mapped by geologists	# км², по карте геологов
+ar	# km², mapped by geologists	# كم²، وفق خرائط الجيولوجيين
+hi	# km², mapped by geologists	# km², भूवैज्ञानिकों द्वारा मानचित्रित
+ja	# km², mapped by geologists	# km²、地質学者が作図
+zh	# km², mapped by geologists	# 平方公里，由地质学家测绘
+de	# km², on the sea floor, approximate outline	# km², auf dem Meeresboden, ungefährer Umriss
+fr	# km², on the sea floor, approximate outline	# km², sur le fond marin, contour approximatif
+es	# km², on the sea floor, approximate outline	# km², en el fondo marino, contorno aproximado
+pt	# km², on the sea floor, approximate outline	# km², no fundo do mar, contorno aproximado
+ru	# km², on the sea floor, approximate outline	# км², на морском дне, приблизительный контур
+ar	# km², on the sea floor, approximate outline	# كم²، في قاع البحر، حدود تقريبية
+hi	# km², on the sea floor, approximate outline	# km², समुद्र तल पर, अनुमानित रूपरेखा
+ja	# km², on the sea floor, approximate outline	# km²、海底、おおよその輪郭
+zh	# km², on the sea floor, approximate outline	# 平方公里，海底表面，大致轮廓
+de	# km², our outline around # known sites	#1 km², unser Umriss um #2 bekannte Stätten
+fr	# km², our outline around # known sites	#1 km², notre contour autour de #2 sites connus
+es	# km², our outline around # known sites	#1 km², nuestro contorno alrededor de #2 yacimientos conocidos
+pt	# km², our outline around # known sites	#1 km², nosso contorno em torno de #2 jazidas conhecidas
+ru	# km², our outline around # known sites	#1 км², наш контур вокруг известных мест: #2
+ar	# km², our outline around # known sites	#1 كم²، حدود رسمناها حول #2 من المواقع المعروفة
+hi	# km², our outline around # known sites	#1 km², #2 ज्ञात स्थलों के चारों ओर हमारी रूपरेखा
+ja	# km², our outline around # known sites	#1 km²、既知の産地#2ヶ所を囲む当サイトの輪郭
+zh	# km², our outline around # known sites	#1 平方公里，本站围绕 #2 个已知矿点绘制的轮廓
+de	# km², under the sea, approximate outline	# km², unter dem Meer, ungefährer Umriss
+fr	# km², under the sea, approximate outline	# km², sous la mer, contour approximatif
+es	# km², under the sea, approximate outline	# km², bajo el mar, contorno aproximado
+pt	# km², under the sea, approximate outline	# km², sob o mar, contorno aproximado
+ru	# km², under the sea, approximate outline	# км², под морем, приблизительный контур
+ar	# km², under the sea, approximate outline	# كم²، تحت البحر، حدود تقريبية
+hi	# km², under the sea, approximate outline	# km², समुद्र के नीचे, अनुमानित रूपरेखा
+ja	# km², under the sea, approximate outline	# km²、海底下、おおよその輪郭
+zh	# km², under the sea, approximate outline	# 平方公里，海底之下，大致轮廓
 fr	# million km²	# millions de km²
 hi	# million km²	# मिलियन km²
 ja	# million km²	# 百万km²
@@ -158,6 +239,15 @@ ar	#-month shift	التحول خلال # أشهر
 hi	#-month shift	# महीनों में बदलाव
 ja	#-month shift	#ヶ月間の変化
 zh	#-month shift	# 个月内的变化
+de	(no political parties)	(keine politischen Parteien)
+fr	(no political parties)	(pas de partis politiques)
+es	(no political parties)	(sin partidos políticos)
+pt	(no political parties)	(sem partidos políticos)
+ru	(no political parties)	(политических партий нет)
+ar	(no political parties)	(لا أحزاب سياسية)
+hi	(no political parties)	(कोई राजनीतिक दल नहीं)
+ja	(no political parties)	（政党なし）
+zh	(no political parties)	（无政党）
 de	, about # month later.	, etwa # Monat später.
 es	, about # month later.	, aproximadamente # mes después.
 ar	, about # month later.	، بعد نحو # شهر.
@@ -180,6 +270,15 @@ ja	, about # years later.	、約#年後。
 zh	, about # years later.	，约晚 # 年。
 ar	, between # and #	، بين #1 و#2
 ja	, between # and #	、#1から#2の間
+de	, index # of #	, Index #1 von #2
+fr	, index # of #	, indice #1 sur #2
+es	, index # of #	, índice #1 de #2
+pt	, index # of #	, índice #1 de #2
+ru	, index # of #	, индекс #1 из #2
+ar	, index # of #	، المؤشر #1 من #2
+hi	, index # of #	, सूचकांक #1/#2
+ja	, index # of #	、指数 #1/#2
+zh	, index # of #	，指数 #1/#2
 ru	, of which it is a part.	(она его часть).
 ar	, of which it is a part.	، وهو جزء منها.
 hi	, of which it is a part.	(जिसका यह हिस्सा है)।
@@ -193,6 +292,7 @@ ar	, which stands behind it.	، التي تقف وراءه.
 hi	, which stands behind it.	(जो इसके पीछे है)।
 ja	, which stands behind it.	（その後ろ盾）。
 zh	, which stands behind it.	，后者是其后盾。
+hi	15/06/2021, Shusha	15/06/2021, शुशा
 hi	40 million cubic metres a day, about four times the output of 2026.	प्रतिदिन 4 करोड़ घन मीटर, 2026 के उत्पादन का लगभग चार गुना।
 zh	40 million cubic metres a day, about four times the output of 2026.	每天4000万立方米，约为2026年产量的四倍。
 de	7 steps	7 Stufen
@@ -204,6 +304,7 @@ ar	7 steps	7 درجات
 hi	7 steps	7 स्तर
 ja	7 steps	7段階
 zh	7 steps	7 级
+pt	A NATO member asks for help on the same day. The alliance has to defend 2,500 kilometres of border with whatever has not left for the Pacific.	Um membro da OTAN pede ajuda no mesmo dia. A aliança precisa defender 2.500 quilômetros de fronteira com o que ainda não partiu para o Pacífico.
 de	A Turkish army corps, fighters and drones	Ein türkisches Armeekorps, Kampfflugzeuge und Drohnen
 fr	A Turkish army corps, fighters and drones	Un corps d’armée turc, des avions de chasse et des drones
 es	A Turkish army corps, fighters and drones	Un cuerpo de ejército turco, cazas y drones
@@ -214,6 +315,7 @@ hi	A Turkish army corps, fighters and drones	तुर्की की एक �
 ja	A Turkish army corps, fighters and drones	トルコ軍の1個軍団、戦闘機、ドローン
 zh	A Turkish army corps, fighters and drones	土耳其一个军、战斗机和无人机
 zh	A direct war between NATO and Russia {}, between the US and China {}.	北约与俄罗斯直接开战 {1}，美国与中国直接开战 {2}。
+ar	A drone struck a market at Amiet near Abyei on 19 October and killed dozens of people	طائرة مسيرة تضرب سوقاً في أميت بالقرب من أبيي في 19 أكتوبر وتقتل العشرات
 de	A mine or a train is blown up in Balochistan	Ein Bergwerk oder ein Zug wird in Belutschistan gesprengt
 es	A mine or a train is blown up in Balochistan	Vuelan una mina o un tren en Baluchistán
 pt	A mine or a train is blown up in Balochistan	Uma mina ou um trem é explodido no Baluchistão
@@ -222,15 +324,47 @@ ar	A mine or a train is blown up in Balochistan	تفجير منجم أو قطا�
 hi	A mine or a train is blown up in Balochistan	बलूचिस्तान में एक खदान या ट्रेन उड़ा दी जाती है
 ja	A mine or a train is blown up in Balochistan	バルチスタンで鉱山か列車が爆破される
 zh	A mine or a train is blown up in Balochistan	俾路支省的矿山或火车被炸
+de	A short-range weapon against tanks is meant as a warning. The answer is not. Within a day cities are gone, and smoke reduces harvests far beyond the region.	Eine Kurzstreckenwaffe gegen Panzer ist als Warnung gemeint. Die Antwort ist es nicht. Innerhalb eines Tages sind Städte verschwunden, und der Rauch mindert die Ernten weit über die Region hinaus.
+ru	A short-range weapon against tanks is meant as a warning. The answer is not. Within a day cities are gone, and smoke reduces harvests far beyond the region.	Ядерный удар малой дальности по танкам задуман как предупреждение. Ответ — уже нет. За день исчезают города, а дым снижает урожаи далеко за пределами региона.
+ja	A short-range weapon against tanks is meant as a warning. The answer is not. Within a day cities are gone, and smoke reduces harvests far beyond the region.	戦車に対する短距離兵器は警告のつもりだった。だが、返ってきた答えは警告ではない。一日のうちに都市が消え、煙は地域をはるかに越えて収穫を減らす。
+zh	A short-range weapon against tanks is meant as a warning. The answer is not. Within a day cities are gone, and smoke reduces harvests far beyond the region.	一枚用来对付坦克的短程武器本意是警告，而回应却不是。一天之内，多座城市消失，浓烟使远在该地区之外的收成减少。
 ar	ASEAN cannot agree on a sentence. Cambodia and Laos block it.	لا تستطيع آسيان الاتفاق على جملة واحدة. كمبوديا ولاوس تعرقلان ذلك.
+hi	Abkhazia	अबखाज़िया
 ru	About half finished in May 2026 and accelerated because of the war. It adds 1.5 million barrels a day to the existing line.	В мае 2026 года готов примерно наполовину, из-за войны строительство ускорено. Он добавит 1,5 миллиона баррелей в сутки к существующему трубопроводу.
 ru	Abqaiq	Абкайк
 hi	Abqaiq	अबक़ैक
 zh	Abqaiq	布盖格
+de	Absolute monarchy	Absolute Monarchie
+fr	Absolute monarchy	Monarchie absolue
+es	Absolute monarchy	Monarquía absoluta
+pt	Absolute monarchy	Monarquia absoluta
+ru	Absolute monarchy	Абсолютная монархия
+ar	Absolute monarchy	ملكية مطلقة
+hi	Absolute monarchy	पूर्ण राजतंत्र
+ja	Absolute monarchy	絶対君主制
+zh	Absolute monarchy	绝对君主制
 ru	Accounts of the state are frozen	Счета государства заморожены
 ar	Accounts of the state are frozen	تجميد حسابات الدولة
 ja	Accounts of the state are frozen	国家の口座が凍結される
 zh	Accounts of the state are frozen	国家账户被冻结
+de	Acting President	Amtierender Präsident
+fr	Acting President	Président par intérim
+es	Acting President	Presidente interino
+pt	Acting President	Presidente em exercício
+ru	Acting President	Исполняющий обязанности президента
+ar	Acting President	الرئيس بالإنابة
+hi	Acting President	कार्यवाहक राष्ट्रपति
+ja	Acting President	大統領代行
+zh	Acting President	代总统
+de	Acting Prime Minister	Amtierender Premierminister
+fr	Acting Prime Minister	Premier ministre par intérim
+es	Acting Prime Minister	Primer ministro interino
+pt	Acting Prime Minister	Primeiro-ministro em exercício
+ru	Acting Prime Minister	Исполняющий обязанности премьер-министра
+ar	Acting Prime Minister	رئيس الوزراء بالإنابة
+hi	Acting Prime Minister	कार्यवाहक प्रधानमंत्री
+ja	Acting Prime Minister	首相代行
+zh	Acting Prime Minister	代总理
 de	Added up by Wikipedia editors, mostly from ACLED and news reports, until #.	Von Wikipedia-Autoren addiert, vor allem aus ACLED und Nachrichten, bis #.
 es	Added up by Wikipedia editors, mostly from ACLED and news reports, until #.	Sumado por editores de Wikipedia, sobre todo a partir de ACLED y noticias, hasta #.
 pt	Added up by Wikipedia editors, mostly from ACLED and news reports, until #.	Somado por editores da Wikipedia, principalmente a partir do ACLED e de notícias, até #.
@@ -291,6 +425,26 @@ hi	All of it together happens in # of # futures by {}.	# / # संभावि�
 ja	All of it together happens in # of # futures by {}.	未来の#/#で、{1}までにすべてが起こる。
 zh	All of it together happens in # of # futures by {}.	未来的#/#中，到{1}所有这些都会发生。
 ja	All years (# countries)	全年（#か国）
+de	Alleged fraud	Betrugsvorwürfe
+fr	Alleged fraud	Soupçons de fraude
+es	Alleged fraud	Denuncias de fraude
+pt	Alleged fraud	Denúncias de fraude
+ru	Alleged fraud	Подозрения в фальсификациях
+ar	Alleged fraud	مزاعم تزوير
+hi	Alleged fraud	धांधली के आरोप
+ja	Alleged fraud	不正の疑い
+zh	Alleged fraud	涉嫌舞弊
+de	Alliances on the map	Bündnisse auf der Karte
+fr	Alliances on the map	Alliances sur la carte
+es	Alliances on the map	Alianzas en el mapa
+pt	Alliances on the map	Alianças no mapa
+ru	Alliances on the map	Альянсы на карте
+ar	Alliances on the map	التحالفات على الخريطة
+hi	Alliances on the map	मानचित्र पर गठबंधन
+ja	Alliances on the map	地図上の同盟
+zh	Alliances on the map	地图上的联盟
+ru	Allied Democratic Forces	Альянс демократических сил (ADF)
+hi	Allied Democratic Forces	एलाइड डेमोक्रेटिक फोर्सेज
 de	Also play flare-ups that are more likely than not	Auch Ausbrüche abspielen, die eher wahrscheinlich als nicht sind
 fr	Also play flare-ups that are more likely than not	Jouer aussi les embrasements plus probables qu’improbables
 es	Also play flare-ups that are more likely than not	Reproducir también los estallidos más probables que improbables
@@ -301,11 +455,32 @@ hi	Also play flare-ups that are more likely than not	उन भड़काव�
 ja	Also play flare-ups that are more likely than not	起こる可能性のほうが高い勃発も再生
 zh	Also play flare-ups that are more likely than not	同时播放发生可能性大于不发生的冲突
 ja	An amphibious operation in the few suitable months of the year. US bases in Japan and Guam become targets, which brings Tokyo into the war. Pyongyang may use the moment.	一年のうち適した数か月に行われる上陸作戦。日本とグアムの米軍基地が標的となり、日本も戦争に巻き込まれる。平壌がこの機に乗じる可能性がある。
+zh	An annexation that cost nothing invites the next one	一次毫无代价的吞并会招来下一次
+de	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	Ein Atoll zwischen Taiwan und Hongkong mit Landebahn und Garnison der Küstenwache
+fr	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	Un atoll entre Taïwan et Hong Kong, avec une piste et une garnison de garde-côtes
+es	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	Un atolón entre Taiwán y Hong Kong con pista de aterrizaje y guarnición de guardacostas
+pt	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	Um atol entre Taiwan e Hong Kong com pista de pouso e guarnição da guarda costeira
+ru	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	Атолл между Тайванем и Гонконгом со взлетной полосой и гарнизоном береговой охраны
+ar	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	جزيرة مرجانية بين تايوان وهونغ كونغ فيها مدرج وحامية لخفر السواحل
+hi	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	ताइवान और हांगकांग के बीच एक एटोल, जहाँ हवाई पट्टी और तटरक्षक चौकी है
+ja	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	台湾と香港の間の環礁。滑走路と海巡部隊の駐屯地がある
+zh	An atoll between Taiwan and Hong Kong with a runway and a coast guard garrison	台湾与香港之间的环礁，设有跑道和海巡驻军
+de	Another US strike on Cuba by the end of January #	Weiterer US-Schlag gegen Kuba bis Ende Januar #
+fr	Another US strike on Cuba by the end of January #	Nouvelle frappe américaine sur Cuba d’ici fin janvier #
+es	Another US strike on Cuba by the end of January #	Otro ataque de EE. UU. a Cuba antes de finales de enero de #
+pt	Another US strike on Cuba by the end of January #	Outro ataque dos EUA a Cuba até o fim de janeiro de #
+ru	Another US strike on Cuba by the end of January #	Новый удар США по Кубе до конца января #
+ar	Another US strike on Cuba by the end of January #	ضربة أمريكية أخرى على كوبا بحلول نهاية يناير #
+hi	Another US strike on Cuba by the end of January #	जनवरी # के अंत तक क्यूबा पर एक और अमेरिकी हमला
+ja	Another US strike on Cuba by the end of January #	#年1月末までに米国がキューバを再び攻撃
+zh	Another US strike on Cuba by the end of January #	# 年 1 月底前美国再次打击古巴
 zh	Antarctic claim	南极领土主张
 zh	Anti-balaka	反巴拉卡
+hi	Antimony	एंटिमनी
 zh	Area inside the dashed line	虚线内区域
 ru	Arzew	Арзев
 ja	Arzew	アルズー
+zh	As soon as regular Ethiopian troops cross the border. Until then Cairo had no reason that others would accept.	一旦埃塞俄比亚正规军越过边境。在此之前，开罗没有能让别国接受的理由。
 ja	At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in # of # futures.	分岐のたびに、モデルはより起こりやすい道を選ぶ。そうして一つの展開、つまり最良の単独予想が得られる。各段階は単独では起こる確率の方が高い。すべてがこの通りに起こる見込みは、どの長期予測でもそうであるように低い。この選挙結果の場合、すべての危機がまったくこの通りになるのは#2通りの未来のうち#1通りである。
 ja	At every fork the model takes the way that is more likely. That gives one course of events, the best single guess. Each step alone is more likely than not. That everything happens exactly like this is unlikely, as with any long forecast. With these election results all crises together turn out exactly like this in fewer than # of # futures.	分岐のたびに、モデルはより起こりやすい道を選ぶ。そうして一つの展開、つまり最良の単独予想が得られる。各段階は単独では起こる確率の方が高い。すべてがこの通りに起こる見込みは、どの長期予測でもそうであるように低い。この選挙結果の場合、すべての危機がまったくこの通りになるのは#2通りの未来のうち#1通り未満である。
 ar	At night, soldiers without insignia cross the river into Narva “to protect local people”. By morning they hold the bridge and a few villages. Then comes the message: any attempt to take the town back will be treated as an attack on Russia. Article 5 has never faced a question this small or this dangerous.	في الليل، يعبر جنود بلا شارات النهر إلى نارفا «لحماية السكان المحليين». وبحلول الصباح يسيطرون على الجسر وبضع قرى. ثم تأتي الرسالة: أي محاولة لاستعادة المدينة ستُعد هجوماً على روسيا. لم تواجه المادة الخامسة قط سؤالاً بهذا الصغر ولا بهذه الخطورة.
@@ -315,11 +490,47 @@ fr	Attack in {}	Attaque : {1}
 pt	Attack in {}	Ataque: {1}
 ru	Attack in {}	Нападение: {1}
 zh	Attack in {}	{1}发生袭击
+de	Attacks in Russia during the Russo-Ukrainian war	Angriffe in Russland im Russisch-Ukrainischen Krieg
+fr	Attacks in Russia during the Russo-Ukrainian war	Attaques en Russie pendant la guerre russo-ukrainienne
+es	Attacks in Russia during the Russo-Ukrainian war	Ataques en Rusia durante la guerra ruso-ucraniana
+pt	Attacks in Russia during the Russo-Ukrainian war	Ataques na Rússia durante a guerra russo-ucraniana
+ru	Attacks in Russia during the Russo-Ukrainian war	Атаки на территории России в ходе российско-украинской войны
+ar	Attacks in Russia during the Russo-Ukrainian war	هجمات في روسيا خلال الحرب الروسية الأوكرانية
+hi	Attacks in Russia during the Russo-Ukrainian war	रूस-यूक्रेन युद्ध के दौरान रूस में हमले
+ja	Attacks in Russia during the Russo-Ukrainian war	ロシア・ウクライナ戦争中のロシア国内での攻撃
+zh	Attacks in Russia during the Russo-Ukrainian war	俄乌战争期间俄罗斯境内的袭击
+de	Authoritarian state	Autoritärer Staat
+fr	Authoritarian state	État autoritaire
+es	Authoritarian state	Estado autoritario
+pt	Authoritarian state	Estado autoritário
+ru	Authoritarian state	Авторитарное государство
+ar	Authoritarian state	دولة سلطوية
+hi	Authoritarian state	अधिनायकवादी राज्य
+ja	Authoritarian state	権威主義国家
+zh	Authoritarian state	威权国家
+de	Autocratic Theocracy	Autokratische Theokratie
+fr	Autocratic Theocracy	Théocratie autocratique
+es	Autocratic Theocracy	Teocracia autocrática
+pt	Autocratic Theocracy	Teocracia autocrática
+ru	Autocratic Theocracy	Автократическая теократия
+ar	Autocratic Theocracy	ثيوقراطية استبدادية
+hi	Autocratic Theocracy	निरंकुश धर्मतंत्र
+ja	Autocratic Theocracy	専制的神権政治
+zh	Autocratic Theocracy	专制神权政体
 de	Automatic events are sorted by a script that reads place, type and casualties from text. Follow the source before relying on them.	Automatische Ereignisse werden von einem Skript sortiert, das Ort, Art und Opferzahlen aus Texten liest. Prüfen Sie die Quelle, bevor Sie sich darauf verlassen.
 ar	Aviano	أفيانو
 hi	Aviano	अवियानो
 zh	Azad Kashmir	自由克什米尔
 ja	Baalbek	バールベック
+de	Back to alignment	Zurück zur Ausrichtung
+fr	Back to alignment	Retour à l’alignement
+es	Back to alignment	Volver a la alineación
+pt	Back to alignment	Voltar ao alinhamento
+ru	Back to alignment	Назад к ориентации
+ar	Back to alignment	العودة إلى التوجه
+hi	Back to alignment	झुकाव पर वापस
+ja	Back to alignment	立ち位置に戻る
+zh	Back to alignment	返回立场
 ar	Backed by Egypt and the UAE	مدعومة من مصر والإمارات
 zh	Baglihar Dam	巴格利哈尔大坝
 hi	Balochistan	बलूचिस्तान
@@ -330,7 +541,10 @@ ar	Barmal	برمل
 ja	Bayan Obo	バヤンオボー
 ru	Bear Gap	Медвежинский проход
 zh	Bear Gap	熊岛缺口
+zh	Beijing could demand concessions that no government in Taipei can make, and disappointment would then be greater.	北京可能会要求台北任何政府都无法作出的让步，届时失望会更大。
+de	Beijing sees that the war with America is there anyway	Peking sieht, dass der Krieg mit Amerika ohnehin da ist
 zh	Bender	宾杰里
+hi	Beryllium	बेरिलियम
 zh	Bioceanic Railway	两洋铁路
 de	Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned.	Blau und Rot kennzeichnen die Seite, die gehandelt hat, Grau bedeutet unbekannt oder Dritte. Gestrichelte Linien von Routen: gestört, gepunktete: geschlossen oder geplant.
 fr	Blue and red mark the side that acted, grey means unknown or third parties. Dashed lines of routes: disrupted, dotted: closed or planned.	Le bleu et le rouge indiquent le camp qui a agi, le gris un auteur inconnu ou des tiers. Tirets sur les routes : perturbées, pointillés : fermées ou prévues.
@@ -351,6 +565,16 @@ ar	Both armies and civilians, reported deaths only.	الجيشان والمدن�
 hi	Both armies and civilians, reported deaths only.	दोनों सेनाएँ और नागरिक, केवल दर्ज मौतें।
 ja	Both armies and civilians, reported deaths only.	両軍と民間人の合計。報告された死者のみ。
 zh	Both armies and civilians, reported deaths only.	双方军队及平民，仅计已报告的死亡。
+de	Broad coalition	Breite Koalition
+fr	Broad coalition	Large coalition
+es	Broad coalition	Coalición amplia
+pt	Broad coalition	Ampla coalizão
+ru	Broad coalition	Широкая коалиция
+ar	Broad coalition	ائتلاف واسع
+hi	Broad coalition	व्यापक गठबंधन
+ja	Broad coalition	大連立
+zh	Broad coalition	大联合政府
+hi	Brothers of Italy	ब्रदर्स ऑफ इटली
 hi	Brčko	ब्रच्को
 de	Built from dated reports about # towns, not from a full map. Villages between them may have another holder. The Islamist ADF kills in the north but holds no towns.	Erstellt aus datierten Berichten über # Städte, nicht aus einer vollständigen Karte. Dörfer dazwischen können von anderen gehalten werden. Die islamistische ADF tötet im Norden, hält aber keine Städte.
 es	Built from dated reports about # towns, not from a full map. Villages between them may have another holder. The Islamist ADF kills in the north but holds no towns.	Elaborado a partir de informes fechados sobre # localidades, no de un mapa completo. Los pueblos entre ellas pueden estar en otras manos. Las ADF islamistas matan en el norte, pero no controlan ninguna localidad.
@@ -376,11 +600,75 @@ ar	By {}. Most routes are schematic, {} follow a published course.	بحلول {1
 hi	By {}. Most routes are schematic, {} follow a published course.	{1} तक। अधिकांश मार्ग सांकेतिक हैं, {2} प्रकाशित मार्ग के अनुसार हैं।
 ja	By {}. Most routes are schematic, {} follow a published course.	{1}まで。ほとんどのルートは概略で、{2}件は公表されたルートに沿う。
 zh	By {}. Most routes are schematic, {} follow a published course.	截至 {1}。大多数路线为示意，{2} 条按已公布的走向绘制。
+hi	CDU/CSU, SPD, Greens	CDU/CSU, SPD, ग्रीन्स
 zh	Camp Arifjan	阿里夫坎营
 ja	Camp Humphreys	キャンプ・ハンフリーズ
 ru	Camp Lemonnier	Кэмп-Лемонье
+de	Candidates must be approved by Guardian Council	Kandidaten müssen vom Wächterrat zugelassen werden
+fr	Candidates must be approved by Guardian Council	Candidats soumis à l’approbation du Conseil des gardiens
+es	Candidates must be approved by Guardian Council	Los candidatos deben ser aprobados por el Consejo de Guardianes
+pt	Candidates must be approved by Guardian Council	Candidatos precisam ser aprovados pelo Conselho dos Guardiães
+ru	Candidates must be approved by Guardian Council	Кандидатов утверждает Совет стражей
+ar	Candidates must be approved by Guardian Council	يجب أن يوافق مجلس صيانة الدستور على المرشحين
+hi	Candidates must be approved by Guardian Council	उम्मीदवारों को अभिभावक परिषद की मंज़ूरी चाहिए
+ja	Candidates must be approved by Guardian Council	候補者は監督者評議会の承認が必要
+zh	Candidates must be approved by Guardian Council	候选人须经宪法监护委员会批准
+de	Captains Regent	Kapitänregenten
+fr	Captains Regent	Capitaines-régents
+es	Captains Regent	Capitanes regentes
+pt	Captains Regent	Capitães-regentes
+ru	Captains Regent	Капитаны-регенты
+ar	Captains Regent	القائدان الوصيان
+hi	Captains Regent	कैप्टन रीजेंट
+ja	Captains Regent	執政
+zh	Captains Regent	执政官
+de	Caretaker Prime Minister	Geschäftsführender Premierminister
+fr	Caretaker Prime Minister	Premier ministre démissionnaire
+es	Caretaker Prime Minister	Primer ministro en funciones
+pt	Caretaker Prime Minister	Primeiro-ministro demissionário
+ru	Caretaker Prime Minister	Премьер-министр до формирования нового правительства
+ar	Caretaker Prime Minister	رئيس حكومة تصريف الأعمال
+hi	Caretaker Prime Minister	कार्यवाहक प्रधानमंत्री
+ja	Caretaker Prime Minister	暫定首相
+zh	Caretaker Prime Minister	看守总理
+de	Ceasefire in Ukraine by the end of #	Waffenstillstand in der Ukraine bis Ende #
+fr	Ceasefire in Ukraine by the end of #	Cessez-le-feu en Ukraine d’ici fin #
+es	Ceasefire in Ukraine by the end of #	Alto el fuego en Ucrania antes de finales de #
+pt	Ceasefire in Ukraine by the end of #	Cessar-fogo na Ucrânia até o fim de #
+ru	Ceasefire in Ukraine by the end of #	Прекращение огня в Украине до конца # года
+ar	Ceasefire in Ukraine by the end of #	وقف إطلاق النار في أوكرانيا بحلول نهاية #
+hi	Ceasefire in Ukraine by the end of #	# के अंत तक यूक्रेन में युद्धविराम
+ja	Ceasefire in Ukraine by the end of #	#年末までにウクライナで停戦
+zh	Ceasefire in Ukraine by the end of #	# 年底前乌克兰停火
 ru	Central Highlands	Центральное нагорье
 ru	Central Lowlands	Центральные равнины
+de	Centre-right coalition	Mitte-rechts-Koalition
+fr	Centre-right coalition	Coalition de centre droit
+es	Centre-right coalition	Coalición de centroderecha
+pt	Centre-right coalition	Coalizão de centro-direita
+ru	Centre-right coalition	Правоцентристская коалиция
+ar	Centre-right coalition	ائتلاف يمين الوسط
+hi	Centre-right coalition	मध्य-दक्षिणपंथी गठबंधन
+ja	Centre-right coalition	中道右派連立
+zh	Centre-right coalition	中右翼联合政府
+de	Chairman of the Presidential Council	Vorsitzender des Präsidialrats
+fr	Chairman of the Presidential Council	Président du Conseil présidentiel
+es	Chairman of the Presidential Council	Presidente del Consejo Presidencial
+pt	Chairman of the Presidential Council	Presidente do Conselho Presidencial
+ru	Chairman of the Presidential Council	Председатель Президентского совета
+ar	Chairman of the Presidential Council	رئيس المجلس الرئاسي
+hi	Chairman of the Presidential Council	राष्ट्रपति परिषद के अध्यक्ष
+ja	Chairman of the Presidential Council	大統領評議会議長
+zh	Chairman of the Presidential Council	总统委员会主席
+de	Chairman of the Sovereignty Council	Vorsitzender des Souveränitätsrats
+fr	Chairman of the Sovereignty Council	Président du Conseil de souveraineté
+es	Chairman of the Sovereignty Council	Presidente del Consejo de Soberanía
+pt	Chairman of the Sovereignty Council	Presidente do Conselho Soberano
+ru	Chairman of the Sovereignty Council	Председатель Суверенного совета
+ar	Chairman of the Sovereignty Council	رئيس مجلس السيادة
+hi	Chairman of the Sovereignty Council	संप्रभुता परिषद के अध्यक्ष
+ja	Chairman of the Sovereignty Council	主権評議会議長
+zh	Chairman of the Sovereignty Council	主权委员会主席
 ar	Chancay	تشانكاي
 de	Chance by {}	Wahrscheinlichkeit bis {1}
 fr	Chance by {}	Probabilité d’ici {1}
@@ -407,6 +695,42 @@ zh	Chance of a flare-up in # by source. Switch a source off to see what the othe
 es	Chance that they start by {}	Probabilidad de que empiecen antes de {1}
 ru	Chance that they start by {}	Вероятность, что они начнутся до {1g}
 zh	Chance that they start by {}	它们在 {1} 前爆发的概率
+de	Chancellor	Bundeskanzler
+fr	Chancellor	Chancelier
+es	Chancellor	Canciller
+pt	Chancellor	Chanceler
+ru	Chancellor	Канцлер
+ar	Chancellor	المستشار
+hi	Chancellor	चांसलर
+ja	Chancellor	首相
+zh	Chancellor	总理
+de	Changes of the front line as reported by DeepStateMap.	Veränderungen der Frontlinie laut DeepStateMap.
+fr	Changes of the front line as reported by DeepStateMap.	Changements de la ligne de front selon DeepStateMap.
+es	Changes of the front line as reported by DeepStateMap.	Cambios de la línea del frente según DeepStateMap.
+pt	Changes of the front line as reported by DeepStateMap.	Mudanças na linha de frente segundo o DeepStateMap.
+ru	Changes of the front line as reported by DeepStateMap.	Изменения линии фронта по данным DeepStateMap.
+ar	Changes of the front line as reported by DeepStateMap.	تغيرات خط الجبهة وفق DeepStateMap.
+hi	Changes of the front line as reported by DeepStateMap.	DeepStateMap के अनुसार मोर्चे में बदलाव।
+ja	Changes of the front line as reported by DeepStateMap.	DeepStateMapが伝える前線の変化。
+zh	Changes of the front line as reported by DeepStateMap.	DeepStateMap 报告的战线变化。
+de	China blockades Taiwan by the end of #	China blockiert Taiwan bis Ende #
+fr	China blockades Taiwan by the end of #	La Chine impose un blocus à Taïwan d’ici fin #
+es	China blockades Taiwan by the end of #	China bloquea Taiwán antes de finales de #
+pt	China blockades Taiwan by the end of #	China bloqueia Taiwan até o fim de #
+ru	China blockades Taiwan by the end of #	Китай блокирует Тайвань до конца # года
+ar	China blockades Taiwan by the end of #	الصين تفرض حصاراً على تايوان بحلول نهاية #
+hi	China blockades Taiwan by the end of #	# के अंत तक चीन ताइवान की नाकेबंदी करता है
+ja	China blockades Taiwan by the end of #	#年末までに中国が台湾を封鎖
+zh	China blockades Taiwan by the end of #	# 年底前中国封锁台湾
+de	China invades Taiwan by the end of #	China greift Taiwan bis Ende # an
+fr	China invades Taiwan by the end of #	La Chine envahit Taïwan d’ici fin #
+es	China invades Taiwan by the end of #	China invade Taiwán antes de finales de #
+pt	China invades Taiwan by the end of #	China invade Taiwan até o fim de #
+ru	China invades Taiwan by the end of #	Китай вторгается на Тайвань до конца # года
+ar	China invades Taiwan by the end of #	الصين تغزو تايوان بحلول نهاية #
+hi	China invades Taiwan by the end of #	# के अंत तक चीन ताइवान पर आक्रमण करता है
+ja	China invades Taiwan by the end of #	#年末までに中国が台湾に侵攻
+zh	China invades Taiwan by the end of #	# 年底前中国入侵台湾
 hi	China loses its monopoly on cobalt.	कोबाल्ट पर चीन का एकाधिकार समाप्त होता है।
 de	China processes # % of it. Whoever refines decides who gets it.	China verarbeitet # % davon. Wer raffiniert, entscheidet, wer es bekommt.
 fr	China processes # % of it. Whoever refines decides who gets it.	La Chine en transforme # %. Celui qui raffine décide qui en reçoit.
@@ -416,22 +740,72 @@ ja	China processes # % of it. Whoever refines decides who gets it.	中国がそ�
 zh	China processes # % of it. Whoever refines decides who gets it.	中国加工其中的 # %。谁掌握精炼，谁就决定它流向谁。
 de	China strikes US bases	China greift US-Stützpunkte an
 ja	China–Japan trade	日中貿易
+de	Chosen by conclave	Vom Konklave gewählt
+fr	Chosen by conclave	Élu par le conclave
+es	Chosen by conclave	Elegido por el cónclave
+pt	Chosen by conclave	Eleito pelo conclave
+ru	Chosen by conclave	Избирается конклавом
+ar	Chosen by conclave	يختاره المجمع المغلق
+hi	Chosen by conclave	कॉन्क्लेव द्वारा चयन
+ja	Chosen by conclave	コンクラーベで選出
+zh	Chosen by conclave	由教宗选举会议选出
 fr	Chosen, runs its full course	Choisi, va jusqu’au bout
 ru	Chosen, runs its full course	Выбрано, пройдет полностью
 ar	Chosen, runs its full course	تم اختياره، يكتمل مساره
 hi	Chosen, runs its full course	चुना गया, पूरा चलता है
 ja	Chosen, runs its full course	選択済み、最後まで進む
 zh	Chosen, runs its full course	已选定，全程发展
+hi	Civic Coalition	सिविक कोएलिशन
+de	Civil war	Bürgerkrieg
+fr	Civil war	Guerre civile
+es	Civil war	Guerra civil
+pt	Civil war	Guerra civil
+ru	Civil war	Гражданская война
+ar	Civil war	حرب أهلية
+hi	Civil war	गृहयुद्ध
+ja	Civil war	内戦
+zh	Civil war	内战
 ru	Claimed by	Претендует
 hi	Claimed by	दावेदार
 ja	Claimed by	領有を主張
 de	Claimed by {}. {}	Beansprucht: {1}. {2}
 fr	Claimed by {}. {}	Revendiqué par : {1}. {2}
 ru	Claimed by {}. {}	Претендует: {1}. {2}
+ru	Claims the Falklands, South Georgia, the South Sandwich Islands and a sector of Antarctica. That is why its zones overlap with the British ones over more than 1.7 million square kilometres.	Претендует на Фолклендские острова, Южную Георгию, Южно-Сандвичевы острова и сектор в Антарктике. Из-за этого её зоны перекрываются с британскими на площади более 1,7 млн квадратных километров.
+de	Clashes	Zusammenstöße
+fr	Clashes	Affrontements
+es	Clashes	Enfrentamientos
+pt	Clashes	Confrontos
+ru	Clashes	Столкновения
+ar	Clashes	اشتباكات
+hi	Clashes	झड़पें
+ja	Clashes	衝突
+zh	Clashes	冲突
+de	Co-Presidents	Ko-Präsidenten
+fr	Co-Presidents	Coprésidents
+es	Co-Presidents	Copresidentes
+pt	Co-Presidents	Copresidentes
+ru	Co-Presidents	Сопрезиденты
+ar	Co-Presidents	رئيسان مشاركان
+hi	Co-Presidents	सह-राष्ट्रपति
+ja	Co-Presidents	共同大統領
+zh	Co-Presidents	联合总统
+de	Co-founded the Mecca Defence Alliance with Saudi Arabia and Pakistan, which adds an axis of its own	Mitbegründer des Verteidigungsbündnisses Mekka mit Saudi-Arabien und Pakistan, das eine eigene Achse hinzufügt
+fr	Co-founded the Mecca Defence Alliance with Saudi Arabia and Pakistan, which adds an axis of its own	Cofondatrice de l’Alliance de défense de La Mecque avec l’Arabie saoudite et le Pakistan, ce qui ajoute un axe à part
+hi	Coalition of Patriots for Change	परिवर्तन हेतु देशभक्त गठबंधन
 ar	Cobalt	كوبالت
 hi	Cobalt	कोबाल्ट
 zh	Cobalt	钴
 de	Collective defence	Kollektive Verteidigung
+de	Collective presidency of three members	Dreiköpfiges Staatspräsidium
+fr	Collective presidency of three members	Présidence collégiale de trois membres
+es	Collective presidency of three members	Presidencia colegiada de tres miembros
+pt	Collective presidency of three members	Presidência coletiva de três membros
+ru	Collective presidency of three members	Коллективное президентство из трех членов
+ar	Collective presidency of three members	رئاسة جماعية من ثلاثة أعضاء
+hi	Collective presidency of three members	तीन सदस्यों की सामूहिक अध्यक्षता
+ja	Collective presidency of three members	3人からなる集団大統領制
+zh	Collective presidency of three members	三人集体主席团
 de	Colours of alignment	Farben der Ausrichtung
 ru	Colours of alignment	Цвета ориентации
 ar	Colours of alignment	ألوان التوجه
@@ -447,9 +821,32 @@ ar	Comes first in {} of {} futures in which {} starts.	يسبق ذلك في {1} 
 hi	Comes first in {} of {} futures in which {} starts.	जिन {2} भविष्यों में {3} शुरू होता है, उनमें से {1} में यह पहले आता है।
 ja	Comes first in {} of {} futures in which {} starts.	{3}が始まる{2}通りの未来のうち、{1}通りで先に起こる。
 zh	Comes first in {} of {} futures in which {} starts.	在 {3} 爆发的 {2} 种未来中，有 {1} 种由它先发生。
+hi	Communist Party	कम्युनिस्ट पार्टी
+de	Communist Party loses power in Cuba by the end of #	Kommunistische Partei verliert bis Ende # die Macht in Kuba
+fr	Communist Party loses power in Cuba by the end of #	Le Parti communiste perd le pouvoir à Cuba d’ici fin #
+es	Communist Party loses power in Cuba by the end of #	El Partido Comunista pierde el poder en Cuba antes de finales de #
+pt	Communist Party loses power in Cuba by the end of #	O Partido Comunista perde o poder em Cuba até o fim de #
+ru	Communist Party loses power in Cuba by the end of #	Коммунистическая партия теряет власть на Кубе до конца # года
+ar	Communist Party loses power in Cuba by the end of #	الحزب الشيوعي يفقد السلطة في كوبا بحلول نهاية #
+hi	Communist Party loses power in Cuba by the end of #	# के अंत तक क्यूबा में कम्युनिस्ट पार्टी सत्ता खो देती है
+ja	Communist Party loses power in Cuba by the end of #	#年末までにキューバで共産党が政権を失う
+zh	Communist Party loses power in Cuba by the end of #	# 年底前古巴共产党失去政权
+de	Competitive authoritarianism	Kompetitiver Autoritarismus
+fr	Competitive authoritarianism	Autoritarisme compétitif
+es	Competitive authoritarianism	Autoritarismo competitivo
+pt	Competitive authoritarianism	Autoritarismo competitivo
+ru	Competitive authoritarianism	Соревновательный авторитаризм
+ar	Competitive authoritarianism	سلطوية تنافسية
+hi	Competitive authoritarianism	प्रतिस्पर्धी अधिनायकवाद
+ja	Competitive authoritarianism	競争的権威主義
+zh	Competitive authoritarianism	竞争性威权主义
 ja	Comrat	コムラト
 zh	Comrat	科姆拉特
+hi	Confederation	कॉन्फ़ेडरेशन
+ja	Confederation	同盟（ポーランド）
+hi	Confederation of the Polish Crown	पोलिश क्राउन कॉन्फ़ेडरेशन
 ja	Conflict summaries, alignment, elections and scenarios: written on #	紛争の概要、陣営、選挙、シナリオ：#に執筆
+hi	Conservatives	कंज़र्वेटिव
 ja	Consultative	協議
 de	Contested, or between the Yellow and Orange Line	Umkämpft oder zwischen der Gelben und der Orangen Linie
 fr	Contested, or between the Yellow and Orange Line	Contesté, ou entre la ligne jaune et la ligne orange
@@ -466,11 +863,62 @@ ja	Continue there	そこで続ける
 zh	Continue there	转到那里继续
 zh	Could be finished	可能已完工
 ru	Could be finished by {}	Может быть завершено до {1g}
+es	Country, base, city, pipeline	País, ciudad, base
+ru	Country, base, city, pipeline	Страна, город, база
+ja	Country, base, city, pipeline	国、都市、基地
 ja	Counts reported deaths only.	報告された死者のみを数える。
+de	Coup d'état	Staatsstreich
+fr	Coup d'état	Coup d’État
+es	Coup d'état	Golpe de Estado
+pt	Coup d'état	Golpe de Estado
+ru	Coup d'état	Государственный переворот
+ar	Coup d'état	انقلاب
+hi	Coup d'état	तख्तापलट
+ja	Coup d'état	クーデター
+zh	Coup d'état	政变
 ru	Crowded	Переполнено
+de	Crown Prince	Kronprinz
+fr	Crown Prince	Prince héritier
+es	Crown Prince	Príncipe heredero
+pt	Crown Prince	Príncipe herdeiro
+ru	Crown Prince	Наследный принц
+ar	Crown Prince	ولي العهد
+hi	Crown Prince	युवराज
+ja	Crown Prince	皇太子
+zh	Crown Prince	王储
 ru	Cuciurgan	Кучурган
 hi	Cuciurgan	कुचुरगान
+de	DPP wins the Taiwanese presidential election	DPP gewinnt die taiwanische Präsidentschaftswahl
+fr	DPP wins the Taiwanese presidential election	Le DPP remporte la présidentielle taïwanaise
+es	DPP wins the Taiwanese presidential election	El DPP gana las presidenciales de Taiwán
+pt	DPP wins the Taiwanese presidential election	DPP vence a eleição presidencial de Taiwan
+ru	DPP wins the Taiwanese presidential election	ДПП побеждает на президентских выборах на Тайване
+ar	DPP wins the Taiwanese presidential election	الحزب الديمقراطي التقدمي يفوز بالانتخابات الرئاسية في تايوان
+hi	DPP wins the Taiwanese presidential election	DPP ताइवान का राष्ट्रपति चुनाव जीतती है
+ja	DPP wins the Taiwanese presidential election	民進党が台湾総統選で勝利
+zh	DPP wins the Taiwanese presidential election	民进党赢得台湾总统选举
 ja	Danish Straits	デンマーク諸海峡
+hi	Defends the land that it governs, including Pratas and Itu Aba, and the economic zone around it. The Republic of China also has older claims to the Paracels, the rest of the Spratlys, Scarborough Shoal and the Senkaku Islands. It has not given them up but does not push them: in July 2026 the foreign minister said that Taipei does not actively assert its claims in the South China Sea. The map leaves them out.	प्राटास और इतु आबा सहित अपने नियंत्रण वाले क्षेत्रों और उनके आसपास के आर्थिक क्षेत्र की रक्षा करती है। चीन गणराज्य के पारासेल द्वीपों, स्प्रैटली द्वीप समूह के बाकी हिस्सों, स्कारबोरो शोल और सेनकाकु द्वीप समूह पर भी पुराने दावे हैं। इसने इन पर अपना दावा छोड़ा नहीं है लेकिन इन्हें लेकर आक्रामक भी नहीं है। जुलाई 2026 में विदेश मंत्री ने कहा कि ताइपे दक्षिणी चीन सागर में अपने दावों को सक्रिय रूप से लागू नहीं करता है। मानचित्र में इन्हें शामिल नहीं किया गया है।
+hi	Democratic Party	डेमोक्रेटिक पार्टी
+hi	Democrats	डेमोक्रेट
+de	Democrats win the US presidential election	Die Demokraten gewinnen die US-Präsidentschaftswahl
+fr	Democrats win the US presidential election	Les démocrates remportent la présidentielle américaine
+es	Democrats win the US presidential election	Los demócratas ganan las presidenciales de EE. UU.
+pt	Democrats win the US presidential election	Democratas vencem a eleição presidencial dos EUA
+ru	Democrats win the US presidential election	Демократы побеждают на президентских выборах в США
+ar	Democrats win the US presidential election	الديمقراطيون يفوزون بالانتخابات الرئاسية الأمريكية
+hi	Democrats win the US presidential election	डेमोक्रेट अमेरिकी राष्ट्रपति चुनाव जीतते हैं
+ja	Democrats win the US presidential election	民主党が米大統領選で勝利
+zh	Democrats win the US presidential election	民主党赢得美国总统选举
+de	Disputed elections	Umstrittene Wahlen
+fr	Disputed elections	Élections contestées
+es	Disputed elections	Elecciones cuestionadas
+pt	Disputed elections	Eleições contestadas
+ru	Disputed elections	Спорные выборы
+ar	Disputed elections	انتخابات متنازع عليها
+hi	Disputed elections	विवादित चुनाव
+ja	Disputed elections	結果が争われる選挙
+zh	Disputed elections	有争议的选举
 fr	Dobra lithium	Lithium Dobra
 es	Dobra lithium	Litio Dobra
 pt	Dobra lithium	Lítio Dobra
@@ -485,11 +933,45 @@ ar	Dobra lithium deposit in Ukraine	رواسب ليثيوم دوبرا في أو
 hi	Dobra lithium deposit in Ukraine	यूक्रेन में डोब्रा लिथियम भंडार
 ja	Dobra lithium deposit in Ukraine	ウクライナのドブラ・リチウム鉱床
 zh	Dobra lithium deposit in Ukraine	乌克兰多布拉锂矿床
+hi	Does not accept the arbitral decision of 2017 on the Bay of Piran.	पिरान की खाड़ी पर 2017 के मध्यस्थता निर्णय को स्वीकार नहीं करता है।
+de	Does not hold elections	Keine Wahlen
+fr	Does not hold elections	Pas d’élections
+es	Does not hold elections	No celebra elecciones
+pt	Does not hold elections	Não realiza eleições
+ru	Does not hold elections	Выборы не проводятся
+ar	Does not hold elections	لا تُجرى انتخابات
+hi	Does not hold elections	चुनाव नहीं होते
+ja	Does not hold elections	選挙は行われない
+zh	Does not hold elections	不举行选举
 zh	Doklam	洞朗
 ja	Doklam and the north of Bhutan	ドクラムとブータン北部
 zh	Doklam and the north of Bhutan	洞朗与不丹北部
+de	Dominant-party system	System mit dominierender Partei
+fr	Dominant-party system	Système à parti dominant
+es	Dominant-party system	Sistema de partido dominante
+pt	Dominant-party system	Sistema de partido dominante
+ru	Dominant-party system	Система с доминирующей партией
+ar	Dominant-party system	نظام الحزب المهيمن
+hi	Dominant-party system	प्रभुत्वशाली दल वाली व्यवस्था
+ja	Dominant-party system	一党優位体制
+zh	Dominant-party system	一党独大制
 ja	Drawn into three or more crises, {}	3つ以上の危機に巻き込まれる、{1}
 zh	Drawn into three or more crises, {}	卷入三场或更多危机，{1}
+ru	Drones without a flag	Беспилотники без опознавательных знаков
+de	Drug war	Drogenkrieg
+fr	Drug war	Guerre de la drogue
+es	Drug war	Guerra contra el narcotráfico
+pt	Drug war	Guerra às drogas
+ru	Drug war	Нарковойна
+ar	Drug war	حرب المخدرات
+hi	Drug war	ड्रग युद्ध
+ja	Drug war	麻薬戦争
+zh	Drug war	毒品战争
+ru	ELAS (Tsipras)	ELAS (Ципрас)
+ar	ELAS (Tsipras)	ELAS (تسيبراس)
+hi	ELAS (Tsipras)	ELAS (त्सिप्रास)
+ja	ELAS (Tsipras)	ELAS（チプラス）
+zh	ELAS (Tsipras)	ELAS（齐普拉斯）
 fr	Each chance for # is a blend of markets, a survey of experts, intelligence services and institutes, history, the number of reports from the region and the level of hybrid attacks. # random runs then add seasons, elections, the big projects and the influence of crises on each other. A flare-up is the first step, not a big war. The further ahead, the less reliable. Sources of the timing:	Chaque probabilité pour #1 est une synthèse des marchés, des enquêtes d'experts, des services de renseignement et des instituts, de l'histoire, du nombre de rapports provenant de la région et du niveau d'attaques hybrides. #2 simulations aléatoires intègrent ensuite les saisons, les élections, les grands projets et l'influence mutuelle des crises. Une flambée est une première étape, pas une guerre majeure. Plus l'échéance est lointaine, moins elle est fiable. Sources de la chronologie :
 de	Each country gets the sum of dated components: treaties and partnerships, three indicators that are the same for everyone (the UN vote of # March #, sanctions on Russia, foreign bases), and written adjustments with a reason. The total runs from # to # and is divided into seven bands. # is reserved for states openly at war with Ukraine or a NATO member. The weights are an editorial judgement. The score describes political and military proximity, it does not predict who would fight.	Jedes Land erhält die Summe zeitlich festgelegter Komponenten: Verträge und Partnerschaften, drei für alle identische Indikatoren (die UN-Abstimmung vom #1. März #2, Sanktionen gegen Russland, ausländische Stützpunkte) sowie schriftliche Anpassungen mit Begründung. Die Gesamtsumme reicht von #3 bis #4 und wird in sieben Stufen unterteilt. #5 ist Staaten vorbehalten, die offen Krieg gegen die Ukraine oder ein NATO-Mitglied führen. Die Gewichtung erfolgt nach redaktioneller Einschätzung. Der Wert beschreibt die politische und militärische Nähe, er sagt nicht voraus, wer kämpfen würde.
 fr	Each country gets the sum of dated components: treaties and partnerships, three indicators that are the same for everyone (the UN vote of # March #, sanctions on Russia, foreign bases), and written adjustments with a reason. The total runs from # to # and is divided into seven bands. # is reserved for states openly at war with Ukraine or a NATO member. The weights are an editorial judgement. The score describes political and military proximity, it does not predict who would fight.	Chaque pays reçoit la somme de composantes datées : traités et partenariats, trois indicateurs communs à tous (le vote de l’ONU du #1 mars #2, les sanctions contre la Russie, les bases étrangères), et des ajustements écrits motivés. Le total va de #3 à #4 et se divise en sept tranches. #5 est réservé aux États en guerre ouverte contre l’Ukraine ou contre un membre de l’OTAN. La pondération relève du choix éditorial. Le score décrit la proximité politique et militaire, il ne prédit pas qui combattrait.
@@ -515,6 +997,33 @@ ar	Effect on the alignment score	التأثير على مؤشر التوجه
 hi	Effect on the alignment score	झुकाव स्कोर पर प्रभाव
 ja	Effect on the alignment score	立ち位置スコアへの影響
 zh	Effect on the alignment score	对立场得分的影响
+de	Elections to Consultative Assembly	Wahlen zur Beratenden Versammlung
+fr	Elections to Consultative Assembly	Élections à l’Assemblée consultative
+es	Elections to Consultative Assembly	Elecciones a la Asamblea Consultiva
+pt	Elections to Consultative Assembly	Eleições para a Assembleia Consultiva
+ru	Elections to Consultative Assembly	Выборы в Консультативное собрание
+ar	Elections to Consultative Assembly	انتخابات مجلس الشورى
+hi	Elections to Consultative Assembly	सलाहकार सभा के चुनाव
+ja	Elections to Consultative Assembly	諮問議会の選挙あり
+zh	Elections to Consultative Assembly	选举协商会议
+de	Emir	Emir
+fr	Emir	Émir
+es	Emir	Emir
+pt	Emir	Emir
+ru	Emir	Эмир
+ar	Emir	الأمير
+hi	Emir	अमीर
+ja	Emir	首長
+zh	Emir	埃米尔
+de	Emperor	Kaiser
+fr	Emperor	Empereur
+es	Emperor	Emperador
+pt	Emperor	Imperador
+ru	Emperor	Император
+ar	Emperor	الإمبراطور
+hi	Emperor	सम्राट
+ja	Emperor	天皇
+zh	Emperor	天皇
 ru	Empty	Пусто
 de	Ending # of #, about # in #	Ende #1 von #2, etwa #3 von #4
 fr	Ending # of #, about # in #	Fin #1 sur #2, environ #3 sur #4
@@ -525,6 +1034,15 @@ ar	Ending # of #, about # in #	النهاية #1 من #2، نحو #3 من #4
 hi	Ending # of #, about # in #	अंत #1/#2, #4 में लगभग #3
 ja	Ending # of #, about # in #	結末 #1/#2、約#4回に#3回
 zh	Ending # of #, about # in #	结局 #1/#2，约 #3/#4
+de	Enlargement of the EU	EU-Erweiterung
+fr	Enlargement of the EU	Élargissement de l’UE
+es	Enlargement of the EU	Ampliación de la UE
+pt	Enlargement of the EU	Ampliação da UE
+ru	Enlargement of the EU	Расширение ЕС
+ar	Enlargement of the EU	توسيع الاتحاد الأوروبي
+hi	Enlargement of the EU	EU का विस्तार
+ja	Enlargement of the EU	EU拡大
+zh	Enlargement of the EU	欧盟扩大
 hi	Essequibo	एसेक्विबो
 pt	Events: automatic archive from January #, # months	Eventos: arquivo automático desde janeiro de #1, #2 meses
 ar	Events: automatic archive from January #, # months	الأحداث: أرشيف تلقائي منذ يناير #1، #2 شهراً
@@ -562,7 +1080,18 @@ de	Finish	Beenden
 es	Finish	Finalizar
 de	Finns Party	Die Finnen
 ru	Finns Party	Истинные финны
+hi	Finns Party	फिन्स पार्टी
 ja	First	最初に
+de	First Secretary of the Communist Party	Erster Sekretär der Kommunistischen Partei
+fr	First Secretary of the Communist Party	Premier secrétaire du Parti communiste
+es	First Secretary of the Communist Party	Primer secretario del Partido Comunista
+pt	First Secretary of the Communist Party	Primeiro-secretário do Partido Comunista
+ru	First Secretary of the Communist Party	Первый секретарь Коммунистической партии
+ar	First Secretary of the Communist Party	السكرتير الأول للحزب الشيوعي
+hi	First Secretary of the Communist Party	कम्युनिस्ट पार्टी के प्रथम सचिव
+ja	First Secretary of the Communist Party	共産党第一書記
+zh	First Secretary of the Communist Party	共产党第一书记
+hi	Five Star Movement	फाइव स्टार मूवमेंट
 de	Flare-up in #: {}. Our estimate is	Ausbruch im Jahr #: {1}. Unsere Schätzung lautet
 fr	Flare-up in #: {}. Our estimate is	Embrasement en # : {1}. Notre estimation est
 es	Flare-up in #: {}. Our estimate is	Estallido en #: {1}. Nuestra estimación es
@@ -575,30 +1104,112 @@ de	Four US F-35s struck warehouses at the port of Havana on 28 December. Washing
 zh	French Polynesia	法属波利尼西亚
 ru	Fujairah	Эль-Фуджайра
 hi	Fujairah	फ़ुजैरा
+de	Full profile	Ganzes Profil
+fr	Full profile	Profil complet
+es	Full profile	Perfil completo
+pt	Full profile	Perfil completo
+ru	Full profile	Полный профиль
+ar	Full profile	الملف الكامل
+hi	Full profile	पूरा प्रोफ़ाइल
+ja	Full profile	詳細プロフィール
+zh	Full profile	完整资料
 ru	GIUK Gap	Фареро-Исландский рубеж
 zh	GIUK Gap	格陵兰—冰岛—英国缺口
 ar	Gallabat	القلابات
+de	Gang war	Bandenkrieg
+fr	Gang war	Guerre des gangs
+es	Gang war	Guerra de bandas
+pt	Gang war	Guerra de gangues
+ru	Gang war	Война банд
+ar	Gang war	حرب عصابات إجرامية
+hi	Gang war	गिरोहों की लड़ाई
+ja	Gang war	ギャング抗争
+zh	Gang war	帮派战争
+de	General Secretary of the Communist Party	Generalsekretär der Kommunistischen Partei
+fr	General Secretary of the Communist Party	Secrétaire général du Parti communiste
+es	General Secretary of the Communist Party	Secretario general del Partido Comunista
+pt	General Secretary of the Communist Party	Secretário-geral do Partido Comunista
+ru	General Secretary of the Communist Party	Генеральный секретарь Коммунистической партии
+ar	General Secretary of the Communist Party	الأمين العام للحزب الشيوعي
+hi	General Secretary of the Communist Party	कम्युनिस्ट पार्टी के महासचिव
+ja	General Secretary of the Communist Party	共産党総書記
+zh	General Secretary of the Communist Party	共产党总书记
+de	General Secretary of the Workers' Party	Generalsekretär der Partei der Arbeit
+fr	General Secretary of the Workers' Party	Secrétaire général du Parti du travail
+es	General Secretary of the Workers' Party	Secretario general del Partido del Trabajo
+pt	General Secretary of the Workers' Party	Secretário-geral do Partido dos Trabalhadores
+ru	General Secretary of the Workers' Party	Генеральный секретарь Трудовой партии
+ar	General Secretary of the Workers' Party	الأمين العام لحزب العمل
+hi	General Secretary of the Workers' Party	वर्कर्स पार्टी के महासचिव
+ja	General Secretary of the Workers' Party	労働党総書記
+zh	General Secretary of the Workers' Party	劳动党总书记
 de	General election	Parlamentswahl
 de	General election (held)	Parlamentswahl (abgehalten)
 ar	Georgian Dream	الحلم الجورجي
 hi	Georgian Dream	जॉर्जियन ड्रीम
 ja	Georgian Dream	ジョージアの夢
+de	Giorgia Meloni is the next prime minister of Italy	Giorgia Meloni wird nächste Ministerpräsidentin Italiens
+fr	Giorgia Meloni is the next prime minister of Italy	Giorgia Meloni est la prochaine cheffe du gouvernement italien
+es	Giorgia Meloni is the next prime minister of Italy	Giorgia Meloni es la próxima primera ministra de Italia
+pt	Giorgia Meloni is the next prime minister of Italy	Giorgia Meloni é a próxima primeira-ministra da Itália
+ru	Giorgia Meloni is the next prime minister of Italy	Джорджа Мелони станет следующим премьер-министром Италии
+ar	Giorgia Meloni is the next prime minister of Italy	جورجا ميلوني رئيسة وزراء إيطاليا المقبلة
+hi	Giorgia Meloni is the next prime minister of Italy	जॉर्जिया मेलोनी इटली की अगली प्रधानमंत्री
+ja	Giorgia Meloni is the next prime minister of Italy	ジョルジャ・メローニが次のイタリア首相
+zh	Giorgia Meloni is the next prime minister of Italy	焦尔吉娅·梅洛尼出任意大利下任总理
 zh	Gotland	哥得兰岛
+es	Governments fight gangs under states of emergency. El Salvador has locked up tens of thousands of suspects since 2022, Honduras copied parts of the method. US troops are said to have raided the island of Guanaja on 21 November 2026.	Los gobiernos combaten a las bandas mediante estados de emergencia. El Salvador ha encarcelado a decenas de miles de sospechosos desde 2022; Honduras ha copiado parte de su método. Se dice que tropas de EE. UU. irrumpieron en la isla de Guanaja el 21 de noviembre de 2026.
+hi	Governments fight gangs under states of emergency. El Salvador has locked up tens of thousands of suspects since 2022, Honduras copied parts of the method. US troops are said to have raided the island of Guanaja on 21 November 2026.	सरकारें आपातकाल के तहत गिरोहों से लड़ रही हैं। अल साल्वाडोर ने 2022 से दसियों हज़ार संदिग्धों को जेल में डाल दिया है, होंडुरास ने भी इस तरीके के कुछ हिस्सों को अपनाया है। कहा जा रहा है कि अमेरिकी सैनिकों ने 21 नवंबर 2026 को गुआनाजा द्वीप पर छापा मारा था।
 ar	Governments in Budapest and Bratislava ask why they should pay for Tiraspol.	تتساءل الحكومتان في بودابست وبراتيسلافا لماذا عليهما أن تدفعا من أجل تيراسبول.
+de	Grand Duke	Großherzog
+fr	Grand Duke	Grand-duc
+es	Grand Duke	Gran duque
+pt	Grand Duke	Grão-duque
+ru	Grand Duke	Великий герцог
+ar	Grand Duke	الدوق الأكبر
+hi	Grand Duke	ग्रैंड ड्यूक
+ja	Grand Duke	大公
+zh	Grand Duke	大公
 zh	Great Sea Interconnector	大海互联项目
+ar	Greens	الخضر
+hi	Greens	ग्रीन्स
+hi	Greens and Left	ग्रीन्स और लेफ्ट
 de	Ground fighting in {}	Bodenkämpfe: {1}
 fr	Ground fighting in {}	Combats terrestres : {1}
 pt	Ground fighting in {}	Combates terrestres: {1}
 ru	Ground fighting in {}	Наземные бои: {1}
 zh	Ground fighting in {}	{1}地面战斗
 ar	Growing contacts with Washington and Ankara	اتصالات متنامية مع واشنطن وأنقرة
+hi	Gulf Cenozoic OCS	मेक्सिको की खाड़ी का शेल्फ
 ar	Gulf Clan	عشيرة الخليج
 hi	Gulf Clan	गल्फ़ क्लान
 ja	Gulf Clan	ガルフ・クラン
 zh	Gulf Clan	海湾帮
+ru	Gulf Clan (EGC)	Клан дель Гольфо (EGC)
+ja	Gulf Clan (EGC)	ガルフ・クラン（EGC）
+hi	HUN, Civil Will–Green Party, National Coalition	HUN, सिविल विल–ग्रीन पार्टी, नेशनल कोएलिशन
 zh	Habshan	哈卜善
 ja	Hacking, sabotage, cut cables and lies below the threshold of open war. CSIS counted # violent attacks and plots linked to Russia in Europe between the start of # and November #. Concentric recorded # incidents in August #, more than in any month before.	開戦に至らない水準でのハッキング、破壊工作、ケーブル切断、虚偽情報。CSISは、ロシアと結びつく欧州での暴力的な攻撃や計画を#1件と数えた（#2年初めから#3年11月まで）。Concentricは#5年8月に#4件を記録し、それまでのどの月よりも多かった。
+de	Haitian conflict	Konflikt in Haiti
+fr	Haitian conflict	Conflit en Haïti
+es	Haitian conflict	Conflicto en Haití
+pt	Haitian conflict	Conflito no Haiti
+ru	Haitian conflict	Конфликт на Гаити
+ar	Haitian conflict	الصراع في هايتي
+hi	Haitian conflict	हैती संघर्ष
+ja	Haitian conflict	ハイチの紛争
+zh	Haitian conflict	海地冲突
+de	Haitian independence debt	Haitis Unabhängigkeitsschuld
+fr	Haitian independence debt	Dette d’indépendance d’Haïti
+es	Haitian independence debt	Deuda de la independencia de Haití
+pt	Haitian independence debt	Dívida da independência do Haiti
+ru	Haitian independence debt	Долг Гаити за независимость
+ar	Haitian independence debt	دين استقلال هايتي
+hi	Haitian independence debt	हैती का स्वतंत्रता ऋण
+ja	Haitian independence debt	ハイチ独立債務
+zh	Haitian independence debt	海地独立债务
 zh	Hambantota	汉班托塔
+fr	Has the largest economic zone in the world but never ratified the Law of the Sea Convention. In December 2023 it declared an extended shelf of about a million square kilometres on its own. Its sea border with Canada in the Beaufort Sea is open.	Possède la plus grande zone économique exclusive au monde mais n'a jamais ratifié la Convention des Nations Unies sur le droit de la mer. En décembre 2023, elle a unilatéralement déclaré une extension de son plateau continental d'environ un million de kilomètres carrés. Sa frontière maritime avec le Canada dans la mer de Beaufort n’est pas fixée.
 fr	Held by	Contrôlé par
 es	Held by	Controlado por
 ru	Held by	Контролирует
@@ -611,6 +1222,24 @@ ru	Held by {}. {}	Контролирует: {1}. {2}
 ja	Hezbollah	ヒズボラ
 hi	Hormuz Island	होर्मुज़ द्वीप
 ar	Hosts Russia’s Africa Corps and its supply route to the Sahel	تستضيف فيلق أفريقيا الروسي وطريق إمداده إلى منطقة الساحل
+de	Houthis enter Aden by the end of March #	Huthi rücken bis Ende März # in Aden ein
+fr	Houthis enter Aden by the end of March #	Les Houthis entrent à Aden d’ici fin mars #
+es	Houthis enter Aden by the end of March #	Los hutíes entran en Adén antes de finales de marzo de #
+pt	Houthis enter Aden by the end of March #	Houthis entram em Áden até o fim de março de #
+ru	Houthis enter Aden by the end of March #	Хуситы входят в Аден до конца марта #
+ar	Houthis enter Aden by the end of March #	الحوثيون يدخلون عدن بحلول نهاية مارس #
+hi	Houthis enter Aden by the end of March #	मार्च # के अंत तक हूती अदन में प्रवेश करते हैं
+ja	Houthis enter Aden by the end of March #	#年3月末までにフーシ派がアデンに入る
+zh	Houthis enter Aden by the end of March #	# 年 3 月底前胡塞武装进入亚丁
+de	Houthis take the castle of Taiz by the end of March #	Huthi nehmen die Festung von Taiz bis Ende März # ein
+fr	Houthis take the castle of Taiz by the end of March #	Les Houthis prennent la citadelle de Taiz d’ici fin mars #
+es	Houthis take the castle of Taiz by the end of March #	Los hutíes toman la fortaleza de Taiz antes de finales de marzo de #
+pt	Houthis take the castle of Taiz by the end of March #	Houthis tomam a fortaleza de Taiz até o fim de março de #
+ru	Houthis take the castle of Taiz by the end of March #	Хуситы берут крепость Таиза до конца марта #
+ar	Houthis take the castle of Taiz by the end of March #	الحوثيون يسيطرون على قلعة تعز بحلول نهاية مارس #
+hi	Houthis take the castle of Taiz by the end of March #	मार्च # के अंत तक हूती ताइज़ के किले पर कब्ज़ा करते हैं
+ja	Houthis take the castle of Taiz by the end of March #	#年3月末までにフーシ派がタイズの城塞を制圧
+zh	Houthis take the castle of Taiz by the end of March #	# 年 3 月底前胡塞武装占领塔伊兹城堡
 de	How it ends	Wie es endet
 ru	How it ends	Чем это заканчивается
 ar	How it ends	كيف ينتهي
@@ -634,6 +1263,7 @@ de	Hybrid attacks are selected cases. “Not proven” means that no government 
 de	If it runs its full course	Wenn es ganz abläuft
 es	If it runs its full course	Si sigue su curso completo
 pt	If it runs its full course	Se seguir até o fim
+ja	If it runs its full course	最後まで続けば
 zh	If it runs its full course	如果全程发展下去
 fr	Importance # of #	Importance #1 sur #2
 hi	Importance # of #	महत्व #1/#2
@@ -675,18 +1305,130 @@ ar	In the year after it starts	في السنة التالية لبدايته
 hi	In the year after it starts	शुरू होने के बाद के एक साल में
 ja	In the year after it starts	開始後の1年間
 zh	In the year after it starts	开始后的一年内
+de	In treaties of both poles	In Verträgen beider Pole
+fr	In treaties of both poles	Dans des traités des deux pôles
+es	In treaties of both poles	En tratados de ambos polos
+pt	In treaties of both poles	Em tratados dos dois polos
+ru	In treaties of both poles	В договорах обоих полюсов
+ar	In treaties of both poles	في معاهدات القطبين
+hi	In treaties of both poles	दोनों ध्रुवों की संधियों में
+ja	In treaties of both poles	両陣営の条約に参加
+zh	In treaties of both poles	同时加入两极条约
 de	Including Crimea and the areas held before February #. Calculated from DeepStateMap data.	Einschließlich der Krim und der schon vor Februar # gehaltenen Gebiete. Berechnet aus Daten von DeepStateMap.
 fr	Including Crimea and the areas held before February #. Calculated from DeepStateMap data.	Y compris la Crimée et les zones tenues avant février #. Calculé à partir des données de DeepStateMap.
 es	Including Crimea and the areas held before February #. Calculated from DeepStateMap data.	Incluye Crimea y las zonas controladas antes de febrero de #. Calculado con datos de DeepStateMap.
 ru	Including Crimea and the areas held before February #. Calculated from DeepStateMap data.	Включая Крым и территории, занятые до февраля # года. Расчет по данным DeepStateMap.
 hi	Including Crimea and the areas held before February #. Calculated from DeepStateMap data.	इसमें क्रीमिया और फरवरी # से पहले से कब्ज़े वाले क्षेत्र शामिल हैं। DeepStateMap के डेटा से गणना।
 zh	Including Crimea and the areas held before February #. Calculated from DeepStateMap data.	包括克里米亚及 # 年 2 月前已控制的地区。根据 DeepStateMap 数据计算。
+de	Independent	Unabhängig
+fr	Independent	Indépendant
+es	Independent	Independiente
+pt	Independent	Independente
+ru	Independent	Независимый
+ar	Independent	مستقل
+hi	Independent	निर्दलीय
+ja	Independent	無所属
+zh	Independent	独立人士
+de	Independent organs interference	Eingriffe in unabhängige Organe
+fr	Independent organs interference	Ingérence dans les organes indépendants
+es	Independent organs interference	Injerencia en los órganos independientes
+pt	Independent organs interference	Interferência em órgãos independentes
+ru	Independent organs interference	Вмешательство в независимые органы
+ar	Independent organs interference	تدخل في الهيئات المستقلة
+hi	Independent organs interference	स्वतंत्र संस्थाओं में दखल
+ja	Independent organs interference	独立機関への介入
+zh	Independent organs interference	干预独立机构
+de	Independents	Unabhängige
+fr	Independents	Indépendants
+es	Independents	Independientes
+pt	Independents	Independentes
+ru	Independents	Независимые
+ar	Independents	مستقلون
+hi	Independents	निर्दलीय
+ja	Independents	無所属
+zh	Independents	独立人士
 es	Indian armour crosses the flat land near Lahore and the navy closes Karachi. Pakistan has said for years what it would do if its army was about to be cut in two. Short-range nuclear missiles leave their depots, in full view of satellites.	Los blindados indios cruzan las llanuras cerca de Lahore y la marina cierra Karachi. Pakistán lleva años diciendo qué haría si su ejército estuviera a punto de quedar partido en dos. Los misiles nucleares de corto alcance salen de sus depósitos a la vista de los satélites.
+de	Indian strike on Pakistan by the end of March #	Indischer Schlag gegen Pakistan bis Ende März #
+fr	Indian strike on Pakistan by the end of March #	Frappe indienne sur le Pakistan d’ici fin mars #
+es	Indian strike on Pakistan by the end of March #	Ataque indio a Pakistán antes de finales de marzo de #
+pt	Indian strike on Pakistan by the end of March #	Ataque indiano ao Paquistão até o fim de março de #
+ru	Indian strike on Pakistan by the end of March #	Удар Индии по Пакистану до конца марта #
+ar	Indian strike on Pakistan by the end of March #	ضربة هندية على باكستان بحلول نهاية مارس #
+hi	Indian strike on Pakistan by the end of March #	मार्च # के अंत तक पाकिस्तान पर भारतीय हमला
+ja	Indian strike on Pakistan by the end of March #	#年3月末までにインドがパキスタンを攻撃
+zh	Indian strike on Pakistan by the end of March #	# 年 3 月底前印度打击巴基斯坦
+de	Indirect election to advisory Federal National Council	Indirekte Wahl des beratenden Föderalen Nationalrats
+fr	Indirect election to advisory Federal National Council	Élection indirecte du Conseil national fédéral, consultatif
+es	Indirect election to advisory Federal National Council	Elección indirecta del Consejo Nacional Federal, consultivo
+pt	Indirect election to advisory Federal National Council	Eleição indireta do Conselho Nacional Federal, consultivo
+ru	Indirect election to advisory Federal National Council	Косвенные выборы совещательного Федерального национального совета
+ar	Indirect election to advisory Federal National Council	انتخاب غير مباشر للمجلس الوطني الاتحادي الاستشاري
+hi	Indirect election to advisory Federal National Council	सलाहकारी संघीय राष्ट्रीय परिषद का अप्रत्यक्ष चुनाव
+ja	Indirect election to advisory Federal National Council	諮問機関である連邦国民評議会の間接選挙
+zh	Indirect election to advisory Federal National Council	间接选举咨询性的联邦国民议会
+de	Indirectly elected legislature	Indirekt gewähltes Parlament
+fr	Indirectly elected legislature	Parlement élu au suffrage indirect
+es	Indirectly elected legislature	Parlamento de elección indirecta
+pt	Indirectly elected legislature	Parlamento eleito indiretamente
+ru	Indirectly elected legislature	Парламент избирается косвенно
+ar	Indirectly elected legislature	برلمان منتخب بشكل غير مباشر
+hi	Indirectly elected legislature	अप्रत्यक्ष रूप से चुनी गई संसद
+ja	Indirectly elected legislature	間接選挙による議会
+zh	Indirectly elected legislature	间接选举产生的议会
+de	Insurgency	Aufstand
+fr	Insurgency	Insurrection
+es	Insurgency	Insurgencia
+pt	Insurgency	Insurgência
+ru	Insurgency	Повстанческое движение
+ar	Insurgency	تمرد مسلح
+hi	Insurgency	विद्रोह
+ja	Insurgency	反乱
+zh	Insurgency	叛乱
 fr	Intensity # of #	Intensité #1 sur #2
 ar	Intensity # of #	مستوى الحدة #1 من #2
 hi	Intensity # of #	तीव्रता #1/#2
 ja	Intensity # of #	強度 #1/#2
 zh	Intensity # of #	强度 #1/#2
+de	Interim President	Interimspräsident
+fr	Interim President	Président par intérim
+es	Interim President	Presidente interino
+pt	Interim President	Presidente interino
+ru	Interim President	Временный президент
+ar	Interim President	الرئيس المؤقت
+hi	Interim President	अंतरिम राष्ट्रपति
+ja	Interim President	暫定大統領
+zh	Interim President	临时总统
+de	Interim Prime Minister	Interims-Premierminister
+fr	Interim Prime Minister	Premier ministre par intérim
+es	Interim Prime Minister	Primer ministro interino
+pt	Interim Prime Minister	Primeiro-ministro interino
+ru	Interim Prime Minister	Временный премьер-министр
+ar	Interim Prime Minister	رئيس الوزراء المؤقت
+hi	Interim Prime Minister	अंतरिम प्रधानमंत्री
+ja	Interim Prime Minister	暫定首相
+zh	Interim Prime Minister	临时总理
+de	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	Der Iran verliert Charg, Hormus, Hengam oder Farsi bis Ende Januar #
+fr	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	L’Iran perd l’île de Kharg, d’Ormuz, de Hengam ou de Farsi d’ici fin janvier #
+es	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	Irán pierde la isla de Jark, Ormuz, Hengam o Farsi antes de finales de enero de #
+pt	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	O Irã perde a ilha de Kharg, Ormuz, Hengam ou Farsi até o fim de janeiro de #
+ru	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	Иран теряет остров Харк, Ормуз, Хенгам или Фарси до конца января #
+ar	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	إيران تفقد جزيرة خارك أو هرمز أو هنغام أو فارسي بحلول نهاية يناير #
+hi	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	जनवरी # के अंत तक ईरान खार्ग, होर्मुज, हेंगाम या फ़ारसी द्वीप खो देता है
+ja	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	#年1月末までにイランがハールク、ホルムズ、ヘンガム、ファルシのいずれかの島を失う
+zh	Iran loses Kharg, Hormuz, Hengam or Farsi Island by the end of January #	# 年 1 月底前伊朗失去哈尔克岛、霍尔木兹岛、亨加姆岛或法尔西岛
+hi	Islamic State in Khorasan	इस्लामिक स्टेट खुरासान
+de	Israel and Iran strike each other again by the end of January #	Israel und der Iran greifen einander bis Ende Januar # erneut an
+fr	Israel and Iran strike each other again by the end of January #	Israël et l’Iran se frappent à nouveau d’ici fin janvier #
+es	Israel and Iran strike each other again by the end of January #	Israel e Irán vuelven a atacarse antes de finales de enero de #
+pt	Israel and Iran strike each other again by the end of January #	Israel e Irã voltam a se atacar até o fim de janeiro de #
+ru	Israel and Iran strike each other again by the end of January #	Израиль и Иран снова наносят удары друг по другу до конца января #
+ar	Israel and Iran strike each other again by the end of January #	إسرائيل وإيران تتبادلان الضربات مجدداً بحلول نهاية يناير #
+hi	Israel and Iran strike each other again by the end of January #	जनवरी # के अंत तक इज़राइल और ईरान फिर एक-दूसरे पर हमला करते हैं
+ja	Israel and Iran strike each other again by the end of January #	#年1月末までにイスラエルとイランが再び攻撃し合う
+zh	Israel and Iran strike each other again by the end of January #	# 年 1 月底前以色列与伊朗再次互相打击
+ru	Israeli fighters and drones without opposition in the air	Израильские истребители и беспилотники без сопротивления в воздухе
+zh	Israeli fighters and drones without opposition in the air	以色列战斗机与无人机在空中未遇抵抗
+hi	It holds Goma and Bukavu with an administration of its own and earns money from the coltan of Rubaya. In October 2026 it joined former president Joseph Kabila in the Front for the Refoundation of the Nation.	इसने गोमा और बुकावु पर अपना प्रशासन स्थापित कर रखा है और रुबाया के कोल्टन से पैसा कमाता है। अक्टूबर 2026 में यह पूर्व राष्ट्रपति जोसेफ कबीला के साथ “राष्ट्र के पुनर्निर्माण के लिए मोर्चा” में शामिल हो गया।
 de	It starts in # of # futures by December #. In half of them between {} and {}.	Es beginnt in # von # möglichen Zukünften bis Dezember #. In der Hälfte davon zwischen {1} und {2}.
 fr	It starts in # of # futures by December #. In half of them between {} and {}.	Cela commence dans # futurs sur # d’ici décembre #. Dans la moitié d’entre eux, entre {1} et {2}.
 es	It starts in # of # futures by December #. In half of them between {} and {}.	Comienza en # de # futuros antes de diciembre de #. En la mitad de ellos, entre {1} y {2}.
@@ -718,14 +1460,60 @@ hi	Ivangorod	इवानगोरोद
 zh	Ivangorod	伊万哥罗德
 hi	Izmail	इज़माइल
 zh	Javier Milei	哈维尔·米莱
+de	Javier Milei wins the Argentine presidential election	Javier Milei gewinnt die argentinische Präsidentschaftswahl
+fr	Javier Milei wins the Argentine presidential election	Javier Milei remporte la présidentielle argentine
+es	Javier Milei wins the Argentine presidential election	Javier Milei gana las presidenciales argentinas
+pt	Javier Milei wins the Argentine presidential election	Javier Milei vence a eleição presidencial argentina
+ru	Javier Milei wins the Argentine presidential election	Хавьер Милей побеждает на президентских выборах в Аргентине
+ar	Javier Milei wins the Argentine presidential election	خافيير ميلي يفوز بالانتخابات الرئاسية الأرجنتينية
+hi	Javier Milei wins the Argentine presidential election	जेवियर मिलेई अर्जेंटीना का राष्ट्रपति चुनाव जीतते हैं
+ja	Javier Milei wins the Argentine presidential election	ハビエル・ミレイがアルゼンチン大統領選で勝利
+zh	Javier Milei wins the Argentine presidential election	哈维尔·米莱赢得阿根廷总统选举
+de	Jean-Luc Mélenchon wins the French presidential election	Jean-Luc Mélenchon gewinnt die französische Präsidentschaftswahl
+fr	Jean-Luc Mélenchon wins the French presidential election	Jean-Luc Mélenchon remporte la présidentielle française
+es	Jean-Luc Mélenchon wins the French presidential election	Jean-Luc Mélenchon gana las presidenciales francesas
+pt	Jean-Luc Mélenchon wins the French presidential election	Jean-Luc Mélenchon vence a eleição presidencial francesa
+ru	Jean-Luc Mélenchon wins the French presidential election	Жан-Люк Меланшон побеждает на президентских выборах во Франции
+ar	Jean-Luc Mélenchon wins the French presidential election	جان لوك ميلانشون يفوز بالانتخابات الرئاسية الفرنسية
+hi	Jean-Luc Mélenchon wins the French presidential election	ज्यां-लुक मेलांशों फ्रांस का राष्ट्रपति चुनाव जीतते हैं
+ja	Jean-Luc Mélenchon wins the French presidential election	ジャン＝リュック・メランションがフランス大統領選で勝利
+zh	Jean-Luc Mélenchon wins the French presidential election	让-吕克·梅朗雄赢得法国总统选举
 ru	Jharia	Джария
 zh	Jharia	贾里亚
+de	Joined Turkey and Saudi Arabia in the Mecca Defence Alliance	Mit der Türkei und Saudi-Arabien im Verteidigungsbündnis Mekka
 ar	Joint Expeditionary Force	القوة الاستطلاعية المشتركة
+de	KMT wins the Taiwanese presidential election	KMT gewinnt die taiwanische Präsidentschaftswahl
+fr	KMT wins the Taiwanese presidential election	Le KMT remporte la présidentielle taïwanaise
+es	KMT wins the Taiwanese presidential election	El KMT gana las presidenciales de Taiwán
+pt	KMT wins the Taiwanese presidential election	KMT vence a eleição presidencial de Taiwan
+ru	KMT wins the Taiwanese presidential election	Гоминьдан побеждает на президентских выборах на Тайване
+ar	KMT wins the Taiwanese presidential election	الكومينتانغ يفوز بالانتخابات الرئاسية في تايوان
+hi	KMT wins the Taiwanese presidential election	KMT ताइवान का राष्ट्रपति चुनाव जीतती है
+ja	KMT wins the Taiwanese presidential election	国民党が台湾総統選で勝利
+zh	KMT wins the Taiwanese presidential election	国民党赢得台湾总统选举
 hi	Kant	कांत
 zh	Kant	坎特
 de	Kazakh in-situ mines	Kasachische In-situ-Bergwerke
 ru	Keflavík	Кефлавик
 ja	Khouribga	フリブガ
+de	Khyber Pakhtunkhwa, the former tribal areas	Khyber Pakhtunkhwa, die früheren Stammesgebiete
+fr	Khyber Pakhtunkhwa, the former tribal areas	Khyber Pakhtunkhwa, les anciennes zones tribales
+es	Khyber Pakhtunkhwa, the former tribal areas	Jáiber Pajtunjuá, las antiguas áreas tribales
+pt	Khyber Pakhtunkhwa, the former tribal areas	Khyber Pakhtunkhwa, as antigas áreas tribais
+ru	Khyber Pakhtunkhwa, the former tribal areas	Хайбер-Пахтунхва, бывшие племенные территории
+ar	Khyber Pakhtunkhwa, the former tribal areas	خيبر بختونخوا، المناطق القبلية السابقة
+hi	Khyber Pakhtunkhwa, the former tribal areas	खैबर पख्तूनख्वा, पूर्व कबायली इलाके
+ja	Khyber Pakhtunkhwa, the former tribal areas	カイバル・パクトゥンクワ州、旧部族地域
+zh	Khyber Pakhtunkhwa, the former tribal areas	开伯尔-普什图省，原部落地区
+de	King	König
+fr	King	Roi
+es	King	Rey
+pt	King	Rei
+ru	King	Король
+ar	King	الملك
+hi	King	राजा
+ja	King	国王
+zh	King	国王
 de	Labels	Beschriftungen
 fr	Labels	Noms sur la carte
 es	Labels	Rótulos
@@ -751,7 +1539,27 @@ ja	Largest conventional oil field in the world	世界最大の在来型油田
 de	Largest hard-rock lithium mine	Größte Lithiummine im Festgestein
 ru	Largest hard-rock lithium mine	Крупнейший литиевый рудник в твёрдых породах
 ru	Largest hard-rock mine	Крупнейший рудник в твёрдых породах
+de	Largest overlap	Größte Überschneidung
+fr	Largest overlap	Plus grand recoupement
+es	Largest overlap	Mayor coincidencia
+pt	Largest overlap	Maior sobreposição
+ru	Largest overlap	Наибольшее пересечение
+ar	Largest overlap	أكبر تداخل
+hi	Largest overlap	सबसे बड़ा ओवरलैप
+ja	Largest overlap	最大の重複
+zh	Largest overlap	最大重叠
 zh	Lashio falls	腊戍陷落
+de	Latest headlines from # news services, updated {}	Neueste Schlagzeilen aus # Nachrichtendiensten, aktualisiert {1}
+fr	Latest headlines from # news services, updated {}	Derniers titres de # services d’information, mis à jour le {1}
+es	Latest headlines from # news services, updated {}	Últimos titulares de # servicios de noticias, actualizado {1}
+pt	Latest headlines from # news services, updated {}	Últimas manchetes de # serviços de notícias, atualizado em {1}
+ru	Latest headlines from # news services, updated {}	Последние заголовки, источников: #, обновлено {1}
+ar	Latest headlines from # news services, updated {}	أحدث العناوين من # خدمة إخبارية، آخر تحديث {1}
+hi	Latest headlines from # news services, updated {}	# समाचार सेवाओं की ताज़ा सुर्खियाँ, अपडेट {1}
+ja	Latest headlines from # news services, updated {}	#の報道機関の最新見出し、更新 {1}
+zh	Latest headlines from # news services, updated {}	来自 # 家新闻机构的最新标题，更新于 {1}
+hi	Law and Justice	लॉ एंड जस्टिस
+hi	League	लीग
 de	Leave the most likely way	Vom wahrscheinlichsten Weg abweichen
 fr	Leave the most likely way	Quitter la voie la plus probable
 es	Leave the most likely way	Salir del camino más probable
@@ -761,6 +1569,34 @@ ar	Leave the most likely way	مغادرة المسار الأرجح
 hi	Leave the most likely way	सबसे संभावित रास्ते से हटें
 ja	Leave the most likely way	最も可能性の高い道筋から外れる
 zh	Leave the most likely way	离开最可能的路径
+de	Lebanese protests	Proteste im Libanon
+fr	Lebanese protests	Manifestations au Liban
+es	Lebanese protests	Protestas en Líbano
+pt	Lebanese protests	Protestos no Líbano
+ru	Lebanese protests	Протесты в Ливане
+ar	Lebanese protests	احتجاجات لبنان
+hi	Lebanese protests	लेबनान में विरोध प्रदर्शन
+ja	Lebanese protests	レバノンの抗議デモ
+zh	Lebanese protests	黎巴嫩抗议
+de	Lebanon–Israel agreement	Abkommen zwischen Libanon und Israel
+fr	Lebanon–Israel agreement	Accord entre le Liban et Israël
+es	Lebanon–Israel agreement	Acuerdo entre Líbano e Israel
+pt	Lebanon–Israel agreement	Acordo entre Líbano e Israel
+ru	Lebanon–Israel agreement	Соглашение Ливана и Израиля
+ar	Lebanon–Israel agreement	اتفاق لبنان وإسرائيل
+hi	Lebanon–Israel agreement	लेबनान-इज़राइल समझौता
+ja	Lebanon–Israel agreement	レバノン・イスラエル合意
+zh	Lebanon–Israel agreement	黎巴嫩与以色列协议
+hi	Left	लेफ्ट
+de	Legislature appointed by the emir	Parlament wird vom Emir ernannt
+fr	Legislature appointed by the emir	Parlement nommé par l’émir
+es	Legislature appointed by the emir	Parlamento nombrado por el emir
+pt	Legislature appointed by the emir	Parlamento nomeado pelo emir
+ru	Legislature appointed by the emir	Парламент назначает эмир
+ar	Legislature appointed by the emir	الأمير يعين المجلس التشريعي
+hi	Legislature appointed by the emir	संसद को अमीर नियुक्त करते हैं
+ja	Legislature appointed by the emir	議会は首長が任命
+zh	Legislature appointed by the emir	议会由埃米尔任命
 de	Less likely than not until {}	Bis {1} eher unwahrscheinlich
 fr	Less likely than not until {}	Plutôt improbable d’ici {1}
 es	Less likely than not until {}	Más bien improbable hasta {1}
@@ -787,6 +1623,7 @@ zh	Less likely than not: {}. A direct war between NATO and Russia {}, between th
 hi	Liancourt Rocks	लियांकोर्ट रॉक्स
 ja	Liancourt Rocks	リアンクール岩礁（竹島／独島）
 zh	Liancourt Rocks	利扬库尔岩（独岛／竹岛）
+hi	Liberal Democrats	लिबरल डेमोक्रेट्स
 zh	Liepāja	利耶帕亚
 de	Limited crises push in the same direction as the full scenarios, only more weakly. The likely election results are included.	Begrenzte Krisen wirken in dieselbe Richtung wie die vollen Szenarien, nur schwächer. Die wahrscheinlichen Wahlergebnisse sind enthalten.
 ru	Limited crises push in the same direction as the full scenarios, only more weakly. The likely election results are included.	Ограниченные кризисы действуют в том же направлении, что и полные сценарии, только слабее. Вероятные результаты выборов учтены.
@@ -800,35 +1637,84 @@ zh	Limits	局限
 ja	Linkou Plateau	林口台地
 zh	London leads the JEF and is Ukraine’s closest partner. It refused to support the US strikes on Cuba.	伦敦领导联合远征部队（JEF），是乌克兰最亲密的伙伴。伦敦拒绝支持美国对古巴的打击。
 ru	Lovozero	Ловозеро
+de	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	Automatisch sortiert aus dem täglichen Ereignisportal der Wikipedia. Ort, Art und Opferzahlen liest ein Programm, sie können falsch sein.
+fr	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	Trié automatiquement à partir du portail quotidien de Wikipédia. Le lieu, le type et les victimes sont lus par un programme et peuvent être erronés.
+es	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	Clasificado automáticamente a partir del portal diario de Wikipedia. El lugar, el tipo y las víctimas los lee un programa y pueden ser erróneos.
+pt	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	Classificado automaticamente a partir do portal diário da Wikipédia. Local, tipo e vítimas são lidos por um programa e podem estar errados.
+ru	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	Отсортировано автоматически по ежедневной сводке Википедии. Место, тип и число жертв считывает программа, возможны ошибки.
+ar	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	مصنفة آلياً من بوابة الأحداث اليومية في ويكيبيديا. يقرأ برنامج المكان والنوع والضحايا وقد يخطئ.
+hi	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	विकिपीडिया के दैनिक घटना पोर्टल से अपने आप छाँटा गया। स्थान, प्रकार और हताहत एक प्रोग्राम पढ़ता है और वे गलत हो सकते हैं।
+ja	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	ウィキペディアの日々の出来事から自動で分類。場所、種類、死傷者はプログラムが読み取るため、誤りがありうる。
+zh	Machine-sorted from Wikipedia’s daily events portal. Place, type and casualties are read automatically and can be wrong.	由程序从维基百科每日事件页面自动分类。地点、类型和伤亡由程序读取，可能有误。
 ja	Main sites	主な産地
 de	Major non-NATO ally	Wichtiger Verbündeter außerhalb der NATO
 es	Major non-NATO ally	Aliado principal no perteneciente a la OTAN
 zh	Major non-NATO ally	主要非北约盟友
 ja	Many deaths are never reported.	報告されない死は多い。
 zh	Marijampolė	马里扬泊列
+de	Marine Le Pen wins the French presidential election	Marine Le Pen gewinnt die französische Präsidentschaftswahl
+fr	Marine Le Pen wins the French presidential election	Marine Le Pen remporte la présidentielle française
+es	Marine Le Pen wins the French presidential election	Marine Le Pen gana las presidenciales francesas
+pt	Marine Le Pen wins the French presidential election	Marine Le Pen vence a eleição presidencial francesa
+ru	Marine Le Pen wins the French presidential election	Марин Ле Пен побеждает на президентских выборах во Франции
+ar	Marine Le Pen wins the French presidential election	مارين لوبان تفوز بالانتخابات الرئاسية الفرنسية
+hi	Marine Le Pen wins the French presidential election	मरीन ले पेन फ्रांस का राष्ट्रपति चुनाव जीतती हैं
+ja	Marine Le Pen wins the French presidential election	マリーヌ・ル・ペンがフランス大統領選で勝利
+zh	Marine Le Pen wins the French presidential election	玛丽娜·勒庞赢得法国总统选举
+de	Maritime delimitation in the Black Sea	Seegrenzziehung im Schwarzen Meer
+fr	Maritime delimitation in the Black Sea	Délimitation maritime en mer Noire
+es	Maritime delimitation in the Black Sea	Delimitación marítima en el mar Negro
+pt	Maritime delimitation in the Black Sea	Delimitação marítima no Mar Negro
+ru	Maritime delimitation in the Black Sea	Делимитация морских границ в Черном море
+ar	Maritime delimitation in the Black Sea	ترسيم الحدود البحرية في البحر الأسود
+hi	Maritime delimitation in the Black Sea	काला सागर में समुद्री सीमांकन
+ja	Maritime delimitation in the Black Sea	黒海の海洋境界画定
+zh	Maritime delimitation in the Black Sea	黑海海洋划界
 hi	Mark Rutte	मार्क रुटे
 zh	Mark Rutte	马克·吕特
 zh	Masnaa	马斯纳
 zh	Middle Africa	中部非洲
 ru	Mihail Kogălniceanu	Михаил-Когэлничану
+de	Military junta	Militärjunta
+fr	Military junta	Junte militaire
+es	Military junta	Junta militar
+pt	Military junta	Junta militar
+ru	Military junta	Военная хунта
+ar	Military junta	مجلس عسكري
+hi	Military junta	सैन्य जुंटा
+ja	Military junta	軍事政権
+zh	Military junta	军政府
 de	Mine	Bergwerk
 ru	Mine	Рудник
 de	Mines and fields	Bergwerke und Felder
 ru	Mines and fields	Рудники и месторождения
 de	Mines, oil fields, chips and grain	Bergwerke, Ölfelder, Chips und Getreide
 ru	Mines, oil fields, chips and grain	Рудники, нефтяные поля, чипы и зерно
+de	Minister of State	Staatsminister
+fr	Minister of State	Ministre d’État
+es	Minister of State	Ministro de Estado
+pt	Minister of State	Ministro de Estado
+ru	Minister of State	Государственный министр
+ar	Minister of State	وزير الدولة
+hi	Minister of State	राज्य मंत्री
+ja	Minister of State	国務大臣
+zh	Minister of State	国务大臣
 hi	Miranshah	मीरानशाह
 ar	Mischief Reef	شعاب ميستشيف
 hi	Mischief Reef	मिसचीफ़ रीफ़
 ja	Mischief Reef	ミスチーフ礁
 ar	Mitrovica	ميتروفيتسا
 hi	Mitrovica	मित्रोवित्सा
+ar	Mongolia lies between Russia and China and balances them with its “third neighbours”, the US, Japan, South Korea and the EU. The president commands the armed forces and represents the country abroad. Watch the Power of Siberia 2 gas pipeline, which is planned across Mongolia.	تقع منغوليا بين روسيا والصين وتوازن بينهما عبر «الجار الثالث» وهم الولايات المتحدة واليابان وكوريا الجنوبية والاتحاد الأوروبي. يتولى الرئيس قيادة القوات المسلحة ويمثل البلاد في الخارج. تابع مشروع خط أنابيب الغاز Power of Siberia 2 المخطط عبر منغوليا.
+hi	Mongolia lies between Russia and China and balances them with its “third neighbours”, the US, Japan, South Korea and the EU. The president commands the armed forces and represents the country abroad. Watch the Power of Siberia 2 gas pipeline, which is planned across Mongolia.	मंगोलिया रूस और चीन के बीच स्थित है और अमेरिका, जापान, दक्षिण कोरिया और यूरोपीय संघ जैसे अपने “तीसरे पड़ोसियों” के साथ संतुलन बनाए रखता है। राष्ट्रपति सशस्त्र बलों का नेतृत्व करता है और विदेश में देश का प्रतिनिधित्व करता है। मंगोलिया से गुजरने वाली Power of Siberia 2 गैस पाइपलाइन पर नज़र रखें।
+hi	Mongolian People’s Party	मंगोलियन पीपुल्स पार्टी
 de	Months by which this crisis would delay them, or speed them up:	Monate, um die diese Krise sie verzögern oder beschleunigen würde:
 fr	Months by which this crisis would delay them, or speed them up:	Mois de retard ou d’avance que cette crise leur causerait :
 pt	Months by which this crisis would delay them, or speed them up:	Meses em que esta crise os atrasaria ou aceleraria:
 ru	Months by which this crisis would delay them, or speed them up:	На сколько месяцев этот кризис задержит или ускорит их:
 zh	Months by which this crisis would delay them, or speed them up:	这场危机会使它们推迟或提前的月数：
 ja	More wars, but no world war yet	戦争は増えるが、まだ世界大戦ではない
+ru	Morena (35 to 40)	Морена (от 35 до 40)
 ja	Moscow receives the leaders of the Serb entity	モスクワがセルビア人共和国の指導者を迎える
 de	Most common outcomes	Häufigste Ergebnisse
 fr	Most common outcomes	Résultats les plus fréquents
@@ -861,12 +1747,30 @@ ja	Motorists	自動車運転者党
 zh	Motorists	驾车者党
 ar	Mountain Pass	ماونتن باس
 zh	Mountain Pass	芒廷帕斯
+de	Moved towards blue	Richtung Blau
+fr	Moved towards blue	Vers le bleu
+es	Moved towards blue	Hacia el azul
+pt	Moved towards blue	Rumo ao azul
+ru	Moved towards blue	Сдвиг к синим
+ar	Moved towards blue	نحو الأزرق
+hi	Moved towards blue	नीले की ओर
+ja	Moved towards blue	青側へ移動
+zh	Moved towards blue	趋向蓝方
 de	Moved towards blue by # in 12 months	In 12 Monaten um # in Richtung Blau gerückt
 fr	Moved towards blue by # in 12 months	Glissement de # vers le bleu en 12 mois
 es	Moved towards blue by # in 12 months	Se desplazó # hacia el azul en 12 meses
 pt	Moved towards blue by # in 12 months	Em 12 meses, # em direção ao azul
 hi	Moved towards blue by # in 12 months	12 महीनों में नीले पक्ष की ओर # का बदलाव
 zh	Moved towards blue by # in 12 months	12 个月内向蓝方移动 #
+de	Moved towards red	Richtung Rot
+fr	Moved towards red	Vers le rouge
+es	Moved towards red	Hacia el rojo
+pt	Moved towards red	Rumo ao vermelho
+ru	Moved towards red	Сдвиг к красным
+ar	Moved towards red	نحو الأحمر
+hi	Moved towards red	लाल की ओर
+ja	Moved towards red	赤側へ移動
+zh	Moved towards red	趋向红方
 de	Moved towards red by # in 12 months	In 12 Monaten um # in Richtung Rot gerückt
 fr	Moved towards red by # in 12 months	Glissement de # vers le rouge en 12 mois
 es	Moved towards red by # in 12 months	Se desplazó # hacia el rojo en 12 meses
@@ -880,6 +1784,24 @@ ru	Moved towards {} by {} in {} months	Сдвиг на {2} ({1}) за {3} мес
 hi	Moved towards {} by {} in {} months	{3} महीनों में {1} की ओर {2} का बदलाव
 ja	Moved towards {} by {} in {} months	{3}ヶ月間で{1}側へ{2}移動
 zh	Moved towards {} by {} in {} months	{3} 个月内向 {1} 移动 {2}
+de	Multi-party coalition	Mehrparteienkoalition
+fr	Multi-party coalition	Coalition multipartite
+es	Multi-party coalition	Coalición multipartidista
+pt	Multi-party coalition	Coalizão multipartidária
+ru	Multi-party coalition	Многопартийная коалиция
+ar	Multi-party coalition	ائتلاف متعدد الأحزاب
+hi	Multi-party coalition	बहुदलीय गठबंधन
+ja	Multi-party coalition	多党連立
+zh	Multi-party coalition	多党联合政府
+de	Multi-party supply and confidence of Independent government	Unabhängige Regierung, von mehreren Parteien toleriert
+fr	Multi-party supply and confidence of Independent government	Gouvernement indépendant soutenu par plusieurs partis
+es	Multi-party supply and confidence of Independent government	Gobierno independiente con apoyo de varios partidos
+pt	Multi-party supply and confidence of Independent government	Governo independente apoiado por vários partidos
+ru	Multi-party supply and confidence of Independent government	Независимое правительство при поддержке нескольких партий
+ar	Multi-party supply and confidence of Independent government	حكومة مستقلة بدعم عدة أحزاب
+hi	Multi-party supply and confidence of Independent government	कई दलों के समर्थन वाली निर्दलीय सरकार
+ja	Multi-party supply and confidence of Independent government	複数政党が支える無党派政府
+zh	Multi-party supply and confidence of Independent government	由多党支持的无党派政府
 zh	Mundra	蒙德拉
 ru	Muruntau	Мурунтау
 de	NSA Bahrain	US-Marinestützpunkt Bahrain
@@ -895,6 +1817,7 @@ ar	Nabatieh	النبطية
 ja	Naim Qassem	ナイーム・カーシム
 zh	Naim Qassem	纳伊姆·卡西姆
 ru	Nanling Mountains	Наньлин
+hi	National Coalition	नेशनल कोएलिशन
 de	National Coalition Party	Nationale Sammlungspartei
 fr	National Coalition Party	Parti de la coalition nationale
 pt	National Coalition Party	Partido da Coligação Nacional
@@ -916,6 +1839,15 @@ ar	Never as planned	ليس كما خُطط له أبداً
 ja	Never as planned	計画通りには決してならない
 zh	Never as planned	从未按计划
 ar	New Democracy	الديمقراطية الجديدة
+de	New NATO consultations under Article # by the end of #	Neue NATO-Konsultationen nach Artikel #1 bis Ende #2
+fr	New NATO consultations under Article # by the end of #	Nouvelles consultations de l’OTAN au titre de l’article #1 d’ici fin #2
+es	New NATO consultations under Article # by the end of #	Nuevas consultas de la OTAN en virtud del artículo #1 antes de finales de #2
+pt	New NATO consultations under Article # by the end of #	Novas consultas da OTAN nos termos do artigo #1 até o fim de #2
+ru	New NATO consultations under Article # by the end of #	Новые консультации НАТО по статье #1 до конца #2 года
+ar	New NATO consultations under Article # by the end of #	مشاورات جديدة للناتو بموجب المادة #1 بحلول نهاية #2
+hi	New NATO consultations under Article # by the end of #	#2 के अंत तक अनुच्छेद #1 के तहत NATO की नई वार्ता
+ja	New NATO consultations under Article # by the end of #	#2年末までにNATOが第#1条に基づく新たな協議
+zh	New NATO consultations under Article # by the end of #	#2 年底前北约依据第 #1 条再次磋商
 de	New sources to come	Künftige neue Quellen
 pt	New sources to come	Novas fontes por vir
 ru	New sources to come	Будущие новые источники
@@ -931,12 +1863,30 @@ ar	Next {} parliamentary election	الانتخابات البرلمانية ال
 hi	Next {} parliamentary election	अगला संसदीय चुनाव
 ja	Next {} parliamentary election	次の議会選挙
 zh	Next {} parliamentary election	下届议会选举
+de	Nigerian presidential election	Präsidentschaftswahl in Nigeria
+fr	Nigerian presidential election	Élection présidentielle au Nigeria
+es	Nigerian presidential election	Elecciones presidenciales de Nigeria
+pt	Nigerian presidential election	Eleição presidencial na Nigéria
+ru	Nigerian presidential election	Президентские выборы в Нигерии
+ar	Nigerian presidential election	الانتخابات الرئاسية النيجيرية
+hi	Nigerian presidential election	नाइजीरिया का राष्ट्रपति चुनाव
+ja	Nigerian presidential election	ナイジェリア大統領選挙
+zh	Nigerian presidential election	尼日利亚总统选举
 es	No crisis grows beyond today’s level	Ninguna crisis supera el nivel actual
 ru	No crisis grows beyond today’s level	Ни один кризис не выходит за сегодняшний уровень
 ar	No crisis grows beyond today’s level	لا تتجاوز أي أزمة مستواها الحالي
 hi	No crisis grows beyond today’s level	कोई संकट आज के स्तर से आगे नहीं बढ़ता
 ja	No crisis grows beyond today’s level	どの危機も今日の水準を超えない
 zh	No crisis grows beyond today’s level	没有危机超出今日水平
+de	No elections held for over 20 years	Seit über 20 Jahren keine Wahlen
+fr	No elections held for over 20 years	Aucune élection depuis plus de 20 ans
+es	No elections held for over 20 years	Sin elecciones desde hace más de 20 años
+pt	No elections held for over 20 years	Sem eleições há mais de 20 anos
+ru	No elections held for over 20 years	Выборов не было более 20 лет
+ar	No elections held for over 20 years	لم تُجرَ انتخابات منذ أكثر من 20 عاماً
+hi	No elections held for over 20 years	20 से अधिक वर्षों से चुनाव नहीं हुए
+ja	No elections held for over 20 years	20年以上選挙なし
+zh	No elections held for over 20 years	20多年未举行选举
 fr	No longer active: {}	N’est plus actif : {1}
 pt	No longer active: {}	Não mais ativos: {1}
 ru	No longer active: {}	Больше не активны: {1}
@@ -967,7 +1917,20 @@ ar	No separate national vote on this list. It follows the politics of {}.	لا �
 hi	No separate national vote on this list. It follows the politics of {}.	इस सूची में कोई अलग राष्ट्रीय चुनाव नहीं है। यह {1} की राजनीति का अनुसरण करता है।
 ja	No separate national vote on this list. It follows the politics of {}.	この一覧に独自の国政選挙はない。{1}の政治に従う。
 zh	No separate national vote on this list. It follows the politics of {}.	此列表中没有单独的全国选举，跟随{1}的政治走向。
+fr	No tanks on Rustaveli Avenue	Pas de chars sur l’avenue Roustavéli
+ar	Nobody who takes part in the war	لا أحد من المشاركين في الحرب
+ja	Nobody who takes part in the war	参戦している側にはいない
+zh	Nobody who takes part in the war	参战各方都不是
 ar	North Waziristan	وزيرستان الشمالية
+de	Northern Limit Line	Nördliche Begrenzungslinie
+fr	Northern Limit Line	Ligne de limite du Nord
+es	Northern Limit Line	Línea Límite del Norte
+pt	Northern Limit Line	Linha Limite do Norte
+ru	Northern Limit Line	Северная разграничительная линия
+ar	Northern Limit Line	خط الحد الشمالي
+hi	Northern Limit Line	उत्तरी सीमा रेखा
+ja	Northern Limit Line	北方限界線
+zh	Northern Limit Line	北方界线
 hi	Not in operation	बंद
 de	Number of countries by alignment	Anzahl der Länder nach Ausrichtung
 ru	Number of countries by alignment	Число стран по ориентации
@@ -977,6 +1940,7 @@ ja	Number of countries by alignment	立ち位置別の国の数
 zh	Number of countries by alignment	按立场划分的国家数量
 ru	Obligation to negotiate access	Обязательство вести переговоры о доступе
 ru	Ochamchire	Очамчира
+zh	Officers depose the junta and open talks with the jihadists. Russia evacuates its men. In Burkina Faso and Niger the armies ask themselves how long they can hold out.	军官们推翻军政府并与圣战分子展开谈判。俄罗斯撤离人员。在布基纳法索和尼日尔，军队开始担忧还能支撑多久。
 ar	Okinawa	أوكيناوا
 de	On its own {}	Für sich allein {1}
 fr	On its own {}	À elle seule {1}
@@ -984,6 +1948,15 @@ es	On its own {}	Por sí sola {1}
 pt	On its own {}	Por si só {1}
 hi	On its own {}	अकेले {1}
 ja	On its own {}	単独の場合 {1}
+de	One-party state	Einparteienstaat
+fr	One-party state	État à parti unique
+es	One-party state	Estado de partido único
+pt	One-party state	Estado de partido único
+ru	One-party state	Однопартийное государство
+ar	One-party state	دولة الحزب الواحد
+hi	One-party state	एकदलीय राज्य
+ja	One-party state	一党制国家
+zh	One-party state	一党制国家
 de	Open the conflict	Konflikt anzeigen
 fr	Open the conflict	Voir le conflit
 es	Open the conflict	Ver el conflicto
@@ -993,6 +1966,10 @@ ar	Open the conflict	عرض النزاع
 hi	Open the conflict	संघर्ष देखें
 ja	Open the conflict	紛争の詳細を見る
 zh	Open the conflict	查看冲突
+ru	Orlen energy group	энергетический концерн Orlen
+ar	Orlen energy group	مجموعة أورلين للطاقة
+hi	Orlen energy group	ओरलेन ऊर्जा समूह
+ja	Orlen energy group	エネルギー大手オルレン
 ja	Oromo Liberation Army	オロモ解放軍
 zh	Oromo Liberation Army	奥罗莫解放军
 ru	Out of 100 possible futures until {}, red ones are those in which	Из 100 возможных сценариев до {1g} красные — те, в которых
@@ -1010,8 +1987,29 @@ zh	Own waters, 12 miles and inland	本国水域，12 海里及内水
 pt	Pakistan stops the tanks	O Paquistão detém os tanques
 ar	Paktika	باكتيكا
 ja	Paktika	パクティカ州
+hi	Palestinian Authority	फिलिस्तीनी प्राधिकरण
+de	Parliament has very limited powers	Parlament mit sehr geringen Befugnissen
+fr	Parliament has very limited powers	Parlement aux pouvoirs très limités
+es	Parliament has very limited powers	Parlamento con poderes muy limitados
+pt	Parliament has very limited powers	Parlamento com poderes muito limitados
+ru	Parliament has very limited powers	Парламент с очень ограниченными полномочиями
+ar	Parliament has very limited powers	صلاحيات البرلمان محدودة جداً
+hi	Parliament has very limited powers	संसद के अधिकार बहुत सीमित
+ja	Parliament has very limited powers	議会の権限は非常に限定的
+zh	Parliament has very limited powers	议会权力非常有限
+hi	People’s Defence Force	पीपुल्स डिफेंस फोर्स
 ja	Percentages: how often it happens before this crisis starts.	パーセンテージ：この危機が始まる前にそれが起こる頻度。
 ar	Perim	جزيرة ميون (بريم)
+hi	Peronists	पेरोनवादी
+de	Petr Pavel wins the Czech presidential election	Petr Pavel gewinnt die tschechische Präsidentschaftswahl
+fr	Petr Pavel wins the Czech presidential election	Petr Pavel remporte la présidentielle tchèque
+es	Petr Pavel wins the Czech presidential election	Petr Pavel gana las presidenciales checas
+pt	Petr Pavel wins the Czech presidential election	Petr Pavel vence a eleição presidencial tcheca
+ru	Petr Pavel wins the Czech presidential election	Петр Павел побеждает на президентских выборах в Чехии
+ar	Petr Pavel wins the Czech presidential election	بيتر بافيل يفوز بالانتخابات الرئاسية التشيكية
+hi	Petr Pavel wins the Czech presidential election	पेट्र पावेल चेक राष्ट्रपति चुनाव जीतते हैं
+ja	Petr Pavel wins the Czech presidential election	ペトル・パヴェルがチェコ大統領選で勝利
+zh	Petr Pavel wins the Czech presidential election	彼得·帕维尔赢得捷克总统选举
 ru	Pillar 1 gives Australia nuclear-powered submarines and brings US and British submarines to its bases. Pillar 2 develops advanced technologies together.	Первый компонент даёт Австралии атомные подводные лодки и приводит на её базы американские и британские подлодки. В рамках второго компонента страны вместе разрабатывают передовые технологии.
 ja	Pingguo	平果
 zh	Pingguo	平果
@@ -1066,6 +2064,33 @@ hi	Points of the alignment score, own estimates. Red and blue on the map show th
 ja	Points of the alignment score, own estimates. Red and blue on the map show the state afterwards.	立ち位置スコアのポイント、独自の推計。地図の赤と青はその後の状態を示す。
 zh	Points of the alignment score, own estimates. Red and blue on the map show the state afterwards.	立场得分的分值，自有估算。地图上的红色与蓝色显示之后的状态。
 zh	Polisario Front	波利萨里奥阵线
+de	Political crisis	Politische Krise
+fr	Political crisis	Crise politique
+es	Political crisis	Crisis política
+pt	Political crisis	Crise política
+ru	Political crisis	Политический кризис
+ar	Political crisis	أزمة سياسية
+hi	Political crisis	राजनीतिक संकट
+ja	Political crisis	政治危機
+zh	Political crisis	政治危机
+de	Political suppression	Politische Unterdrückung
+fr	Political suppression	Répression politique
+es	Political suppression	Represión política
+pt	Political suppression	Repressão política
+ru	Political suppression	Политические репрессии
+ar	Political suppression	قمع سياسي
+hi	Political suppression	राजनीतिक दमन
+ja	Political suppression	政治的弾圧
+zh	Political suppression	政治压制
+de	Political unrest	Politische Unruhen
+fr	Political unrest	Troubles politiques
+es	Political unrest	Agitación política
+pt	Political unrest	Agitação política
+ru	Political unrest	Политические беспорядки
+ar	Political unrest	اضطرابات سياسية
+hi	Political unrest	राजनीतिक अशांति
+ja	Political unrest	政情不安
+zh	Political unrest	政治动荡
 de	Politics in {}	Politik: {1}
 fr	Politics in {}	Politique : {1}
 pt	Politics in {}	Política: {1}
@@ -1073,6 +2098,15 @@ ru	Politics in {}	Политика: {1}
 ja	Politics in {}	{1}の政治
 hi	Poonch	पुंछ
 zh	Poonch	蓬奇
+de	Pope	Papst
+fr	Pope	Pape
+es	Pope	Papa
+pt	Pope	Papa
+ru	Pope	Папа Римский
+ar	Pope	البابا
+hi	Pope	पोप
+ja	Pope	教皇
+zh	Pope	教宗
 zh	Popular Forces	人民力量
 de	Position on #, approximate	Position am #, ungefähr
 fr	Position on #, approximate	Position au #, approximative
@@ -1083,17 +2117,107 @@ ar	Position on #, approximate	الموقع بتاريخ #، تقريبي
 hi	Position on #, approximate	# को स्थिति, लगभग
 ja	Position on #, approximate	#時点の位置、概算
 zh	Position on #, approximate	# 的大致位置
+ru	Potato-sized nodules lying on the sea floor, 6.7 billion tonnes by the estimate of the islands. No decision on mining before 2032	На морском дне лежат конкреции размером с картофелину, по оценке островов 6,7 млрд тонн. Решение о добыче не будет принято до 2032 года
 ar	Pratas	جزر براتاس
 ja	Pratas	東沙諸島
 ru	Prediction markets count for # % and our own estimate from polls for the rest.	Доля рынков предсказаний составляет # %, остальное — наша собственная оценка по опросам.
+de	Premier	Ministerpräsident
+fr	Premier	Premier ministre
+es	Premier	Primer ministro
+pt	Premier	Primeiro-ministro
+ru	Premier	Премьер
+ar	Premier	رئيس مجلس الدولة
+hi	Premier	प्रधानमंत्री
+ja	Premier	首相
+zh	Premier	总理
+de	President	Präsident
+fr	President	Président
+es	President	Presidente
+pt	President	Presidente
+ru	President	Президент
+ar	President	الرئيس
+hi	President	राष्ट्रपति
+ja	President	大統領
+zh	President	总统
 pt	President from # January #	Presidente a partir de #1 de janeiro de #2
 ja	President from # January #	#2年1月#1日から大統領
 zh	President from # January #	总统，自 #2 年 1 月 #1 日起
-ja	President of the State Affairs Commission	国務委員会委員長
-zh	President of the State Affairs Commission	国务委员会委员长
+de	President of the Presidential Leadership Council	Vorsitzender des Präsidialrats
+fr	President of the Presidential Leadership Council	Président du Conseil de direction présidentiel
+es	President of the Presidential Leadership Council	Presidente del Consejo de Liderazgo Presidencial
+pt	President of the Presidential Leadership Council	Presidente do Conselho de Liderança Presidencial
+ru	President of the Presidential Leadership Council	Председатель Президентского руководящего совета
+ar	President of the Presidential Leadership Council	رئيس مجلس القيادة الرئاسي
+hi	President of the Presidential Leadership Council	राष्ट्रपति नेतृत्व परिषद के अध्यक्ष
+ja	President of the Presidential Leadership Council	大統領指導評議会議長
+zh	President of the Presidential Leadership Council	总统领导委员会主席
+de	President of the State Affairs Commission	Vorsitzender der Kommission für Staatsangelegenheiten
+fr	President of the State Affairs Commission	Président de la Commission des affaires de l’État
+es	President of the State Affairs Commission	Presidente de la Comisión de Asuntos Estatales
+pt	President of the State Affairs Commission	Presidente da Comissão de Assuntos de Estado
+ru	President of the State Affairs Commission	Председатель Государственных дел
+ar	President of the State Affairs Commission	رئيس لجنة شؤون الدولة
+hi	President of the State Affairs Commission	राज्य मामलों के आयोग के अध्यक्ष
+ja	President of the State Affairs Commission	国務委員長
+zh	President of the State Affairs Commission	国务委员长
 fr	President until # December #	Président jusqu’au #1 décembre #2
 ja	President until # December #	#2年12月#1日まで大統領
 zh	President until # December #	总统，任期至 #2 年 12 月 #1 日
+de	President-elect	Gewählter Präsident
+fr	President-elect	Président élu
+es	President-elect	Presidente electo
+pt	President-elect	Presidente eleito
+ru	President-elect	Избранный президент
+ar	President-elect	الرئيس المنتخب
+hi	President-elect	निर्वाचित राष्ट्रपति
+ja	President-elect	次期大統領
+zh	President-elect	当选总统
+de	Presidential and National Assembly election	Präsidentschafts- und Parlamentswahl
+de	Presidential election in {}	Präsidentschaftswahl: {1}
+fr	Presidential election in {}	Élection présidentielle : {1}
+es	Presidential election in {}	Elecciones presidenciales: {1}
+pt	Presidential election in {}	Eleição presidencial: {1}
+ru	Presidential election in {}	Президентские выборы: {1}
+ar	Presidential election in {}	الانتخابات الرئاسية: {1}
+hi	Presidential election in {}	राष्ट्रपति चुनाव: {1}
+ja	Presidential election in {}	大統領選挙：{1}
+zh	Presidential election in {}	总统选举：{1}
+de	Prime Minister	Premierminister
+fr	Prime Minister	Premier ministre
+es	Prime Minister	Primer ministro
+pt	Prime Minister	Primeiro-ministro
+ru	Prime Minister	Премьер-министр
+ar	Prime Minister	رئيس الوزراء
+hi	Prime Minister	प्रधानमंत्री
+ja	Prime Minister	首相
+zh	Prime Minister	总理
+de	Prince	Fürst
+fr	Prince	Prince
+es	Prince	Príncipe
+pt	Prince	Príncipe
+ru	Prince	Князь
+ar	Prince	الأمير
+hi	Prince	राजकुमार
+ja	Prince	公
+zh	Prince	亲王
+de	Principlists	Prinzipalisten (Konservative)
+fr	Principlists	Principalistes (conservateurs)
+es	Principlists	Principalistas (conservadores)
+pt	Principlists	Principalistas (conservadores)
+ru	Principlists	Принципалисты (консерваторы)
+ar	Principlists	الأصوليون (المحافظون)
+hi	Principlists	सिद्धांतवादी (रूढ़िवादी)
+ja	Principlists	原則派（保守派）
+zh	Principlists	原则派（保守派）
+de	Prisoners of war in the Russo-Ukrainian war	Kriegsgefangene im Russisch-Ukrainischen Krieg
+fr	Prisoners of war in the Russo-Ukrainian war	Prisonniers de guerre dans la guerre russo-ukrainienne
+es	Prisoners of war in the Russo-Ukrainian war	Prisioneros de guerra en la guerra ruso-ucraniana
+pt	Prisoners of war in the Russo-Ukrainian war	Prisioneiros de guerra na guerra russo-ucraniana
+ru	Prisoners of war in the Russo-Ukrainian war	Военнопленные в российско-украинской войне
+ar	Prisoners of war in the Russo-Ukrainian war	أسرى الحرب في الحرب الروسية الأوكرانية
+hi	Prisoners of war in the Russo-Ukrainian war	रूस-यूक्रेन युद्ध के युद्धबंदी
+ja	Prisoners of war in the Russo-Ukrainian war	ロシア・ウクライナ戦争の捕虜
+zh	Prisoners of war in the Russo-Ukrainian war	俄乌战争中的战俘
 zh	Probably finished	很可能已完工
 ru	Probably finished by {}	Вероятно, будет завершено до {1g}
 zh	Probably not finished	很可能尚未完工
@@ -1103,11 +2227,47 @@ ru	Production {}. World: {} TWh.	Производство {1}. Мир: {2} ТВ�
 ja	Production {}. World: {} million cubic metres.	生産量 {1}。世界合計：{2}（単位は100万m³）。
 fr	Production {}. World: {} thousand dry tonnes.	Production {1}. Monde : {2} milliers de tonnes sèches.
 fr	Production {}. World: {} thousand tonnes.	Production {1}. Monde : {2} milliers de tonnes.
+de	Protests	Proteste
+fr	Protests	Manifestations
+es	Protests	Protestas
+pt	Protests	Protestos
+ru	Protests	Протесты
+ar	Protests	احتجاجات
+hi	Protests	विरोध प्रदर्शन
+ja	Protests	抗議デモ
+zh	Protests	抗议
+de	Provisional government	Provisorische Regierung
+fr	Provisional government	Gouvernement provisoire
+es	Provisional government	Gobierno provisional
+pt	Provisional government	Governo provisório
+ru	Provisional government	Временное правительство
+ar	Provisional government	حكومة مؤقتة
+hi	Provisional government	अंतरिम सरकार
+ja	Provisional government	暫定政府
+zh	Provisional government	临时政府
+de	Pukpuk Treaty	Pukpuk-Vertrag
+fr	Pukpuk Treaty	Traité Pukpuk
+es	Pukpuk Treaty	Tratado Pukpuk
+pt	Pukpuk Treaty	Tratado Pukpuk
+ru	Pukpuk Treaty	Договор Пукпук
+ar	Pukpuk Treaty	معاهدة بوكبوك
+hi	Pukpuk Treaty	पुकपुक संधि
+ja	Pukpuk Treaty	プクプク条約
+zh	Pukpuk Treaty	普克普克条约
 de	Pulls apart	Treibt auseinander
 ru	Pulls apart	Разделяет
 ar	Pulls apart	يفرّق
 ja	Qarhan	チャルハン
 zh	Qarhan	察尔汗
+de	Quadrilateral Security Dialogue	Quadrilateraler Sicherheitsdialog (Quad)
+fr	Quadrilateral Security Dialogue	Dialogue quadrilatéral pour la sécurité (Quad)
+es	Quadrilateral Security Dialogue	Diálogo de Seguridad Cuadrilateral (Quad)
+pt	Quadrilateral Security Dialogue	Diálogo de Segurança Quadrilateral (Quad)
+ru	Quadrilateral Security Dialogue	Четырехсторонний диалог по безопасности (Quad)
+ar	Quadrilateral Security Dialogue	الحوار الأمني الرباعي (كواد)
+hi	Quadrilateral Security Dialogue	चतुर्भुज सुरक्षा संवाद (क्वाड)
+ja	Quadrilateral Security Dialogue	日米豪印戦略対話（クアッド）
+zh	Quadrilateral Security Dialogue	四方安全对话（Quad）
 de	Raised by the vote in {}.	Durch die Wahl erhöht: {1}.
 fr	Raised by the vote in {}.	Probabilité relevée par le vote : {1}.
 es	Raised by the vote in {}.	Probabilidad elevada por las elecciones: {1}.
@@ -1135,9 +2295,36 @@ hi	Ras Tanura	रास तनूरा
 ja	Ras Tanura	ラスタヌラ
 zh	Ras Tanura	拉斯坦努拉
 zh	Ream	云壤
+de	Recent civil war	Jüngster Bürgerkrieg
+fr	Recent civil war	Guerre civile récente
+es	Recent civil war	Guerra civil reciente
+pt	Recent civil war	Guerra civil recente
+ru	Recent civil war	Недавняя гражданская война
+ar	Recent civil war	حرب أهلية حديثة
+hi	Recent civil war	हालिया गृहयुद्ध
+ja	Recent civil war	最近までの内戦
+zh	Recent civil war	近期内战
+de	Recent political, security, and economic crisis	Jüngste politische, sicherheitspolitische und wirtschaftliche Krise
+fr	Recent political, security, and economic crisis	Crise politique, sécuritaire et économique récente
+es	Recent political, security, and economic crisis	Crisis política, económica y de seguridad reciente
+pt	Recent political, security, and economic crisis	Crise política, econômica e de segurança recente
+ru	Recent political, security, and economic crisis	Недавний политический, экономический кризис и кризис безопасности
+ar	Recent political, security, and economic crisis	أزمة سياسية وأمنية واقتصادية حديثة
+hi	Recent political, security, and economic crisis	हालिया राजनीतिक, सुरक्षा और आर्थिक संकट
+ja	Recent political, security, and economic crisis	最近の政治・治安・経済危機
+zh	Recent political, security, and economic crisis	近期的政治、安全与经济危机
 ja	Red side {}	赤側 {1}
 zh	Redzikowo	雷济科沃
 de	Refining	Raffination
+de	Regent	Regent
+fr	Regent	Régent
+es	Regent	Regente
+pt	Regent	Regente
+ru	Regent	Регент
+ar	Regent	الوصي على العرش
+hi	Regent	रीजेंट
+ja	Regent	摂政
+zh	Regent	摄政
 de	Reported deaths in #, after # in #	Gemeldete Tote im Jahr #1, zuvor #2 im Jahr #3
 fr	Reported deaths in #, after # in #	Morts signalés en #1, après #2 en #3
 ru	Reported deaths in #, after # in #	Сообщения о погибших в #1 году, ранее #2 в #3 году
@@ -1145,6 +2332,25 @@ ar	Reported deaths in #, after # in #	الوفيات المبلغ عنها في 
 hi	Reported deaths in #, after # in #	#1 में दर्ज मौतें, #3 में #2 के बाद
 ja	Reported deaths in #, after # in #	#1年に報告された死者、#3年は#2
 zh	Reported deaths in #, after # in #	#1 年报告的死亡人数，此前 #3 年为 #2
+de	Republican	Republikaner
+fr	Republican	Républicains
+es	Republican	Republicanos
+pt	Republican	Republicanos
+ru	Republican	Республиканцы
+ar	Republican	الجمهوريون
+hi	Republican	रिपब्लिकन
+ja	Republican	共和党
+zh	Republican	共和党
+hi	Republicans	रिपब्लिकन
+de	Republicans win the US presidential election	Die Republikaner gewinnen die US-Präsidentschaftswahl
+fr	Republicans win the US presidential election	Les républicains remportent la présidentielle américaine
+es	Republicans win the US presidential election	Los republicanos ganan las presidenciales de EE. UU.
+pt	Republicans win the US presidential election	Republicanos vencem a eleição presidencial dos EUA
+ru	Republicans win the US presidential election	Республиканцы побеждают на президентских выборах в США
+ar	Republicans win the US presidential election	الجمهوريون يفوزون بالانتخابات الرئاسية الأمريكية
+hi	Republicans win the US presidential election	रिपब्लिकन अमेरिकी राष्ट्रपति चुनाव जीतते हैं
+ja	Republicans win the US presidential election	共和党が米大統領選で勝利
+zh	Republicans win the US presidential election	共和党赢得美国总统选举
 hi	Reserves {}. World: {} billion m³.	{1} भंडार। विश्व: {2} अरब घन मीटर।
 ja	Reserves {}. World: {} billion m³.	埋蔵量 {1}。世界合計：{2}（単位は10億m³）。
 hi	Reserves {}. World: {} billion tonnes.	{1} भंडार। विश्व: {2} अरब टन।
@@ -1168,13 +2374,78 @@ ar	Rota	روتا
 hi	Rota	रोटा
 zh	Rubaya	鲁巴亚
 zh	Rukla	鲁克拉
+de	Russia invades another country by the end of #	Russland greift bis Ende # ein weiteres Land an
+fr	Russia invades another country by the end of #	La Russie envahit un autre pays d’ici fin #
+es	Russia invades another country by the end of #	Rusia invade otro país antes de finales de #
+pt	Russia invades another country by the end of #	A Rússia invade outro país até o fim de #
+ru	Russia invades another country by the end of #	Россия вторгается в другую страну до конца # года
+ar	Russia invades another country by the end of #	روسيا تغزو دولة أخرى بحلول نهاية #
+hi	Russia invades another country by the end of #	# के अंत तक रूस किसी और देश पर आक्रमण करता है
+ja	Russia invades another country by the end of #	#年末までにロシアが別の国に侵攻
+zh	Russia invades another country by the end of #	# 年底前俄罗斯入侵另一个国家
+de	Russia invades another country, about a tenth of it counted for Moldova	Russland greift ein weiteres Land an, davon etwa ein Zehntel Moldau zugerechnet
+fr	Russia invades another country, about a tenth of it counted for Moldova	La Russie envahit un autre pays, environ un dixième de cette probabilité attribué à la Moldavie
+es	Russia invades another country, about a tenth of it counted for Moldova	Rusia invade otro país, alrededor de una décima parte atribuida a Moldavia
+pt	Russia invades another country, about a tenth of it counted for Moldova	A Rússia invade outro país, cerca de um décimo atribuído à Moldávia
+ru	Russia invades another country, about a tenth of it counted for Moldova	Россия вторгается в другую страну, около десятой части этой вероятности отнесено к Молдове
+ar	Russia invades another country, about a tenth of it counted for Moldova	روسيا تغزو دولة أخرى، ونحو عُشر هذا الاحتمال محسوب لمولدوفا
+hi	Russia invades another country, about a tenth of it counted for Moldova	रूस किसी और देश पर आक्रमण करता है, इस संभावना का लगभग दसवाँ हिस्सा मोल्दोवा के लिए गिना गया
+ja	Russia invades another country, about a tenth of it counted for Moldova	ロシアが別の国に侵攻、その確率の約10分の1をモルドバ分として計上
+zh	Russia invades another country, about a tenth of it counted for Moldova	俄罗斯入侵另一个国家，其中约十分之一的概率计入摩尔多瓦
+de	Russia invades another country, about a third of it counted for Georgia	Russland greift ein weiteres Land an, davon etwa ein Drittel Georgien zugerechnet
+fr	Russia invades another country, about a third of it counted for Georgia	La Russie envahit un autre pays, environ un tiers de cette probabilité attribué à la Géorgie
+es	Russia invades another country, about a third of it counted for Georgia	Rusia invade otro país, alrededor de un tercio atribuido a Georgia
+pt	Russia invades another country, about a third of it counted for Georgia	A Rússia invade outro país, cerca de um terço atribuído à Geórgia
+ru	Russia invades another country, about a third of it counted for Georgia	Россия вторгается в другую страну, около трети этой вероятности отнесено к Грузии
+ar	Russia invades another country, about a third of it counted for Georgia	روسيا تغزو دولة أخرى، ونحو ثلث هذا الاحتمال محسوب لجورجيا
+hi	Russia invades another country, about a third of it counted for Georgia	रूस किसी और देश पर आक्रमण करता है, इस संभावना का लगभग एक तिहाई हिस्सा जॉर्जिया के लिए गिना गया
+ja	Russia invades another country, about a third of it counted for Georgia	ロシアが別の国に侵攻、その確率の約3分の1をジョージア分として計上
+zh	Russia invades another country, about a third of it counted for Georgia	俄罗斯入侵另一个国家，其中约三分之一的概率计入格鲁吉亚
+de	Russian strike hits an EU country by the end of #	Russischer Schlag trifft bis Ende # ein EU-Land
+fr	Russian strike hits an EU country by the end of #	Une frappe russe touche un pays de l’UE d’ici fin #
+es	Russian strike hits an EU country by the end of #	Un ataque ruso alcanza a un país de la UE antes de finales de #
+pt	Russian strike hits an EU country by the end of #	Ataque russo atinge um país da UE até o fim de #
+ru	Russian strike hits an EU country by the end of #	Российский удар по стране ЕС до конца # года
+ar	Russian strike hits an EU country by the end of #	ضربة روسية تصيب دولة في الاتحاد الأوروبي بحلول نهاية #
+hi	Russian strike hits an EU country by the end of #	# के अंत तक रूसी हमला किसी EU देश पर
+ja	Russian strike hits an EU country by the end of #	#年末までにロシアの攻撃がEU加盟国に及ぶ
+zh	Russian strike hits an EU country by the end of #	# 年底前俄罗斯打击波及某个欧盟国家
+de	Russia–Iran treaty	Vertrag zwischen Russland und dem Iran
+fr	Russia–Iran treaty	Traité Russie-Iran
+es	Russia–Iran treaty	Tratado entre Rusia e Irán
+pt	Russia–Iran treaty	Tratado Rússia-Irã
+ru	Russia–Iran treaty	Договор России и Ирана
+ar	Russia–Iran treaty	المعاهدة الروسية الإيرانية
+hi	Russia–Iran treaty	रूस-ईरान संधि
+ja	Russia–Iran treaty	ロシア・イラン条約
+zh	Russia–Iran treaty	俄罗斯与伊朗条约
 hi	Rîbnița	रिब्नित्सा
 ru	Rēzekne	Резекне
 zh	Rēzekne	雷泽克内
 ar	SPLM-N	الحركة الشعبية لتحرير السودان - شمال
+hi	SPLM-North (al-Hilu)	SPLM-उत्तर (अल-हिलू)
+ja	SPLM-North (al-Hilu)	SPLM北部（ヒルー派）
 zh	Sabina Shoal	仙宾礁
+de	Sahrawi Republic	Sahrauische Republik
+fr	Sahrawi Republic	République sahraouie
+es	Sahrawi Republic	República Saharaui
+pt	Sahrawi Republic	República Saarauí
+ru	Sahrawi Republic	Сахарская Республика
+ar	Sahrawi Republic	الجمهورية الصحراوية
+hi	Sahrawi Republic	सहरावी गणराज्य
+ja	Sahrawi Republic	サハラウィ共和国
+zh	Sahrawi Republic	撒哈拉共和国
 ru	Sails	Плывёт
 zh	Sakhalin	萨哈林岛
+de	San Francisco System	System von San Francisco
+fr	San Francisco System	Système de San Francisco
+es	San Francisco System	Sistema de San Francisco
+pt	San Francisco System	Sistema de São Francisco
+ru	San Francisco System	Сан-Францисская система
+ar	San Francisco System	نظام سان فرانسيسكو
+hi	San Francisco System	सैन फ़्रांसिस्को प्रणाली
+ja	San Francisco System	サンフランシスコ体制
+zh	San Francisco System	旧金山体系
 ja	Scarborough	スカボロー
 ar	Scarborough Shoal	شعاب سكاربورو
 ru	Scott Mountains	Горы Скотт
@@ -1182,11 +2453,29 @@ zh	Sea off Essequibo, approximate	埃塞奎博外海（近似）
 ru	Seat of government	Резиденция правительства
 ru	Second Thomas Shoal	Вторая отмель Томаса
 ar	Second Thomas Shoal	شعاب سكند توماس
+de	See Federal Council	Siehe Bundesrat
+fr	See Federal Council	Voir Conseil fédéral
+es	See Federal Council	Véase Consejo Federal
+pt	See Federal Council	Ver Conselho Federal
+ru	See Federal Council	См. Федеральный совет
+ar	See Federal Council	انظر المجلس الاتحادي
+hi	See Federal Council	देखें संघीय परिषद
+ja	See Federal Council	連邦参事会を参照
+zh	See Federal Council	见联邦委员会
 zh	Senkaku Islands	尖阁诸岛（钓鱼岛）
 ar	Serranilla and Bajo Nuevo	سيرانيا وباخو نويفو
 ja	Serranilla and Bajo Nuevo	セラニージャとバホ・ヌエボ
 zh	Serranilla and Bajo Nuevo	塞拉尼亚浅滩与新浅滩
 ru	Shackleton Range	Хребет Шеклтона
+de	Sham elections	Scheinwahlen
+fr	Sham elections	Simulacre d’élections
+es	Sham elections	Elecciones simuladas
+pt	Sham elections	Eleições de fachada
+ru	Sham elections	Фиктивные выборы
+ar	Sham elections	انتخابات صورية
+hi	Sham elections	दिखावटी चुनाव
+ja	Sham elections	形だけの選挙
+zh	Sham elections	虚假选举
 de	Share of places held since #	Anteil der gehaltenen Orte seit #
 ru	Share of places held since #	Доля удерживаемых мест с # года
 hi	Share of places held since #	# से कब्ज़े वाले स्थानों का हिस्सा
@@ -1210,9 +2499,20 @@ de	Shared by	Gemeinsam verwaltet von
 ru	Shared by	Совместно
 hi	Shared by	साझेदार
 ja	Shared by	共有
+ar	Shipyards are full and missiles are produced in hundreds, not thousands.	أحواض بناء السفن ممتلئة، وتُنتج الصواريخ بالمئات لا بالآلاف.
+zh	Shipyards are full and missiles are produced in hundreds, not thousands.	造船厂已满负荷，导弹产量只有数百枚，而不是数千枚。
 de	Shown for {}, which this territory belongs to.	Gezeigt für {1}, zu dem dieses Gebiet gehört.
 ja	Shown for {}, which this territory belongs to.	この領土が属する{1}について表示。
 zh	Shown for {}, which this territory belongs to.	显示的是该领土所属的{1}。
+de	Shusha Declaration	Schuscha-Erklärung
+fr	Shusha Declaration	Déclaration de Choucha
+es	Shusha Declaration	Declaración de Shusha
+pt	Shusha Declaration	Declaração de Shusha
+ru	Shusha Declaration	Шушинская декларация
+ar	Shusha Declaration	إعلان شوشا
+hi	Shusha Declaration	शुशा घोषणा
+ja	Shusha Declaration	シュシャ宣言
+zh	Shusha Declaration	舒沙宣言
 ru	Shutdown of the power station in Cuciurgan	Остановка электростанции в Кучургане
 ar	Sigonella	سيغونيلا
 hi	Sigonella	सिगोनेला
@@ -1227,17 +2527,46 @@ zh	Since #. Intensity # of #, steady.	自 #1 起。强度 #2/#3，稳定。
 ja	Sinpo	新浦
 ar	Sixty-five kilometres	خمسة وستون كيلومتراً
 hi	Sixty-five kilometres	पैंसठ किलोमीटर
+hi	Slovakia (Matovič)	स्लोवाकिया (मातोविच)
 es	Slowed down	Ralentizado
 ja	Slowed down	遅延
+hi	Social Democrats	सोशल डेमोक्रेट
 ar	Sokoto	سوكوتو
 ar	Somali jihadists gain room.	الجهاديون الصوماليون يوسعون نفوذهم.
+de	Somalia v. Kenya	Somalia gegen Kenia
+fr	Somalia v. Kenya	Somalie c. Kenya
+es	Somalia v. Kenya	Somalia contra Kenia
+pt	Somalia v. Kenya	Somália contra Quênia
+ru	Somalia v. Kenya	Сомали против Кении
+ar	Somalia v. Kenya	الصومال ضد كينيا
+hi	Somalia v. Kenya	सोमालिया बनाम केन्या
+ja	Somalia v. Kenya	ソマリア対ケニア
+zh	Somalia v. Kenya	索马里诉肯尼亚
 ru	Souda Bay	Бухта Суда
 ja	Souda Bay	スーダ湾
 ja	South Sea Fleet	南海艦隊
 ar	Southern Africa	الجنوب الأفريقي
+de	Sovereign Prince	Regierender Fürst
+fr	Sovereign Prince	Prince souverain
+es	Sovereign Prince	Príncipe soberano
+pt	Sovereign Prince	Príncipe soberano
+ru	Sovereign Prince	Правящий князь
+ar	Sovereign Prince	الأمير الحاكم
+hi	Sovereign Prince	शासक राजकुमार
+ja	Sovereign Prince	大公
+zh	Sovereign Prince	亲王
 ar	Speed. If allied troops stand in Narva within hours, the gamble fails before it begins. A slow answer invites the next step.	السرعة. إذا وقفت قوات الحلفاء في نارفا خلال ساعات، تفشل المقامرة قبل أن تبدأ. أما الرد البطيء فيستدعي الخطوة التالية.
 hi	Speed. If allied troops stand in Narva within hours, the gamble fails before it begins. A slow answer invites the next step.	गति। यदि सहयोगी सैनिक कुछ ही घंटों में नारवा में खड़े हों, तो यह दाँव शुरू होने से पहले ही नाकाम हो जाता है। धीमा जवाब अगले कदम को न्योता देता है।
 hi	Spin Boldak	स्पिन बोल्डक
+de	Status	Status
+fr	Status	Statut
+es	Status	Estatus
+pt	Status	Status
+ru	Status	Статус
+ar	Status	الوضع
+hi	Status	स्थिति
+ja	Status	地位
+zh	Status	地位
 es	Stays in between	Se mantiene en medio
 pt	Stays in between	Fica no meio
 ar	Stays in between	يبقى في الوسط
@@ -1258,26 +2587,219 @@ hi	Strike in {}	{1} में हवाई हमला
 ja	Strike in {}	{1}での空爆
 zh	Strike in {}	{1}遭到打击
 ru	Strikes on Fujairah	Удары по Эль-Фуджайре
+de	Stripes mark countries in several of them.	Streifen kennzeichnen Länder in mehreren davon.
+fr	Stripes mark countries in several of them.	Les rayures marquent les pays présents dans plusieurs d’entre eux.
+es	Stripes mark countries in several of them.	Las rayas marcan los países que están en varios.
+pt	Stripes mark countries in several of them.	As listras marcam países em vários deles.
+ru	Stripes mark countries in several of them.	Полосами отмечены страны, входящие в несколько.
+ar	Stripes mark countries in several of them.	الخطوط تدل على دول منضمة إلى عدد منها.
+hi	Stripes mark countries in several of them.	धारियाँ उन देशों को दिखाती हैं जो कई में शामिल हैं।
+ja	Stripes mark countries in several of them.	縞模様は複数に加わる国を示す。
+zh	Stripes mark countries in several of them.	条纹表示加入多个条约的国家。
+ru	Strongest in the west, without its founder since February 2026.	Сильнее всего на западе, с февраля 2026 года без своего основателя.
+ar	Strongest in the west, without its founder since February 2026.	الأقوى في الغرب، ومن دون مؤسسه منذ فبراير 2026.
+ja	Strongest in the west, without its founder since February 2026.	西部で最も強い。2026年2月以降は創設者を欠く。
+zh	Strongest in the west, without its founder since February 2026.	在西部势力最强，自2026年2月起失去创始人。
 de	Studies only	Nur Studien
 fr	Studies only	Études seulement
 hi	Studies only	केवल अध्ययन
 zh	Subi Reef	渚碧礁
 ar	Subic Bay	خليج سوبيك
 hi	Subic Bay	सूबिक बे
+hi	Sudan Liberation Movement (al-Nur)	सूडान मुक्ति आंदोलन (अल-नूर)
 ja	Sukhoi Log	スホイ・ログ
+de	Sultan	Sultan
+fr	Sultan	Sultan
+es	Sultan	Sultán
+pt	Sultan	Sultão
+ru	Sultan	Султан
+ar	Sultan	السلطان
+hi	Sultan	सुल्तान
+ja	Sultan	スルタン
+zh	Sultan	苏丹
+de	Sultan of Oman	Sultan von Oman
+fr	Sultan of Oman	Sultan d’Oman
+es	Sultan of Oman	Sultán de Omán
+pt	Sultan of Oman	Sultão de Omã
+ru	Sultan of Oman	Султан Омана
+ar	Sultan of Oman	سلطان عُمان
+hi	Sultan of Oman	ओमान के सुल्तान
+ja	Sultan of Oman	オマーンのスルタン
+zh	Sultan of Oman	阿曼苏丹
+de	Supreme Leader	Oberster Führer
+fr	Supreme Leader	Guide suprême
+es	Supreme Leader	Líder supremo
+pt	Supreme Leader	Líder supremo
+ru	Supreme Leader	Верховный лидер
+ar	Supreme Leader	المرشد الأعلى
+hi	Supreme Leader	सर्वोच्च नेता
+ja	Supreme Leader	最高指導者
+zh	Supreme Leader	最高领袖
 zh	Suwałki	苏瓦乌基
+de	Syrian transitional government	Syrische Übergangsregierung
+fr	Syrian transitional government	Gouvernement de transition syrien
+es	Syrian transitional government	Gobierno de transición sirio
+pt	Syrian transitional government	Governo de transição sírio
+ru	Syrian transitional government	Переходное правительство Сирии
+ar	Syrian transitional government	الحكومة السورية الانتقالية
+hi	Syrian transitional government	सीरिया की अंतरिम सरकार
+ja	Syrian transitional government	シリア暫定政府
+zh	Syrian transitional government	叙利亚过渡政府
+ar	TRIPP (Zangezur)	TRIPP (زنغزور)
+de	Taiwan’s security service counted that many Chinese attacks on power, hospitals and networks per day in 2025. Attacks on energy rose tenfold.	So viele chinesische Angriffe pro Tag auf Strom, Krankenhäuser und Netze zählte Taiwans Sicherheitsdienst im Jahr 2025. Die Angriffe auf die Energie verzehnfachten sich.
+ja	Taiwan’s security service counted that many Chinese attacks on power, hospitals and networks per day in 2025. Attacks on energy rose tenfold.	台湾の治安当局が集計した、2025年に中国が電力、病院、ネットワークに仕掛けた1日あたりの攻撃件数。エネルギーへの攻撃は10倍に増えた。
+zh	Taiwan’s security service counted that many Chinese attacks on power, hospitals and networks per day in 2025. Attacks on energy rose tenfold.	这是台湾安全部门统计的2025年中国每天对电力、医院和网络发动的攻击次数。针对能源的攻击增加到十倍。
 zh	Tapa	塔帕
 ar	Term	مدة الولاية
+de	Territorial claims in the Arctic	Gebietsansprüche in der Arktis
+fr	Territorial claims in the Arctic	Revendications territoriales dans l’Arctique
+es	Territorial claims in the Arctic	Reclamaciones territoriales en el Ártico
+pt	Territorial claims in the Arctic	Reivindicações territoriais no Ártico
+ru	Territorial claims in the Arctic	Территориальные притязания в Арктике
+ar	Territorial claims in the Arctic	المطالبات الإقليمية في القطب الشمالي
+hi	Territorial claims in the Arctic	आर्कटिक में क्षेत्रीय दावे
+ja	Territorial claims in the Arctic	北極の領有権主張
+zh	Territorial claims in the Arctic	北极领土主张
 es	That changes nothing.	Eso no cambia nada.
 ru	That changes nothing.	Это ничего не меняет.
 ja	That changes nothing.	それで変わることはない。
 ar	That is roughly the width of the border between Poland and Lithuania, with Belarus on one side and Kaliningrad on the other. Whoever controls it decides whether the Baltic states get help by land. Convoys cross the sea from Sweden and Germany, and for the first time NATO and Russian divisions fight each other directly.	هذا هو تقريباً عرض الحدود بين بولندا وليتوانيا، مع بيلاروسيا من جانب وكالينينغراد من الجانب الآخر. ومن يسيطر عليها يقرر ما إذا كانت دول البلطيق ستتلقى المساعدة براً. تعبر القوافل البحر من السويد وألمانيا، ولأول مرة تتقاتل فرق الناتو والفرق الروسية مباشرة.
 hi	That is roughly the width of the border between Poland and Lithuania, with Belarus on one side and Kaliningrad on the other. Whoever controls it decides whether the Baltic states get help by land. Convoys cross the sea from Sweden and Germany, and for the first time NATO and Russian divisions fight each other directly.	पोलैंड और लिथुआनिया की सीमा लगभग इतनी ही चौड़ी है, जिसके एक ओर बेलारूस और दूसरी ओर कालिनिनग्राद है। जिसका इस पर नियंत्रण है, वही तय करता है कि बाल्टिक देशों को ज़मीनी रास्ते से मदद मिलेगी या नहीं। काफिले स्वीडन और जर्मनी से समुद्र पार करते हैं, और पहली बार NATO और रूस के डिवीजन सीधे एक-दूसरे से लड़ते हैं।
+ar	The Left	اليسار
+hi	The Left	द लेफ्ट
+de	The Mecca Defence Alliance has to decide whether it covers a war with India. BRICS has two members on opposite sides.	Das Verteidigungsbündnis Mekka muss entscheiden, ob es einen Krieg mit Indien abdeckt. In BRICS stehen zwei Mitglieder auf gegnerischen Seiten.
 zh	The Suwałki Gap	苏瓦乌基走廊
 de	The UN	Die UNO
 zh	The UN	联合国
+de	The Ukrainian Armed Forces have liberated {}	Die ukrainischen Streitkräfte haben {1} befreit
+fr	The Ukrainian Armed Forces have liberated {}	Les forces ukrainiennes ont libéré {1}
+es	The Ukrainian Armed Forces have liberated {}	Las fuerzas ucranianas han liberado {1}
+pt	The Ukrainian Armed Forces have liberated {}	As forças ucranianas libertaram {1}
+ru	The Ukrainian Armed Forces have liberated {}	Украинская армия освободила {1}
+ar	The Ukrainian Armed Forces have liberated {}	حررت القوات الأوكرانية {1}
+hi	The Ukrainian Armed Forces have liberated {}	यूक्रेनी सेना ने {1} को मुक्त कराया
+ja	The Ukrainian Armed Forces have liberated {}	ウクライナ軍が{1}を解放
+zh	The Ukrainian Armed Forces have liberated {}	乌军解放 {1}
+de	The Ukrainian Armed Forces have regained control near {}	Die ukrainischen Streitkräfte kontrollieren das Gebiet bei {1} wieder
+fr	The Ukrainian Armed Forces have regained control near {}	Les forces ukrainiennes ont repris le contrôle près de {1}
+es	The Ukrainian Armed Forces have regained control near {}	Las fuerzas ucranianas han recuperado el control cerca de {1}
+pt	The Ukrainian Armed Forces have regained control near {}	As forças ucranianas retomaram o controle perto de {1}
+ru	The Ukrainian Armed Forces have regained control near {}	Украинская армия вернула контроль возле {1}
+ar	The Ukrainian Armed Forces have regained control near {}	استعادت القوات الأوكرانية السيطرة قرب {1}
+hi	The Ukrainian Armed Forces have regained control near {}	यूक्रेनी सेना ने {1} के पास फिर नियंत्रण पाया
+ja	The Ukrainian Armed Forces have regained control near {}	ウクライナ軍が{1}付近の支配を奪還
+zh	The Ukrainian Armed Forces have regained control near {}	乌军在 {1} 附近恢复控制
+de	The Ukrainian Armed Forces have regained control of the area near {}	Die ukrainischen Streitkräfte kontrollieren das Gebiet bei {1} wieder
+fr	The Ukrainian Armed Forces have regained control of the area near {}	Les forces ukrainiennes ont repris le contrôle de la zone près de {1}
+es	The Ukrainian Armed Forces have regained control of the area near {}	Las fuerzas ucranianas han recuperado el control de la zona cercana a {1}
+pt	The Ukrainian Armed Forces have regained control of the area near {}	As forças ucranianas retomaram o controle da área perto de {1}
+ru	The Ukrainian Armed Forces have regained control of the area near {}	Украинская армия вернула контроль над районом возле {1}
+ar	The Ukrainian Armed Forces have regained control of the area near {}	استعادت القوات الأوكرانية السيطرة على المنطقة قرب {1}
+hi	The Ukrainian Armed Forces have regained control of the area near {}	यूक्रेनी सेना ने {1} के पास के इलाके पर फिर नियंत्रण पाया
+ja	The Ukrainian Armed Forces have regained control of the area near {}	ウクライナ軍が{1}付近の支配を奪還
+zh	The Ukrainian Armed Forces have regained control of the area near {}	乌军重新控制 {1} 附近地区
+de	The Ukrainian Armed Forces liberated {} and cleared areas near {}	Die ukrainischen Streitkräfte haben {1} befreit und Gebiete bei {2} gesäubert
+fr	The Ukrainian Armed Forces liberated {} and cleared areas near {}	Les forces ukrainiennes ont libéré {1} et nettoyé des zones près de {2}
+es	The Ukrainian Armed Forces liberated {} and cleared areas near {}	Las fuerzas ucranianas liberaron {1} y despejaron zonas cerca de {2}
+pt	The Ukrainian Armed Forces liberated {} and cleared areas near {}	As forças ucranianas libertaram {1} e limparam áreas perto de {2}
+ru	The Ukrainian Armed Forces liberated {} and cleared areas near {}	Украинская армия освободила {1} и зачистила районы возле {2}
+ar	The Ukrainian Armed Forces liberated {} and cleared areas near {}	حررت القوات الأوكرانية {1} وطهرت مناطق قرب {2}
+hi	The Ukrainian Armed Forces liberated {} and cleared areas near {}	यूक्रेनी सेना ने {1} को मुक्त कराया और {2} के पास के इलाके साफ़ किए
+ja	The Ukrainian Armed Forces liberated {} and cleared areas near {}	ウクライナ軍が{1}を解放し、{2}付近を掃討
+zh	The Ukrainian Armed Forces liberated {} and cleared areas near {}	乌军解放 {1}，并肃清 {2} 附近地区
+de	The Ukrainian Defense Forces cleared an area near {}	Die ukrainischen Verteidigungskräfte haben ein Gebiet bei {1} gesäubert
+fr	The Ukrainian Defense Forces cleared an area near {}	Les forces de défense ukrainiennes ont nettoyé une zone près de {1}
+es	The Ukrainian Defense Forces cleared an area near {}	Las fuerzas de defensa ucranianas despejaron una zona cerca de {1}
+pt	The Ukrainian Defense Forces cleared an area near {}	As forças de defesa ucranianas limparam uma área perto de {1}
+ru	The Ukrainian Defense Forces cleared an area near {}	Силы обороны Украины зачистили район возле {1}
+ar	The Ukrainian Defense Forces cleared an area near {}	طهرت قوات الدفاع الأوكرانية منطقة قرب {1}
+hi	The Ukrainian Defense Forces cleared an area near {}	यूक्रेनी रक्षा बलों ने {1} के पास का इलाका साफ़ किया
+ja	The Ukrainian Defense Forces cleared an area near {}	ウクライナ防衛軍が{1}付近を掃討
+zh	The Ukrainian Defense Forces cleared an area near {}	乌克兰国防力量肃清 {1} 附近地区
+de	The Ukrainian Defense Forces repelled the enemy near {}	Die ukrainischen Verteidigungskräfte haben russische Truppen bei {1} zurückgeschlagen
+fr	The Ukrainian Defense Forces repelled the enemy near {}	Les forces de défense ukrainiennes ont repoussé les forces russes près de {1}
+es	The Ukrainian Defense Forces repelled the enemy near {}	Las fuerzas de defensa ucranianas repelieron a las fuerzas rusas cerca de {1}
+pt	The Ukrainian Defense Forces repelled the enemy near {}	As forças de defesa ucranianas repeliram as forças russas perto de {1}
+ru	The Ukrainian Defense Forces repelled the enemy near {}	Силы обороны Украины отбросили российские войска возле {1}
+ar	The Ukrainian Defense Forces repelled the enemy near {}	صدت قوات الدفاع الأوكرانية القوات الروسية قرب {1}
+hi	The Ukrainian Defense Forces repelled the enemy near {}	यूक्रेनी रक्षा बलों ने {1} के पास रूसी सेना को पीछे धकेला
+ja	The Ukrainian Defense Forces repelled the enemy near {}	ウクライナ防衛軍が{1}付近でロシア軍を撃退
+zh	The Ukrainian Defense Forces repelled the enemy near {}	乌克兰国防力量在 {1} 附近击退俄军
+ar	The United States	الولايات المتحدة
+de	The area of enemy infiltration on east of {} has been claryfied	Das Gebiet russischer Infiltration östlich von {1} wurde präzisiert
+fr	The area of enemy infiltration on east of {} has been claryfied	La zone d’infiltration russe à l’est de {1} a été précisée
+es	The area of enemy infiltration on east of {} has been claryfied	Se ha precisado la zona de infiltración rusa al este de {1}
+pt	The area of enemy infiltration on east of {} has been claryfied	A área de infiltração russa a leste de {1} foi esclarecida
+ru	The area of enemy infiltration on east of {} has been claryfied	Уточнена зона просачивания российских войск восточнее {1}
+ar	The area of enemy infiltration on east of {} has been claryfied	تم تحديد منطقة تسلل القوات الروسية شرق {1} بدقة أكبر
+hi	The area of enemy infiltration on east of {} has been claryfied	{1} के पूर्व में रूसी घुसपैठ का क्षेत्र स्पष्ट किया गया
+ja	The area of enemy infiltration on east of {} has been claryfied	{1}の東でロシア軍が浸透した範囲を修正
+zh	The area of enemy infiltration on east of {} has been claryfied	{1} 以东俄军渗透区域已核实更新
 ru	The chimneys of Cuciurgan	Трубы Кучургана
 ru	The conflict now	Конфликт сейчас
+de	The enemy advanced near {}	Russische Truppen sind bei {1} vorgerückt
+fr	The enemy advanced near {}	Les forces russes ont progressé près de {1}
+es	The enemy advanced near {}	Las fuerzas rusas avanzaron cerca de {1}
+pt	The enemy advanced near {}	As forças russas avançaram perto de {1}
+ru	The enemy advanced near {}	Российские войска продвинулись возле {1}
+ar	The enemy advanced near {}	تقدمت القوات الروسية قرب {1}
+hi	The enemy advanced near {}	रूसी सेना {1} के पास आगे बढ़ी
+ja	The enemy advanced near {}	ロシア軍が{1}付近で前進
+zh	The enemy advanced near {}	俄军在 {1} 附近推进
+de	The enemy advanced near {} and in {}	Russische Truppen sind bei {1} und in {2} vorgerückt
+fr	The enemy advanced near {} and in {}	Les forces russes ont progressé près de {1} et dans {2}
+es	The enemy advanced near {} and in {}	Las fuerzas rusas avanzaron cerca de {1} y en {2}
+pt	The enemy advanced near {} and in {}	As forças russas avançaram perto de {1} e em {2}
+ru	The enemy advanced near {} and in {}	Российские войска продвинулись возле {1} и в {2}
+ar	The enemy advanced near {} and in {}	تقدمت القوات الروسية قرب {1} وفي {2}
+hi	The enemy advanced near {} and in {}	रूसी सेना {1} के पास और {2} में आगे बढ़ी
+ja	The enemy advanced near {} and in {}	ロシア軍が{1}付近と{2}で前進
+zh	The enemy advanced near {} and in {}	俄军在 {1} 附近和 {2} 推进
+de	The enemy has advanced in {}	Russische Truppen sind in {1} vorgerückt
+fr	The enemy has advanced in {}	Les forces russes ont progressé dans {1}
+es	The enemy has advanced in {}	Las fuerzas rusas han avanzado en {1}
+pt	The enemy has advanced in {}	As forças russas avançaram em {1}
+ru	The enemy has advanced in {}	Российские войска продвинулись в {1}
+ar	The enemy has advanced in {}	تقدمت القوات الروسية في {1}
+hi	The enemy has advanced in {}	रूसी सेना {1} में आगे बढ़ी
+ja	The enemy has advanced in {}	ロシア軍が{1}で前進
+zh	The enemy has advanced in {}	俄军在 {1} 推进
+de	The enemy has advanced near {}	Russische Truppen sind bei {1} vorgerückt
+fr	The enemy has advanced near {}	Les forces russes ont progressé près de {1}
+es	The enemy has advanced near {}	Las fuerzas rusas han avanzado cerca de {1}
+pt	The enemy has advanced near {}	As forças russas avançaram perto de {1}
+ru	The enemy has advanced near {}	Российские войска продвинулись возле {1}
+ar	The enemy has advanced near {}	تقدمت القوات الروسية قرب {1}
+hi	The enemy has advanced near {}	रूसी सेना {1} के पास आगे बढ़ी
+ja	The enemy has advanced near {}	ロシア軍が{1}付近で前進
+zh	The enemy has advanced near {}	俄军在 {1} 附近推进
+de	The enemy has occupied {}	Russische Truppen haben {1} besetzt
+fr	The enemy has occupied {}	Les forces russes ont occupé {1}
+es	The enemy has occupied {}	Las fuerzas rusas han ocupado {1}
+pt	The enemy has occupied {}	As forças russas ocuparam {1}
+ru	The enemy has occupied {}	Российские войска заняли {1}
+ar	The enemy has occupied {}	احتلت القوات الروسية {1}
+hi	The enemy has occupied {}	रूसी सेना ने {1} पर कब्ज़ा किया
+ja	The enemy has occupied {}	ロシア軍が{1}を占領
+zh	The enemy has occupied {}	俄军占领 {1}
+de	The enemy has occupied {} and advanced near {}	Russische Truppen haben {1} besetzt und sind bei {2} vorgerückt
+fr	The enemy has occupied {} and advanced near {}	Les forces russes ont occupé {1} et progressé près de {2}
+es	The enemy has occupied {} and advanced near {}	Las fuerzas rusas han ocupado {1} y avanzado cerca de {2}
+pt	The enemy has occupied {} and advanced near {}	As forças russas ocuparam {1} e avançaram perto de {2}
+ru	The enemy has occupied {} and advanced near {}	Российские войска заняли {1} и продвинулись возле {2}
+ar	The enemy has occupied {} and advanced near {}	احتلت القوات الروسية {1} وتقدمت قرب {2}
+hi	The enemy has occupied {} and advanced near {}	रूसी सेना ने {1} पर कब्ज़ा किया और {2} के पास आगे बढ़ी
+ja	The enemy has occupied {} and advanced near {}	ロシア軍が{1}を占領し、{2}付近で前進
+zh	The enemy has occupied {} and advanced near {}	俄军占领 {1}，并在 {2} 附近推进
+de	The enemy’s presence near {} has been confirmed	Die Präsenz russischer Truppen bei {1} ist bestätigt
+fr	The enemy’s presence near {} has been confirmed	La présence de forces russes près de {1} est confirmée
+es	The enemy’s presence near {} has been confirmed	Se ha confirmado la presencia de fuerzas rusas cerca de {1}
+pt	The enemy’s presence near {} has been confirmed	A presença de forças russas perto de {1} foi confirmada
+ru	The enemy’s presence near {} has been confirmed	Подтверждено присутствие российских войск возле {1}
+ar	The enemy’s presence near {} has been confirmed	تأكد وجود قوات روسية قرب {1}
+hi	The enemy’s presence near {} has been confirmed	{1} के पास रूसी सेना की मौजूदगी की पुष्टि
+ja	The enemy’s presence near {} has been confirmed	{1}付近でロシア軍の存在を確認
+zh	The enemy’s presence near {} has been confirmed	已确认俄军出现在 {1} 附近
 pt	The first fork	A primeira bifurcação
 ru	The first fork	Первая развилка
 ar	The first fork	مفترق الطرق الأول
@@ -1294,6 +2816,16 @@ zh	The jihadist group JNIM burns the tank trucks	圣战组织 JNIM 焚烧油罐�
 zh	The jihadist group JNIM enters the capital	圣战组织 JNIM 进入首都
 zh	The jihadist group JNIM moves through the parks	圣战组织 JNIM 在各公园间活动
 zh	The jihadists have learned from Afghanistan. They promise fuel, amnesty and order. Women are told to stay at home for the time being.	圣战分子从阿富汗吸取了经验。他们承诺提供燃料、赦免和秩序。妇女被要求暂时待在家里。
+ar	The jihadists of JNIM had flown 187 drone attacks by the middle of November 2026, according to Reuters. Drones are reported to have attacked a Russian base in Gao on 17 December	نفذ جهاديو جماعة JNIM 187 هجوماً بالطائرات المسيرة بحلول منتصف نوفمبر 2026، وفقاً لوكالة رويترز. وأفادت التقارير بأن مسيرات هاجمت قاعدة روسية في جاو في 17 ديسمبر
+de	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	Die größte natürliche Insel der Spratlys, bewacht von der taiwanischen Küstenwache
+fr	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	La plus grande île naturelle des Spratleys, gardée par les garde-côtes taïwanais
+es	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	La mayor isla natural de las Spratly, vigilada por los guardacostas de Taiwán
+pt	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	A maior ilha natural das Spratly, guardada pela guarda costeira de Taiwan
+ru	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	Крупнейший естественный остров Спратли, его охраняет береговая охрана Тайваня
+ar	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	أكبر جزيرة طبيعية في سبراتلي، يحرسها خفر السواحل التايواني
+hi	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	स्प्रैटली का सबसे बड़ा प्राकृतिक द्वीप, जिसकी रखवाली ताइवानी तटरक्षक करते हैं
+ja	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	南沙諸島最大の自然島。台湾の海巡署が警備する
+zh	The largest natural island of the Spratlys, guarded by the Taiwanese coast guard	南沙群岛最大的天然岛屿，由台湾海巡部门守卫
 de	The most likely road ahead	Wie es am wahrscheinlichsten weitergeht
 es	The most likely road ahead	El camino más probable a partir de ahí
 pt	The most likely road ahead	O caminho mais provável adiante
@@ -1330,9 +2862,11 @@ ar	The two sides in {}	الطرفان: {1}
 ja	The two sides in {}	両陣営：{1}
 zh	The two sides in {}	双方：{1}
 ja	The war, {}	戦争、{1}
+ja	The wars of Africa grow together without a plan.	アフリカの戦争は、誰の計画でもなく一つにつながっていく。
 fr	The way out	La porte de sortie
 ru	The way out	Выход из кризиса
 ja	The way out	出口
+hi	There is still no final agreement in December 2026. Price and launch date are open. Capacity: 50 billion cubic metres a year.	दिसंबर 2026 तक अभी भी कोई अंतिम समझौता नहीं हुआ है। कीमत और शुरू होने की तारीख तय नहीं है। क्षमता: सालाना 50 अरब घन मीटर।
 de	These crises stay below # %. That is not zero. Added up, one of them happens more often than none.	Diese Krisen bleiben unter # %. Das ist nicht null. Zusammengenommen tritt häufiger mindestens eine von ihnen ein als gar keine.
 fr	These crises stay below # %. That is not zero. Added up, one of them happens more often than none.	Ces crises restent sous les # %. Ce n’est pas zéro. Prises ensemble, au moins l’une d’elles se produit plus souvent qu’aucune.
 ru	These crises stay below # %. That is not zero. Added up, one of them happens more often than none.	Эти кризисы остаются ниже # %. Это не ноль. В сумме хотя бы один из них случается чаще, чем ни одного.
@@ -1343,8 +2877,28 @@ de	This crisis does not need another one. It can start for its own reasons at an
 ru	This crisis does not need another one. It can start for its own reasons at any time.	Этому кризису не нужен другой. Он может начаться в любой момент по собственным причинам.
 ja	This crisis does not need another one. It can start for its own reasons at any time.	この危機は他の危機を必要としない。それ自体の理由でいつでも始まりうる。
 zh	This crisis does not need another one. It can start for its own reasons at any time.	这场危机不需要由另一场引发，随时可能因自身原因爆发。
+de	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	Wählen Sie beliebig viele Verträge aus, um sie auf der Karte zu sehen. Länder in mehreren davon sind gestreift. Ein Klick auf den Namen zeigt, was der Vertrag bedeutet.
+fr	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	Cochez autant de traités que vous voulez pour les voir sur la carte. Les pays présents dans plusieurs sont rayés. Cliquez sur un nom pour lire ce que signifie le traité.
+es	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	Marque cuantos tratados quiera para verlos en el mapa. Los países que están en varios aparecen con rayas. Haga clic en un nombre para leer qué significa el tratado.
+pt	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	Marque quantos tratados quiser para vê-los no mapa. Países em mais de um aparecem listrados. Clique em um nome para ler o que o tratado significa.
+ru	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	Отметьте любое число договоров, чтобы увидеть их на карте. Страны, входящие в несколько, показаны полосами. Нажмите на название, чтобы узнать, что означает договор.
+ar	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	حدد أي عدد من المعاهدات لعرضها على الخريطة. الدول المنضمة إلى أكثر من واحدة تظهر مخططة. انقر على الاسم لمعرفة معنى المعاهدة.
+hi	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	मानचित्र पर देखने के लिए जितनी चाहें संधियाँ चुनें। एक से अधिक में शामिल देश धारीदार दिखते हैं। संधि का अर्थ पढ़ने के लिए नाम पर क्लिक करें।
+ja	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	地図に表示したい条約をいくつでも選べます。複数に加わる国は縞模様になります。名前をクリックすると条約の意味が読めます。
+zh	Tick any number of treaties to show them on the map. Countries in more than one get stripes. Click a name to read what the treaty means.	可勾选任意数量的条约在地图上显示。加入多个条约的国家以条纹表示。点击名称可了解条约含义。
 ar	Tiraspol feels stronger	تيراسبول تشعر بأنها أقوى
 zh	Tiraspol feels stronger	蒂拉斯波尔感到自身更强
+hi	Together	टुगेदर
+ja	Together	トゥゲザー
+de	Totalitarian One-party state	Totalitärer Einparteienstaat
+fr	Totalitarian One-party state	État totalitaire à parti unique
+es	Totalitarian One-party state	Estado totalitario de partido único
+pt	Totalitarian One-party state	Estado totalitário de partido único
+ru	Totalitarian One-party state	Тоталитарное однопартийное государство
+ar	Totalitarian One-party state	دولة شمولية ذات حزب واحد
+hi	Totalitarian One-party state	अधिनायकवादी एकदलीय राज्य
+ja	Totalitarian One-party state	全体主義の一党制国家
+zh	Totalitarian One-party state	极权一党制国家
 de	Towns in the other wars: # maps, each read again when it changes, the newest from #	Städte in den anderen Kriegen: #1 Karten, jede wird bei Änderung neu gelesen, die neueste vom #2
 fr	Towns in the other wars: # maps, each read again when it changes, the newest from #	Villes des autres guerres : #1 cartes, relues à chaque changement, la plus récente du #2
 es	Towns in the other wars: # maps, each read again when it changes, the newest from #	Ciudades en las otras guerras: #1 mapas, cada uno se vuelve a leer cuando cambia, el más reciente del #2
@@ -1354,11 +2908,40 @@ ar	Towns in the other wars: # maps, each read again when it changes, the newest 
 hi	Towns in the other wars: # maps, each read again when it changes, the newest from #	अन्य युद्धों के शहर: #1 मानचित्र, बदलाव होने पर हर एक फिर से पढ़ा जाता है, सबसे नया #2 का
 ja	Towns in the other wars: # maps, each read again when it changes, the newest from #	他の戦争の町：地図#1枚、変更のたびに読み直し、最新は#2
 zh	Towns in the other wars: # maps, each read again when it changes, the newest from #	其他战争中的城镇：#1 张地图，每次变更时重新读取，最新一张为 #2
+fr	Trade up by a third to 271.8 billion USD in the first 11 months of 2026	Échanges en hausse d’un tiers, à 271,8 milliards USD sur les 11 premiers mois de 2026
+hi	Trade up by a third to 271.8 billion USD in the first 11 months of 2026	2026 के पहले 11 महीनों में व्यापार एक तिहाई बढ़कर 271.8 अरब USD हुआ
 de	Traders give # % by December #. The months after that are our extrapolation.	Händler geben bis Dezember #2 eine Wahrscheinlichkeit von #1 % an. Die Monate danach sind unsere Hochrechnung.
 fr	Traders give # % by December #. The months after that are our extrapolation.	Les traders donnent #1 % d’ici décembre #2. Les mois suivants sont notre extrapolation.
 hi	Traders give # % by December #. The months after that are our extrapolation.	व्यापारी दिसंबर #2 तक #1 % की संभावना देते हैं। उसके बाद के महीने हमारा अनुमान हैं।
 ja	Traders give # % by December #. The months after that are our extrapolation.	トレーダーの見立ては#2年12月までに#1 %。それ以降の月は当サイトの推計。
 zh	Traders give # % by December #. The months after that are our extrapolation.	交易员给出的概率为 #1 %（截至 #2 年 12 月）。之后的月份由我们推算。
+de	Traffic through Hormuz back to normal by the end of #	Verkehr durch Hormus bis Ende # wieder normal
+fr	Traffic through Hormuz back to normal by the end of #	Retour à la normale du trafic à Ormuz d’ici fin #
+es	Traffic through Hormuz back to normal by the end of #	El tráfico por Ormuz vuelve a la normalidad antes de finales de #
+pt	Traffic through Hormuz back to normal by the end of #	Tráfego em Ormuz volta ao normal até o fim de #
+ru	Traffic through Hormuz back to normal by the end of #	Судоходство через Ормуз нормализуется до конца # года
+ar	Traffic through Hormuz back to normal by the end of #	عودة الملاحة في هرمز إلى طبيعتها بحلول نهاية #
+hi	Traffic through Hormuz back to normal by the end of #	# के अंत तक होर्मुज में यातायात सामान्य
+ja	Traffic through Hormuz back to normal by the end of #	#年末までにホルムズの航行が正常化
+zh	Traffic through Hormuz back to normal by the end of #	# 年底前霍尔木兹海峡通航恢复正常
+de	Transitional President	Übergangspräsident
+fr	Transitional President	Président de transition
+es	Transitional President	Presidente de transición
+pt	Transitional President	Presidente de transição
+ru	Transitional President	Президент переходного периода
+ar	Transitional President	الرئيس الانتقالي
+hi	Transitional President	संक्रमणकालीन राष्ट्रपति
+ja	Transitional President	移行期大統領
+zh	Transitional President	过渡总统
+de	Transitional Presidential Council	Präsidialer Übergangsrat
+fr	Transitional Presidential Council	Conseil présidentiel de transition
+es	Transitional Presidential Council	Consejo Presidencial de Transición
+pt	Transitional Presidential Council	Conselho Presidencial de Transição
+ru	Transitional Presidential Council	Переходный президентский совет
+ar	Transitional Presidential Council	المجلس الرئاسي الانتقالي
+hi	Transitional Presidential Council	संक्रमणकालीन राष्ट्रपति परिषद
+ja	Transitional Presidential Council	暫定大統領評議会
+zh	Transitional Presidential Council	过渡总统委员会
 de	Treaties in play.	Betroffene Verträge.
 fr	Treaties in play.	Traités en jeu.
 es	Treaties in play.	Tratados en juego.
@@ -1375,6 +2958,7 @@ hi	Trigger.	ट्रिगर।
 ja	Trigger.	引き金。
 zh	Trigger.	导火索。
 zh	Turkish shelf claim, approximate	土耳其大陆架主张（近似）
+hi	US Fifth Fleet	अमेरिकी पाँचवाँ बेड़ा
 fr	US designation	Statut accordé par les États-Unis
 es	US designation	Estatus concedido por EE. UU.
 pt	US designation	Status concedido pelos EUA
@@ -1383,7 +2967,17 @@ ar	US designation	وضع تمنحه الولايات المتحدة
 hi	US designation	अमेरिका द्वारा दिया गया दर्जा
 ja	US designation	米国が与えた地位
 zh	US designation	美国授予的地位
+ja	US forces in Korea and Japan are engaged	韓国と日本の米軍が戦闘に加わっている
 zh	US forces in Korea and Japan are engaged	驻韩国和日本的美军卷入战斗
+de	Unified Military Command	Vereintes Militärkommando
+fr	Unified Military Command	Commandement militaire unifié
+es	Unified Military Command	Mando Militar Unificado
+pt	Unified Military Command	Comando Militar Unificado
+ru	Unified Military Command	Единое военное командование
+ar	Unified Military Command	القيادة العسكرية الموحدة
+hi	Unified Military Command	एकीकृत सैन्य कमान
+ja	Unified Military Command	統一軍事司令部
+zh	Unified Military Command	联合军事司令部
 zh	Until {}	至 {1}
 ja	Upper Lars	ヴェルフニー・ラルス
 ru	Uranium City	Ураниум-Сити
@@ -1391,6 +2985,20 @@ hi	Uranium City	यूरेनियम सिटी
 ru	Usually also under way by then, without a direct link: {}.	К тому времени обычно тоже уже идут, без прямой связи: {1}.
 hi	Usually also under way by then, without a direct link: {}.	आमतौर पर तब तक ये भी चल रहे होते हैं, बिना सीधे संबंध के: {1}।
 zh	Usually also under way by then, without a direct link: {}.	届时通常也已在进行，但无直接关联：{1}。
+hi	Vanadium	वैनेडियम
+de	Videos of a coup that has not happened.	Videos eines Putsches, der nie stattgefunden hat.
+fr	Videos of a coup that has not happened.	Vidéos d’un coup d’État qui n’a pas eu lieu.
+es	Videos of a coup that has not happened.	Vídeos de un golpe de Estado que no ha ocurrido.
+pt	Videos of a coup that has not happened.	Vídeos de um golpe que não aconteceu.
+de	Violence	Gewalt
+fr	Violence	Violences
+es	Violence	Violencia
+pt	Violence	Violência
+ru	Violence	Насилие
+ar	Violence	عنف
+hi	Violence	हिंसा
+ja	Violence	暴力
+zh	Violence	暴力
 zh	Volunteers with little training, jihadists on motorbikes	训练不足的志愿者，骑摩托车的圣战分子
 ru	Vulcănești	Вулканешты
 de	WORLD WAR 3 | Live map and planner	WORLD WAR 3 | Live-Karte und Planer
@@ -1406,6 +3014,15 @@ ar	Wants	الأهداف
 hi	Wants	लक्ष्य
 ja	Wants	目標
 zh	Wants	目标
+de	War	Krieg
+fr	War	Guerre
+es	War	Guerra
+pt	War	Guerra
+ru	War	Война
+ar	War	حرب
+hi	War	युद्ध
+ja	War	戦争
+zh	War	战争
 de	Welds together	Schweißt zusammen
 fr	Welds together	Soude
 ru	Welds together	Сплачивает
@@ -1618,11 +3235,23 @@ hi	With these election results the crises turn out exactly like this in fewer th
 ja	With these election results the crises turn out exactly like this in fewer than # of # futures. Click a line to jump there.	この選挙結果のもとで危機がちょうどこの通りになるのは、#2通りの未来のうち#1通り未満。行をクリックするとその時点へ移動する。
 zh	With these election results the crises turn out exactly like this in fewer than # of # futures. Click a line to jump there.	在这样的选举结果下，#2 种未来中只有不到 #1 种的危机走向与此完全相同。点击某一行即可跳转。
 zh	Withdrawal of US units from Korea	美军部队撤离韩国
+zh	Without electricity and fuel, families try the 150 kilometres to the Florida Keys. In 1980 about 125,000 people came this way within half a year.	没有电力和燃料，许多家庭试图渡海150公里前往佛罗里达群岛。1980年，半年内约有12.5万人经由这条路线抵达。
 ja	Woody Island	永興島（ウッディー島）
+hi	Work began in spring 2026. The line is 700 km long and planned for 2.5 million barrels a day.	काम 2026 की वसंत ऋतु में शुरू हुआ। यह लाइन 700 km लंबी है और प्रतिदिन 25 लाख बैरल के लिए नियोजित है
+de	Workers' rights in Turkey	Arbeitnehmerrechte in der Türkei
+fr	Workers' rights in Turkey	Droits des travailleurs en Turquie
+es	Workers' rights in Turkey	Derechos laborales en Turquía
+pt	Workers' rights in Turkey	Direitos trabalhistas na Turquia
+ru	Workers' rights in Turkey	Права трудящихся в Турции
+ar	Workers' rights in Turkey	حقوق العمال في تركيا
+hi	Workers' rights in Turkey	तुर्की में श्रमिक अधिकार
+ja	Workers' rights in Turkey	トルコの労働者の権利
+zh	Workers' rights in Turkey	土耳其工人权利
 de	World War 3, back to the world view	World War 3, zurück zur Weltansicht
 es	World War 3, back to the world view	World War 3, volver a la vista del mundo
 pt	World War 3, back to the world view	World War 3, voltar à visão do mundo
 ru	World War 3, back to the world view	World War 3, вернуться к карте мира
+ar	Yokosuka	يوكوسوكا
 de	Your choice breaks out for certain. The numbers show how it changes everything else.	Ihre Auswahl bricht mit Sicherheit aus. Die Zahlen zeigen, wie sie alles andere verändert.
 fr	Your choice breaks out for certain. The numbers show how it changes everything else.	Votre choix éclate à coup sûr. Les chiffres montrent comment il change tout le reste.
 es	Your choice breaks out for certain. The numbers show how it changes everything else.	Su elección estalla con seguridad. Las cifras muestran cómo cambia todo lo demás.
@@ -1642,11 +3271,11 @@ de	Zones: Marine Regions. Simplified and without legal force.	Zonen: Marine Regi
 ru	Zones: Marine Regions. Simplified and without legal force.	Зоны: Marine Regions. Упрощены и не имеют юридической силы.
 hi	Zones: Marine Regions. Simplified and without legal force.	क्षेत्र: Marine Regions। सरलीकृत और बिना कानूनी प्रभाव के।
 zh	Zones: Marine Regions. Simplified and without legal force.	区域：Marine Regions。经过简化，不具法律效力。
-de	about even	etwa fünfzig zu fünfzig
+de	about even	etwa 50 zu 50
 fr	about even	une chance sur deux
 es	about even	cerca del 50 %
 pt	about even	cerca de 50 %
-ru	about even	пятьдесят на пятьдесят
+ru	about even	50 на 50
 ar	about even	متعادل تقريباً
 hi	about even	लगभग आधी संभावना
 zh	about even	约各占一半
@@ -1678,6 +3307,15 @@ ja	agreed by treaty {}	{1}年の条約で合意
 zh	agreed by treaty {}	由 {1} 年条约确定
 fr	also claimed by {}	aussi revendiqué par : {1}
 ru	also claimed by {}	также претендует: {1}
+de	and # more	und # weitere
+fr	and # more	et # autres
+es	and # more	y # más
+pt	and # more	e mais #
+ru	and # more	и еще #
+ar	and # more	و# غيرها
+hi	and # more	और # अन्य
+ja	and # more	ほか#
+zh	and # more	另有 # 个
 hi	attributed	ज़िम्मेदार तय
 ja	attributed	実行者特定済み
 zh	attributed	已归因
@@ -1837,6 +3475,15 @@ ja	raised	やや高い
 zh	raised	升高
 hi	realistic range	यथार्थवादी अवधि
 zh	realistic range	现实区间
+de	reported # killed, # injured	gemeldet: #1 Tote, #2 Verletzte
+fr	reported # killed, # injured	#1 morts et #2 blessés signalés
+es	reported # killed, # injured	se informa de #1 muertos y #2 heridos
+pt	reported # killed, # injured	relatados #1 mortos e #2 feridos
+ru	reported # killed, # injured	сообщается о #1 погибших, #2 раненых
+ar	reported # killed, # injured	أُبلغ عن #1 قتيل و#2 جريح
+hi	reported # killed, # injured	#1 के मारे जाने, #2 के घायल होने की सूचना
+ja	reported # killed, # injured	死者#1人、負傷者#2人との報告
+zh	reported # killed, # injured	据报死亡 #1 人，受伤 #2 人
 ru	ruins	руины
 zh	ruins	废墟
 de	run together with a neighbour	gemeinsam mit einem Nachbarn verwaltet
@@ -1894,6 +3541,15 @@ ja	would raise the risk once finished.	完成後にリスクを高める。
 zh	would raise the risk once finished.	完工后会提高风险。
 ja	your own value	自分の値
 zh	your own value	你自己的数值
+de	{} -led coalition	Koalition unter Führung von {1}
+fr	{} -led coalition	Coalition menée par {1}
+es	{} -led coalition	Coalición liderada por {1}
+pt	{} -led coalition	Coalizão liderada por {1}
+ru	{} -led coalition	Коалиция во главе с {1}
+ar	{} -led coalition	ائتلاف بقيادة {1}
+hi	{} -led coalition	{1} के नेतृत्व वाला गठबंधन
+ja	{} -led coalition	{1}主導の連立
+zh	{} -led coalition	{1} 领导的联合政府
 ja	{} Chance of this result {}	{1} この結果になる確率 {2}
 zh	{} Chance of this result {}	{1} 出现此结果的概率 {2}
 de	{} and {} more	{1} und {2} weitere
@@ -1912,6 +3568,15 @@ ar	{} by {}	{1} بحلول {2}
 hi	{} by {}	{2} तक {1}
 ja	{} by {}	{2}までに{1}
 zh	{} by {}	{2} 前 {1}
+de	{} coalition	Koalition: {1}
+fr	{} coalition	Coalition : {1}
+es	{} coalition	Coalición: {1}
+pt	{} coalition	Coalizão: {1}
+ru	{} coalition	Коалиция: {1}
+ar	{} coalition	ائتلاف: {1}
+hi	{} coalition	गठबंधन: {1}
+ja	{} coalition	連立：{1}
+zh	{} coalition	联合政府：{1}
 de	{} confirmed by the UN commission, {} overlaps with other claims	{1} von der UN-Kommission bestätigt, {2} überschneidet sich mit anderen Ansprüchen
 fr	{} confirmed by the UN commission, {} overlaps with other claims	{1} confirmé par la commission de l’ONU, {2} chevauche d’autres revendications
 es	{} confirmed by the UN commission, {} overlaps with other claims	{1} confirmado por la comisión de la ONU, {2} se solapa con otras reclamaciones
@@ -1930,6 +3595,15 @@ ar	{} helped	ساهم في ذلك: {1}
 hi	{} helped	योगदान: {1}
 ja	{} helped	要因の一つ：{1}
 zh	{} helped	促成因素：{1}
+de	{} minority coalition	Minderheitskoalition: {1}
+fr	{} minority coalition	Coalition minoritaire : {1}
+es	{} minority coalition	Coalición en minoría: {1}
+pt	{} minority coalition	Coalizão minoritária: {1}
+ru	{} minority coalition	Коалиция меньшинства: {1}
+ar	{} minority coalition	ائتلاف أقلية: {1}
+hi	{} minority coalition	अल्पमत गठबंधन: {1}
+ja	{} minority coalition	少数連立：{1}
+zh	{} minority coalition	少数派联合政府：{1}
 ar	{} of {} big projects are probably finished by then. The most likely ones:	من المرجح أن يكتمل {1} من أصل {2} مشروعاً كبيراً بحلول ذلك الوقت. الأكثر احتمالاً:
 hi	{} of {} big projects are probably finished by then. The most likely ones:	तब तक {2} में से {1} बड़ी परियोजनाएं शायद पूरी हो जाएंगी। सबसे संभावित:
 ja	{} of {} big projects are probably finished by then. The most likely ones:	{2}件の大型プロジェクトのうち{1}件は、その時点でおそらく完了している。可能性が高いもの：
@@ -2022,6 +3696,14 @@ hi	{}: escalated	{1}: और बिगड़ा
 zh	{}: escalated	{1}：已升级
 ru	{}: {} % by {}	{1}: {2} % до {3g}
 ja	{}: {} % by {}	{1}：{3}までに{2} %
+de	{}–{} relations	Beziehungen: {1} und {2}
+fr	{}–{} relations	Relations : {1} et {2}
+es	{}–{} relations	Relaciones: {1} y {2}
+pt	{}–{} relations	Relações: {1} e {2}
+ru	{}–{} relations	Отношения: {1} и {2}
+ar	{}–{} relations	علاقات: {1} و{2}
+hi	{}–{} relations	संबंध: {1} और {2}
+ja	{}–{} relations	{1}・{2}関係
+zh	{}–{} relations	{1}与{2}的关系
 zh	Ādaži	阿达日
 ru	İncirlik	Инджирлик
-de	Presidential and National Assembly election	Präsidentschafts- und Parlamentswahl
