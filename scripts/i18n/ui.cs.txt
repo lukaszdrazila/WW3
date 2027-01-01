@@ -1259,3 +1259,6 @@ Northern Cyprus ⇒ Severní Kypr
 Other ⇒ Jiné
 Held by {} ⇒ Drží: {1}
 Chance of this result # % ⇒ Šance na tento výsledek # %
+Intensity # of #, steady. ⇒ Intenzita # z #, beze změny.
+Intensity # of #, escalating. ⇒ Intenzita # z #, vyhrocuje se.
+The text describes the present, the map shows {}. ⇒ Text popisuje současnost, mapa ukazuje {1}.

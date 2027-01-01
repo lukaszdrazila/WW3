@@ -1257,5 +1257,8 @@
 "Northern Cyprus",
 "Other",
 "Held by {}",
-"Chance of this result # %"
+"Chance of this result # %",
+"Intensity # of #, steady.",
+"Intensity # of #, escalating.",
+"The text describes the present, the map shows {}."
 ]

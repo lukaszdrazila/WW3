@@ -1407,6 +1407,24 @@ ar	Intensity # of #	مستوى الحدة #1 من #2
 hi	Intensity # of #	तीव्रता #1/#2
 ja	Intensity # of #	強度 #1/#2
 zh	Intensity # of #	强度 #1/#2
+de	Intensity # of #, escalating.	Intensität #1 von #2, eskalierend.
+fr	Intensity # of #, escalating.	Intensité #1 sur #2, en escalade.
+es	Intensity # of #, escalating.	Intensidad #1 de #2, en escalada.
+pt	Intensity # of #, escalating.	Intensidade #1 de #2, em escalada.
+ru	Intensity # of #, escalating.	Интенсивность #1 из #2, обостряется.
+ar	Intensity # of #, escalating.	مستوى الحدة #1 من #2، في تصاعد.
+hi	Intensity # of #, escalating.	तीव्रता #1/#2, बढ़ रही है।
+ja	Intensity # of #, escalating.	強度 #1/#2、激化。
+zh	Intensity # of #, escalating.	强度 #1/#2，正在升级。
+de	Intensity # of #, steady.	Intensität #1 von #2, unverändert.
+fr	Intensity # of #, steady.	Intensité #1 sur #2, stable.
+es	Intensity # of #, steady.	Intensidad #1 de #2, estable.
+pt	Intensity # of #, steady.	Intensidade #1 de #2, estável.
+ru	Intensity # of #, steady.	Интенсивность #1 из #2, без изменений.
+ar	Intensity # of #, steady.	مستوى الحدة #1 من #2، مستقر.
+hi	Intensity # of #, steady.	तीव्रता #1/#2, स्थिर।
+ja	Intensity # of #, steady.	強度 #1/#2、横ばい。
+zh	Intensity # of #, steady.	强度 #1/#2，稳定。
 de	Interim President	Interimspräsident
 fr	Interim President	Président par intérim
 es	Interim President	Presidente interino
@@ -1513,6 +1531,15 @@ hi	Kant	कांत
 zh	Kant	坎特
 de	Kazakh in-situ mines	Kasachische In-situ-Bergwerke
 ru	Keflavík	Кефлавик
+de	Key dates	Wichtige Daten
+fr	Key dates	Dates clés
+es	Key dates	Fechas clave
+pt	Key dates	Datas importantes
+ru	Key dates	Главные даты
+ar	Key dates	تواريخ مهمة
+hi	Key dates	मुख्य तिथियाँ
+ja	Key dates	重要な日付
+zh	Key dates	关键日期
 ja	Khouribga	フリブガ
 de	Khyber Pakhtunkhwa, the former tribal areas	Khyber Pakhtunkhwa, die früheren Stammesgebiete
 fr	Khyber Pakhtunkhwa, the former tribal areas	Khyber Pakhtunkhwa, les anciennes zones tribales
@@ -2209,6 +2236,7 @@ hi	President-elect	निर्वाचित राष्ट्रपति
 ja	President-elect	次期大統領
 zh	President-elect	当选总统
 de	Presidential and National Assembly election	Präsidentschafts- und Parlamentswahl
+de	Presidential and National Assembly election	Präsidentschafts- und Parlamentswahl
 de	Presidential election in {}	Präsidentschaftswahl: {1}
 fr	Presidential election in {}	Élection présidentielle : {1}
 es	Presidential election in {}	Elecciones presidenciales: {1}
@@ -2772,7 +2800,34 @@ hi	The area of enemy infiltration on east of {} has been claryfied	{1} के �
 ja	The area of enemy infiltration on east of {} has been claryfied	{1}の東でロシア軍が浸透した範囲を修正
 zh	The area of enemy infiltration on east of {} has been claryfied	{1} 以东俄军渗透区域已核实更新
 ru	The chimneys of Cuciurgan	Трубы Кучургана
+de	The conflict	Der Konflikt
+fr	The conflict	Le conflit
+es	The conflict	El conflicto
+pt	The conflict	O conflito
+ru	The conflict	Конфликт
+ar	The conflict	النزاع
+hi	The conflict	संघर्ष
+ja	The conflict	紛争
+zh	The conflict	冲突
+de	The conflict in short	Der Konflikt in Kürze
+fr	The conflict in short	Le conflit en bref
+es	The conflict in short	El conflicto en breve
+pt	The conflict in short	O conflito em resumo
+ru	The conflict in short	Коротко о конфликте
+ar	The conflict in short	النزاع باختصار
+hi	The conflict in short	संघर्ष संक्षेप में
+ja	The conflict in short	紛争の概要
+zh	The conflict in short	冲突简介
 ru	The conflict now	Конфликт сейчас
+de	The conflicts in short	Die Konflikte in Kürze
+fr	The conflicts in short	Les conflits en bref
+es	The conflicts in short	Los conflictos en breve
+pt	The conflicts in short	Os conflitos em resumo
+ru	The conflicts in short	Коротко о конфликтах
+ar	The conflicts in short	النزاعات باختصار
+hi	The conflicts in short	संघर्ष संक्षेप में
+ja	The conflicts in short	各紛争の概要
+zh	The conflicts in short	各冲突简介
 de	The enemy advanced near {}	Russische Truppen sind bei {1} vorgerückt
 fr	The enemy advanced near {}	Les forces russes ont progressé près de {1}
 es	The enemy advanced near {}	Las fuerzas rusas avanzaron cerca de {1}
@@ -2888,7 +2943,25 @@ de	The road ahead	Wie es weitergeht
 fr	The road ahead	La suite
 ja	The road ahead	今後の道筋
 zh	The road ahead	后续发展
+de	The situation now	Die Lage jetzt
+fr	The situation now	La situation actuelle
+es	The situation now	La situación ahora
+pt	The situation now	A situação agora
+ru	The situation now	Обстановка сейчас
+ar	The situation now	الوضع الآن
+hi	The situation now	मौजूदा स्थिति
+ja	The situation now	現在の状況
+zh	The situation now	当前局势
 hi	The size of the mine is open. The deposit is put at 1.26 million tonnes of lithium carbonate equivalent.	खदान का आकार अभी तय नहीं है। भंडार का अनुमान 1.26 मिलियन टन लिथियम कार्बोनेट समतुल्य है।
+de	The text describes the present, the map shows {}.	Der Text beschreibt die Gegenwart, die Karte zeigt {1}.
+fr	The text describes the present, the map shows {}.	Le texte décrit la situation actuelle, la carte montre {1}.
+es	The text describes the present, the map shows {}.	El texto describe el presente, el mapa muestra {1}.
+pt	The text describes the present, the map shows {}.	O texto descreve o presente, o mapa mostra {1}.
+ru	The text describes the present, the map shows {}.	Текст описывает настоящее, карта показывает {1}.
+ar	The text describes the present, the map shows {}.	النص يصف الحاضر، والخريطة تعرض {1}.
+hi	The text describes the present, the map shows {}.	पाठ वर्तमान बताता है, मानचित्र {1} दिखाता है।
+ja	The text describes the present, the map shows {}.	文章は現在の状況、地図は{1}を示す。
+zh	The text describes the present, the map shows {}.	文字描述当前情况，地图显示 {1}。
 de	The two sides in {}	Die beiden Seiten: {1}
 fr	The two sides in {}	Les deux camps : {1}
 es	The two sides in {}	Los dos bandos: {1}
@@ -3123,6 +3196,15 @@ ru	What it commits members to.	К чему он обязывает участн�
 ar	What it commits members to.	بماذا يُلزم الأعضاء.
 ja	What it commits members to.	加盟国に何を義務づけるか。
 zh	What it commits members to.	成员须承担的义务。
+de	What it is about	Worum es geht
+fr	What it is about	De quoi il s’agit
+es	What it is about	De qué se trata
+pt	What it is about	Do que se trata
+ru	What it is about	В чём суть
+ar	What it is about	ما موضوع النزاع
+hi	What it is about	मामला क्या है
+ja	What it is about	何が争われているか
+zh	What it is about	事情起因
 de	What it would change	Was es ändern würde
 fr	What it would change	Ce que cela changerait
 ru	What it would change	Что это изменит
@@ -3155,6 +3237,15 @@ ru	What you would notice.	Что вы бы заметили.
 ar	What you would notice.	ما الذي ستلاحظه.
 ja	What you would notice.	気づくこと。
 zh	What you would notice.	你会注意到什么。
+de	When and how it began	Wann und wie es begann
+fr	When and how it began	Quand et comment cela a commencé
+es	When and how it began	Cuándo y cómo empezó
+pt	When and how it began	Quando e como começou
+ru	When and how it began	Когда и как это началось
+ar	When and how it began	متى وكيف بدأ
+hi	When and how it began	यह कब और कैसे शुरू हुआ
+ja	When and how it began	いつ、どう始まったか
+zh	When and how it began	何时、如何开始
 de	Where it collides at sea	Wo sich Ansprüche auf See überschneiden
 fr	Where it collides at sea	Où les revendications se heurtent en mer
 es	Where it collides at sea	Dónde chocan las reclamaciones en el mar
@@ -3236,6 +3327,15 @@ ar	Why at that moment.	لماذا في تلك اللحظة.
 hi	Why at that moment.	उसी क्षण क्यों।
 ja	Why at that moment.	なぜその瞬間なのか。
 zh	Why at that moment.	为何在那一刻。
+de	Why it goes on	Warum es weitergeht
+fr	Why it goes on	Pourquoi cela continue
+es	Why it goes on	Por qué continúa
+pt	Why it goes on	Por que continua
+ru	Why it goes on	Почему это продолжается
+ar	Why it goes on	لماذا يستمر
+hi	Why it goes on	यह क्यों जारी है
+ja	Why it goes on	なぜ続いているのか
+zh	Why it goes on	为何仍在继续
 de	Why it matters	Warum es wichtig ist
 fr	Why it matters	Pourquoi c’est important
 ru	Why it matters	Почему это важно
@@ -3743,76 +3843,3 @@ ja	{}–{} relations	{1}・{2}関係
 zh	{}–{} relations	{1}与{2}的关系
 zh	Ādaži	阿达日
 ru	İncirlik	Инджирлик
-de	Presidential and National Assembly election	Präsidentschafts- und Parlamentswahl
-de	What it is about	Worum es geht
-es	What it is about	De qué se trata
-fr	What it is about	De quoi il s’agit
-pt	What it is about	Do que se trata
-ru	What it is about	В чём суть
-zh	What it is about	事情起因
-ja	What it is about	何が争われているか
-ar	What it is about	ما موضوع النزاع
-hi	What it is about	मामला क्या है
-de	When and how it began	Wann und wie es begann
-es	When and how it began	Cuándo y cómo empezó
-fr	When and how it began	Quand et comment cela a commencé
-pt	When and how it began	Quando e como começou
-ru	When and how it began	Когда и как это началось
-zh	When and how it began	何时、如何开始
-ja	When and how it began	いつ、どう始まったか
-ar	When and how it began	متى وكيف بدأ
-hi	When and how it began	यह कब और कैसे शुरू हुआ
-de	Why it goes on	Warum es weitergeht
-es	Why it goes on	Por qué continúa
-fr	Why it goes on	Pourquoi cela continue
-pt	Why it goes on	Por que continua
-ru	Why it goes on	Почему это продолжается
-zh	Why it goes on	为何仍在继续
-ja	Why it goes on	なぜ続いているのか
-ar	Why it goes on	لماذا يستمر
-hi	Why it goes on	यह क्यों जारी है
-de	The situation now	Die Lage jetzt
-es	The situation now	La situación ahora
-fr	The situation now	La situation actuelle
-pt	The situation now	A situação agora
-ru	The situation now	Обстановка сейчас
-zh	The situation now	当前局势
-ja	The situation now	現在の状況
-ar	The situation now	الوضع الآن
-hi	The situation now	मौजूदा स्थिति
-de	The conflict in short	Der Konflikt in Kürze
-es	The conflict in short	El conflicto en breve
-fr	The conflict in short	Le conflit en bref
-pt	The conflict in short	O conflito em resumo
-ru	The conflict in short	Коротко о конфликте
-zh	The conflict in short	冲突简介
-ja	The conflict in short	紛争の概要
-ar	The conflict in short	النزاع باختصار
-hi	The conflict in short	संघर्ष संक्षेप में
-de	The conflicts in short	Die Konflikte in Kürze
-es	The conflicts in short	Los conflictos en breve
-fr	The conflicts in short	Les conflits en bref
-pt	The conflicts in short	Os conflitos em resumo
-ru	The conflicts in short	Коротко о конфликтах
-zh	The conflicts in short	各冲突简介
-ja	The conflicts in short	各紛争の概要
-ar	The conflicts in short	النزاعات باختصار
-hi	The conflicts in short	संघर्ष संक्षेप में
-de	The conflict	Der Konflikt
-es	The conflict	El conflicto
-fr	The conflict	Le conflit
-pt	The conflict	O conflito
-ru	The conflict	Конфликт
-zh	The conflict	冲突
-ja	The conflict	紛争
-ar	The conflict	النزاع
-hi	The conflict	संघर्ष
-de	Key dates	Wichtige Daten
-es	Key dates	Fechas clave
-fr	Key dates	Dates clés
-pt	Key dates	Datas importantes
-ru	Key dates	Главные даты
-zh	Key dates	关键日期
-ja	Key dates	重要な日付
-ar	Key dates	تواريخ مهمة
-hi	Key dates	मुख्य तिथियाँ
