@@ -558,7 +558,6 @@ Next vote ⇒ Příští volby
 Term ⇒ Volební období
 President ⇒ Prezident
 In power: ⇒ U moci:
-# years ⇒ # let
 List of next general elections ⇒ Seznam příštích voleb
 , updated # ⇒ , aktualizováno #
 Open the full country profile ⇒ Otevřít celý profil státu
@@ -1042,7 +1041,6 @@ That changes nothing. ⇒ Na odhadu to nic nemění.
 # report from the region in the last four weeks, before that # on average. ⇒ Zpráv z oblasti za poslední čtyři týdny: #, předtím průměrně #.
 suspected or not attributed ⇒ podezření, viník neurčen
 attributed by a government or a court ⇒ viníka určila vláda nebo soud
-{} → {} ⇒ {1} → {2}
 about even within # years: {} ⇒ půl na půl do # let: {1}
 unlikely within # years: {} ⇒ nepravděpodobné do # let: {1}
 very likely within # years: {} ⇒ velmi pravděpodobné do # let: {1}
@@ -1257,3 +1255,7 @@ The conflict in short ⇒ Konflikt ve zkratce
 The conflicts in short ⇒ Konflikty ve zkratce
 The conflict ⇒ Konflikt
 Key dates ⇒ Důležitá data
+Northern Cyprus ⇒ Severní Kypr
+Other ⇒ Jiné
+Held by {} ⇒ Drží: {1}
+Chance of this result # % ⇒ Šance na tento výsledek # %

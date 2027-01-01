@@ -692,6 +692,15 @@ de	Chance of a flare-up in # by source. Switch a source off to see what the othe
 ru	Chance of a flare-up in # by source. Switch a source off to see what the others say alone.	Вероятность вспышки в # году по источникам. Отключите источник, чтобы увидеть, что говорят остальные.
 ja	Chance of a flare-up in # by source. Switch a source off to see what the others say alone.	#年に紛争が勃発する確率（情報源別）。ある情報源をオフにすると、ほかの情報源だけの値が見られます。
 zh	Chance of a flare-up in # by source. Switch a source off to see what the others say alone.	# 年爆发冲突的概率（按来源）。关闭某个来源，即可查看其他来源单独给出的数值。
+de	Chance of this result # %	Wahrscheinlichkeit dieses Ergebnisses # %
+fr	Chance of this result # %	Probabilité de ce résultat : # %
+es	Chance of this result # %	Probabilidad de este resultado: # %
+pt	Chance of this result # %	Probabilidade deste resultado: # %
+ru	Chance of this result # %	Вероятность такого исхода # %
+ar	Chance of this result # %	احتمال هذه النتيجة # %
+hi	Chance of this result # %	इस नतीजे की संभावना # %
+ja	Chance of this result # %	この結果になる確率 # %
+zh	Chance of this result # %	出现此结果的概率 # %
 es	Chance that they start by {}	Probabilidad de que empiecen antes de {1}
 ru	Chance that they start by {}	Вероятность, что они начнутся до {1g}
 zh	Chance that they start by {}	它们在 {1} 前爆发的概率
@@ -1216,6 +1225,15 @@ ru	Held by	Контролирует
 hi	Held by	नियंत्रण
 ja	Held by	支配
 ru	Held by the RSF	Под контролем суданских RSF
+de	Held by {}	Kontrolliert von: {1}
+fr	Held by {}	Tenu par : {1}
+es	Held by {}	Controlado por: {1}
+pt	Held by {}	Controlado por: {1}
+ru	Held by {}	Контролирует: {1}
+ar	Held by {}	تحت سيطرة: {1}
+hi	Held by {}	नियंत्रण: {1}
+ja	Held by {}	支配：{1}
+zh	Held by {}	控制方：{1}
 de	Held by {}. {}	Kontrolliert: {1}. {2}
 fr	Held by {}. {}	Contrôlé par : {1}. {2}
 ru	Held by {}. {}	Контролирует: {1}. {2}
@@ -1922,6 +1940,15 @@ ar	Nobody who takes part in the war	لا أحد من المشاركين في ا�
 ja	Nobody who takes part in the war	参戦している側にはいない
 zh	Nobody who takes part in the war	参战各方都不是
 ar	North Waziristan	وزيرستان الشمالية
+de	Northern Cyprus	Nordzypern
+fr	Northern Cyprus	Chypre du Nord
+es	Northern Cyprus	Chipre del Norte
+pt	Northern Cyprus	Chipre do Norte
+ru	Northern Cyprus	Северный Кипр
+ar	Northern Cyprus	شمال قبرص
+hi	Northern Cyprus	उत्तरी साइप्रस
+ja	Northern Cyprus	北キプロス
+zh	Northern Cyprus	北塞浦路斯
 de	Northern Limit Line	Nördliche Begrenzungslinie
 fr	Northern Limit Line	Ligne de limite du Nord
 es	Northern Limit Line	Línea Límite del Norte
@@ -1972,6 +1999,15 @@ hi	Orlen energy group	ओरलेन ऊर्जा समूह
 ja	Orlen energy group	エネルギー大手オルレン
 ja	Oromo Liberation Army	オロモ解放軍
 zh	Oromo Liberation Army	奥罗莫解放军
+de	Other	Sonstiges
+fr	Other	Autre
+es	Other	Otros
+pt	Other	Outros
+ru	Other	Прочее
+ar	Other	أخرى
+hi	Other	अन्य
+ja	Other	その他
+zh	Other	其他
 ru	Out of 100 possible futures until {}, red ones are those in which	Из 100 возможных сценариев до {1g} красные — те, в которых
 hi	Out of 100 possible futures until {}, red ones are those in which	{1} तक के 100 संभावित भविष्यों में लाल वे हैं जिनमें
 ja	Out of 100 possible futures until {}, red ones are those in which	{1}までの100通りの未来のうち、赤は次の場合を示す
