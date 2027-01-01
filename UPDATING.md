@@ -10,6 +10,7 @@ The front line, headlines, events and the election calendar refresh themselves (
 | --- | --- |
 | `conflicts.js` | `AS_OF`, `CONFLICTS` (now, points, watch, level, trend, src), `AXES` (current attack directions and their dates), `TOP` (about 25 most important events of the last four weeks, newest first) |
 | `detail.js` | `DETAIL`, the background of each conflict: `sides`, `line` (timeline, oldest first, add the turning points and nothing else), `toll` (see the rule on deaths below). `TALLY` once a week from the list of ongoing armed conflicts on Wikipedia. Every conflict of level 3 and higher needs an entry |
+| `about.js` | `ABOUT`: for every conflict three short texts for newcomers: what it is about, when and how it began, why it goes on. They open the page of the conflict and its story. Background only, so change them when the cause, the sides or the kind of war changes, not for the news of the day. A new conflict needs an entry, a new scenario a line in `CONF_OF` |
 | `alignment.js` | `ADJ` and `INDEX.CHN` for events that move a country, with date, points, reason and source. `PACTS` when membership changes |
 | `alignment.js`, `AT_WAR` | states openly at war with Ukraine or a NATO member. Only they can reach −100, everyone else stops at −95. Add or remove a state when such a war starts or ends |
 | `pacts-info.js` | profile of each treaty: `now`, seat and head. A new pact in `PACTS` needs a profile here and a colour in `PCOL` in `assets/app.js` |

@@ -14,6 +14,7 @@ import { TERR } from './content/disputed.js';
 import { GROUPS_N } from './content/crises.js';
 import { CONFLICTS, AXES, TOP, AS_OF } from './content/conflicts.js';
 import { DETAIL, TALLY } from './content/detail.js';
+import { ABOUT, CONF_OF } from './content/about.js';
 import { BASES, FLEETS, CHOKES, ROUTES, RES_TYPES, RESOURCES, PORTS, STRATEGIC } from './content/places.js';
 import { ELECTIONS } from './content/elections.js';
 import { SCENARIOS } from './content/scenarios.js';
@@ -492,7 +493,7 @@ function storyMain() {
       if (x.k === 'crisis') {
         const F = FLARE[id], why0 = whyNow(id, x.m, F ? F.steps[0].y : WHEN[id].p[0], prev);
         const c = F ? [scene(ch, { x: F.x, v: view(.1), arrows: [], ro: ro(0), big: 1, side: 'red', y: whyNow(id, x.m, null, prev) }), ...F.steps.map(m => ({ ...fromMoment(ch, { z: null, ...m }, ro(0), m.F, [m.y]), cr: id }))] : chapters(id, [0], 3, () => ro0, () => ch, () => x.m, .5, prev);
-        put(x, [{ ...c[0], k: `${monName(mon(x.m))}, the most likely month`, t: nm, mk: x.key, ph: `${id}:0`, html: `<div class="eco"><h3>The first fork</h3>${fork(x.p, `it starts by ${end}: ${esc(CHANCE[id].what)}`, 'it does not')}</div>${l ? `<div class="eco"><h3>${esc(sc(l[0]).name)} helped</h3>${howHTML(l[0], id)}</div>` : ''}${votePush(id, x.m)}<div class="eco"><h3>What the sources say for 2027</h3>${evLine(id)}${evKeys(false)}</div>` }, ...c.slice(1), ...(x.up ? [] : [stop(LIMITED[id][0], LIMITED[id][1], x.w)])]);
+        put(x, [{ ...aboutStep(id, ch, ro0, x.m, 1), mk: x.key }, { ...c[0], k: `${monName(mon(x.m))}, the most likely month`, t: nm, ph: `${id}:0`, html: `<div class="eco"><h3>The first fork</h3>${fork(x.p, `it starts by ${end}: ${esc(CHANCE[id].what)}`, 'it does not')}</div>${l ? `<div class="eco"><h3>${esc(sc(l[0]).name)} helped</h3>${howHTML(l[0], id)}</div>` : ''}${votePush(id, x.m)}<div class="eco"><h3>What the sources say for 2027</h3>${evLine(id)}${evKeys(false)}</div>` }, ...c.slice(1), ...(x.up ? [] : [stop(LIMITED[id][0], LIMITED[id][1], x.w)])]);
         roles.push(sc(id).phases[0].roles); if (!seen.includes(id)) seen.push(id);
       } else { const q = grow1(id) + (x.top2 ? 1 : 0), d = chapters(id, [q], 3, () => ro0, () => ch, () => x.m, .5, prev); d[0] = { ...d[0], mk: x.key, ph: `${id}:${x.top2 ? 'x' : 'g'}`, html: fork(x.p, 'it grows', 'it stops here') };
         if (q === last) { const E = endShares(id, seen.length - 1).sort((p1, p2) => p2.now - p1.now)[0]; d.push(...warSteps(id, x.m, ro(last), ch, 2).map(z => ({ ...z, ph: undefined })), { ...endStep(id, E, x.m, ro(last), ch, `Most likely ending, about ${n100(E.now)} in 100`), ph: undefined }); } else if (!x.top) d.push(stop('It goes no further', STORY[id].end.x, x.x));
@@ -512,6 +513,13 @@ function storyMain() {
   return { steps: keepLand(sg), chain: [], to: H, lanes: P.steps.map(x => { return { id: x.id, start: x.m, segs: [[x.m, LIMITED[x.id][0], 2, 0], ...(x.up ? [[x.g, sc(x.id).phases[grow1(x.id)].t, 3, 'g']] : [])], end: Math.min(H, (x.up ? x.g : x.m) + 6) }; }) };
 }
 function playMain(at) { if (!mlReady) return; simStop(); if (S.picks.length) { S.picks = []; S.man = {}; } if (S.scen) S.scen = null; if (S.tab === 'planner' || S.tab === 'elections') tab('scenarios'); const y = storyMain(); storyGo(y.steps, { ...y, auto: !at }); if (at) { const i = y.steps.findIndex(q => q.mk === at); if (i > 0) storyTo(i); } }
+// what the conflict behind a crisis is about, before its story is told. brief = without the key dates, for stories with many crises
+function aboutStep(id, ch, ro, m, brief) {
+  const l = CONF_OF[id].map(i => CONFLICTS.find(c => c.id === i)), one = l.length === 1, c = l[0], line = DETAIL[c.id]?.line || [], V = sc(id).view, sec = (t, x) => `<div class="eco"><h3>${t}</h3><p>${esc(x)}</p></div>`;
+  return scene(ch, { k: one ? 'The conflict in short' : 'The conflicts in short', t: one ? c.name : sc(id).name, x: one ? ABOUT[c.id][0] : '', v: [V[0], V[1], V[2] - .1], m, ro, tour: [], pins: l.map(q => [...q.c, q.name, '']),
+    html: one ? sec('When and how it began', ABOUT[c.id][1]) + sec('Why it goes on', ABOUT[c.id][2]) + (brief || !line.length ? '' : `<div class="eco"><h3>Key dates</h3><ol class="tline">${(line.length > 5 ? [line[0], ...line.slice(-4)] : line).map(([d, x]) => `<li><time>${lineDate(d)}</time><span>${esc(x)}</span></li>`).join('')}</ol></div>`)
+      : l.map(q => `<div class="eco"><h3>${esc(q.name)}</h3><p>${esc(ABOUT[q.id][0])}</p>${l.length > 2 ? '' : `<p>${esc(ABOUT[q.id][1])}</p>`}</div>`).join('') });
+}
 // opening text of a phase and then its concrete steps. at(k) = month in which the phase starts, wide = months that its steps are spread over
 // the hybrid war before the first shot, and the blocs after the last one
 const hybStep = (id, ch, ro, m) => { const W = HWAR[id]; return scene(ch, { k: 'Before the first shot', who: W.who, act: 'prepares the ground', t: W.t, x: W.x, v: W.v, side: W.side, pins: W.p.map(q => q.slice(0, 4)), st: W.p.map(q => q[4]), tour: [0, 1], ro, m, y: [W.when], html: `<div class="eco"><h3>The tools</h3>${hybTools(W)}</div><p class="watch"><b>What you would notice:</b> ${esc(W.sign)}</p>` }); };
@@ -541,7 +549,9 @@ function storyChain(chain) {
   if (prev.length) {
     const before = after(startsOf(prev), H).find(x => x.id === s.id), l = LINKS.filter(x => x[1] === s.id && st[x[0]] !== undefined).sort((a, b) => b[2] - a[2])[0], from = l ? l[0] : prev[prev.length - 1].id;
     sg.push(scene('How it spreads', { k: `From ${sc(from).name}`, t: `Next: ${s.name}`, x: l ? `${l[3]}.` : s.trigger, v: [70, 30, 1.8], side: 'red', m: cur.start, pins: [[...s.view.slice(0, 2), s.name, monName(mon(cur.start))], [...sc(from).view.slice(0, 2), sc(from).name, 'goes on']], arrows: [link2(from, s.id)], ro: others(cur.start), html: (l ? howHTML(l[0], s.id) : '') + (before ? change([{ t: s.name, a: before.a, b: before.b }]) + `<p class="note">Chance that it starts by ${monName(mon(H - 1))}. From here on the story assumes that it does.</p>` : '') }));
+    sg.push(aboutStep(s.id, 'The conflict', others(cur.start), cur.start));
   } else {
+    sg.push(aboutStep(s.id, 'The conflict', [WORLD_TODAY], -1));
     sg.push(scene('Before', { k: 'Before it starts', t: T.open.t, x: T.open.x, v: T.open.v, big: 1, m: -1 }));
     if (real) { sg.push(howLikely('Before', s.id, S.hz, sim().base, { m: -1 })); const w = waySteps(s.id, cur.start); sg.push(...w.sg); preLanes = w.lanes; }
   }
@@ -601,7 +611,7 @@ function storyCombo() {
   for (const [n0, [m, id, k, war]] of ev.entries()) {
     const others = [WORLD_TODAY, ...ids.filter(x => x !== id && R.start[x] <= m).map(x => sc(x).phases[phIdx(x, m - R.start[x])].roles)], nm = sc(id).name;
     if (k === 'war') { sg.push({ ...war, ro: [...others, ...war.ro], nm }); continue; }
-    const l = chapters(id, [k], cut, () => others, () => `${shortMon(m)}, ${nm}`, () => m, PACE[id].d[k], ids.filter(x => x !== id && R.start[x] <= m)); l[0].k = `${monName(mon(m))}, ${nm}`; const w = k ? null : cause(id, R); if (w) l[0].html = howHTML(w.from, id); if (!k && cut === 9 && HWAR[id]) sg.push({ ...hybStep(id, l[0].ch, others, Math.max(0, m - (id === 'kashmir' ? .4 : 1))), nm }); sg.push(...l.map((q, i) => i ? { ...q, nm } : q)); }
+    const l = chapters(id, [k], cut, () => others, () => `${shortMon(m)}, ${nm}`, () => m, PACE[id].d[k], ids.filter(x => x !== id && R.start[x] <= m)); l[0].k = `${monName(mon(m))}, ${nm}`; const w = k ? null : cause(id, R); if (w) l[0].html = howHTML(w.from, id); if (!k) sg.push({ ...aboutStep(id, l[0].ch, others, Math.max(0, m - (id === 'kashmir' ? .4 : 1)), 1), nm }); if (!k && cut === 9 && HWAR[id]) sg.push({ ...hybStep(id, l[0].ch, others, Math.max(0, m - (id === 'kashmir' ? .4 : 1))), nm }); sg.push(...l.map((q, i) => i ? { ...q, nm } : q)); }
   for (const q of sg) if (q.m > 0) q.m = Math.max(q.m, 0); let run0 = -1; for (const q of sg) run0 = q.m = Math.max(q.m, run0); // wars overlap, but the story never goes back in time
   const roEnd = [WORLD_TODAY, ...ids.map(x => sc(x).phases[NPH[x] - 1].roles)], busy = ids.length - 1, lastId = 'taiwan', fin = Math.max(...ids.map(id => endAt(id, R.start[id]))), Es = ids.map(id => [id, endShares(id, busy).sort((a, b) => b.now - a.now)]), at0 = sg.length + 1;
   sg.push(scene('How it ends', { k: monName(mon(Math.min(47, fin))), t: busy ? 'How these wars end together' : 'How it ends', x: busy ? LESS(busy).replace('this one', 'each of them') + ' That moves the odds of every ending.' : '', v: WIDE, side: 'other', m: fin, pins: ids.map(id => [...sc(id).view.slice(0, 2), sc(id).name, '']), st: Es.map(([, l]) => l[0].t), tour: [], ro: roEnd, html: `<div class="chg">${Es.map(([id, l], i) => `<h3>${esc(sc(id).name)}</h3>${l.map((e, j) => endRow(e, busy, j ? '' : `<button class="go" data-sg="${at0 + i}">See this ending ▶</button>`)).join('')}`).join('')}</div>` }));
@@ -772,7 +782,8 @@ function conflict(id, fly = true) {
   const c = CONFLICTS.find(x => x.id === id); if (!c) return;
   const ch = id === 'ukraine' ? `<section><h3>Territory occupied by Russia</h3>${chart(hist.f.filter(h => !h.r && h.d >= '2022-05').map(h => [h.d, Math.round((h.a + h.b) / 100) / 10]), { min: 100, max: 130, label: 'Occupied territory in thousand square kilometres', fmtY: v => v.toFixed(1) + ' thousand km²' })}<p class="note">Including Crimea and the areas held before February 2022. Calculated from DeepStateMap data.</p></section>` : '';
   const ax = AXES.filter(a => a.conf === id), terr = Object.keys(TERR).filter(n => TERR[n].conf === id);
-  open(`<h2>${esc(c.name)}</h2><p class="note">Since ${c.since}. Intensity ${c.level} of 5, ${c.trend === 'up' ? 'escalating' : 'steady'}.${atNow() ? '' : ` The text describes the present, the map shows ${fmt(S.date)}.`}</p><p>${esc(c.now)}</p>${c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}
+  open(`<h2>${esc(c.name)}</h2><p class="note">Intensity ${c.level} of 5, ${c.trend === 'up' ? 'escalating' : 'steady'}.${atNow() ? '' : ` The text describes the present, the map shows ${fmt(S.date)}.`}</p><section><h3>What it is about</h3><p>${esc(ABOUT[id][0])}</p><h3>When and how it began</h3><p>${esc(ABOUT[id][1])}</p><h3>Why it goes on</h3><p>${esc(ABOUT[id][2])}</p></section>
+    <section><h3>The situation now</h3><p>${esc(c.now)}</p>${c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}</section>
     <section><h3>What to watch</h3><p>${esc(c.watch)}</p>${CSC[id] ? `<div class="btns"><button class="pri" data-sc="${CSC[id]}">How it could escalate</button></div>` : ''}</section>${ax.length ? `<section><h3>Directions of attack</h3>${ax.map(a => `<div class="mini"><i class="sw" style="background:${SIDE[a.side]}"></i><p>${esc(a.t)} <small>${esc(a.d)}</small></p></div>`).join('')}</section>` : ''}${ch}
     <div id="holdbox">${holdHTML(id)}</div>${id === 'taiwan' ? INDEX.CHN.slice().reverse().map(ix => indexBlock('CHN', ix)).join('') : ''}${affHTML(id)}${background(id)}${groupsHTML(id)}${terr.length ? `<section><h3>Disputed territories</h3><p class="chips">${terr.map(n => `<button data-terr="${esc(n)}">${esc(n)}</button>`).join('')}</p></section>` : ''}
     <section><h3>Countries</h3><p class="chips">${c.iso.map(i => `<button data-iso="${i}">${flag(i)} ${esc(name(i))}</button>`).join('')}</p></section>${link(c.src)}`, { t: 'conflict', id });
