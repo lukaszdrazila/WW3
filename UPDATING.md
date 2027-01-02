@@ -3,7 +3,7 @@
 The front line, headlines, events and the election calendar refresh themselves (`.github/workflows/update.yml`). This guide covers the rest.
 
 1. `git pull --rebase origin main`
-2. Look up what changed since `AS_OF` in `assets/content/conflicts.js`. `data/events/<this month>.json` and `data/feed.json` are a good start, then check the main reports themselves. Use at least one reliable source for every change and link to it.
+2. Look up what changed since `AS_OF` in `assets/content/conflicts.js`. The update runs in the early afternoon (14:23 in Prague), when the attacks of the night have been reported and confirmed. So it covers everything since the last one: the afternoon and evening of the `AS_OF` day, the whole night and today's morning. An attack of the night gets the date on which it happened in local time. `data/events/<this month>.json` and `data/feed.json` are a good start, then check the main reports themselves. Use at least one reliable source for every change and link to it.
 3. Edit only what really changed:
 
 | File | What |
@@ -40,7 +40,7 @@ The front line, headlines, events and the election calendar refresh themselves (
 
 ## Look for gaps
 
-The site has to describe the world as it is tonight. Every evening ask of the whole site: what would a reader who follows the news miss here? Add it in the existing format.
+The site has to describe the world as it is now. Every day ask of the whole site: what would a reader who follows the news miss here? Add it in the existing format.
 
 - **A new conflict, front, attack or ceasefire:** `CONFLICTS`, `DETAIL`, `AXES`, `TOP`, and the first phase, trigger, evidence, windows and links of every scenario that it touches.
 - **A crisis without a scenario:** when at least two independent assessments take it seriously and it could draw in more states, write it as one object in the matching `crises-*.js`, tie it to at least two others in `TIES` (`crises.js`), add its region to the crisis patterns of `pulse` in `scripts/update.py` and its id to the combination Everything in `outlook.js`. At most one new crisis a day, written completely.
