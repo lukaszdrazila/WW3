@@ -33,6 +33,7 @@ The front line, headlines, events and the election calendar refresh themselves (
 | `scenarios.js` | only when reality overtakes a scenario, for example when its first phase no longer describes the present state |
 | `places.js` | `FLEETS` from the weekly USNI Fleet Tracker |
 
+   **Every scenario, every day.** After the conflicts go through all entries of `SCENARIOS`, the combined world war included, and compare the first phase, trigger, first window, evidence, opening of the story and links with what you found today. This needs no extra searches, only the findings of the day. Change what reality has overtaken and leave the rest. Pay special attention to what a new large event does to the other crises. The weekday block below decides only which scenarios get fresh research on top. The report names the scenarios that changed and says that the others were checked. Never claim a check that did not happen.
 4. Then look for what is missing, not only for what has changed (next section).
 5. `node scripts/check.mjs` must pass. It also gives the page a new version (`index.html`, `version.json`), commit both.
 6. When a scenario, crisis, link, election or story text was touched, run `python scripts/walk.py 8765 main,<ids of the touched crises and combinations, separated by commas>` as well. It plays these stories to their end. Without names it plays all of them, which takes about half an hour. Nothing is published while one of them breaks.
