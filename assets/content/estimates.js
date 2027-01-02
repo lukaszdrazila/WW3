@@ -9,10 +9,10 @@ import { into } from './crises.js';
 export const SRC_KIND = { market: ['Prediction markets', .25], experts: ['Survey of experts', .25], analysts: ['Intelligence and institutes', .25], history: ['History', .25] };
 const CFRS = ['CFR, Conflicts to Watch in 2027', 'https://www.cfr.org/report/conflicts-to-watch-in-2027/'];
 export const EST = {
-  hormuz: { market: { id: 'ir-strike', y: 2, note: 'Israel and Iran strike each other again by the end of January, extended to the whole year. The market on US strikes is no longer used. It is about to be settled, apparently because smaller US strikes on the coast count' },
-    experts: { p: .75, note: 'Likelihood high: probable to highly likely', src: CFRS },
-    analysts: { p: .75, note: 'ACLED expects more fighting over sea passages, Hormuz among them', src: ['Newsweek on ACLED', 'https://newsweek.com/five-ways-world-going-to-get-worse-2027-12820085'] },
-    history: { n: [3, 3], note: 'Israel or the US struck Iran in 2024, 2025 and 2026' } },
+  hormuz: { market: { id: 'ir-strike', note: 'US crude oil reaches its highest price ever by the end of 2027. The large strikes have begun, so the question is now whether exports from the Gulf fail for a long time. A record price would show that' },
+    experts: { p: .6, note: 'Likelihood high: probable to highly likely for new fighting, which has come true. Lowered, because a stop of exports for weeks is a narrower event', src: CFRS },
+    analysts: { p: .6, note: 'ACLED expects more fighting over sea passages, Hormuz among them. Lowered for the same reason', src: ['Newsweek on ACLED', 'https://newsweek.com/five-ways-world-going-to-get-worse-2027-12820085'] },
+    history: { n: [1, 1], note: 'Exports from the Gulf failed for months in 2026, for the first time' } },
   yemen: { market: { id: 'ye-aden', y: 2.6, note: 'Houthis enter Aden by the end of March, extended to the whole year' },
     experts: { p: .75, note: 'Likelihood high for attacks on shipping and a Saudi intervention', src: CFRS },
     analysts: { p: .7, note: 'ACLED expects further surges across the Red Sea', src: ['Newsweek on ACLED', 'https://newsweek.com/five-ways-world-going-to-get-worse-2027-12820085'] },

@@ -3,12 +3,12 @@
 import { CRISES, into } from './crises.js';
 export const NOWCRISES = ['hormuz', 'yemen', 'cuba']; // already under way in their first phase
 export const OUTLOOK = [
-  'The most likely start of 2027 is more of the same. Traders give a ceasefire in Ukraine {ua-truce} by the end of the year. The danger is highest in the Gulf. US aircraft already hit the Iranian coast, and Washington weighs a large campaign. The chance that Israel and Iran strike each other again by the end of January is {ir-strike}. For another US strike on Cuba it is {cu-strike}.',
-  'The Red Sea moves fastest. Taiz may fall by March ({ye-taiz}), and the question is whether Aden follows ({ye-aden}). A new war between large powers stays unlikely in any single month, but every war that ties the United States down makes it more likely.'
+  'The year begins with a large war in the Gulf. The United States and Israel have been bombing Iran since 2 January, and Iran fires at its neighbours and keeps tankers away. For traders the chance that Mojtaba Khamenei no longer leads Iran by the end of January is {ir-leader}, and the chance of the highest oil price ever in 2027 is {ir-strike}. A ceasefire in Ukraine by the end of the year stands at {ua-truce}, another US strike on Cuba in January at {cu-strike}.',
+  'The next question is who joins. Hezbollah and the Houthis have condemned the strikes and had not opened fire by midday on 2 January. In Yemen Taiz may fall by March ({ye-taiz}), and Aden could follow ({ye-aden}). A new war between large powers stays unlikely in any single month, but every war that ties the United States down makes it more likely.'
 ];
 // what = the event meant by a flare-up. grow = chance per quarter that it reaches the next phase, an editorial estimate. see = markets next to it. The chance itself (p) is set by content/estimates.js.
 export const CHANCE = {
-  hormuz: { p: 0, grow: 0.2, see: ['ir-strike', 'ir-inv', 'ir-hormuz'], what: 'a large US or Israeli air campaign resumes or the fighting at sea spreads' },
+  hormuz: { p: 0, grow: 0.2, see: ['ir-strike', 'ir-leader', 'ir-inv', 'ir-hormuz'], what: 'oil and gas exports from the Gulf stop for weeks or US troops land on an Iranian island' },
   yemen: { p: 0, grow: 0.3, see: ['ye-taiz', 'ye-aden'], what: 'the fall of Taiz opens the way to Aden' },
   cuba: { p: 0, grow: 0.15, see: ['cu-strike', 'cu-regime'], what: 'a second US strike or a full blockade' },
   baltic: { p: 0, grow: 0.08, see: ['ru-inv', 'na-art4'], what: 'a Russian strike that hits the territory of an EU state' },

@@ -9,7 +9,7 @@ export const ABOUT = {
     'Each incident is too small for a war and hard to prove. Moscow denies most of them, and the allies argue about how hard to answer.'],
   iran: ['The United States and Israel want to stop Iran’s nuclear and missile programmes. Iran wants an end to sanctions and uses the Strait of Hormuz, the way out for the oil of the Gulf, as a lever.',
     'The dispute over the nuclear programme goes back to 2002. In June 2025 Israel and the United States bombed nuclear sites for twelve days. On 28 February 2026 they began a much larger war, and a strike killed the supreme leader Ali Khamenei.',
-    'A ceasefire and the memorandum of June 2026 collapsed on 8 July. Iran keeps the strait unsafe until the US blockade ends, and Washington keeps the blockade until Iran gives way.'],
+    'The memorandum of June 2026 collapsed on 8 July. Iran keeps the strait unsafe until the US blockade ends, and Washington keeps the blockade until Iran gives way. On 2 January 2027 the United States and Israel resumed large air strikes, and Iran fired at the whole region.'],
   yemen: ['Two sides fight over who governs Yemen. The Houthis, supported by Iran, hold the capital and the north-west. The recognised government is supported by Saudi Arabia, which wants no armed ally of Iran at its border.',
     'The Houthis took the capital Sanaa in September 2014, and Saudi Arabia began to bomb them in March 2015. A truce of 2022 held for four years. It broke in July 2026, and in September the Houthis opened a new offensive.',
     'The Houthis demand that Saudi Arabia stops blocking their ports and airports. Riyadh fears that they will control both the Red Sea coast and the south.'],
